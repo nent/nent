@@ -9095,10 +9095,10 @@ json5@^1.0.2:
   dependencies:
     minimist "^1.2.0"
 
-jsonata@2.2.2:
-  version "2.2.2"
-  resolved "https://registry.yarnpkg.com/jsonata/-/jsonata-2.2.2.tgz#69ec3138d3eaa8250e70c10ba86abaff38bf5f3e"
-  integrity sha512-XDFH2PuaAXv0AXJEWwElXbqADmKFGKMLMkFb+qOz0EhjQW2EIJ6pgtordLU+4u3IVERyBfqy6bi6kZKEncvRqA==
+jsonata@2.3.0:
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/jsonata/-/jsonata-2.3.0.tgz#42dc44cfbce8322247d3a28fb292b4a1960e7894"
+  integrity sha512-M2oCpvM32+f70iXmunUmrkASEfSuLkcr/CIZ2VTUOw4+ONSD7Pm9ecw8rocRlX2f/ev/sGgPLjInCZFop7Lhng==
 
 jsonc-parser@3.3.1:
   version "3.3.1"
