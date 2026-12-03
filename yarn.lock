@@ -1245,15 +1245,7 @@
     tinyexec "^1.0.0"
     yargs "^18.0.0"
 
-"@commitlint/config-conventional@21.2.4":
-  version "21.2.4"
-  resolved "https://registry.yarnpkg.com/@commitlint/config-conventional/-/config-conventional-21.2.4.tgz#e2cce5e957f3891290efe629206c6c4718ef685b"
-  integrity sha512-IRldtwgNmR0SySR7wizFbhRmq45lPt6H3XCNTMyVN7jrPLgi8JlTRR6Eg1HLWUQt9P1Lh3k6eY25ilDa47EE6w==
-  dependencies:
-    "@commitlint/types" "^21.2.3"
-    conventional-changelog-conventionalcommits "^10.0.0"
-
-"@commitlint/config-conventional@^21.3.0":
+"@commitlint/config-conventional@21.3.0", "@commitlint/config-conventional@^21.3.0":
   version "21.3.0"
   resolved "https://registry.yarnpkg.com/@commitlint/config-conventional/-/config-conventional-21.3.0.tgz#7bf2f83c8ddd0b0fbb054c43668d04afea03275a"
   integrity sha512-jWTouDSbhDqlJyJCN3RW0v7nxhU28MsUb5Gsrp8An6W4Xqa3GkrvjMdRbnoVX7S8oVgHy12p8Pmq2r8PCPOQ7w==
@@ -1380,7 +1372,7 @@
   dependencies:
     escalade "^3.2.0"
 
-"@commitlint/types@^21.2.3", "@commitlint/types@^21.3.0":
+"@commitlint/types@^21.3.0":
   version "21.3.0"
   resolved "https://registry.yarnpkg.com/@commitlint/types/-/types-21.3.0.tgz#185c02af740aa228e9091ff83b4f5100a1d7b42a"
   integrity sha512-3tg5Ea8vNvA1a1oBoyTcRXNJwVWZec9LBxud8XYmljNeYtya2ZToaGUyFlAfctiHIHDmf1Ijq5F8zXmnEY9r2w==
