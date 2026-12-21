@@ -35,9 +35,11 @@ jobs:
           CI: true
       - name: build
         run: yarn build
+      - name: configure custom domain
+        run: printf 'nent.dev\n' > ./docs/CNAME
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./tools/docs/src
+          path: ./docs
       - uses: actions/deploy-pages@v4
         id: deployment
