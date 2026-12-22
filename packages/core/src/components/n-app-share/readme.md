@@ -25,18 +25,18 @@ to share a title, text, and URL using native share targets.
 
 Wrap any button or label inside `<n-app-share>` with explicit `headline`, `text`, and `url` attributes to open the device's native share sheet when clicked.
 
-```html
+```html live
 <n-app-share
   headline="Check out NENT"
   text="Functional web components to super-charge your HTML."
   url="https://nent.dev"
 >
-  <button type="button">Share this page</button>
+  <button type="button" class="btn btn-sm btn-primary">Share this page</button>
 </n-app-share>
 ```
 
 
-### Dynamic-route-data
+### Dynamic Route Data
 
 Place `<n-app-share>` inside a token-resolving [`<n-view resolve-tokens>`](/components/n-view) to populate `headline`, `text`, and `url` from route parameters or data providers, or call the `share(data)` method programmatically to share dynamic items from a list.
 
@@ -69,7 +69,7 @@ Place `<n-app-share>` inside a token-resolving [`<n-view resolve-tokens>`](/comp
 ```
 
 
-### Icon-trigger
+### Icon Trigger
 
 Omit `headline` and `url` to automatically share the current page's `document.title` and canonical (or current) URL. Place an SVG icon inside the default slot for a compact header or article toolbar button.
 
@@ -103,7 +103,7 @@ Omit `headline` and `url` to automatically share the current page's `document.ti
 ```
 
 
-### Styling-and-fallback
+### Styling and Fallback
 
 Style `<n-app-share>` directly as an inline-flex host element, and progressively enhance unsupported desktop browsers by falling back to `navigator.clipboard.writeText()` (or hiding the button) when `navigator.share` is unavailable.
 

@@ -29,7 +29,7 @@ from an inline-template or from a remote source.
 
 ## Usage
 
-### Cdn-versions
+### CDN Versions
 
 Control which CDN version or self-hosted script URL provides Remarkable, JSONata, and Mermaid at runtime:
 
@@ -62,7 +62,7 @@ Control which CDN version or self-hosted script URL provides Remarkable, JSONata
 ```
 
 
-### Data-tokens
+### Data Tokens
 
 Add `resolve-tokens` when [`<n-data>`](/components/n-data) is active to interpolate data tokens directly inside inline or remote Markdown and automatically re-render when provider values change.
 
@@ -99,11 +99,11 @@ Pair a tokenized `src` with `when` so the file is only fetched once the required
 
 Embed Markdown directly inside an HTML page using a child `<script type="text/markdown">` tag (omit `src`). Leading whitespace is stripped automatically, external links open in a new tab with `rel="noopener noreferrer"`, and inline HTML is supported.
 
-```html
+```html live
 <!-- Omit `src` when providing inline markdown -->
 <n-content-markdown>
   <script type="text/markdown">
-    # Getting Started
+    ### Getting Started
 
     Write **bold**, _italic_, and [external links](https://example.com) directly in HTML.
 
@@ -115,7 +115,24 @@ Embed Markdown directly inside an HTML page using a child `<script type="text/ma
 ```
 
 
-### Mermaid-diagrams
+### Live Examples
+
+Add `live-examples` to `<n-content-markdown>` to render fenced `html live` code blocks as working live previews directly above their syntax-highlighted source code—ideal for interactive component documentation and style guides.
+
+```html
+<n-content-markdown live-examples src="/docs/button.md"></n-content-markdown>
+```
+
+Inside your Markdown file, tag standalone HTML examples with `html live`:
+
+````markdown
+```html live
+<button type="button" class="btn btn-primary">Try Me</button>
+```
+````
+
+
+### Mermaid Diagrams
 
 Fenced `mermaid` code blocks inside Markdown are automatically converted into themed SVG diagrams by lazy-loading [Mermaid](https://mermaid.js.org/) at runtime (only when a `mermaid` block is present). Diagrams also re-render automatically when `<n-app-theme>` toggles dark/light mode.
 
@@ -177,7 +194,7 @@ Remove `defer-load` from JavaScript to start fetching on demand:
 ```
 
 
-### Syntax-highlighting
+### Syntax Highlighting
 
 Pair `<n-content-markdown>` with [`<n-content-reference>`](/components/n-content-reference) to load [PrismJS](https://prismjs.com) CSS and JavaScript on demand. Whenever `window.Prism` is present, `<n-content-markdown>` automatically calls `Prism.highlightAllUnder()` on its rendered output.
 
@@ -208,6 +225,7 @@ Pair `<n-content-markdown>` with [`<n-content-reference>`](/components/n-content
 | `json`              | `json`               | The JSONata expression to select the markdown from a json response. see <https://try.jsonata.org> for more info.                                                                | `string`, `undefined`                                | `undefined` |
 | `jsonataSrc`        | `jsonata-src`        | Custom script URL for `jsonata` when using the `json` filter. Overrides `jsonata-version` and `<n-data jsonata-src>`. Useful for self-hosting or custom CDN/bundle paths.       | `string`, `undefined`                                | `undefined` |
 | `jsonataVersion`    | `jsonata-version`    | The version of `jsonata` to load at runtime from jsDelivr CDN when using the `json` filter. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`. | `string`, `undefined`                                | `undefined` |
+| `liveExamples`      | `live-examples`      | When enabled, fenced `html live` code blocks render a live HTML preview container (`.live-example`) directly above their syntax-highlighted source code.                        | `boolean`                                            | `false`     |
 | `mermaidSrc`        | `mermaid-src`        | Custom script URL for `mermaid` when markdown contains fenced `mermaid` diagram blocks (overrides `mermaid-version`). Useful for self-hosting.                                  | `string`, `undefined`                                | `undefined` |
 | `mermaidVersion`    | `mermaid-version`    | The version of `mermaid` to load at runtime from jsDelivr CDN when markdown contains fenced `mermaid` diagram blocks. Overridden by `mermaid-src`.                              | `string`                                             | `'11.4.1'`  |
 | `mode`              | `mode`               | Cross Origin Mode                                                                                                                                                               | `"cors"`, `"navigate"`, `"no-cors"`, `"same-origin"` | `'cors'`    |

@@ -14,12 +14,12 @@ Use the `text` attribute to inject inline values from any registered [`<n-data>`
 
 #### Child `<template>` with Host `data-*` Attributes
 
-```html
+```html live
 <n-content-template data-greeting="Welcome back" data-role="Editor">
   <template>
     <div class="profile-banner">
-      <h2>{{data:greeting}}, {{session:name?Friend}}</h2>
-      <span class="pill">{{data:role}}</span>
+      <strong>{{data:greeting}}, {{storage:name?Friend}}</strong>
+      <span class="badge bg-secondary ms-2">{{data:role}}</span>
     </div>
   </template>
 </n-content-template>

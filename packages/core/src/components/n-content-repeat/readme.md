@@ -37,10 +37,10 @@ Pass a JSON array string directly to the `items` attribute, or bind it to a [`<n
 
 Use `{{data:item}}` inside `<template>` when iterating over primitive strings or numbers:
 
-```html
+```html live
 <n-content-repeat items='["HTML", "CSS", "Web Components"]'>
   <template>
-    <span class="tag">{{data:item}}</span>
+    <span class="badge bg-primary me-1">{{data:item}}</span>
   </template>
 </n-content-repeat>
 ```
@@ -67,7 +67,7 @@ Use `{{data:item}}` inside `<template>` when iterating over primitive strings or
 ```
 
 
-### Cdn-versions
+### CDN Versions
 
 When using the `filter` attribute to query or transform items with JSONata, `<n-content-repeat>` inherits `jsonata-version` (default `'2.3.0'`) and `jsonata-src` from [`<n-data>`](/components/n-data). Override either attribute per element to pin a CDN version or load a self-hosted build.
 
@@ -96,7 +96,7 @@ When using the `filter` attribute to query or transform items with JSONata, `<n-
 ```
 
 
-### Filtering-jsonata
+### Filtering JSONata
 
 Use the `filter` attribute with a [JSONata](https://try.jsonata.org) query to filter, sort, and reshape a JSON API response before rendering each item. Because `filter` also resolves [`<n-data>`](/components/n-data) tokens, you can drive live filtering from session or storage state when paired with `no-cache`.
 
@@ -162,16 +162,16 @@ Fetch a JSON array from an API or static file using `items-src`. Combine with `d
 
 Embed an inline JSON array inside a child `<script type="application/json">` tag when you want structured, multi-field items directly in your HTML without an extra network request.
 
-```html
+```html live
 <n-content-repeat>
   <script type="application/json">
     [
-      { "color": "royalblue", "name": "Bob", "meta": { "team": "Core" } },
-      { "color": "crimson", "name": "Sally", "meta": { "team": "Design" } }
+      { "color": "#6d28d9", "name": "Bob", "meta": { "team": "Core" } },
+      { "color": "#0d9488", "name": "Sally", "meta": { "team": "Design" } }
     ]
   </script>
   <template>
-    <div class="badge" style="border-left: 4px solid {{data:color}};">
+    <div style="padding: 0.45rem 0.75rem; margin-bottom: 0.4rem; border-left: 4px solid {{data:color}};">
       <strong>{{data:name}}</strong> — {{data:meta.team}}
     </div>
   </template>

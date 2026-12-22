@@ -53,7 +53,7 @@ Use optional `name` and `key-prefix` attributes to alias the provider or namespa
 ```
 
 
-### Nested-json-settings
+### Nested JSON Settings
 
 Store structured settings as a JSON string under a single `localStorage` key and read nested properties anywhere with dot notation (`{{storage:settings.theme?light}}`, `{{storage:settings.density?comfortable}}`).
 
@@ -85,7 +85,7 @@ Store structured settings as a JSON string under a single `localStorage` key and
 ```
 
 
-### One-time-onboarding
+### One Time Onboarding
 
 Gate a one-time onboarding flow across visits by pairing `<n-view-prompt when="!{{storage:onboarded}}">` with `<n-action topic="storage" command="set-data" data-onboarded="true">`. Once completed, returning visitors go straight to the main view.
 
@@ -118,7 +118,7 @@ Gate a one-time onboarding flow across visits by pairing `<n-view-prompt when="!
 ```
 
 
-### User-preferences
+### User Preferences
 
 Save user profile fields and UI preferences across browser sessions by nesting form controls inside `<n-action-activator>` with `<n-action topic="storage" command="set-data">`, and use `<n-elements>` (`n-value-from`) to prefill inputs with previously saved values.
 

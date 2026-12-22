@@ -63,7 +63,7 @@ Preload a looping background track in a view (`mode="load"`) so it buffers immed
 ```
 
 
-### Cross-route-soundtrack
+### Cross Route Soundtrack
 
 Control whether background music persists across navigation or stops when leaving a route using `discard`. Use `discard="none"` for a continuous soundtrack across views and `discard="route"` for music scoped to a single view.
 
@@ -103,7 +103,7 @@ Control whether background music persists across navigation or stops when leavin
 ```
 
 
-### Deferred-loading
+### Deferred Loading
 
 Use `defer-load` to prevent large music files from downloading on initial page render, then load and play them only when the user interacts with a control or reaches a specific state.
 
@@ -144,7 +144,7 @@ You can also trigger a deferred loader programmatically with `sendAction()` or b
 ```
 
 
-### Playlist-queue
+### Playlist Queue
 
 Define multiple tracks with unique `track-id` values to queue sequential non-looping tracks (`mode="queue"`) or preload selectable themes (`mode="load"`) that users can switch between interactively.
 

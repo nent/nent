@@ -54,7 +54,7 @@ Omit `text` to display the previous sibling or parent route's `page-title` autom
 ```
 
 
-### Disabled-styling
+### Disabled Styling
 
 When the active route has no previous sibling or parent (for example, the first top-level route), `<n-view-link-back>` renders its inner anchor with `href=""`. Use a CSS attribute selector to visually disable or hide it cleanly.
 
@@ -95,7 +95,7 @@ When the active route has no previous sibling or parent (for example, the first 
 ```
 
 
-### Footer-pagination
+### Footer Pagination
 
 Pair `<n-view-link-back>` with `<n-view-link-next>` in a shared layout footer inside `<n-views>` to generate automatic Previous / Next pagination across all routes.
 

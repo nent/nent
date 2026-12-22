@@ -4,10 +4,10 @@ Pass a JSON array string directly to the `items` attribute, or bind it to a [`<n
 
 Use `{{data:item}}` inside `<template>` when iterating over primitive strings or numbers:
 
-```html
+```html live
 <n-content-repeat items='["HTML", "CSS", "Web Components"]'>
   <template>
-    <span class="tag">{{data:item}}</span>
+    <span class="badge bg-primary me-1">{{data:item}}</span>
   </template>
 </n-content-repeat>
 ```

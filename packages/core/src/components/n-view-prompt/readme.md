@@ -75,7 +75,7 @@ Gate access to a parent `<n-view>` until a required value exists in storage usin
 ```
 
 
-### Optional-step
+### Optional Step
 
 Set `visit="optional"` so a prompt never interrupts normal navigation to the parent view, while still allowing visitors to open it on demand via `<n-view-link>` and return seamlessly with `<n-view-link-next>`.
 
@@ -105,7 +105,7 @@ Set `visit="optional"` so a prompt never interrupts normal navigation to the par
 ```
 
 
-### Session-interstitial
+### Session Interstitial
 
 Use `visit="always"` with `<n-data-session>` to present an interstitial once per browser session (such as a legal disclosure, maintenance notice, or age confirmation) before showing the parent route.
 
@@ -143,7 +143,7 @@ Use `visit="always"` with `<n-data-session>` to present an interstitial once per
 ```
 
 
-### Validated-wizard
+### Validated Wizard
 
 Chain multiple `<n-view-prompt>` steps inside a single `<n-view>` to build a form-validated wizard. Because `<n-view-link-next>` automatically runs HTML constraint validation on descendant inputs, visitors cannot advance until `required` fields are valid.
 

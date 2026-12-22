@@ -28,22 +28,22 @@ Default: follows the user's system preference.
 
 Add `<n-app-theme-switch>` anywhere inside `<n-app>` to render a checkbox that toggles dark mode. Set `input-id` to associate an external `<label>` and `input-class` to apply styling from your CSS framework.
 
-```html
+```html live
 <n-app>
   <n-app-theme></n-app-theme>
 
-  <div class="theme-setting">
-    <label for="dark-mode-toggle">Dark Mode</label>
+  <div class="d-inline-flex align-items-center gap-2">
     <n-app-theme-switch
-      input-id="dark-mode-toggle"
-      input-class="theme-checkbox"
+      input-id="demo-dark-mode-toggle"
+      input-class="form-check-input"
     ></n-app-theme-switch>
+    <label for="demo-dark-mode-toggle">Dark Mode</label>
   </div>
 </n-app>
 ```
 
 
-### Custom-switch
+### Custom Switch
 
 Style the checkbox rendered by `<n-app-theme-switch>` as an accessible pill toggle switch using `input-class`, paired with an external `<label>` linked via `input-id`.
 
@@ -101,7 +101,7 @@ Style the checkbox rendered by `<n-app-theme-switch>` as an accessible pill togg
 ```
 
 
-### Icon-button
+### Icon Button
 
 Hide the inner checkbox with CSS (`display: none`) and place sun/moon icons inside `<n-app-theme-switch>` to create a clean icon toggle button. Because `<n-app-theme>` toggles `.dark` on `<body>`, CSS rules automatically swap which icon is visible.
 
@@ -152,7 +152,7 @@ Hide the inner checkbox with CSS (`display: none`) and place sun/moon icons insi
 ```
 
 
-### Navbar-toolbar
+### Navbar Toolbar
 
 Combine `<n-app-theme-switch>` with `<n-app-theme display switch>` inside a site header or toolbar for a zero-dependency SVG icon toggle that automatically renders a moon in light mode and a sun in dark mode alongside `<n-app-share>` and navigation links.
 

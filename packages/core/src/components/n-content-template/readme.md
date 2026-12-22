@@ -50,12 +50,12 @@ Use the `text` attribute to inject inline values from any registered [`<n-data>`
 
 #### Child `<template>` with Host `data-*` Attributes
 
-```html
+```html live
 <n-content-template data-greeting="Welcome back" data-role="Editor">
   <template>
     <div class="profile-banner">
-      <h2>{{data:greeting}}, {{session:name?Friend}}</h2>
-      <span class="pill">{{data:role}}</span>
+      <strong>{{data:greeting}}, {{storage:name?Friend}}</strong>
+      <span class="badge bg-secondary ms-2">{{data:role}}</span>
     </div>
   </template>
 </n-content-template>
@@ -64,7 +64,7 @@ Use the `text` attribute to inject inline values from any registered [`<n-data>`
 > Note: HTML template interpolation is supported only inside a child `<template>` element.
 
 
-### Cdn-versions
+### CDN Versions
 
 When using `filter` to query or transform remote JSON with JSONata, `<n-content-template>` inherits `jsonata-version` (default `'2.3.0'`) and `jsonata-src` from [`<n-data>`](/components/n-data). Override either attribute per element to pin a CDN version or serve a self-hosted copy.
 
@@ -146,11 +146,11 @@ Total: $39
 ```
 
 
-### Json
+### JSON
 
 Provide structured inline JSON data via a child `<script type="application/json">` tag and bind top-level or nested properties with `{{data:...}}` tokens—including optional fallback values using `?default`.
 
-```html
+```html live
 <n-content-template>
   <script type="application/json">
     {
@@ -163,16 +163,16 @@ Provide structured inline JSON data via a child `<script type="application/json"
   </script>
   <template>
     <article class="profile-card">
-      <h2>{{data:name}} ({{data:age}})</h2>
-      <p>Department: {{data:team.department}}</p>
-      <p>Title: {{data:team.title?Team Member}}</p>
+      <h4>{{data:name}} ({{data:age}})</h4>
+      <p class="mb-1">Department: {{data:team.department}}</p>
+      <p class="mb-0">Title: {{data:team.title?Team Member}}</p>
     </article>
   </template>
 </n-content-template>
 ```
 
 
-### Remote-json
+### Remote JSON
 
 Fetch a JSON object from a REST endpoint with `src`, optionally reshape or aggregate the payload with a [JSONata](https://try.jsonata.org) `filter`, and gate fetching with `when` or `defer-load`.
 

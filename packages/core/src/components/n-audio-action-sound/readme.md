@@ -53,7 +53,7 @@ Trigger UI sound effects on element clicks by placing `<n-audio-action-sound>` i
 ```
 
 
-### Replay-and-seek
+### Replay and Seek
 
 Provide replay, pause, resume, seek, and stop controls for longer voice-over clips. Keep `discard="none"` on the loader when users should be able to replay the clip after it finishes.
 
@@ -96,7 +96,7 @@ Provide replay, pause, resume, seek, and stop controls for longer voice-over cli
 ```
 
 
-### Timed-presentation-cues
+### Timed Presentation Cues
 
 Preload sound cues upfront with `<n-audio-action-sound-load mode="load">` and fire them at exact timestamps inside `<n-presentation>` using `<n-action-activator activate="at-time" time="...">` so audio plays without buffering delay.
 
@@ -139,7 +139,7 @@ Preload sound cues upfront with `<n-audio-action-sound-load mode="load">` and fi
 ```
 
 
-### View-enter-narration
+### View Enter Narration
 
 Play a welcome chime or voice-over narration automatically when entering a route using `<n-action-activator activate="on-enter">` inside `<n-view>` or `<n-view-prompt>`. Add `when` to respect user preferences stored in `<n-data>`.
 

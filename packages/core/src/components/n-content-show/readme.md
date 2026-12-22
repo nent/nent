@@ -72,7 +72,7 @@ Use numeric comparisons, equality checks, and array membership (`in`) expression
 ```
 
 
-### Negated-predicate
+### Negated Predicate
 
 Prefix a predicate with `!` to display content only when a flag is unset, empty, or `false`—ideal for first-visit onboarding prompts, cookie notices, or dismissible announcement banners.
 
@@ -98,46 +98,46 @@ Prefix a predicate with `!` to display content only when a flag is unset, empty,
 ```
 
 
-### Toggle-with-actions
+### Toggle with Actions
 
 Pair `<n-content-show>` with [`<n-action-activator>`](/components/n-action-activator) and [`<n-action>`](/components/n-action) to build interactive tabs, disclosure panels, or mode toggles completely declaratively.
 
-```html
+```html live
 <n-data>
   <n-data-session></n-data-session>
 </n-data>
 
-<div class="tab-bar" role="tablist">
-  <n-action-activator activate="on-element-event">
-    <button type="button" role="tab">Overview</button>
+<div class="d-flex gap-2 mb-3" role="tablist">
+  <n-action-activator activate="on-element-event" target-event="click">
+    <button type="button" class="btn btn-sm btn-primary" role="tab">Overview</button>
     <n-action
       topic="session"
       command="set-data"
-      data-tab="overview"
+      data-demo-tab="overview"
     ></n-action>
   </n-action-activator>
 
-  <n-action-activator activate="on-element-event">
-    <button type="button" role="tab">Settings</button>
+  <n-action-activator activate="on-element-event" target-event="click">
+    <button type="button" class="btn btn-sm btn-secondary" role="tab">Settings</button>
     <n-action
       topic="session"
       command="set-data"
-      data-tab="settings"
+      data-demo-tab="settings"
     ></n-action>
   </n-action-activator>
 </div>
 
-<n-content-show when="{{session:tab?overview}} == 'overview'">
+<n-content-show when="{{session:demoTab?overview}} == 'overview'">
   <section role="tabpanel">
-    <h3>Overview</h3>
-    <p>Summary metrics and recent activity.</p>
+    <h4 class="mt-0">Overview</h4>
+    <p class="mb-0">Summary metrics and recent activity.</p>
   </section>
 </n-content-show>
 
-<n-content-show when="{{session:tab}} == 'settings'">
+<n-content-show when="{{session:demoTab}} == 'settings'">
   <section role="tabpanel">
-    <h3>Settings</h3>
-    <p>Configure notifications and workspace preferences.</p>
+    <h4 class="mt-0">Settings</h4>
+    <p class="mb-0">Configure notifications and workspace preferences.</p>
   </section>
 </n-content-show>
 ```
