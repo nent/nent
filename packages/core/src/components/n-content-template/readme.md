@@ -66,14 +66,14 @@ Use the `text` attribute to inject inline values from any registered [`<n-data>`
 
 ### Cdn-versions
 
-When using `filter` to query or transform remote JSON with JSONata, `<n-content-template>` inherits `jsonata-version` (default `'2.3.0'`) and `jsonata-src` from [`<n-data>`](/components/n-data). Override either attribute per element to pin a CDN version or serve a self-hosted copy.
+When using `filter` to query or transform remote JSON with JSONata, `<n-content-template>` inherits `jsonata-version` (default `'2.3.3'`) and `jsonata-src` from [`<n-data>`](/components/n-data). Override either attribute per element to pin a CDN version or serve a self-hosted copy.
 
 ```html
 <!-- Pin a specific JSONata CDN version for this element -->
 <n-content-template
   src="/data/account.json"
   filter="Account.Order[0].Product[0].SKU"
-  jsonata-version="2.3.0"
+  jsonata-version="2.3.3"
 >
   <template>
     <b>{{data:item}}</b>
@@ -209,7 +209,7 @@ Fetch a JSON object from a REST endpoint with `src`, optionally reshape or aggre
 | `filter`         | `filter`          | The JSONata query to filter the json items see <https://try.jsonata.org> for more info.                                                                                              | `string`, `undefined`                                | `undefined` |
 | `graphql`        | `graphql`         | When declared, the child script tag is required and should be the query text for the request. Also, this forces the HTTP method to 'POST'.                                           | `boolean`                                            | `false`     |
 | `jsonataSrc`     | `jsonata-src`     | Custom script URL for `jsonata` when using the `filter` attribute. Overrides `jsonata-version` and `<n-data jsonata-src>`. Useful for self-hosting or custom CDN/bundle paths.       | `string`, `undefined`                                | `undefined` |
-| `jsonataVersion` | `jsonata-version` | The version of `jsonata` to load at runtime from jsDelivr CDN when using the `filter` attribute. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`. | `string`, `undefined`                                | `undefined` |
+| `jsonataVersion` | `jsonata-version` | The version of `jsonata` to load at runtime from jsDelivr CDN when using the `filter` attribute. Falls back to `<n-data jsonata-version>` or `'2.3.3'`. Overridden by `jsonata-src`. | `string`, `undefined`                                | `undefined` |
 | `mode`           | `mode`            | Cross Origin Mode                                                                                                                                                                    | `"cors"`, `"navigate"`, `"no-cors"`, `"same-origin"` | `'cors'`    |
 | `noCache`        | `no-cache`        | Force render with data & route changes.                                                                                                                                              | `boolean`                                            | `false`     |
 | `src`            | `src`             | The URL to remote JSON data to bind to this template                                                                                                                                 | `string`, `undefined`                                | `undefined` |
@@ -219,4 +219,4 @@ Fetch a JSON object from a REST endpoint with `src`, optionally reshape or aggre
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.9 - Copyright 2022 [all rights reserved]

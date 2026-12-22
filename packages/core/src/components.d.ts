@@ -218,7 +218,7 @@ export namespace Components {
     /**
      * Use this element only once per page to enable audio features.
      * It will add a CDN reference to Howler.js:
-     * <https://cdn.jsdelivr.net/npm/howler@2.2.3/dist/howler.core.min.js>
+     * <https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.core.min.js>
      * @system audio
      * @extension actions
      * @extension provider
@@ -249,7 +249,7 @@ export namespace Components {
         "howlerSrc"?: string;
         /**
           * The version of Howler.js to load at runtime from jsDelivr CDN. Overridden by `howler-src`.
-          * @default '2.2.3'
+          * @default '2.2.4'
          */
         "howlerVersion": string;
     }
@@ -486,7 +486,7 @@ export namespace Components {
          */
         "jsonataSrc"?: string;
         /**
-          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `json` filter. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`.
+          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `json` filter. Falls back to `<n-data jsonata-version>` or `'2.3.3'`. Overridden by `jsonata-src`.
          */
         "jsonataVersion"?: string;
         /**
@@ -530,7 +530,7 @@ export namespace Components {
          */
         "jsonataSrc"?: string;
         /**
-          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `json` filter. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`.
+          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `json` filter. Falls back to `<n-data jsonata-version>` or `'2.3.3'`. Overridden by `jsonata-src`.
          */
         "jsonataVersion"?: string;
         /**
@@ -539,7 +539,7 @@ export namespace Components {
         "mermaidSrc"?: string;
         /**
           * The version of `mermaid` to load at runtime from jsDelivr CDN when markdown contains fenced `mermaid` diagram blocks. Overridden by `mermaid-src`.
-          * @default '11.4.1'
+          * @default '11.17.2'
          */
         "mermaidVersion": string;
         /**
@@ -657,7 +657,7 @@ export namespace Components {
          */
         "jsonataSrc"?: string;
         /**
-          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `filter` attribute. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`.
+          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `filter` attribute. Falls back to `<n-data jsonata-version>` or `'2.3.3'`. Overridden by `jsonata-src`.
          */
         "jsonataVersion"?: string;
         /**
@@ -749,7 +749,7 @@ export namespace Components {
          */
         "jsonataSrc"?: string;
         /**
-          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `filter` attribute. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`.
+          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `filter` attribute. Falls back to `<n-data jsonata-version>` or `'2.3.3'`. Overridden by `jsonata-src`.
          */
         "jsonataVersion"?: string;
         /**
@@ -804,7 +804,7 @@ export namespace Components {
          */
         "jsonataSrc"?: string;
         /**
-          * The default version of `jsonata` to load at runtime from jsDelivr CDN for expression and content filtering across components. Defaults to `'2.3.0'`. Overridden by `jsonata-src` or component-level `jsonata-version` / `jsonata-src` attributes.
+          * The default version of `jsonata` to load at runtime from jsDelivr CDN for expression and content filtering across components. Defaults to `'2.3.3'`. Overridden by `jsonata-src` or component-level `jsonata-version` / `jsonata-src` attributes.
          */
         "jsonataVersion"?: string;
         /**
@@ -1605,7 +1605,7 @@ declare global {
     /**
      * Use this element only once per page to enable audio features.
      * It will add a CDN reference to Howler.js:
-     * <https://cdn.jsdelivr.net/npm/howler@2.2.3/dist/howler.core.min.js>
+     * <https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.core.min.js>
      * @system audio
      * @extension actions
      * @extension provider
@@ -2319,7 +2319,7 @@ declare namespace LocalJSX {
     /**
      * Use this element only once per page to enable audio features.
      * It will add a CDN reference to Howler.js:
-     * <https://cdn.jsdelivr.net/npm/howler@2.2.3/dist/howler.core.min.js>
+     * <https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.core.min.js>
      * @system audio
      * @extension actions
      * @extension provider
@@ -2350,7 +2350,7 @@ declare namespace LocalJSX {
         "howlerSrc"?: string;
         /**
           * The version of Howler.js to load at runtime from jsDelivr CDN. Overridden by `howler-src`.
-          * @default '2.2.3'
+          * @default '2.2.4'
          */
         "howlerVersion"?: string;
     }
@@ -2551,7 +2551,7 @@ declare namespace LocalJSX {
          */
         "jsonataSrc"?: string;
         /**
-          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `json` filter. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`.
+          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `json` filter. Falls back to `<n-data jsonata-version>` or `'2.3.3'`. Overridden by `jsonata-src`.
          */
         "jsonataVersion"?: string;
         /**
@@ -2595,7 +2595,7 @@ declare namespace LocalJSX {
          */
         "jsonataSrc"?: string;
         /**
-          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `json` filter. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`.
+          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `json` filter. Falls back to `<n-data jsonata-version>` or `'2.3.3'`. Overridden by `jsonata-src`.
          */
         "jsonataVersion"?: string;
         /**
@@ -2604,7 +2604,7 @@ declare namespace LocalJSX {
         "mermaidSrc"?: string;
         /**
           * The version of `mermaid` to load at runtime from jsDelivr CDN when markdown contains fenced `mermaid` diagram blocks. Overridden by `mermaid-src`.
-          * @default '11.4.1'
+          * @default '11.17.2'
          */
         "mermaidVersion"?: string;
         /**
@@ -2722,7 +2722,7 @@ declare namespace LocalJSX {
          */
         "jsonataSrc"?: string;
         /**
-          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `filter` attribute. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`.
+          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `filter` attribute. Falls back to `<n-data jsonata-version>` or `'2.3.3'`. Overridden by `jsonata-src`.
          */
         "jsonataVersion"?: string;
         /**
@@ -2814,7 +2814,7 @@ declare namespace LocalJSX {
          */
         "jsonataSrc"?: string;
         /**
-          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `filter` attribute. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`.
+          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `filter` attribute. Falls back to `<n-data jsonata-version>` or `'2.3.3'`. Overridden by `jsonata-src`.
          */
         "jsonataVersion"?: string;
         /**
@@ -2869,7 +2869,7 @@ declare namespace LocalJSX {
          */
         "jsonataSrc"?: string;
         /**
-          * The default version of `jsonata` to load at runtime from jsDelivr CDN for expression and content filtering across components. Defaults to `'2.3.0'`. Overridden by `jsonata-src` or component-level `jsonata-version` / `jsonata-src` attributes.
+          * The default version of `jsonata` to load at runtime from jsDelivr CDN for expression and content filtering across components. Defaults to `'2.3.3'`. Overridden by `jsonata-src` or component-level `jsonata-version` / `jsonata-src` attributes.
          */
         "jsonataVersion"?: string;
         /**
@@ -3924,7 +3924,7 @@ declare module "@stencil/core" {
             /**
              * Use this element only once per page to enable audio features.
              * It will add a CDN reference to Howler.js:
-             * <https://cdn.jsdelivr.net/npm/howler@2.2.3/dist/howler.core.min.js>
+             * <https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.core.min.js>
              * @system audio
              * @extension actions
              * @extension provider

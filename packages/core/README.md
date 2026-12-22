@@ -151,23 +151,24 @@ yarn add @nent/core
 
 ### Runtime CDN Dependencies
 
-Heavy optional libraries (`expr-eval`, `jsonata`, `remarkable`, `howler`, and Video.js 10 via `@videojs/cdn`) are **not bundled** into `@nent/core`—they are loaded at runtime from jsDelivr only when those features are used. You can pin specific versions or point to self-hosted bundles directly in HTML:
+Heavy optional libraries (`expr-eval`, `jsonata`, `remarkable`, `mermaid`, `howler`, and Video.js 10 via `@videojs/cdn`) are **not bundled** into `@nent/core`—they are loaded at runtime from jsDelivr only when those features are used. You can pin specific versions or point to self-hosted bundles directly in HTML:
 
 ```html
 <!-- Configure expr-eval and app-wide jsonata defaults -->
 <n-data
   expr-eval-version="2.0.2"
-  jsonata-version="2.3.0"
+  jsonata-version="2.3.3"
 ></n-data>
 
-<!-- Configure Remarkable (or override jsonata per element) -->
+<!-- Configure Remarkable and Mermaid (or override jsonata per element) -->
 <n-content-markdown
   remarkable-version="2.0.1"
+  mermaid-version="11.17.2"
   src="/content/post.md"
 ></n-content-markdown>
 
 <!-- Configure Howler.js -->
-<n-audio howler-version="2.2.3"></n-audio>
+<n-audio howler-version="2.2.4"></n-audio>
 
 <!-- Configure Video.js 10 -->
 <n-video videojs-version="10.10.0">
@@ -179,7 +180,7 @@ Heavy optional libraries (`expr-eval`, `jsonata`, `remarkable`, `howler`, and Vi
 </n-video>
 ```
 
-Each also supports a full custom URL override (`expr-eval-src`, `jsonata-src`, `remarkable-src`, `howler-src`, `videojs-src`) for self-hosting or custom CDN paths.
+Each also supports a full custom URL override (`expr-eval-src`, `jsonata-src`, `remarkable-src`, `mermaid-src`, `howler-src`, `videojs-src`) for self-hosting or custom CDN paths.
 
 ## Learn More & Documentation
 
@@ -226,6 +227,7 @@ Thank you also to the creators and contributors of the open-source libraries use
 * **jsonata**: [declarative JSON query/filter/transformation](https://jsonata.org/) used by `<n-content-repeat>`, `<n-content-template>`, `<n-content-include>`, and `<n-content-markdown>`
 * **howler**: [audio playback library](https://github.com/goldfire/howler.js) used by `<n-audio>`
 * **remarkable**: [fast Markdown parser](https://github.com/jonschlinkert/remarkable) used by `<n-content-markdown>`
+* **mermaid**: [diagram & flowchart renderer](https://mermaid.js.org/) lazy-loaded by `<n-content-markdown>` when `mermaid` blocks are present
 * **Video.js 10**: [Web Components video player](https://videojs.org/) (`@videojs/cdn`) supported by `<n-video>`
 
 [Changelog](./CHANGELOG.md)

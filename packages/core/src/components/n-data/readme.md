@@ -91,7 +91,7 @@ Add `<n-data>` with one or more built-in provider elements to enable `{{provider
 
 ### Cdn-versions
 
-Pin the runtime jsDelivr CDN versions for `expr-eval` (default `'2.0.2'`) and `jsonata` (default `'2.3.0'`), or point to self-hosted script URLs with `expr-eval-src` and `jsonata-src`.
+Pin the runtime jsDelivr CDN versions for `expr-eval` (default `'2.0.2'`) and `jsonata` (default `'2.3.3'`), or point to self-hosted script URLs with `expr-eval-src` and `jsonata-src`.
 
 The `jsonata-version` and `jsonata-src` settings on `<n-data>` also act as application-wide defaults inherited by `<n-content-markdown>`, `<n-content-repeat>`, `<n-content-include>`, and `<n-content-template>`.
 
@@ -100,7 +100,7 @@ The `jsonata-version` and `jsonata-src` settings on `<n-data>` also act as appli
 ```html
 <n-data
   expr-eval-version="2.0.2"
-  jsonata-version="2.3.0"
+  jsonata-version="2.3.3"
 ></n-data>
 ```
 
@@ -170,7 +170,7 @@ Register a custom JavaScript `IDataProvider` (implementing `get(key)` and an opt
 | `exprEvalSrc`     | `expr-eval-src`     | Custom script URL for `expr-eval` (overrides `expr-eval-version`). Useful for self-hosting or custom CDN/bundle paths.                                                                                                                            | `string`, `undefined` | `undefined` |
 | `exprEvalVersion` | `expr-eval-version` | The version of `expr-eval` to load at runtime from jsDelivr CDN for evaluating data expressions and predicates. Defaults to `'2.0.2'`. Overridden by `expr-eval-src`.                                                                             | `string`, `undefined` | `undefined` |
 | `jsonataSrc`      | `jsonata-src`       | Custom default script URL for `jsonata` (overrides `jsonata-version`). Useful for self-hosting or custom CDN/bundle paths. Can be overridden per component with `jsonata-src`.                                                                    | `string`, `undefined` | `undefined` |
-| `jsonataVersion`  | `jsonata-version`   | The default version of `jsonata` to load at runtime from jsDelivr CDN for expression and content filtering across components. Defaults to `'2.3.0'`. Overridden by `jsonata-src` or component-level `jsonata-version` / `jsonata-src` attributes. | `string`, `undefined` | `undefined` |
+| `jsonataVersion`  | `jsonata-version`   | The default version of `jsonata` to load at runtime from jsDelivr CDN for expression and content filtering across components. Defaults to `'2.3.3'`. Overridden by `jsonata-src` or component-level `jsonata-version` / `jsonata-src` attributes. | `string`, `undefined` | `undefined` |
 | `providerTimeout` | `provider-timeout`  | The wait-time, in seconds to wait for un-registered data providers found in an expression. This is to accommodate a possible lag between evaluation before the first predicate and the registration process.                                      | `number`, `undefined` | `undefined` |
 
 
@@ -183,4 +183,4 @@ Register a custom JavaScript `IDataProvider` (implementing `get(key)` and an opt
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.9 - Copyright 2022 [all rights reserved]

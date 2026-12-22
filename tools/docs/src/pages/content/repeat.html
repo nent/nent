@@ -19,7 +19,7 @@
   <p>When using the <code>filter</code> attribute to query JSON data,
     <a href="/components/n-content-repeat"><b>&lt;n-content-repeat&gt;</b></a>
     lazy-loads JSONata at runtime. Set <code>jsonata-version</code> (default
-    <code>2.3.0</code>) or <code>jsonata-src</code> once on
+    <code>2.3.3</code>) or <code>jsonata-src</code> once on
     <a href="/data"><b>&lt;n-data&gt;</b></a> to apply app-wide, or override
     them on an individual element (<code>jsonata-src</code> takes precedence
     over <code>jsonata-version</code>):</p>
@@ -30,7 +30,7 @@
       <n-content-repeat
         items-src="/api/items.json"
         filter="items[active=true]"
-        jsonata-version="2.3.0"
+        jsonata-version="2.3.3"
       >
         <template>
           <li>{{data:name}}</li>

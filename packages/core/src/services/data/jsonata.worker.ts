@@ -1,7 +1,7 @@
 /* istanbul ignore file */
 
 const DEFAULT_JSONATA_SRC =
-  'https://cdn.jsdelivr.net/npm/jsonata@2.3.0/jsonata.min.js'
+  'https://cdn.jsdelivr.net/npm/jsonata@2.3.3/jsonata.min.js'
 
 let loadedSrc: string | null = null
 
