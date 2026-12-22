@@ -40,13 +40,17 @@ describe('video-actions:', () => {
   })
   it('video: play, pause, resume, mute', async () => {
     let isPlaying = false
+    let playContext: any = null
+    let pauseContext: any = null
 
     video.muted = false
-    video.play = async () => {
+    video.play = async function () {
+      playContext = this
       isPlaying = true
     }
 
-    video.pause = () => {
+    video.pause = function () {
+      pauseContext = this
       isPlaying = false
     }
 
@@ -62,6 +66,7 @@ describe('video-actions:', () => {
     await sleep(100)
 
     expect(isPlaying).toBe(true)
+    expect(playContext).toBe(video)
 
     actionBus.emit(VIDEO_TOPIC, {
       topic: VIDEO_TOPIC,
@@ -71,7 +76,9 @@ describe('video-actions:', () => {
     await sleep(100)
 
     expect(isPlaying).toBe(false)
+    expect(pauseContext).toBe(video)
 
+    playContext = null
     actionBus.emit(VIDEO_TOPIC, {
       topic: VIDEO_TOPIC,
       command: VIDEO_COMMANDS.Resume,
@@ -80,6 +87,7 @@ describe('video-actions:', () => {
     await sleep(100)
 
     expect(isPlaying).toBe(true)
+    expect(playContext).toBe(video)
 
     actionBus.emit(VIDEO_TOPIC, {
       topic: VIDEO_TOPIC,

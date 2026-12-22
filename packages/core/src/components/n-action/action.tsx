@@ -11,8 +11,8 @@ import { EventAction, IActionElement } from '../../services/actions'
 import { ActionService } from '../../services/actions/service'
 
 /**
- * This element just holds data to express the actionEvent to fire. This element
- * should always be the child of an n-action-activator.
+ * This element declares an action event to fire through the actions messaging system.
+ * It is typically placed as a child of an `<n-action-activator>` element.
  *
  * @system actions
  */
@@ -30,8 +30,7 @@ export class Action implements IActionElement {
   }
 
   /**
-   * This is the topic this action-command is targeting.
-   *
+   * The topic this action command is targeting.
    */
   @Prop() topic!: string
 
@@ -41,12 +40,12 @@ export class Action implements IActionElement {
   @Prop() command!: string
 
   /**
-   * A predicate to evaluate prior to sending the action.
+   * A predicate expression to evaluate prior to sending the action.
    */
   @Prop() when?: string
 
   /**
-   * Get the underlying actionEvent instance. Used by the n-action-activator element.
+   * Get the underlying action event instance. Used by `<n-action-activator>`.
    */
   @Method()
   getAction(): Promise<EventAction<any> | null> {
@@ -55,6 +54,8 @@ export class Action implements IActionElement {
 
   /**
    * Send this action to the action messaging system.
+   *
+   * @param data Optional key-value data merged into the action payload before sending.
    */
   @Method()
   sendAction(data?: Record<string, any>) {

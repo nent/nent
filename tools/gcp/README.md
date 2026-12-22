@@ -2,7 +2,7 @@
 
 This is the expected configuration for the CDN: static.nent.dev.
 
-## GCP Configuration 
+## GCP Configuration
 
 Run `set-cors.sh` as an authenticated user to update the CDN's configuration.
 

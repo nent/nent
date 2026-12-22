@@ -11,7 +11,8 @@ import {
 } from '../n-audio/services/state'
 
 /**
- * This element exposes a checkbox to enable or disable global audio for background sounds and video.
+ * This element renders a checkbox to enable/disable or mute/unmute global audio
+ * for background sounds and video, persisting the preference via a data provider.
  *
  * @system audio
  */
@@ -53,22 +54,22 @@ export class AudioSwitch {
   }
 
   /**
-   * Which state property this switch controls.
+   * Which audio state property this switch controls (`enabled` or `muted`).
    */
   @Prop() setting: 'muted' | 'enabled' = 'enabled'
 
   /**
-   * Any classes to add to the input-element directly.
+   * CSS class name(s) to apply directly to the rendered checkbox `<input>` element.
    */
   @Prop() inputClass?: string
 
   /**
-   * The id field to add to the input-element directly.
+   * The `id` attribute to apply directly to the rendered checkbox `<input>` element.
    */
   @Prop() inputId?: string
 
   /**
-   * The data provider to store the audio state in.
+   * The name of the data provider used to persist the audio setting.
    */
   @Prop() dataProvider: string = 'storage'
 

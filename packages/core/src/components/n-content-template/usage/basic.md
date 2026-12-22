@@ -1,21 +1,28 @@
+Use the `text` attribute to inject inline values from any registered [`<n-data>`](/components/n-data) provider, or nest a `<template>` element for multi-tag HTML. Host `data-*` attributes are also exposed through the `data:` token prefix.
+
+#### Inline Text Token
 
 ```html
-<n-content-template text='{{expression}}'> </n-content-template>
+<n-data>
+  <n-data-session></n-data-session>
+</n-data>
+
+<p>
+  <n-content-template text="Hello, {{session:name?Guest}}!"></n-content-template>
+</p>
 ```
 
-The expression can be any string or an expression with tokens from a registered provider.
-
-### Template Interpolation
-
-This element supports HTML string interpolation within a child template tag. The values get resolved, just like the expression. The values in the attributes replace the tokens in the content.
+#### Child `<template>` with Host `data-*` Attributes
 
 ```html
-<n-content-template>
+<n-content-template data-greeting="Welcome back" data-role="Editor">
   <template>
-    <h1>Hello {{expression}}!</h1>
+    <div class="profile-banner">
+      <h2>{{data:greeting}}, {{session:name?Friend}}</h2>
+      <span class="pill">{{data:role}}</span>
+    </div>
   </template>
 </n-content-template>
 ```
 
-> ℹ️ Note: This element only supports template interpolation within the **\<template\>** tag.
-
+> Note: HTML template interpolation is supported only inside a child `<template>` element.

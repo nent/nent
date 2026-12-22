@@ -5,7 +5,7 @@
       "name": "n-action",
       "description": {
         "kind": "markdown",
-        "value": "This element just holds data to express the actionEvent to fire. This element\nshould always be the child of an n-action-activator."
+        "value": "This element declares an action event to fire through the actions messaging system.\nIt is typically placed as a child of an `<n-action-activator>` element."
       },
       "attributes": [
         {
@@ -14,11 +14,11 @@
         },
         {
           "name": "topic",
-          "description": "This is the topic this action-command is targeting."
+          "description": "The topic this action command is targeting."
         },
         {
           "name": "when",
-          "description": "A predicate to evaluate prior to sending the action."
+          "description": "A predicate expression to evaluate prior to sending the action."
         }
       ],
       "references": [
@@ -36,7 +36,7 @@
       "name": "n-action-activator",
       "description": {
         "kind": "markdown",
-        "value": "This element defines how or when a group of actions are\nactivated. The actions activated must be included between\nthis elements tags."
+        "value": "This element defines how or when a group of actions are\nactivated. The actions to activate must be included inside\nthis element's tags."
       },
       "attributes": [
         {
@@ -65,23 +65,23 @@
         },
         {
           "name": "debug",
-          "description": "Turn on debug statements for load, update and render events."
+          "description": "Turn on debug statements for load, update, and activation events."
         },
         {
           "name": "once",
-          "description": "Limit the activation to ONCE. This could be helpful if an action\nhas side-effects if it is run multiple times.\n\nNote: the activation\nstate is stored in memory and does not persist across refreshes."
+          "description": "Limit activation to once. Helpful when an action has side effects\nif executed multiple times.\n\nNote: the activation state is stored in memory and does not persist across page refreshes."
         },
         {
           "name": "target-element",
-          "description": "The element or elements to watch for events when using the OnElementEvent\nactivation strategy. This element uses the HTML Element querySelectorAll\nfunction to find the element/s based on the query in this attribute.\n\nIf left blank, this element looks for child elements matching:\n'a,button,input[type=button]'\n\nFor use with activate=\"on-element-event\" and \"at-time\""
+          "description": "The element or elements to watch for events when using the `on-element-event`\nactivation strategy. Uses `document.querySelectorAll` to find elements matching\nthis CSS selector.\n\nIf left blank, this element looks for child elements matching:\n`'a,button,input[type=button]'`\n\nFor use with `activate=\"on-element-event\"`."
         },
         {
           "name": "target-event",
-          "description": "This is the name of the event/s to listen to on the target element\nseparated by comma."
+          "description": "The comma-separated list of DOM event names to listen for on the target element(s)."
         },
         {
           "name": "time",
-          "description": "The time, in seconds at which the contained actions should be submitted.\n\nFor use with activate=\"at-time\" Only!"
+          "description": "The time, in seconds, at which the contained actions should be submitted.\n\nFor use with `activate=\"at-time\"` only."
         }
       ],
       "references": [
@@ -104,19 +104,19 @@
       "attributes": [
         {
           "name": "app-description",
-          "description": "This is the application default page description."
+          "description": "The default page description for the application."
         },
         {
           "name": "app-keywords",
-          "description": "This is the application default page keywords."
+          "description": "The default page keywords for the application."
         },
         {
           "name": "app-title",
-          "description": "This is the application / site title.\nIf the views have titles,\nthis is added as a suffix."
+          "description": "The application or site title. When child views define a page title,\nthis value is appended as a suffix."
         },
         {
           "name": "debug",
-          "description": "Turn on debugging to get helpful messages from the\napp, routing, data and action systems."
+          "description": "Turn on debugging to log messages from the\napp, routing, data, and action systems."
         }
       ],
       "references": [
@@ -139,7 +139,7 @@
       "attributes": [
         {
           "name": "debug",
-          "description": "Turn on debugging to get helpful messages from the\napp, routing, data and action systems."
+          "description": "Turn on debugging to log analytics listener activity and received actions."
         }
       ],
       "references": [
@@ -157,20 +157,20 @@
       "name": "n-app-share",
       "description": {
         "kind": "markdown",
-        "value": "This element leverages the browser's web-share\nAPI to give the application a native-app feel."
+        "value": "This element leverages the browser's Web Share API\nto share a title, text, and URL using native share targets."
       },
       "attributes": [
         {
           "name": "headline",
-          "description": "Headline for the share"
+          "description": "Title or headline for the shared content. Falls back to `document.title` when omitted."
         },
         {
           "name": "text",
-          "description": "The textual body of web share"
+          "description": "Descriptive text body for the shared content."
         },
         {
           "name": "url",
-          "description": "The URL we are sharing"
+          "description": "The URL to share. Defaults to the page's canonical link or current location when omitted."
         }
       ],
       "references": [
@@ -188,24 +188,24 @@
       "name": "n-app-theme",
       "description": {
         "kind": "markdown",
-        "value": "This element checks for the preferred light/dark theme preference of the\nuser and sets the ui state: theme, accordingly."
+        "value": "This element detects the user's preferred light or dark color scheme,\ntoggles a dark-mode CSS class on the configured target element, and\noptionally renders a sun/moon SVG icon reflecting the active theme."
       },
       "attributes": [
         {
           "name": "dark-class",
-          "description": "Change the class name that is added to the\ntarget element when the theme is determined to\nbe dark."
+          "description": "CSS class name added to the target element when\ndark mode is active."
         },
         {
           "name": "display",
-          "description": "Display the user's system preference."
+          "description": "Render a sun or moon SVG icon reflecting the current theme state."
         },
         {
           "name": "switch",
-          "description": "This element displays the current theme,\nunless in switch-mode, it will show the opposite."
+          "description": "When `display` is enabled, invert the icon to show the theme\nthat will be activated when switched."
         },
         {
           "name": "target-element",
-          "description": "Change the element that is decorated with\nthe dark-mode class"
+          "description": "CSS selector (or `'body'`) for the element decorated with\nthe dark-mode class."
         }
       ],
       "references": [
@@ -223,16 +223,16 @@
       "name": "n-app-theme-switch",
       "description": {
         "kind": "markdown",
-        "value": "This element displays a checkbox to control the\ndark-theme setting applied to the ui.\n\nDefault: user-preference"
+        "value": "This element renders a checkbox input that toggles the\napplication's dark-theme state managed by `<n-app-theme>`.\n\nDefault: follows the user's system preference."
       },
       "attributes": [
         {
           "name": "input-class",
-          "description": "The class to add to the inner input."
+          "description": "CSS class name(s) applied to the inner checkbox input element."
         },
         {
           "name": "input-id",
-          "description": "The inner input ID"
+          "description": "The `id` attribute applied to the inner checkbox input element."
         }
       ],
       "references": [
@@ -266,8 +266,12 @@
           "description": "The display mode enabled shows player state and stats.\nNo track information or duration is to be displayed."
         },
         {
+          "name": "howler-src",
+          "description": "Custom script URL for Howler.js (overrides `howler-version`).\nUseful for self-hosting or custom CDN/bundle paths."
+        },
+        {
           "name": "howler-version",
-          "description": "The Howler.js Script Reference"
+          "description": "The version of Howler.js to load at runtime from jsDelivr CDN.\nOverridden by `howler-src`."
         }
       ],
       "references": [
@@ -285,12 +289,12 @@
       "name": "n-audio-action-music",
       "description": {
         "kind": "markdown",
-        "value": "This element represents an action to be fired. This\nspecialized action encapsulates required parameters\nneeded for audio-based actions, for music."
+        "value": "This element represents a specialized audio action for controlling background\nmusic tracks. Place it inside an `<n-action-activator>` element."
       },
       "attributes": [
         {
           "name": "command",
-          "description": "The command to execute.",
+          "description": "The music command to execute (`start`, `pause`, `resume`, `mute`, `volume`, or `seek`).",
           "values": [
             {
               "name": "mute"
@@ -314,7 +318,7 @@
         },
         {
           "name": "topic",
-          "description": "Readonly topic",
+          "description": "Readonly action topic (`audio`).",
           "values": [
             {
               "name": "audio"
@@ -323,15 +327,15 @@
         },
         {
           "name": "track-id",
-          "description": "The track to target."
+          "description": "The identifier of the music track to target (used with `start` and `seek`)."
         },
         {
           "name": "value",
-          "description": "The value payload for the command."
+          "description": "The value payload for the command (for example, `true`/`false` for `mute`, a level from `0` to `1` for `volume`, or seconds for `seek`)."
         },
         {
           "name": "when",
-          "description": "A predicate to evaluate prior to sending the action."
+          "description": "A predicate expression to evaluate prior to sending the action."
         }
       ],
       "references": [
@@ -349,16 +353,16 @@
       "name": "n-audio-action-music-load",
       "description": {
         "kind": "markdown",
-        "value": "This element declares audio used within this \\<n-view-prompt\\> route.\nThe \\<n-audio-action-sound-load\\> instructs the player to load audio files\nwhile defining play behaviors.\n\nThe audio player will pre-load or play when the route is active.\nThe player manages them according to their settings."
+        "value": "This element declares background music audio to load for a page or `<n-view>` / `<n-view-prompt>` route.\n`<n-audio-action-music-load>` instructs the `<n-audio>` player to load, queue, or play music files\nwhile defining playback and discard behaviors.\n\nThe audio player preloads or plays the track when rendered or activated,\nmanaging its lifecycle according to the configured settings."
       },
       "attributes": [
         {
           "name": "defer-load",
-          "description": "If set, disables auto-rendering of this instance.\nTo fetch the contents change to false or remove\nattribute."
+          "description": "When `true`, defers sending the load action on render.\nChange to `false` or call `sendAction()` to load the track."
         },
         {
           "name": "discard",
-          "description": "The discard strategy the player should use for this file.",
+          "description": "The discard strategy the audio player should use for this track\nwhen routes change (`route`, `next`, or `none`).",
           "values": [
             {
               "name": "next"
@@ -373,11 +377,11 @@
         },
         {
           "name": "loop",
-          "description": "Set this to true to have the audio file loop."
+          "description": "Set to `true` to loop the music track continuously."
         },
         {
           "name": "mode",
-          "description": "This is the loading strategy that determines\nwhat it should do after the file is retrieved.",
+          "description": "The loading strategy that determines what the audio player\nshould do after retrieving the file (`queue`, `play`, or `load`).",
           "values": [
             {
               "name": "load"
@@ -392,11 +396,11 @@
         },
         {
           "name": "src",
-          "description": "The path to the audio-file."
+          "description": "The URL or path to the music audio file."
         },
         {
           "name": "track-id",
-          "description": "The identifier for this music track"
+          "description": "The unique identifier for this music track."
         }
       ],
       "references": [
@@ -414,12 +418,12 @@
       "name": "n-audio-action-sound",
       "description": {
         "kind": "markdown",
-        "value": "This element represents an action to be fired. This\nspecialized action encapsulates required parameters\nneeded for audio-based actions, for sound."
+        "value": "This element represents a specialized audio action for controlling sound effects\nand voice-over tracks. Place it inside an `<n-action-activator>` element."
       },
       "attributes": [
         {
           "name": "command",
-          "description": "The command to execute.",
+          "description": "The sound command to execute (`start`, `pause`, `resume`, `mute`, `volume`, or `seek`).",
           "values": [
             {
               "name": "mute"
@@ -443,7 +447,7 @@
         },
         {
           "name": "topic",
-          "description": "Readonly topic",
+          "description": "Readonly action topic (`audio`).",
           "values": [
             {
               "name": "audio"
@@ -452,15 +456,15 @@
         },
         {
           "name": "track-id",
-          "description": "The track to target."
+          "description": "The identifier of the sound track to target (used with `start` and `seek`)."
         },
         {
           "name": "value",
-          "description": "The value payload for the command."
+          "description": "The value payload for the command (for example, `true`/`false` for `mute`, a level from `0` to `1` for `volume`, or seconds for `seek`)."
         },
         {
           "name": "when",
-          "description": "A predicate to evaluate prior to sending the action."
+          "description": "A predicate expression to evaluate prior to sending the action."
         }
       ],
       "references": [
@@ -478,16 +482,16 @@
       "name": "n-audio-action-sound-load",
       "description": {
         "kind": "markdown",
-        "value": "This element declares audio used within this \\<n-view-prompt\\> route.\nThe \\<n-audio-action-sound-load\\> instructs the player to load audio files\nwhile defining play behaviors.\n\nThe audio player will pre-load or play when the route is active.\nThe player manages them according to their settings."
+        "value": "This element declares sound effect or voice-over audio to load for a page or `<n-view>` / `<n-view-prompt>` route.\n`<n-audio-action-sound-load>` instructs the `<n-audio>` player to load or play sound files\nwhile defining playback and discard behaviors.\n\nThe audio player preloads or plays the track when rendered or activated,\nmanaging its lifecycle according to the configured settings."
       },
       "attributes": [
         {
           "name": "defer-load",
-          "description": "If set, disables auto-rendering of this instance.\nTo fetch the contents change to false or remove\nattribute."
+          "description": "When `true`, defers sending the load action on render.\nChange to `false` or call `sendAction()` to load the track."
         },
         {
           "name": "discard",
-          "description": "The discard strategy the player should use for this file.",
+          "description": "The discard strategy the audio player should use for this track\nwhen routes change (`route`, `next`, or `none`).",
           "values": [
             {
               "name": "next"
@@ -502,7 +506,7 @@
         },
         {
           "name": "mode",
-          "description": "This is the loading strategy that determines\nwhat it should do after the file is retrieved.",
+          "description": "The loading strategy that determines what the audio player\nshould do after retrieving the file (`load`, `play`, or `queue`).",
           "values": [
             {
               "name": "load"
@@ -517,11 +521,11 @@
         },
         {
           "name": "src",
-          "description": "The path to the audio-file."
+          "description": "The URL or path to the sound audio file."
         },
         {
           "name": "track-id",
-          "description": "The identifier for this music track"
+          "description": "The unique identifier for this sound track."
         }
       ],
       "references": [
@@ -539,24 +543,24 @@
       "name": "n-audio-switch",
       "description": {
         "kind": "markdown",
-        "value": "This element exposes a checkbox to enable or disable global audio for background sounds and video."
+        "value": "This element renders a checkbox to enable/disable or mute/unmute global audio\nfor background sounds and video, persisting the preference via a data provider."
       },
       "attributes": [
         {
           "name": "data-provider",
-          "description": "The data provider to store the audio state in."
+          "description": "The name of the data provider used to persist the audio setting."
         },
         {
           "name": "input-class",
-          "description": "Any classes to add to the input-element directly."
+          "description": "CSS class name(s) to apply directly to the rendered checkbox `<input>` element."
         },
         {
           "name": "input-id",
-          "description": "The id field to add to the input-element directly."
+          "description": "The `id` attribute to apply directly to the rendered checkbox `<input>` element."
         },
         {
           "name": "setting",
-          "description": "Which state property this switch controls.",
+          "description": "Which audio state property this switch controls (`enabled` or `muted`).",
           "values": [
             {
               "name": "enabled"
@@ -582,7 +586,7 @@
       "name": "n-content",
       "description": {
         "kind": "markdown",
-        "value": "This component should surround the inner-content of a remote HTML file that can be prioritized during SPA navigation."
+        "value": "Surrounds the primary inner content of a remote HTML document so it can be\nprioritized and extracted during SPA navigation with `<n-view>`, `<n-view-prompt>`,\nor `<n-content-include>`."
       },
       "attributes": [],
       "references": [
@@ -600,7 +604,7 @@
       "name": "n-content-include",
       "description": {
         "kind": "markdown",
-        "value": "This element fetches remote HTML and renders it safely and directly\ninto the page when and where you tell it too, as soon as it renders."
+        "value": "This element fetches remote HTML and renders it safely and directly\ninto the page when and where you tell it to, as soon as it renders."
       },
       "attributes": [
         {
@@ -610,6 +614,14 @@
         {
           "name": "json",
           "description": "The JSONata expression to select the HTML from a json response.\nsee <https://try.jsonata.org> for more info."
+        },
+        {
+          "name": "jsonata-src",
+          "description": "Custom script URL for `jsonata` when using the `json` filter.\nOverrides `jsonata-version` and `<n-data jsonata-src>`.\nUseful for self-hosting or custom CDN/bundle paths."
+        },
+        {
+          "name": "jsonata-version",
+          "description": "The version of `jsonata` to load at runtime from jsDelivr CDN\nwhen using the `json` filter. Falls back to `<n-data jsonata-version>`\nor `'2.3.0'`. Overridden by `jsonata-src`."
         },
         {
           "name": "mode",
@@ -631,7 +643,7 @@
         },
         {
           "name": "resolve-tokens",
-          "description": "Before rendering HTML, replace any data-tokens with their\nresolved values. This also commands this element to\nre-render it's HTML for data-changes. This can affect\nperformance."
+          "description": "Before rendering HTML, replace any data-tokens with their\nresolved values. This also commands this element to\nre-render its HTML for data-changes. This can affect\nperformance."
         },
         {
           "name": "src",
@@ -669,6 +681,22 @@
           "description": "The JSONata expression to select the markdown from a json response.\nsee <https://try.jsonata.org> for more info."
         },
         {
+          "name": "jsonata-src",
+          "description": "Custom script URL for `jsonata` when using the `json` filter.\nOverrides `jsonata-version` and `<n-data jsonata-src>`.\nUseful for self-hosting or custom CDN/bundle paths."
+        },
+        {
+          "name": "jsonata-version",
+          "description": "The version of `jsonata` to load at runtime from jsDelivr CDN\nwhen using the `json` filter. Falls back to `<n-data jsonata-version>`\nor `'2.3.0'`. Overridden by `jsonata-src`."
+        },
+        {
+          "name": "mermaid-src",
+          "description": "Custom script URL for `mermaid` when markdown contains fenced `mermaid`\ndiagram blocks (overrides `mermaid-version`). Useful for self-hosting."
+        },
+        {
+          "name": "mermaid-version",
+          "description": "The version of `mermaid` to load at runtime from jsDelivr CDN\nwhen markdown contains fenced `mermaid` diagram blocks.\nOverridden by `mermaid-src`."
+        },
+        {
           "name": "mode",
           "description": "Cross Origin Mode",
           "values": [
@@ -691,8 +719,16 @@
           "description": "Force render with data & route changes."
         },
         {
+          "name": "remarkable-src",
+          "description": "Custom script URL for `remarkable` (overrides `remarkable-version`).\nUseful for self-hosting or custom CDN/bundle paths."
+        },
+        {
+          "name": "remarkable-version",
+          "description": "The version of `remarkable` to load at runtime from jsDelivr CDN\nfor rendering markdown. Overridden by `remarkable-src`."
+        },
+        {
           "name": "resolve-tokens",
-          "description": "Before rendering HTML, replace any data-tokens with their\nresolved values. This also commands this element to\nre-render it's HTML for data-changes. This can affect\nperformance."
+          "description": "Before rendering HTML, replace any data-tokens with their\nresolved values. This also commands this element to\nre-render its HTML for data-changes. This can affect\nperformance."
         },
         {
           "name": "src",
@@ -718,36 +754,36 @@
       "name": "n-content-reference",
       "description": {
         "kind": "markdown",
-        "value": "This element makes a single reference to script and css sources. It can\nbe used by HTML fragment to ensure a reference is made, without worrying\nthat it will create duplicate references."
+        "value": "This element adds a single, deduplicated reference to external script and CSS\nresources. It can be placed inside HTML fragments or views to ensure a dependency\nis loaded once without creating duplicate `<script>` or `<link>` elements."
       },
       "attributes": [
         {
           "name": "defer-load",
-          "description": "If set, disables auto-rendering of this instance.\nTo fetch the contents change to false or remove\nattribute."
+          "description": "If set, disables auto-loading of this instance.\nSet to `false` or remove the attribute to load the references."
         },
         {
           "name": "inline",
-          "description": "When inline the link/script tags are rendered in-place\nrather than added to the head."
+          "description": "When true, the `<link>` and `<script>` tags are appended inside\nthis element rather than `document.head`."
         },
         {
           "name": "module",
-          "description": "Import the script file as a module."
+          "description": "Import the script file as an ES module (`type=\"module\"`)."
         },
         {
           "name": "no-module",
-          "description": "Declare the script only for use when\nmodules aren't supported"
+          "description": "Mark the script with `nomodule` so it only runs when ES modules\nare not supported."
         },
         {
           "name": "script-src",
-          "description": "The script file to reference."
+          "description": "The script URL to reference."
         },
         {
           "name": "style-src",
-          "description": "The css file to reference"
+          "description": "The CSS stylesheet URL to reference."
         },
         {
           "name": "timeout",
-          "description": "Timeout (in milliseconds) to wait for the references\nto load."
+          "description": "Timeout (in milliseconds) to wait for each reference\nto load before resolving as not loaded."
         }
       ],
       "references": [
@@ -789,6 +825,14 @@
           "description": "The URL to remote JSON collection to use for the items."
         },
         {
+          "name": "jsonata-src",
+          "description": "Custom script URL for `jsonata` when using the `filter` attribute.\nOverrides `jsonata-version` and `<n-data jsonata-src>`.\nUseful for self-hosting or custom CDN/bundle paths."
+        },
+        {
+          "name": "jsonata-version",
+          "description": "The version of `jsonata` to load at runtime from jsDelivr CDN\nwhen using the `filter` attribute. Falls back to `<n-data jsonata-version>`\nor `'2.3.0'`. Overridden by `jsonata-src`."
+        },
+        {
           "name": "no-cache",
           "description": "Force render with data & route changes."
         },
@@ -812,7 +856,7 @@
       "name": "n-content-reveal",
       "description": {
         "kind": "markdown",
-        "value": "Use this element to add a little flair to any HTML.\nIt creates an entrance animation using the configured\nattributes to add pop to any page."
+        "value": "Adds an entrance animation to any wrapped HTML when it scrolls into view\nusing an `IntersectionObserver` and the configured direction, timing, and\ndistance attributes."
       },
       "attributes": [
         {
@@ -865,12 +909,12 @@
       "name": "n-content-show",
       "description": {
         "kind": "markdown",
-        "value": "This element conditionally renders child elements based on the\nconfigured predicate applied to the when value predicate.\nTo learn more about predicates, check out the\nexpressions documentation."
+        "value": "Conditionally displays child content based on the data predicate\nexpression provided in the `when` attribute. When the expression\nevaluates to `false`, the host element receives the `hidden` attribute."
       },
       "attributes": [
         {
           "name": "when",
-          "description": "The data expression to obtain a predicate for conditionally rendering\nthe inner-contents of this element."
+          "description": "The data predicate expression evaluated to conditionally show or hide\nthe inner content of this element."
         }
       ],
       "references": [
@@ -906,6 +950,14 @@
         {
           "name": "graphql",
           "description": "When declared, the child script tag is required and should be\nthe query text for the request. Also, this forces the HTTP\nmethod to 'POST'."
+        },
+        {
+          "name": "jsonata-src",
+          "description": "Custom script URL for `jsonata` when using the `filter` attribute.\nOverrides `jsonata-version` and `<n-data jsonata-src>`.\nUseful for self-hosting or custom CDN/bundle paths."
+        },
+        {
+          "name": "jsonata-version",
+          "description": "The version of `jsonata` to load at runtime from jsDelivr CDN\nwhen using the `filter` attribute. Falls back to `<n-data jsonata-version>`\nor `'2.3.0'`. Overridden by `jsonata-src`."
         },
         {
           "name": "mode",
@@ -957,12 +1009,28 @@
       "name": "n-data",
       "description": {
         "kind": "markdown",
-        "value": "This element enables the Data Provider system. It hosts\nthe action-listener that registers providers.  Add this tag\nto that page to enable token-replacement."
+        "value": "This element enables the Data Provider system. It hosts\nthe action-listener that registers providers.  Add this tag\nto the page to enable token-replacement."
       },
       "attributes": [
         {
           "name": "debug",
           "description": "Turn on debugging to get helpful messages from the\ndata action systems."
+        },
+        {
+          "name": "expr-eval-src",
+          "description": "Custom script URL for `expr-eval` (overrides `expr-eval-version`).\nUseful for self-hosting or custom CDN/bundle paths."
+        },
+        {
+          "name": "expr-eval-version",
+          "description": "The version of `expr-eval` to load at runtime from jsDelivr CDN\nfor evaluating data expressions and predicates.\nDefaults to `'2.0.2'`. Overridden by `expr-eval-src`."
+        },
+        {
+          "name": "jsonata-src",
+          "description": "Custom default script URL for `jsonata` (overrides `jsonata-version`).\nUseful for self-hosting or custom CDN/bundle paths. Can be overridden\nper component with `jsonata-src`."
+        },
+        {
+          "name": "jsonata-version",
+          "description": "The default version of `jsonata` to load at runtime from jsDelivr CDN\nfor expression and content filtering across components.\nDefaults to `'2.3.0'`. Overridden by `jsonata-src` or component-level\n`jsonata-version` / `jsonata-src` attributes."
         },
         {
           "name": "provider-timeout",
@@ -984,16 +1052,16 @@
       "name": "n-data-cookie",
       "description": {
         "kind": "markdown",
-        "value": "This element enables the *Cookie Data Provider*,\nafter requesting consent from the user. The consent\nmessage and the accept/reject button are customizable."
+        "value": "This element enables the **Cookie Data Provider** after requesting\nconsent from the user. The consent message and accept/reject controls\nare customizable via slots."
       },
       "attributes": [
         {
           "name": "name",
-          "description": "Provider name to use in nent expressions."
+          "description": "Provider name to use in NENT data expressions and action topics."
         },
         {
           "name": "skip-consent",
-          "description": "When skipConsent is true, the accept-cookies banner will not\nbe displayed before accessing cookie-data."
+          "description": "When `skip-consent` is true, the consent banner is hidden and the\ncookie data provider is registered immediately."
         }
       ],
       "references": [
@@ -1011,16 +1079,16 @@
       "name": "n-data-session",
       "description": {
         "kind": "markdown",
-        "value": "This element enables the **Session Data Provider**.\nIt leverages the short-lived browser storage."
+        "value": "This element enables the **Session Data Provider**, backed by\nshort-lived browser `sessionStorage`."
       },
       "attributes": [
         {
           "name": "key-prefix",
-          "description": "The key prefix to use in storage"
+          "description": "Optional key prefix prepended to keys stored in `sessionStorage`."
         },
         {
           "name": "name",
-          "description": "Provider name to use in nent expressions."
+          "description": "Provider name to use in NENT data expressions and action topics."
         }
       ],
       "references": [
@@ -1038,16 +1106,16 @@
       "name": "n-data-storage",
       "description": {
         "kind": "markdown",
-        "value": "This element enables the **Storage Data Provider**, that\nleverages the browsers 'long-term' data storage."
+        "value": "This element enables the **Storage Data Provider**, backed by\npersistent browser `localStorage`."
       },
       "attributes": [
         {
           "name": "key-prefix",
-          "description": "The key prefix to use in storage"
+          "description": "Optional key prefix prepended to keys stored in `localStorage`."
         },
         {
           "name": "name",
-          "description": "Provider name to use in nent expressions."
+          "description": "Provider name to use in NENT data expressions and action topics."
         }
       ],
       "references": [
@@ -1065,7 +1133,7 @@
       "name": "n-elements",
       "description": {
         "kind": "markdown",
-        "value": "This element enables element manipulation through the n-actions element.\nAdd it to the page to perform actions like 'add-css', toggle\nattributes or to execute functions on the DOM without code."
+        "value": "This element enables declarative DOM manipulation through `<n-action topic=\"elements\">`\nactions (such as `toggle-class`, `add-classes`, `remove-classes`, `set-attribute`,\n`remove-attribute`, and `call-method`), the `elements` data provider, and reactive\nelement attributes (`n-show-when`, `n-hide-when`, `n-class-when`, `n-value-from`)."
       },
       "attributes": [
         {
@@ -1088,24 +1156,24 @@
       "name": "n-presentation",
       "description": {
         "kind": "markdown",
-        "value": "This element encapsulates a timed presentation. This element uses\na child n-presentation-timer or n-video element to create time-events\nthen it delegates those events to time-based action-activators.\n\nIf enabled, the n-attributes for time will also get processed. This\nelement also has the ability to go to the next route using the active\nroute's 'goNext' function."
+        "value": "This element encapsulates a timed presentation. It binds to a child or document\n`<n-presentation-timer>` or `<n-video>` element to receive timing events, then\ndelegates those events to time-based `<n-action-activator>` and `<n-presentation-action>` elements.\n\nWhen `<n-elements>` is enabled, timed HTML attributes (`n-in-time`, `n-out-time`,\n`n-in-class`, `n-out-class`, `n-time-to`, `n-percentage-to`) are also processed.\nIt can optionally navigate to the next route (or a target route) when the timer ends."
       },
       "attributes": [
         {
           "name": "analytics-event",
-          "description": "Send analytics view-time percentages for this presentation\nusing the event name"
+          "description": "Analytics event name used to report view-time percentages for this presentation."
         },
         {
           "name": "debug",
-          "description": "To debug timed elements, set this value to true."
+          "description": "Enable debug logging for presentation timing, timed elements, and route sync events."
         },
         {
           "name": "next-after",
-          "description": "Go to the next view after the timer ends"
+          "description": "Navigate to the next route when the timer ends (`true`), or to a specific route path string."
         },
         {
           "name": "timer-element",
-          "description": "The element selector for the timer-element to\nbind for interval events. If left blank, it looks\nfirst an n-timer, then for the first n-video.\n\nIf none are found, it creates one manually and starts\nit immediately"
+          "description": "CSS selector for the timer element to bind for interval and end events.\nIf omitted, searches for `<n-presentation-timer>` first, then `<n-video>`."
         }
       ],
       "references": [
@@ -1123,7 +1191,7 @@
       "name": "n-presentation-action",
       "description": {
         "kind": "markdown",
-        "value": "This specialized action contains the time attribute,\nallowing it to be activated directly within the n-presentation\nelement (no n-action-activator needed)"
+        "value": "This specialized action includes a `time` attribute, allowing it to be\nactivated directly within an `<n-presentation>` element without needing\nan `<n-action-activator>` wrapper."
       },
       "attributes": [
         {
@@ -1132,7 +1200,7 @@
         },
         {
           "name": "time",
-          "description": "The time this should execute",
+          "description": "The elapsed time in seconds at which this action should execute,\nor `'end'` to execute when the presentation finishes.",
           "values": [
             {
               "name": "end"
@@ -1141,11 +1209,11 @@
         },
         {
           "name": "topic",
-          "description": "This is the topic this action-command is targeting."
+          "description": "The topic this action command is targeting."
         },
         {
           "name": "when",
-          "description": "A predicate to evaluate prior to sending the action."
+          "description": "A predicate expression to evaluate prior to sending the action."
         }
       ],
       "references": [
@@ -1163,28 +1231,28 @@
       "name": "n-presentation-timer",
       "description": {
         "kind": "markdown",
-        "value": "This element creates a timer for the presentation\nelement to use in place of a video, to time actions\nor manipulate HTML by time."
+        "value": "This element creates an animation-frame timer for `<n-presentation>`\nto use in place of a video, enabling timed actions and timed HTML element updates."
       },
       "attributes": [
         {
           "name": "debug",
-          "description": "To debug timed elements, set this value to true."
+          "description": "Enable debug logging for timer ticks and lifecycle events."
         },
         {
           "name": "defer-load",
-          "description": "If set, disables auto-starting the timer\non render. This will be removed if in a view,\nwhen the view is activated or when the start\nmethod is called."
+          "description": "When `true`, marks the timer to defer initial loading until activated\nor `begin()` is called."
         },
         {
           "name": "display",
-          "description": "Display elapsed seconds"
+          "description": "When `true`, renders the elapsed time in seconds inside the element."
         },
         {
           "name": "duration",
-          "description": "Duration before the timer stops and raises\nthe ended event (seconds). 0 = never"
+          "description": "Duration in seconds before the timer stops and raises\nthe ended event. Set to `0` to run indefinitely."
         },
         {
           "name": "interval",
-          "description": "Interval in milliseconds to request\nbetween the getAnimationFrame. This\naffects the precision."
+          "description": "Interval in milliseconds between animation frame updates,\ncontrolling timer precision."
         }
       ],
       "references": [
@@ -1202,36 +1270,69 @@
       "name": "n-video",
       "description": {
         "kind": "markdown",
-        "value": "This element enables the UI services. These are typically\nweb element plug-ins to manage things like Modals, Drawers,\nmenus, etc. The basic provider is used to toggle dark-mode."
+        "value": "This element wraps a native `<video>` or Video.js 10 (`<video-player>`)\nelement so it can act as a presentation timing source for `<n-presentation>`\nand respond to video actions (`play`, `pause`, `resume`, and `mute`) on the\n`video` action topic.\n\nWhen a `<video-player>` child is present (or `videojs`, `videojs-version`, or\n`videojs-src` is configured), `<n-video>` automatically loads Video.js 10 at\nruntime from jsDelivr CDN (`@videojs/cdn`)."
       },
       "attributes": [
         {
           "name": "debug",
-          "description": "To debug timed elements, set this value to true."
+          "description": "Enable debug logging for video timer and action events."
         },
         {
           "name": "duration-property",
-          "description": "Provide the element property name that\nholds the duration time in seconds.\nDefault is duration"
+          "description": "The property name on the target media element that holds the total\nduration in seconds. Default is `duration`."
         },
         {
           "name": "end-event",
-          "description": "Provider the end event name.\nDefault is ended"
+          "description": "The DOM event name emitted when media playback ends.\nDefault is `ended`."
         },
         {
           "name": "ready-event",
-          "description": "Provide the ready event name.\nDefault is ready"
+          "description": "The DOM event name emitted when the media element is ready for playback.\nFor native `<video>` elements, use `loadedmetadata` or `canplay`.\nWhen wrapping a Video.js 10 `<video-player>`, `loadedmetadata` is also\nobserved automatically. Default is `ready`."
         },
         {
           "name": "target-element",
-          "description": "Provide the element selector for the media object that can provide\ntime-updates and media-end events."
+          "description": "CSS selector for the child media element that emits time-update,\nready, and ended events."
         },
         {
           "name": "time-event",
-          "description": "Provide the time-event name.\nDefault is timeupdate"
+          "description": "The DOM event name emitted when playback time updates.\nDefault is `timeupdate`."
         },
         {
           "name": "time-property",
-          "description": "Provide the element property name that\nholds the current time in seconds.\nDefault is currentTime"
+          "description": "The property name on the target media element that holds the current\nplayback time in seconds. Default is `currentTime`."
+        },
+        {
+          "name": "videojs",
+          "description": "Load Video.js 10 (`@videojs/cdn`) at runtime from jsDelivr CDN.\nEnabled automatically when a `<video-player>` child or `videojs-version` /\n`videojs-src` attribute is present."
+        },
+        {
+          "name": "videojs-skin",
+          "description": "The `@videojs/cdn` v10 bundle preset to load when using `videojs-version`:\n`'video'` (default skin), `'video-neutral'`, `'video-compat'`,\n`'video-scaffold'`, or `'video-player'` (unstyled player only).",
+          "values": [
+            {
+              "name": "video"
+            },
+            {
+              "name": "video-compat"
+            },
+            {
+              "name": "video-neutral"
+            },
+            {
+              "name": "video-player"
+            },
+            {
+              "name": "video-scaffold"
+            }
+          ]
+        },
+        {
+          "name": "videojs-src",
+          "description": "Custom ES module script URL for Video.js 10 (overrides `videojs-version`\nand `videojs-skin`). Useful for self-hosting or custom CDN paths."
+        },
+        {
+          "name": "videojs-version",
+          "description": "The exact version of `@videojs/cdn` (Video.js 10) to load at runtime from\njsDelivr CDN when Video.js is enabled. Defaults to `'10.10.0'`.\nOverridden by `videojs-src`."
         }
       ],
       "references": [
@@ -1249,20 +1350,20 @@
       "name": "n-video-switch",
       "description": {
         "kind": "markdown",
-        "value": "This element displays a checkbox to control the autoplay setting,\nused for video playback - as well as automatic navigation to the\nnext page, when a video ends. Default: enabled"
+        "value": "This element renders a checkbox to control the video autoplay setting,\nused for video playback as well as automatic navigation to the next page\nwhen a video ends. Enabled by default."
       },
       "attributes": [
         {
           "name": "data-provider",
-          "description": "The data provider to store the audio-enabled state in."
+          "description": "The name of the data provider used to persist the video autoplay state."
         },
         {
           "name": "input-class",
-          "description": "Any classes to add to the input-element directly."
+          "description": "CSS class name(s) to apply directly to the rendered checkbox `<input>` element."
         },
         {
           "name": "input-id",
-          "description": "The id field to add to the input-element directly."
+          "description": "The `id` attribute to apply directly to the rendered checkbox `<input>` element."
         }
       ],
       "references": [
@@ -1280,12 +1381,12 @@
       "name": "n-view",
       "description": {
         "kind": "markdown",
-        "value": "The View element holds a segment of content visible only when\na URL path matches. It defines a route and its content.\nThis provides the declarative mechanism\nfor in-page content/component routing by URL."
+        "value": "The View element holds a segment of content visible only when\na URL path matches. It defines a route and its content,\nproviding a declarative mechanism for in-page content and\ncomponent routing by URL."
       },
       "attributes": [
         {
           "name": "content-src",
-          "description": "Remote URL for this Route's content."
+          "description": "Remote URL for this route's exact-match HTML content,\ninjected into the `content` slot."
         },
         {
           "name": "debug",
@@ -1297,7 +1398,7 @@
         },
         {
           "name": "mode",
-          "description": "Cross Origin Mode if the content is pulled from\na remote location",
+          "description": "Cross-origin fetch mode when loading remote HTML content.",
           "values": [
             {
               "name": "cors"
@@ -1345,7 +1446,7 @@
         },
         {
           "name": "page-title",
-          "description": "The title for this view. This is prefixed\nbefore the app title configured in n-views"
+          "description": "The title for this view. Prefixed before the app title\nconfigured on `<n-app>` (or the document title)."
         },
         {
           "name": "path",
@@ -1353,7 +1454,7 @@
         },
         {
           "name": "resolve-tokens",
-          "description": "Before rendering remote HTML, replace any data-tokens with their\nresolved values. This also commands this element to\nre-render it's HTML for data-changes. This can affect\nperformance.\n\nIMPORTANT: ONLY WORKS ON REMOTE HTML"
+          "description": "Before rendering remote HTML, replace any data tokens with their\nresolved values and re-render when data changes. This can affect\nperformance.\n\nIMPORTANT: ONLY WORKS ON REMOTE HTML"
         },
         {
           "name": "scroll-top-offset",
@@ -1361,7 +1462,7 @@
         },
         {
           "name": "src",
-          "description": "Remote URL for this route's HTML. HTML from this\nURL will be not be assigned to any slot.\n\nYou can add slot='content' to any containers\nwithin this HTML if you have a mix of HTML for\nthis exact-route and its children."
+          "description": "Remote URL for this route's HTML. HTML from this\nURL will not be assigned to any named slot.\n\nYou can add `slot=\"content\"` to containers within\nthis HTML when mixing exact-route content and child routes."
         },
         {
           "name": "transition",
@@ -1383,24 +1484,24 @@
       "name": "n-view-detect",
       "description": {
         "kind": "markdown",
-        "value": "Hide or show content based on the active route."
+        "value": "Conditionally renders slotted content based on whether the active route matches."
       },
       "attributes": [
         {
           "name": "exact",
-          "description": "Only active on the exact href match,\nand not on child routes"
+          "description": "Only match when the active route matches `route` exactly,\nexcluding child routes."
         },
         {
           "name": "route",
-          "description": "The route that will toggle the active slot of this component"
+          "description": "The route path that activates the `active` slot when matched."
         },
         {
           "name": "route-match",
-          "description": "Optional Regex value to route match on"
+          "description": "Optional regular expression pattern to match against the active route."
         },
         {
           "name": "strict",
-          "description": "Only active on the exact href match\nusing every aspect of the URL including\nparameters."
+          "description": "Match strictly, including trailing slashes and case sensitivity."
         }
       ],
       "references": [
@@ -1418,7 +1519,7 @@
       "name": "n-view-link",
       "description": {
         "kind": "markdown",
-        "value": "The element should be used in-place of an `a` tag to navigate without\nrefreshing the page. This element supports an active-class that will\nbe applied when the route in **href** matches the route of the app.\n\nThis is helpful for displaying active routes in menus, bread-crumbs and tabs."
+        "value": "Navigates between `<n-view>` routes without a full page reload, replacing\nstandard `<a>` tags for client-side routing. Applies an active CSS class\nwhenever the route specified in `path` matches the active application route.\n\nHelpful for highlighting active routes in menus, breadcrumbs, and tabs."
       },
       "attributes": [
         {
@@ -1431,7 +1532,7 @@
         },
         {
           "name": "exact",
-          "description": "Only active on the exact href match,\nand not on child routes"
+          "description": "Only apply the active class on an exact path match,\nand not on child routes."
         },
         {
           "name": "link-class",
@@ -1443,7 +1544,7 @@
         },
         {
           "name": "strict",
-          "description": "Only active on the exact href match\nusing every aspect of the URL including\nparameters."
+          "description": "Require a strict path match including trailing slashes\nand case sensitivity."
         },
         {
           "name": "validate",
@@ -1465,16 +1566,16 @@
       "name": "n-view-link-back",
       "description": {
         "kind": "markdown",
-        "value": "This component automatically links to the previous route, as defined in the HTML. It first goes to the previous sibling route. If none, then it links to the parent route."
+        "value": "Renders a navigation link to the previous view in the route hierarchy.\nAutomatically displays the previous route's page title when neither\n`text` nor default slot content is provided."
       },
       "attributes": [
         {
           "name": "link-class",
-          "description": "The class to add to the anchor tag."
+          "description": "CSS class name(s) applied to the inner anchor tag."
         },
         {
           "name": "text",
-          "description": "The link text"
+          "description": "Explicit link label text. Overrides the previous route's resolved page title."
         }
       ],
       "references": [
@@ -1492,7 +1593,7 @@
       "name": "n-view-link-list",
       "description": {
         "kind": "markdown",
-        "value": "Display a list of routes related to the current route.\nModes:\n**siblings**: all routes at the same depth level (nav)\n**parents**: all parent routes. (breadcrumbs)\n**children**: all child routes within a hierarchy. (sub-menu)"
+        "value": "Displays a list of navigation links for routes related to the current route.\n\nSupported modes:\n- **siblings**: All routes at the same hierarchy level (navigation menus).\n- **parents**: All ancestor routes (breadcrumbs).\n- **children**: All direct child routes within the current hierarchy (sub-menus).\n- **tree**: Full hierarchical navigation tree of all registered routes and nested child routes."
       },
       "attributes": [
         {
@@ -1517,7 +1618,7 @@
         },
         {
           "name": "mode",
-          "description": "The display mode for which routes to display.",
+          "description": "The display mode for which routes to display:\n`'parents'` (breadcrumbs), `'siblings'`, `'children'`, or `'tree'` (full nested hierarchy).",
           "values": [
             {
               "name": "children"
@@ -1527,6 +1628,9 @@
             },
             {
               "name": "siblings"
+            },
+            {
+              "name": "tree"
             }
           ]
         }
@@ -1546,16 +1650,16 @@
       "name": "n-view-link-next",
       "description": {
         "kind": "markdown",
-        "value": "This element will automatically go to the next\nview in the view."
+        "value": "Renders a navigation link to the next view in the route sequence,\nvalidating any form inputs in the current view before navigating.\nAutomatically displays the next route's page title when neither\n`text` nor default slot content is provided."
       },
       "attributes": [
         {
           "name": "link-class",
-          "description": "The class to add to the anchor tag."
+          "description": "CSS class name(s) applied to the inner anchor tag."
         },
         {
           "name": "text",
-          "description": "The link text"
+          "description": "Explicit link label text. Overrides the next route's resolved page title."
         }
       ],
       "references": [
@@ -1573,12 +1677,12 @@
       "name": "n-view-not-found",
       "description": {
         "kind": "markdown",
-        "value": "This element should be placed at the end of the content,\ninside the n-views element. It shows up when no views\nabove it resolve."
+        "value": "Fallback view placed inside `<n-views>` that displays when no sibling\n`<n-view>` route matches the current URL."
       },
       "attributes": [
         {
           "name": "page-title",
-          "description": "The title for this view. This is prefixed\nbefore the app title configured in n-views"
+          "description": "The title for this fallback view. Prefixed before the app title\nconfigured on `<n-app>` (or the document title)."
         },
         {
           "name": "scroll-top-offset",
@@ -1604,16 +1708,16 @@
       "name": "n-view-prompt",
       "description": {
         "kind": "markdown",
-        "value": "This element represents a specialized child-route for a parent \\<n-view\\> element.\nIt represents a sub-route that has required and workflow behaviors.\n\nThey are used to create, wizards, input workflows, or step by step instructions or\nwherever you want guided or automatic navigation."
+        "value": "Represents a specialized child route for a parent `<n-view>` element\nthat adds required-step and conditional workflow behaviors.\n\nUse `<n-view-prompt>` to build wizards, onboarding flows, input prompts,\nor step-by-step instructions with guided or automatic navigation."
       },
       "attributes": [
         {
           "name": "content-src",
-          "description": "Remote URL for HTML content. Content from this\nURL will be assigned the 'content' slot."
+          "description": "Remote URL for HTML content. Content fetched from this\nURL is injected into the `content` slot."
         },
         {
           "name": "debug",
-          "description": "To debug timed elements, set this value to true."
+          "description": "Turn on debug logging for load, update, and render events."
         },
         {
           "name": "exact",
@@ -1621,7 +1725,7 @@
         },
         {
           "name": "mode",
-          "description": "Cross Origin Mode if the content is pulled from\na remote location",
+          "description": "Cross-origin fetch mode when loading remote HTML content.",
           "values": [
             {
               "name": "cors"
@@ -1639,7 +1743,7 @@
         },
         {
           "name": "no-cache",
-          "description": "Force render with data & route changes."
+          "description": "Force remote content to be re-fetched on subsequent route changes."
         },
         {
           "name": "page-description",
@@ -1669,7 +1773,7 @@
         },
         {
           "name": "page-title",
-          "description": "The title for this view. This is prefixed\nbefore the app title configured in n-views"
+          "description": "The title for this prompt view. Prefixed before the app title\nconfigured on `<n-app>` (or the document title)."
         },
         {
           "name": "path",
@@ -1677,7 +1781,7 @@
         },
         {
           "name": "resolve-tokens",
-          "description": "Before rendering remote HTML, replace any data-tokens with their\nresolved values. This also commands this component to\nre-render it's HTML for data-changes. This can affect\nperformance.\n\nIMPORTANT: ONLY WORKS ON REMOTE HTML"
+          "description": "Before rendering remote HTML, replace any data tokens with their\nresolved values and re-render when data changes. This can affect\nperformance.\n\nIMPORTANT: ONLY WORKS ON REMOTE HTML"
         },
         {
           "name": "scroll-top-offset",
@@ -1689,7 +1793,7 @@
         },
         {
           "name": "visit",
-          "description": "The visit strategy for this do.\nonce: persist the visit and never force it again\nalways: do not persist, but don't don't show again in-session\noptional: do not force this view-do ever. It will be available by URL",
+          "description": "The visit strategy for this prompt:\n- `once`: persist the visit and do not force it again.\n- `always`: do not persist, and do not show again within the current session.\n- `optional`: never redirect automatically; remains accessible directly by URL.",
           "values": [
             {
               "name": "always"
@@ -1704,7 +1808,7 @@
         },
         {
           "name": "when",
-          "description": "If present, the expression must\nevaluate to true for this route\nto be sequenced by the parent view.\nThe existence of this value overrides\nthe visit strategy"
+          "description": "Optional data expression predicate that overrides `visit`.\nWhen it evaluates to true, the parent view sequences this prompt automatically."
         }
       ],
       "references": [
@@ -1722,7 +1826,7 @@
       "name": "n-views",
       "description": {
         "kind": "markdown",
-        "value": "The root element is the base container for the view-engine and its\nchild elements. This element should contain root-level HTML that\nis global to every view along with \\<n-view\\>\nelements placed within any global-html."
+        "value": "The root router container for the view engine and its child routes.\nPlace global layout markup alongside `<n-view>` elements inside this container."
       },
       "attributes": [
         {
@@ -1731,7 +1835,7 @@
         },
         {
           "name": "not-found",
-          "description": "Enable the not-found display.\nTo customize it, use:\nslot=\"not-found\""
+          "description": "Enable the built-in not-found slot container.\nProvide fallback content using `slot=\"not-found\"`."
         },
         {
           "name": "root",
