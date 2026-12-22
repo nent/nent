@@ -66,7 +66,7 @@ Define top-level and nested child routes with `<n-view>` inside `<n-views>`. Add
 ```
 
 
-### Dynamic-params
+### Dynamic Params
 
 Define parameterized routes with `:param` segments and enable `<n-data>` to interpolate `{{route:...}}` tokens in metadata and remote HTML. Combine `resolve-tokens` and `no-cache` so navigating between different parameter values (such as `/products/101` to `/products/202`) re-fetches and re-renders fresh content.
 
@@ -91,7 +91,7 @@ Define parameterized routes with `:param` segments and enable `<n-data>` to inte
 ```
 
 
-### Remote-content
+### Remote Content
 
 Split large applications across multiple HTML partials using `content-src` (lazy-loaded into `slot="content"` only on exact match) or `src` (lazy-loaded into the default slot, ideal when an external file also declares nested child `<n-view>` routes).
 
@@ -125,7 +125,7 @@ Split large applications across multiple HTML partials using `content-src` (lazy
 ```
 
 
-### Seo-and-transitions
+### SEO and Transitions
 
 Customize document `<title>` and SEO `<meta>` tags per route with `page-title`, `page-description`, `page-keywords`, and `page-robots`, and override the router's default CSS `transition` or `scroll-top-offset` on individual views.
 
@@ -163,7 +163,7 @@ Customize document `<title>` and SEO `<meta>` tags per route with `page-title`, 
 ```
 
 
-### Shared-layout
+### Shared Layout
 
 Keep shared section chrome (such as a sidebar or sub-navigation) in the default slot so it persists across child routes, while placing the parent's own landing page in `slot="content"` so it hides whenever a child route is active.
 

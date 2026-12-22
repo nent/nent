@@ -29,7 +29,7 @@ It can optionally navigate to the next route (or a target route) when the timer 
 
 ## Usage
 
-### Basic-with-timer
+### Basic with Timer
 
 Use `<n-presentation-timer>` when you want to stage animations, reveals, or actions along a timeline without a video. Add `next-after` inside a routed `<n-view>` to advance automatically when the timer completes.
 
@@ -53,7 +53,7 @@ Use `<n-presentation-timer>` when you want to stage animations, reveals, or acti
 ```
 
 
-### Basic-with-video
+### Basic with Video
 
 Drive timed presentation actions directly from a [Video.js 10](https://videojs.org) player by nesting `<n-video>` with `<video-player>` and `<video-skin>` inside `<n-presentation>`. Native `<video>` elements are also supported by setting `ready-event="canplay"` on `<n-video>`.
 
@@ -84,7 +84,7 @@ Drive timed presentation actions directly from a [Video.js 10](https://videojs.o
 > Note: When using `<n-video>`, the video's playback time acts as the timing source, so scrubbing, pausing, and seeking stay synchronized with timed actions and elements.
 
 
-### Video-timed-elements
+### Video Timed Elements
 
 With `<n-elements>` enabled, child elements inside `<n-presentation>` can declare `n-in-time`, `n-out-time`, `n-in-class`, and `n-out-class` attributes (in seconds) to synchronize captions, overlays, or slide cues with a Video.js 10 player.
 
@@ -122,7 +122,7 @@ With `<n-elements>` enabled, child elements inside `<n-presentation>` can declar
 > Note: Timed element attributes (`n-in-time`, `n-out-time`, `n-in-class`, `n-out-class`, `n-time-to`, `n-percentage-to`) require the [`<n-elements>`](/components/n-elements) extension.
 
 
-### With-action-activator
+### With Action Activator
 
 Use `<n-action-activator activate="at-time" time="...">` inside `<n-presentation>` when you need to group and fire multiple actions together at a specific timestamp (in seconds).
 
@@ -153,7 +153,7 @@ Use `<n-action-activator activate="at-time" time="...">` inside `<n-presentation
 ```
 
 
-### With-action-activator-at-time
+### With Action Activator at Time
 
 Use `<n-action-activator activate="at-time-end">` inside `<n-presentation>` to trigger one or more end-of-presentation actions when a Video.js 10 video or timer completes — such as revealing an end-card CTA and recording completion in storage.
 

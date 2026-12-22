@@ -104,7 +104,7 @@ Set `inline` when you want the generated `<link>` or `<script>` element appended
 ```
 
 
-### Lazy-loading
+### Lazy Loading
 
 Place `<n-content-reference defer-load>` inside [`<n-view>`](/components/n-view) routes to lazy-load heavy third-party libraries (such as charts, syntax highlighters, or icon fonts) only when a visitor navigates to the view that uses them—without bloating the global `<head>` upfront.
 

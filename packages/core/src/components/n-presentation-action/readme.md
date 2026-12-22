@@ -57,7 +57,7 @@ Place `<n-presentation-action>` directly inside `<n-presentation>` to fire an ac
 ```
 
 
-### Chaining-timeline-events
+### Chaining Timeline Events
 
 Sequence multiple `<n-presentation-action>` elements inside a single `<n-presentation>` to coordinate UI classes, state persistence, and navigation across an automated splash or guided intro slide.
 
@@ -106,7 +106,7 @@ Sequence multiple `<n-presentation-action>` elements inside a single `<n-present
 ```
 
 
-### Conditional-when
+### Conditional When
 
 Combine `<n-presentation-action>` with a `when` predicate and `<n-data>` so timed actions only fire when application state matches — for example, automatically advancing to the next route only if the viewer has autoplay enabled.
 
@@ -144,7 +144,7 @@ Combine `<n-presentation-action>` with a `when` predicate and `<n-data>` so time
 ```
 
 
-### Video-checkpoint-and-payloads
+### Video Checkpoint and Payloads
 
 Pause a video at a mid-roll checkpoint to reveal an interactive quiz or CTA, and pass structured JSON payloads using a child `<script type="application/json">` tag.
 

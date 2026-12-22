@@ -63,7 +63,7 @@ Preload a reusable UI sound effect once with `mode="load"` and `discard="none"` 
 ```
 
 
-### Deferred-loading
+### Deferred Loading
 
 Add `defer-load` to avoid fetching large voice-over files until a user explicitly requests them. Trigger the load declaratively inside `<n-action-activator>` or programmatically via `sendAction()`.
 
@@ -101,7 +101,7 @@ Add `defer-load` to avoid fetching large voice-over files until a user explicitl
 ```
 
 
-### Interactive-soundboard
+### Interactive Soundboard
 
 Preload multiple clips with distinct `track-id` values for interactive quizzes, flashcards, or soundboards. Starting any clip on the sound channel stops the previously playing clip automatically, while `discard="none"` keeps every clip reusable.
 
@@ -149,7 +149,7 @@ Preload multiple clips with distinct `track-id` values for interactive quizzes, 
 ```
 
 
-### Route-narration
+### Route Narration
 
 Scope voice-over narration to a specific `<n-view>` or `<n-view-prompt>` route using `mode="play"` and `discard="route"`. The narration plays automatically on first visit during the session and stops immediately if the user navigates away.
 

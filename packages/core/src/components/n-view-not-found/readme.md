@@ -55,7 +55,7 @@ Place `<n-view-not-found>` inside `<n-views>` after your `<n-view>` routes to di
 ```
 
 
-### Recovery-navigation
+### Recovery Navigation
 
 Help visitors recover from broken links by combining `<n-view-link>`, a browser-history back button via `<n-action-activator>`, and a full site directory rendered with `<n-view-link-list mode="tree">`.
 
@@ -91,7 +91,7 @@ Help visitors recover from broken links by combining `<n-view-link>`, a browser-
 ```
 
 
-### Remote-content
+### Remote Content
 
 Keep your 404 markup in an external HTML partial by nesting `<n-content-include>` inside `<n-view-not-found>`. Combine with `<n-data>` and `resolve-tokens` if you want the remote partial to interpolate route or app tokens.
 

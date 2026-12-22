@@ -46,7 +46,7 @@ Add `exact` to match only a specific route (excluding child routes), swapping be
 ```
 
 
-### Conditional-layout
+### Conditional Layout
 
 Omit `slot="inactive"` to show a banner or sidebar only on matching routes, or omit `slot="active"` to hide global marketing chrome on focused routes like login or checkout.
 
@@ -78,7 +78,7 @@ Omit `slot="inactive"` to show a banner or sidebar only on matching routes, or o
 ```
 
 
-### Prefix-matching
+### Prefix Matching
 
 Because `exact` defaults to `false`, omitting it (or setting `exact="false"`) matches the route and all of its nested child routes—useful for keeping section indicators or contextual links active across an entire subsection.
 
@@ -109,7 +109,7 @@ Because `exact` defaults to `false`, omitting it (or setting `exact="false"`) ma
 ```
 
 
-### Regex-routes
+### Regex Routes
 
 Use `route-match` with a regular expression to match multiple routes or path patterns in a single `<n-view-detect>`. Set `strict="false"` when you want case-insensitive matching.
 

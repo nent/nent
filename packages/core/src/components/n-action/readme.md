@@ -82,7 +82,7 @@ Add a `when` predicate expression to guard an action so it only dispatches when 
 ```
 
 
-### Input data
+### Input Data
 
 Supply action parameters from child `<input>`, `<select>`, or `<textarea>` elements inside `<n-action>`. Each control's `id` (or `name`) becomes a key in the payload, and native HTML5 validation (`required`, `type="email"`, `minlength`, etc.) runs automatically before the action dispatches.
 
@@ -144,7 +144,7 @@ Call `sendAction(data)` directly on an `<n-action>` element when you need to tri
 ```
 
 
-### Script data
+### Script Data
 
 Use a child `<script type="application/json">` element when an action requires typed values (booleans, numbers, arrays) or nested JSON payloads that cannot be expressed cleanly with string `data-*` attributes.
 
