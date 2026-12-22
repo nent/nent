@@ -9,8 +9,12 @@ import {
 } from '../../services/common'
 import { addDataProvider } from '../../services/data/factory'
 import { DATA_EVENTS } from '../../services/data/interfaces'
+import * as jsonataWorker from '../../services/data/jsonata.worker'
 import { InMemoryProvider } from '../../services/data/providers/memory'
-import { dataStateDispose } from '../../services/data/state'
+import {
+  dataState,
+  dataStateDispose,
+} from '../../services/data/state'
 import { ROUTE_EVENTS } from '../n-views/services/interfaces'
 import { ContentTemplate } from './content-template'
 import remoteData from './test/data.json'
@@ -365,5 +369,73 @@ describe('n-content-template', () => {
     expect(options.method).toBe('POST')
     expect(options.body).toBe('{"query":"query { value }\\n"}')
     page.root?.remove()
+  })
+
+  it('forwards jsonata-version, jsonata-src, and dataState fallback to filterData', async () => {
+    const spy = jest.spyOn(jsonataWorker, 'filterData')
+    try {
+      const fetchJson = () =>
+        Promise.resolve({
+          status: 200,
+          json: () => Promise.resolve(remoteData),
+        })
+
+      // dataState fallback
+      dataState.jsonataVersion = '2.4.0'
+      const page1 = await newSpecPage({
+        components: [ContentTemplate],
+      })
+      page1.win.fetch = jest.fn().mockImplementation(fetchJson)
+      await page1.setContent(`
+        <n-content-template src="data1.json" filter="Account.Order[0].Product[0].SKU">
+          <template><b>{{data:item}}</b></template>
+        </n-content-template>`)
+      await page1.waitForChanges()
+      expect(spy).toHaveBeenCalledWith(
+        'Account.Order[0].Product[0].SKU',
+        remoteData,
+        'https://cdn.jsdelivr.net/npm/jsonata@2.4.0/jsonata.min.js',
+      )
+      page1.root?.remove()
+
+      // component jsonata-version overrides dataState.jsonataVersion
+      spy.mockClear()
+      const page2 = await newSpecPage({
+        components: [ContentTemplate],
+      })
+      page2.win.fetch = jest.fn().mockImplementation(fetchJson)
+      await page2.setContent(`
+        <n-content-template src="data2.json" filter="Account.Order[0].Product[0].SKU" jsonata-version="2.1.0">
+          <template><b>{{data:item}}</b></template>
+        </n-content-template>`)
+      await page2.waitForChanges()
+      expect(spy).toHaveBeenCalledWith(
+        'Account.Order[0].Product[0].SKU',
+        remoteData,
+        'https://cdn.jsdelivr.net/npm/jsonata@2.1.0/jsonata.min.js',
+      )
+      page2.root?.remove()
+
+      // component jsonata-src overrides jsonata-version and dataState.jsonataSrc
+      spy.mockClear()
+      dataState.jsonataSrc = 'https://app.example.com/jsonata.min.js'
+      const page3 = await newSpecPage({
+        components: [ContentTemplate],
+      })
+      page3.win.fetch = jest.fn().mockImplementation(fetchJson)
+      await page3.setContent(`
+        <n-content-template src="data3.json" filter="Account.Order[0].Product[0].SKU" jsonata-version="2.1.0" jsonata-src="https://cdn.example.com/jsonata.min.js">
+          <template><b>{{data:item}}</b></template>
+        </n-content-template>`)
+      await page3.waitForChanges()
+      expect(spy).toHaveBeenCalledWith(
+        'Account.Order[0].Product[0].SKU',
+        remoteData,
+        'https://cdn.example.com/jsonata.min.js',
+      )
+      page3.root?.remove()
+    } finally {
+      spy.mockRestore()
+    }
   })
 })

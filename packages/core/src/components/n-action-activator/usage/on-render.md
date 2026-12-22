@@ -1,13 +1,12 @@
-### On Render
-
-This activation-strategy fires as soon as the activator component renders. It can be pulled in through remote templates or added to a page for analytics.
+The `on-render` activation strategy fires as soon as the `<n-action-activator>` component finishes loading. This is useful for initialization actions, analytics events, or remote template fragments.
 
 ```html
-<n-action-activator activate='on-render'>
-  <n-action ...></n-action>
-  <n-action ...></n-action>
-  <n-action ...></n-action>
+<n-action-activator activate="on-render" once>
+  <n-action
+    topic="data"
+    command="set-data"
+    data-provider="session"
+    data-loaded="true">
+  </n-action>
 </n-action-activator>
 ```
-
-> ℹ️ Note: The `on-exit` activation-strategy only works when this element is a child of  [`n-view`](/components/n-view) or [`n-view-prompt`](/components/n-view-prompt).

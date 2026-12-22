@@ -17,17 +17,16 @@ import { IElementTimer, ITimer } from './services/interfaces'
 import { PresentationService } from './services/presentation'
 
 /**
- * This element encapsulates a timed presentation. This element uses
- * a child n-presentation-timer or n-video element to create time-events
- * then it delegates those events to time-based action-activators.
+ * This element encapsulates a timed presentation. It binds to a child or document
+ * `<n-presentation-timer>` or `<n-video>` element to receive timing events, then
+ * delegates those events to time-based `<n-action-activator>` and `<n-presentation-action>` elements.
  *
- * If enabled, the n-attributes for time will also get processed. This
- * element also has the ability to go to the next route using the active
- * route's 'goNext' function.
+ * When `<n-elements>` is enabled, timed HTML attributes (`n-in-time`, `n-out-time`,
+ * `n-in-class`, `n-out-class`, `n-time-to`, `n-percentage-to`) are also processed.
+ * It can optionally navigate to the next route (or a target route) when the timer ends.
  *
  * @system presentation
  * @extension elements
- *
  */
 @Component({
   tag: 'n-presentation',
@@ -41,28 +40,23 @@ export class Presentation {
   @State() timer: ITimer | null = null
 
   /**
-   * The element selector for the timer-element to
-   * bind for interval events. If left blank, it looks
-   * first an n-timer, then for the first n-video.
-   *
-   * If none are found, it creates one manually and starts
-   * it immediately
+   * CSS selector for the timer element to bind for interval and end events.
+   * If omitted, searches for `<n-presentation-timer>` first, then `<n-video>`.
    */
   @Prop() timerElement: string | null = null
 
   /**
-   * To debug timed elements, set this value to true.
+   * Enable debug logging for presentation timing, timed elements, and route sync events.
    */
   @Prop() debug: boolean = false
 
   /**
-   * Go to the next view after the timer ends
+   * Navigate to the next route when the timer ends (`true`), or to a specific route path string.
    */
   @Prop() nextAfter: boolean | string = false
 
   /**
-   * Send analytics view-time percentages for this presentation
-   * using the event name
+   * Analytics event name used to report view-time percentages for this presentation.
    */
   @Prop() analyticsEvent?: string
 

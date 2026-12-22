@@ -19,11 +19,14 @@ import { MatchResults } from '../n-views/services/interfaces'
 import { routingState } from '../n-views/services/state'
 
 /**
- * This element represents a specialized child-route for a parent \<n-view\> element.
- * It represents a sub-route that has required and workflow behaviors.
+ * Represents a specialized child route for a parent `<n-view>` element
+ * that adds required-step and conditional workflow behaviors.
  *
- * They are used to create, wizards, input workflows, or step by step instructions or
- * wherever you want guided or automatic navigation.
+ * Use `<n-view-prompt>` to build wizards, onboarding flows, input prompts,
+ * or step-by-step instructions with guided or automatic navigation.
+ *
+ * @slot - Default content rendered when this prompt route matches exactly.
+ * @slot content - Exact-match content slot, also populated when remote HTML is loaded via `content-src`.
  *
  * @system routing
  * @extension data
@@ -47,9 +50,8 @@ export class ViewPrompt implements IView {
   @Prop({ mutable: true }) route!: Route
 
   /**
-   * The title for this view. This is prefixed
-   * before the app title configured in n-views
-   *
+   * The title for this prompt view. Prefixed before the app title
+   * configured on `<n-app>` (or the document title).
    */
   @Prop() pageTitle = ''
 
@@ -96,39 +98,34 @@ export class ViewPrompt implements IView {
   @Prop() exact: boolean = true
 
   /**
-   * The visit strategy for this do.
-   * once: persist the visit and never force it again
-   * always: do not persist, but don't don't show again in-session
-   * optional: do not force this view-do ever. It will be available by URL
+   * The visit strategy for this prompt:
+   * - `once`: persist the visit and do not force it again.
+   * - `always`: do not persist, and do not show again within the current session.
+   * - `optional`: never redirect automatically; remains accessible directly by URL.
    */
   @Prop() visit: 'once' | 'always' | 'optional' = 'once'
 
   /**
-   * If present, the expression must
-   * evaluate to true for this route
-   * to be sequenced by the parent view.
-   * The existence of this value overrides
-   * the visit strategy
+   * Optional data expression predicate that overrides `visit`.
+   * When it evaluates to true, the parent view sequences this prompt automatically.
    */
   @Prop() when?: string
 
   /**
-   * Remote URL for HTML content. Content from this
-   * URL will be assigned the 'content' slot.
+   * Remote URL for HTML content. Content fetched from this
+   * URL is injected into the `content` slot.
    */
   @Prop() contentSrc?: string
 
   /**
-   * Cross Origin Mode if the content is pulled from
-   * a remote location
+   * Cross-origin fetch mode when loading remote HTML content.
    */
   @Prop() mode: 'cors' | 'navigate' | 'no-cors' | 'same-origin' =
     'cors'
 
   /**
-   * Before rendering remote HTML, replace any data-tokens with their
-   * resolved values. This also commands this component to
-   * re-render it's HTML for data-changes. This can affect
+   * Before rendering remote HTML, replace any data tokens with their
+   * resolved values and re-render when data changes. This can affect
    * performance.
    *
    * IMPORTANT: ONLY WORKS ON REMOTE HTML
@@ -136,12 +133,12 @@ export class ViewPrompt implements IView {
   @Prop() resolveTokens: boolean = false
 
   /**
-   * Force render with data & route changes.
+   * Force remote content to be re-fetched on subsequent route changes.
    */
   @Prop() noCache: boolean = false
 
   /**
-   * To debug timed elements, set this value to true.
+   * Turn on debug logging for load, update, and render events.
    */
   @Prop() debug = false
 

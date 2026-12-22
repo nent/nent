@@ -3,6 +3,6 @@
   "include": ["src", "types/jsx.d.ts", "**/*.tsx"],
   "compilerOptions": {
     "strict": false,
-    "types": []
+    "types": ["node"]
   }
 }

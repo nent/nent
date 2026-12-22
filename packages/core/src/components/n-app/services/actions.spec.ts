@@ -76,6 +76,62 @@ describe('interface-actions:', () => {
     subject.destroy()
   })
 
+  it('invokes custom provider method with custom provider as this', async () => {
+    const page = await newSpecPage({
+      components: [],
+      html: `<div></div>`,
+    })
+    const subject = new AppActionListener()
+    subject.initialize(page.win, actionBus, eventBus)
+
+    class ContextTrackingProvider {
+      public readonly providerName = 'custom-provider'
+      public receivedThis: any = null
+      public receivedData: any = null
+
+      doTheThing(data: any) {
+        this.receivedThis = this
+        this.receivedData = data
+      }
+    }
+
+    const provider = new ContextTrackingProvider()
+
+    actionBus.emit(APP_TOPIC, {
+      topic: APP_TOPIC,
+      command: APP_COMMANDS.RegisterProvider,
+      data: {
+        name: 'custom',
+        provider,
+      },
+    })
+
+    const payload = { value: 42 }
+    actionBus.emit(APP_TOPIC, {
+      topic: APP_TOPIC,
+      command: 'do-the-thing',
+      data: payload,
+    })
+
+    expect(provider.receivedThis).toBe(provider)
+    expect(provider.receivedThis.providerName).toBe('custom-provider')
+    expect(provider.receivedData).toEqual(payload)
+
+    // Commands not implemented on custom provider still fall back to defaultProvider
+    actionBus.emit(APP_TOPIC, {
+      topic: APP_TOPIC,
+      command: APP_COMMANDS.SetDarkMode,
+      data: {
+        value: 'true',
+      },
+    })
+
+    expect(page.win.localStorage.getItem('darkMode')).toBe('true')
+
+    clearAppProvider()
+    subject.destroy()
+  })
+
   it('set-theme: init', async () => {
     const page = await newSpecPage({
       components: [],

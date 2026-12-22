@@ -1,10 +1,14 @@
-<h1>All Components</h1>
-<n-content-repeat items-src="/dist/components.json"
-  filter="components">
+<div class="page-header">
+  <h1>All Components</h1>
+  <p class="page-subtitle">Explore every custom element in <code>@nent/core</code>. Click any component to view its properties, events, methods, and live documentation.</p>
+</div>
+<n-content-repeat class="components-index"
+  items-src="/dist/components.json"
+  filter="components.{'tag': tag, 'docs': $replace($replace($replace($replace($replace(docs ? docs : '', '&amp;', '&amp;amp;'), '&lt;', '&amp;lt;'), '&gt;', '&amp;gt;'), /`([^`]+)`/, '&lt;code&gt;$1&lt;/code&gt;'), /\*\*([^*]+)\*\*/, '&lt;strong&gt;$1&lt;/strong&gt;')}">
   <template>
-    <div class="component-item accent">
+    <div class="component-item component-card">
       <n-view-link path="/components/{{data:tag}}">
-        <h4>&lt;{{data:tag}}&gt;</h4>
+        <h4><span class="component-tag">&lt;{{data:tag}}&gt;</span></h4>
         <p>{{data:docs}}</p>
       </n-view-link>
     </div>

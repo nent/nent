@@ -1,4 +1,5 @@
 import {
+  getExprEvalSrc,
   removeLineFeeds,
   requireValue,
   toBoolean,
@@ -69,7 +70,15 @@ async function evaluate(
     const resolved = convertFromJson(expression)
     Object.assign(context, resolved.data)
 
-    return await evalExpression(resolved.expression, context)
+    const scriptSrc = getExprEvalSrc(
+      dataState.exprEvalSrc,
+      dataState.exprEvalVersion,
+    )
+    return await evalExpression(
+      resolved.expression,
+      context,
+      scriptSrc,
+    )
   } catch (error) {
     warnIf(
       dataState.debug,

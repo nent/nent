@@ -8,8 +8,14 @@ import {
 } from '../n-views/services/state'
 
 /**
- * This element will automatically go to the next
- * view in the view.
+ * Renders a navigation link to the next view in the route sequence,
+ * validating any form inputs in the current view before navigating.
+ * Automatically displays the next route's page title when neither
+ * `text` nor default slot content is provided.
+ *
+ * @slot - Fallback link label rendered when neither `text` nor a resolved route title is available.
+ * @slot start - Content placed before the link label.
+ * @slot end - Content placed after the link label (for example, a forward icon).
  * @system routing
  */
 @Component({
@@ -24,12 +30,12 @@ export class ViewLinkNext {
   @State() title?: string
 
   /**
-   * The link text
+   * Explicit link label text. Overrides the next route's resolved page title.
    */
   @Prop() text?: string
 
   /**
-   * The class to add to the anchor tag.
+   * CSS class name(s) applied to the inner anchor tag.
    */
   @Prop() linkClass?: string
 

@@ -1,6 +1,6 @@
-[![Open in Remote - Containers](https://img.shields.io/static/v1?label=Remote%20-%20Containers&message=Open&color=blue&logo=visualstudiocode)](https://vscode.dev/redirect?url=vscode://ms-vscode-remote.remote-containers/cloneInVolume?url=https://github.com/microsoft/vscode-remote-try-java)
-
 # Contributing
+
+[![Open in Remote - Containers](https://img.shields.io/static/v1?label=Remote%20-%20Containers&message=Open&color=blue&logo=visualstudiocode)](https://vscode.dev/redirect?url=vscode://ms-vscode-remote.remote-containers/cloneInVolume?url=https://github.com/microsoft/vscode-remote-try-java)
 
 Interested in contributing? Wonderful!
 
@@ -14,7 +14,6 @@ As a contributor, here are the guidelines we would like you to follow:
 - [Working with the code](#working-with-the-code)
 
 We also recommend that you read [How to Contribute to Open Source](https://opensource.guide/how-to-contribute).
-
 
 If you already have VS Code and Docker installed, you can click the badge above or [here](https://vscode.dev/redirect?url=vscode://ms-vscode-remote.remote-containers/cloneInVolume?url=https://github.com/microsoft/vscode-remote-try-java) to get started. Clicking these links will cause VS Code to automatically install the Remote - Containers extension if needed, clone the source code into a container volume, and spin up a dev container for use.
 
@@ -78,20 +77,20 @@ rm -rf node_modules
 yarn
 ```
 
-3. Create a new topic branch (off the main project development branch) to contain your feature, change, or fix:
+1. Create a new topic branch (off the main project development branch) to contain your feature, change, or fix:
 
 ```bash
 git checkout -b <topic-branch-name>
 ```
 
-4. Make your code changes, following the [Coding rules](#coding-rules)
-5. Push your topic branch up to your fork:
+1. Make your code changes, following the [Coding rules](#coding-rules)
+2. Push your topic branch up to your fork:
 
 ```bash
 git push origin <topic-branch-name>
 ```
 
-6. [Open a Pull Request](https://help.github.com/articles/creating-a-pull-request/#creating-the-pull-request) with a clear title and description.
+1. [Open a Pull Request](https://help.github.com/articles/creating-a-pull-request/#creating-the-pull-request) with a clear title and description.
 
 **Tips**:
 
@@ -106,7 +105,9 @@ To ensure consistency and quality throughout the source code, all code modificat
 
 - No [linting](#lint) errors
 - A [test](#tests) for every possible case introduced by your code change
-* **100%** test coverage
+
+- **100%** test coverage
+
 - [Valid commit message(s)](#commit-message-guidelines)
 - Documentation for new features
 - Updated documentation for modified features
@@ -150,7 +151,7 @@ Each commit message consists of a **header**, a **body** and a **footer**. The h
 
 The **header** is mandatory and the **scope** of the header is optional.
 
-#### Type 
+#### Type
 
 The type must be one of the following:
 
@@ -226,11 +227,9 @@ $ yarn
 
 **NENT** uses ESLint for linting and [Prettier](https://prettier.io) for formatting. Prettier formatting will be automatically verified and fixed at testing.
 
-
 **Tips**:
 
 - Most linting errors can be automatically fixed with `yarn run format`.
-
 
 ### Tests
 
@@ -243,5 +242,3 @@ yarn run test
 ### Commits
 
 **NENT** uses [commitlint](https://github.com/conventional-changelog/commitlint) to help you create clean commit messages. Also, we use [husky](https://github.com/typicode/husky) to automatically validate your commit message, run lint and run tests before you can push.
-
-
