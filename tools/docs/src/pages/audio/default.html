@@ -58,6 +58,30 @@
       ```
     </script>
   </n-content-markdown>
+  <h3>Configuring Howler</h3>
+  <p><a href="/components/n-audio"><b>&lt;n-audio&gt;</b></a> lazy-loads
+    <a href="https://howlerjs.com/" target="_blank">Howler.js</a> from jsDelivr
+    at runtime only when audio is used. You can pin a specific version or
+    provide a self-hosted script URL:</p>
+  <ul>
+    <li><code>howler-version</code> (default <code>2.2.3</code>) &mdash;
+      jsDelivr version for <code>howler</code>
+      (<code>dist/howler.core.min.js</code>).</li>
+    <li><code>howler-src</code> &mdash; full custom script URL override for
+      <code>howler</code> (takes precedence over
+      <code>howler-version</code>).</li>
+  </ul>
+  <n-content-markdown>
+    <script type="text/markdown">
+      ```html
+      <!-- Pin a specific jsDelivr version -->
+      <n-audio howler-version="2.2.3"></n-audio>
+
+      <!-- Or self-host / override with a custom script URL -->
+      <n-audio howler-src="/vendor/howler/howler.core.min.js"></n-audio>
+      ```
+    </script>
+  </n-content-markdown>
   <h3 class="mt-3">Advanced Topics</h3>
   <div class="button-nav">
     <a href="/audio/controls"

@@ -20,18 +20,23 @@ function recFindByExt( base, ext, files, result ) {
   )
   return result
 }
-const readmeFiles = recFindByExt(
+const readmeDirs = [
   path.join( process.cwd(), './src/components' ),
-  'md' )
+  path.join( process.cwd(), './docs/components' ),
+]
 
 const badSeparatorRegEx = /\s*\\\|\s*/g
 
-readmeFiles.forEach( path => {
-  let fileContents = fs.readFileSync( path, 'utf8' )
-  if ( fileContents.match( badSeparatorRegEx ) ) {
-    fileContents = fileContents
-      .replace( badSeparatorRegEx, '`, `' )
+readmeDirs.forEach( dir => {
+  if ( !fs.existsSync( dir ) ) return
+  const readmeFiles = recFindByExt( dir, 'md' )
+  readmeFiles.forEach( filePath => {
+    let fileContents = fs.readFileSync( filePath, 'utf8' )
+    if ( fileContents.match( badSeparatorRegEx ) ) {
+      fileContents = fileContents
+        .replace( badSeparatorRegEx, '`, `' )
 
-    fs.writeFileSync( path, fileContents )
-  }
+      fs.writeFileSync( filePath, fileContents )
+    }
+  } )
 } )

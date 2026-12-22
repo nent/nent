@@ -11,14 +11,17 @@ export namespace Components {
     interface NDocSource {
         /**
           * The source file line-number to start with
+          * @default 1
          */
         "from": number;
         /**
           * The markdown language to use
+          * @default 'html'
          */
         "language": 'html' | 'jsx';
         /**
           * Cross Origin Mode
+          * @default 'cors'
          */
         "mode": 'cors' | 'navigate' | 'no-cors' | 'same-origin';
         /**
@@ -50,19 +53,24 @@ declare global {
     }
 }
 declare namespace LocalJSX {
+    type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K]?: never };
+
     interface NDocLog {
     }
     interface NDocSource {
         /**
           * The source file line-number to start with
+          * @default 1
          */
         "from"?: number;
         /**
           * The markdown language to use
+          * @default 'html'
          */
         "language"?: 'html' | 'jsx';
         /**
           * Cross Origin Mode
+          * @default 'cors'
          */
         "mode"?: 'cors' | 'navigate' | 'no-cors' | 'same-origin';
         /**
@@ -74,17 +82,26 @@ declare namespace LocalJSX {
          */
         "to"?: number;
     }
+
+    interface NDocSourceAttributes {
+        "src": string;
+        "mode": 'cors' | 'navigate' | 'no-cors' | 'same-origin';
+        "from": number;
+        "to": number;
+        "language": 'html' | 'jsx';
+    }
+
     interface IntrinsicElements {
         "n-doc-log": NDocLog;
-        "n-doc-source": NDocSource;
+        "n-doc-source": Omit<NDocSource, keyof NDocSourceAttributes> & { [K in keyof NDocSource & keyof NDocSourceAttributes]?: NDocSource[K] } & { [K in keyof NDocSource & keyof NDocSourceAttributes as `attr:${K}`]?: NDocSourceAttributes[K] } & { [K in keyof NDocSource & keyof NDocSourceAttributes as `prop:${K}`]?: NDocSource[K] } & OneOf<"src", NDocSource["src"], NDocSourceAttributes["src"]>;
     }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "n-doc-log": LocalJSX.NDocLog & JSXBase.HTMLAttributes<HTMLNDocLogElement>;
-            "n-doc-source": LocalJSX.NDocSource & JSXBase.HTMLAttributes<HTMLNDocSourceElement>;
+            "n-doc-log": LocalJSX.IntrinsicElements["n-doc-log"] & JSXBase.HTMLAttributes<HTMLNDocLogElement>;
+            "n-doc-source": LocalJSX.IntrinsicElements["n-doc-source"] & JSXBase.HTMLAttributes<HTMLNDocSourceElement>;
         }
     }
 }

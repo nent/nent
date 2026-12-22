@@ -23,12 +23,12 @@ import {
 } from '../n-audio/services/state'
 
 /**
- * This element declares audio used within this \<n-view-prompt\> route.
- * The \<n-audio-action-sound-load\> instructs the player to load audio files
- * while defining play behaviors.
+ * This element declares background music audio to load for a page or `<n-view>` / `<n-view-prompt>` route.
+ * `<n-audio-action-music-load>` instructs the `<n-audio>` player to load, queue, or play music files
+ * while defining playback and discard behaviors.
  *
- * The audio player will pre-load or play when the route is active.
- * The player manages them according to their settings.
+ * The audio player preloads or plays the track when rendered or activated,
+ * managing its lifecycle according to the configured settings.
  *
  * @system audio
  * @system actions
@@ -43,41 +43,41 @@ export class AudioMusicLoad {
   private dispose?: () => void
 
   /**
-   * The path to the audio-file.
+   * The URL or path to the music audio file.
    * @required
    */
   @Prop() src!: string
 
   /**
-   * The identifier for this music track
+   * The unique identifier for this music track.
    */
   @Prop() trackId!: string
 
   /**
-   * This is the loading strategy that determines
-   * what it should do after the file is retrieved.
+   * The loading strategy that determines what the audio player
+   * should do after retrieving the file (`queue`, `play`, or `load`).
    */
   @Prop() mode: 'queue' | 'play' | 'load' = 'queue'
 
   /**
-   * The discard strategy the player should use for this file.
+   * The discard strategy the audio player should use for this track
+   * when routes change (`route`, `next`, or `none`).
    */
   @Prop() discard: 'route' | 'next' | 'none' = 'route'
 
   /**
-   * Set this to true to have the audio file loop.
+   * Set to `true` to loop the music track continuously.
    */
   @Prop() loop = false
 
   /**
-   * If set, disables auto-rendering of this instance.
-   * To fetch the contents change to false or remove
-   * attribute.
+   * When `true`, defers sending the load action on render.
+   * Change to `false` or call `sendAction()` to load the track.
    */
   @Prop({ mutable: true }) deferLoad = false
 
   /**
-   * Get the underlying actionEvent instance.
+   * Get the underlying action event instance.
    */
   @Method()
   public async getAction(): Promise<
@@ -98,7 +98,9 @@ export class AudioMusicLoad {
   }
 
   /**
-   * Send this action to the the action messaging system.
+   * Send this action to the action messaging system.
+   *
+   * @param data Optional key-value data merged into the action payload before sending.
    */
   @Method()
   async sendAction(data?: Record<string, any>) {

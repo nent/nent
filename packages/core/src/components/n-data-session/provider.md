@@ -1,4 +1,4 @@
-# Session Data Providers
+# Session Data Provider
 
 This provider uses the built-in key-value store in the browser to persist data across page refreshes during a single browsing session.
 

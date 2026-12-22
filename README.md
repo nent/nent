@@ -5,131 +5,119 @@
 [![webnamespaces.org](https://badgen.net/badge/webnamespaces.org/n-*)](https://webnamespaces.org)
 [![npm](https://badgen.net/npm/v/@nent/core?icon)](https://www.npmjs.com/package/@nent/core)
 [![coverall](https://badgen.net/coveralls/c/github/nent/nent?icon=codecov)](https://coveralls.io/github/nent/nent)
-[![jsdelivr](https://data.jsdelivr.com/v1/package/npm/@nent/core/badge)](https://www.jsdelivr.com/package/npm/@nent/core)
-[![codacy](https://app.codacy.com/project/badge/Grade/8e52f7ee9e654e87bd569b83f79578f4)](https://www.codacy.com/gh/nent/nent/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=nent/nent&amp;utm_campaign=Badge_Grade)
+[![jsdelivr](https://data.jsdelivr.net/v1/package/npm/@nent/core/badge)](https://www.jsdelivr.net/package/npm/@nent/core)
+[![codacy](https://app.codacy.com/project/badge/Grade/8e52f7ee9e654e87bd569b83f79578f4)](https://app.codacy.com/project/badge/Grade/8e52f7ee9e654e87bd569b83f79578f4)
 [![coverage](https://github.com/nent/nent/actions/workflows/main.yml/badge.svg)](https://github.com/nent/nent/actions/workflows/main.yml)
 [![open-collective](https://opencollective.com/nent/tiers/badge.svg)](https://opencollective.com/nent)
 
 ![NENT](https://files.nent.dev/assets/logo-white-bg.png)
 
-NENT is a set of Web Components that enables designers to add functionality to static HTML. No code, no build process, just simple and powerful functionality.
+NENT is a set of Web Components that enables designers and developers to add rich application functionality directly to static HTML. No framework, no build process, just declarative custom elements.
 
 > ⚠️ This project is still under development. Expect breaking changes until the 1.0 release.
 
 ## Why use NENT?
 
-NENT is a small library that allows you to include interactivity and animations to your static HTML pages. No framework, no build process, no code needed. Just include the JS file and add the elements where you need functionality within the semantics of HTML.
+NENT is a lightweight, lazy-loaded library that brings routing, data binding, dynamic content, actions, and media orchestration to static HTML pages. Drop in a single `<script>` tag and add elements where you need functionality—within the semantics of HTML.
 
 ## Declared Functionality
 
-Each element encapsulates a feature or functionality such as routing, dynamic content, data-merged templates, and reusable partials. Each element is lightweight and lazy-loaded, so they can be individually used without pulling in an entire framework or library.
+Each element encapsulates a focused feature and is lazy-loaded only when rendered, so you never pull in an entire framework or unused dependencies.
 
-Declarative-Applications:
+Declarative applications are:
 
 * Easy to understand and reason about
 * Easy to maintain, with reduced side-effects
-* Deterministic and testable with static-analysis  
-* More approachable to a wider range of skill levels
+* Deterministic and testable with static analysis
+* Approachable to a wide range of skill levels
 * FUN! HTML as it was meant to be.
 
 ### Element Groups
 
-The elements are named and grouped by their sub-system. In some cases, shared services are enabled with a system-level element.
+Elements are named and grouped by subsystem. Opt-in system elements unlock shared services that automatically enhance other elements (for example, adding `<n-data>` enables `{{provider:key}}` token resolution and conditional predicates across routing, actions, and content).
 
-Sub-systems add functionality to other systems. For instance, view routes can use data expressions in their content when the data system is included.
+#### App: `<n-app>`, `<n-app-*>`
 
-### View Router: `<n-views-*>`
+Application-level elements with no required dependencies:
 
-In-page routing and navigation elements with no dependencies.
+* App console logging and DOM event bridging (`nent:actions` / `nent:events`)
+* Theme detection & dark/light mode control (`<n-app-theme>`, `<n-app-theme-switch>`)
+* Native Web Share integration (`<n-app-share>`)
+* Analytics event forwarding (`<n-app-analytics>`) for page views, view times, and custom events
 
-* Single Page Application Routing
-* Fast navigation between views
-* Page History
-* Route Transitions
-* Nested Layouts
-* Nav Links with Active Route detection
-* Nav Lists: \
-  Nav-Bars, Child Menus, and Breadcrumbs
-* Guided Navigation
-  
-### Content: `<n-content-*>`
+#### View Router: `<n-views>`, `<n-view-*>`, `<n-view>`
 
-Independent content elements for managing the HTML on the page.
+In-page routing and navigation elements with no required dependencies:
 
-* Content Templates
-* Deferred Content
-* Content Data Injection
-* Markdown Rendering
-* Remote HTML / Partials
+* Single Page Application routing & History API navigation
+* Nested views, layouts, transitions, and 404 handling (`<n-view-not-found>`)
+* Active-route detection (`<n-view-detect>`, `<n-view-link>`)
+* Navigation lists for navbars, child menus, and breadcrumbs (`<n-view-link-list>`)
+* Guided & conditional navigation (`<n-view-prompt>`, `<n-view-link-next>`, `<n-view-link-back>`)
 
-### App: `<n-app-*>`
+#### Content: `<n-content>`, `<n-content-*>`
 
-Option elements to add robust application features to the HTML file with no dependencies.
+Independent elements for managing dynamic HTML and data-driven content:
 
-* App Console Logging
-* App Theme Detection & Control
-* UI Component Kit Integrations (Ionic, shoelace, Material, etc)
-* PWA Support (coming)
-* Expose Event/Actions to the DOM
+* Remote HTML partials & prioritized content (`<n-content-include>`, `<n-content>`)
+* Data-bound templates & repeating lists with JSONata filtering (`<n-content-template>`, `<n-content-repeat>`)
+* Markdown rendering from inline scripts or remote sources (`<n-content-markdown>`)
+* Conditional rendering, scroll reveals, and deduplicated asset loading (`<n-content-show>`, `<n-content-reveal>`, `<n-content-reference>`)
 
-### Actions: `<n-action-*>`
+#### Actions: `<n-action>`, `<n-action-activator>`
 
-Data structure elements to declare functions and their activations.
+Declarative commands and triggers:
 
-* Declared Actions
-* Reactive Activators
-* Add Custom Async Functions
+* Declared actions with `data-*`, JSON script, form input, and token payloads
+* Reactive activation on DOM events, render, route enter/exit, or presentation timestamps
+* Extensible with custom async action listeners
 
-### Data: `<n-data-*>`
+#### Data: `<n-data>`, `<n-data-*>`
 
-Optional enhancements elements to add data-functionality and data-providers.
+Optional data providers and expression engine:
 
-* Expression Evaluation
-* Token Resolution
-* Conditional Rule Evaluation
+* Session, localStorage, and consent-gated Cookie providers (`<n-data-session>`, `<n-data-storage>`, `<n-data-cookie>`)
+* Token interpolation (`{{provider:key.prop?default}}`)
+* Conditional predicate & expression evaluation via `expr-eval`
 
-### Elements: `<n-elements>`
+#### Elements: `<n-elements>`
 
-Optional enhancement to add DOM manipulation features to other NENT elements. It also enables declarative actions for DOM updates.
+Optional DOM enhancement extension:
 
-### Audio: `<n-audio-*>`
+* Declarative DOM manipulation actions (`toggle-class`, `add-classes`, `remove-classes`, `set-attribute`, `remove-attribute`, `call-method`)
+* Reactive HTML attributes on any element (`n-show-when`, `n-hide-when`, `n-class-when`, `n-value-from`)
 
-Optional audio element to orchestrate declarative audio playback.
+#### Audio: `<n-audio>`, `<n-audio-*>`
 
-* Voice-over Audio
-* Event Sounds
-* Background Music
+Optional declarative audio orchestration powered by Howler.js:
 
-### Analytics: `<n-analytics>`
+* Background music queues, event sound effects, and voice-over tracks
+* Route-driven loading/playback and global mute/enable switches (`<n-audio-switch>`)
 
-Optional action listener to delegate events and route changes to any analytics provider (minor scripting required).
+#### Video & Presentations: `<n-video>`, `<n-video-switch>`, `<n-presentation-*>`
 
-* Page Views
-* View Times
-* Custom Events
+Optional media and timeline orchestration:
 
-### Video: `<n-video-*>`
-
-Optional wrapper element to normalize video events between various video players to enable media-timed events for synchronized actions. Useful for automatically navigating when a video ends or updating the content based on the video time.
+* Normalized timer events across HTML5 `<video>`, custom players, or standalone countdown timers (`<n-presentation-timer>`)
+* Synchronized time-based action activation (`<n-presentation-action>`), timed element reveals (`n-in-time` / `n-out-time`), and automatic route progression (`next-after`)
 
 ## Get Started
 
-You can spike out a new NENT project with the script reference in place, or follow the installation instructions below for an existing HTML file.
+Scaffold a new NENT starter project:
 
-````bash
+```bash
 npm create @nent my-nent-app
+```
 
-````
+Or add NENT directly to any existing HTML file.
 
 ## Installation
 
-> ℹ️ Note: This is a pre-release project and is subject to breaking changes and incomplete features. Thank you for trying it out!
+> ℹ️ Note: This is a pre-release project and is subject to breaking changes until 1.0. Thank you for trying it out!
 
-Add a single script reference to the page head and the library is ready to go.
+Add a single module script tag to your `<head>` and every `<n-*>` element is ready to use.
 
-**The initial download is under 1K!**
-
-Each component you use is lazy-loaded when you first use one. Most are tiny, with the largest around 60k.
+**The initial loader is under 1 KB!** Each component you use is lazy-loaded on demand.
 
 > ℹ️ [Component Sizes](https://nent.dev/dist/stats.html)
 
@@ -139,23 +127,12 @@ Each component you use is lazy-loaded when you first use one. Most are tiny, wit
 <head>
   <script
     type="module"
-    src="https://cdn.jsdelivr.net/npm/@nent/core/dist/esm/nent.js"
+    src="https://cdn.jsdelivr.net/npm/@nent/core/dist/nent/nent.esm.js"
   ></script>
 </head>
 ```
 
 ### NPM
-
-```html
-<head>
-  ...
-  <script
-    type="module"
-    src="~/node_modules/@nent/core/dist/nent/nent.esm.js"
-  ></script>
-  ....
-</head>
-```
 
 ```bash
 npm i @nent/core
@@ -163,56 +140,94 @@ npm i @nent/core
 yarn add @nent/core
 ```
 
+```html
+<head>
+  <script
+    type="module"
+    src="./node_modules/@nent/core/dist/nent/nent.esm.js"
+  ></script>
+</head>
+```
+
+### Runtime CDN Dependencies
+
+Heavy optional libraries (`expr-eval`, `jsonata`, `remarkable`, `mermaid`, `howler`, and Video.js 10 via `@videojs/cdn`) are **not bundled** into `@nent/core`—they are loaded at runtime from jsDelivr only when those features are used. You can pin specific versions or point to self-hosted bundles directly in HTML:
+
+```html
+<!-- Configure expr-eval and app-wide jsonata defaults -->
+<n-data
+  expr-eval-version="2.0.2"
+  jsonata-version="2.3.0"
+></n-data>
+
+<!-- Configure Remarkable and Mermaid (or override jsonata per element) -->
+<n-content-markdown
+  remarkable-version="2.0.1"
+  mermaid-version="11.4.1"
+  src="/content/post.md"
+></n-content-markdown>
+
+<!-- Configure Howler.js -->
+<n-audio howler-version="2.2.3"></n-audio>
+
+<!-- Configure Video.js 10 -->
+<n-video videojs-version="10.10.0">
+  <video-player>
+    <video-skin>
+      <video src="/media/intro.mp4" playsinline></video>
+    </video-skin>
+  </video-player>
+</n-video>
+```
+
+Each also supports a full custom URL override (`expr-eval-src`, `jsonata-src`, `remarkable-src`, `mermaid-src`, `howler-src`, `videojs-src`) for self-hosting or custom CDN paths.
+
+## Learn More & Documentation
+
+* **Interactive Docs & Live Demo:** [nent.dev](https://nent.dev) (built as a NENT app!)
+* **Element Reference & Examples:** Browse `packages/core/src/components/<tag>/readme.md` or [nent.dev/components](https://nent.dev/components)
+* **VS Code Extension:** Install the **NENT** extension (`tools/vscode`) for HTML tag/attribute IntelliSense and snippets
+* **Developer Guide:** See [DEVELOPER.md](./DEVELOPER.md) for monorepo architecture, local development, testing, documentation workflow, examples, and releases
+* **Contributing:** See [CONTRIBUTING.md](./CONTRIBUTING.md)
+
+[![Take the Tour](https://badgen.net/badge/Demo/NENT?color=purple)](https://nent.dev)
+
 ### Show your Love
 
-If you use NENT and want to help spread the word, put a NENT badge on your readme or your website.
-
-NENT badge:
+If you use NENT and want to help spread the word, add a NENT badge to your README or site:
 
 [![NENT](https://badgen.net/badge/Powered%20by/NENT/purple)](https://nent.dev)
-
-#### Markdown
 
 ```markdown
 [![NENT](https://badgen.net/badge/Powered%20by/NENT/purple)](https://nent.dev)
 ```
 
-#### HTML
-
 ```html
-<a href="https://nent.dev" target="_blank">
-  <img alt="Powered by NENT" 
-    src="https://badgen.net/badge/Powered%20by/NENT/purple"/>
+<a href="https://nent.dev" target="_blank" rel="noopener noreferrer">
+  <img alt="Powered by NENT" src="https://badgen.net/badge/Powered%20by/NENT/purple" />
 </a>
 ```
 
-## Learn More
-
-The best way to see what these elements in action, is to take a look at the documentation demo. The installable app is built using these elements in a single HTML file (with child-routes and partials lazy-loaded, as-needed).
-
-[![Take the Tour](https://badgen.net/badge/Demo/NENT?color=purple)](https://nent.dev)
-
 ## Contact
 
-If you like the idea, join us! Or give it a star.
+If you like the idea, join us or give the repo a star!
 
 [![github](https://badgen.net/badge/github/★?icon=github&color=purple)](https://github.com/nent/nent)
-
-If you have requests, ideas, or feedback, reach out to us:
-
 [![Twitter](https://badgen.net/badge/tweet/me?icon=twitter&color=purple)](https://twitter.com/NENT_dev)
 
 ## Attribution
 
 ### Built on the shoulders of giants
 
-Thank you to the Ionic team and their fabulous [**Stencil.js** SDK](https://stenciljs.com) for the best way to build lightning-fast, native elements.
+Thank you to the Ionic team and their fabulous [**Stencil.js** SDK](https://stenciljs.com) for making fast, standards-based Web Components a joy to build.
 
-Also, thank you to the creators and contributors to all open-source efforts, but especially to the libraries we love and use in our plugin components:
+Thank you also to the creators and contributors of the open-source libraries used at runtime by NENT's optional elements:
 
-* **expr-eval**: [declarative expression parser](https://github.com/silentmatt/expr-eval) used in n-data
-* **jsonata**: [declarative data query/filter/transformation](https://jsonata.org/) used in n-content-repeat
-* **howler**:  [easy-to-use audio playback tools](https://github.com/goldfire/howler.js) used in n-audio
-* **remarkable**: [ridiculously fast markdown processing.](https://jonschlinkert.github.io/remarkable/demo/) used in n-content-markdown
+* **expr-eval**: [declarative expression parser](https://github.com/silentmatt/expr-eval) used by `<n-data>`
+* **jsonata**: [declarative JSON query/filter/transformation](https://jsonata.org/) used by `<n-content-repeat>`, `<n-content-template>`, `<n-content-include>`, and `<n-content-markdown>`
+* **howler**: [audio playback library](https://github.com/goldfire/howler.js) used by `<n-audio>`
+* **remarkable**: [fast Markdown parser](https://github.com/jonschlinkert/remarkable) used by `<n-content-markdown>`
+* **mermaid**: [diagram & flowchart renderer](https://mermaid.js.org/) lazy-loaded by `<n-content-markdown>` when `mermaid` blocks are present
+* **Video.js 10**: [Web Components video player](https://videojs.org/) (`@videojs/cdn`) supported by `<n-video>`
 
-[changelog](./changelog.md)
+[Changelog](./CHANGELOG.md)

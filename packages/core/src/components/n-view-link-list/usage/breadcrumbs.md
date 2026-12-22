@@ -1,13 +1,14 @@
-A breadcrumb menu that displays the current route and it parent routes.
+Render a breadcrumb trail of the current route and its parent routes using `mode="parents"`. Add `exclude-root` to omit the root `/` route from the trail.
 
 ```html
-<nav aria-label="breadcrumb"
-  class="bread-nav container text-end">
-  <n-view-link-list class="" mode="parents"
-    list-class="breadcrumb justify-content-start"
-    active-class="active"
+<nav aria-label="Breadcrumb">
+  <n-view-link-list
+    mode="parents"
+    list-class="breadcrumb"
     item-class="breadcrumb-item"
-    exclude-root>
-  </n-view-link-list>
+    link-class="breadcrumb-link"
+    active-class="active"
+    exclude-root
+  ></n-view-link-list>
 </nav>
 ```

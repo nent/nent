@@ -15,12 +15,14 @@ import { ElementsActionListener } from './services/actions'
 import { ElementsDataProvider } from './services/provider'
 
 /**
- * This element enables element manipulation through the n-actions element.
- * Add it to the page to perform actions like 'add-css', toggle
- * attributes or to execute functions on the DOM without code.
+ * This element enables declarative DOM manipulation through `<n-action topic="elements">`
+ * actions (such as `toggle-class`, `add-classes`, `remove-classes`, `set-attribute`,
+ * `remove-attribute`, and `call-method`), the `elements` data provider, and reactive
+ * element attributes (`n-show-when`, `n-hide-when`, `n-class-when`, `n-value-from`).
  *
  * @system elements
  * @extension actions
+ * @extension provider
  */
 @Component({
   tag: 'n-elements',

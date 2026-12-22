@@ -1,6 +1,6 @@
 /* istanbul ignore file */
 
-import { createStore } from '@stencil/store'
+import { createStore, ObservableMap } from '@stencil/store'
 import { LocationSegments } from './interfaces'
 import { RouterService } from './router'
 
@@ -18,7 +18,9 @@ const store = createStore<RoutingStateModel>({
   debug: false,
 })
 
-const { state, onChange, reset, dispose } = store
+const { state, reset, dispose } = store
+const onChange: ObservableMap<RoutingStateModel>['onChange'] =
+  store.onChange
 let subscribed = false
 onChange('router', router => {
   if (router && subscribed == false) {

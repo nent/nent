@@ -23,9 +23,8 @@ import { routingState } from '../n-views/services/state'
 import { FrameTimer } from './services/timer'
 
 /**
- * This element creates a timer for the presentation
- * element to use in place of a video, to time actions
- * or manipulate HTML by time.
+ * This element creates an animation-frame timer for `<n-presentation>`
+ * to use in place of a video, enabling timed actions and timed HTML element updates.
  *
  * @system presentation
  */
@@ -37,44 +36,40 @@ export class PresentationTimer implements IElementTimer {
   @Element() el!: HTMLNPresentationTimerElement
   @State() elapsed: number = 0
   /**
-   * To debug timed elements, set this value to true.
+   * Enable debug logging for timer ticks and lifecycle events.
    */
   @Prop() debug = false
 
   /**
-   * Normalized timer.
+   * Normalized `ITimer` instance exposed to `<n-presentation>`.
    */
   @Prop({ mutable: true }) timer!: ITimer
 
   /**
-   * Duration before the timer stops and raises
-   * the ended event (seconds). 0 = never
+   * Duration in seconds before the timer stops and raises
+   * the ended event. Set to `0` to run indefinitely.
    */
   @Prop() duration: number = 0
 
   /**
-   * Interval in milliseconds to request
-   * between the getAnimationFrame. This
-   * affects the precision.
+   * Interval in milliseconds between animation frame updates,
+   * controlling timer precision.
    */
   @Prop() interval: number = 200
 
   /**
-   * Display elapsed seconds
+   * When `true`, renders the elapsed time in seconds inside the element.
    */
   @Prop() display: boolean = false
 
   /**
-   * If set, disables auto-starting the timer
-   * on render. This will be removed if in a view,
-   * when the view is activated or when the start
-   * method is called.
+   * When `true`, marks the timer to defer initial loading until activated
+   * or `begin()` is called.
    */
   @Prop({ mutable: true }) deferLoad = false
 
   /**
-   * Ready event letting the presentation layer know it can
-   * begin.
+   * Emitted once the timer is initialized, signaling `<n-presentation>` that it can begin.
    */
   @Event({
     eventName: 'ready',
@@ -94,8 +89,7 @@ export class PresentationTimer implements IElementTimer {
   }
 
   /**
-   * Begin the timer. This is called automatically
-   * by the presentation element.
+   * Begin the timer. Called automatically on load or when the parent route becomes active.
    */
   @Method()
   async begin() {

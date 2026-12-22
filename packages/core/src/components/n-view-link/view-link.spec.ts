@@ -86,4 +86,32 @@ describe('n-view-link', () => {
 
     page.root?.remove()
   })
+
+  it('bubbles click events to ancestor elements while navigating', async () => {
+    const page = await newSpecPage({
+      components: [ViewRouter, View, ViewLink],
+      html: `
+      <n-views>
+        <div id="menu">
+          <n-view-link path="/bar">Go to Bar</n-view-link>
+        </div>
+        <n-view path="/bar"></n-view>
+      </n-views>`,
+    })
+
+    let bubbled = false
+    page.body
+      .querySelector('#menu')
+      ?.addEventListener('click', () => {
+        bubbled = true
+      })
+
+    const anchor = page.body.querySelector('a')
+    anchor!.click()
+    await page.waitForChanges()
+
+    expect(bubbled).toBe(true)
+    expect(routingState?.router!.location.pathname).toBe('/bar')
+    page.root?.remove()
+  })
 })

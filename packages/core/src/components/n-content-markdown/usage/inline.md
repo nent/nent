@@ -1,15 +1,16 @@
-
-### Inline Markdown
-
-A `<script>` tag can be inserted inside of the element to provide the markdown source. It overrides the markdown and src attributes. Support for changing this markdown source dynamically is not yet implemented.
+Embed Markdown directly inside an HTML page using a child `<script type="text/markdown">` tag (omit `src`). Leading whitespace is stripped automatically, external links open in a new tab with `rel="noopener noreferrer"`, and inline HTML is supported.
 
 ```html
-<!-- Do not set the `src` attribute -->
+<!-- Omit `src` when providing inline markdown -->
 <n-content-markdown>
-  <!-- Write your markdown inside a `<script type='text/markdown'>` tag -->
-  <script type='text/markdown'>
-    # **This** is my [markdown](https://example.com)
-    This <button onclick="alert('JavaScript executed')">button</button> is evil
+  <script type="text/markdown">
+    # Getting Started
+
+    Write **bold**, _italic_, and [external links](https://example.com) directly in HTML.
+
+    - Automatic typographer quotes & line breaks
+    - Auto-linked URLs like https://nent.dev
+    - Inline HTML tags such as <kbd>Cmd</kbd> + <kbd>K</kbd> work out of the box
   </script>
 </n-content-markdown>
 ```
