@@ -1,8 +1,7 @@
 import { Config } from '@stencil/core'
+import { postcss } from '@stencil/postcss'
 import { sass } from '@stencil/sass'
-import postcss from 'postcss'
 import purgecss from '@fullhuman/postcss-purgecss'
-import tailwindcss from 'tailwindcss'
 
 const config: Config = {
   namespace: 'docs',
@@ -12,18 +11,17 @@ const config: Config = {
   hashFileNames: true,
   invisiblePrehydration: false,
   plugins: [
-    sass(),
-    postcss([
-      tailwindcss({
-        content: ['src/**/*.html'],
-        darkMode: 'class',
-        theme: {},
-      }),
-      purgecss({
-        content: ['src/index.html', 'src/pages/**/*.html'],
-      }),
-    ]),
-    ,
+    sass({
+      includePaths: ['../../node_modules'],
+      quietDeps: true,
+    }),
+    postcss({
+      plugins: [
+        purgecss({
+          content: ['src/index.html', 'src/pages/**/*.html'],
+        }),
+      ],
+    }),
   ],
   devServer: {
     port: 3002,

@@ -2,7 +2,11 @@
 
 import jsonata from 'jsonata'
 
-export async function filterData(filterString: string, data: any) {
+export async function filterData(
+  filterString: string,
+  data: any,
+  _scriptSrc?: string,
+) {
   const filter = jsonata(filterString)
-  return filter.evaluate(data)
+  return await filter.evaluate(data)
 }

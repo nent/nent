@@ -12,10 +12,10 @@ import { RouterService } from '../n-views/services/router'
 import { routingState } from '../n-views/services/state'
 
 /**
- * This element should be placed at the end of the content,
- * inside the n-views element. It shows up when no views
- * above it resolve.
+ * Fallback view placed inside `<n-views>` that displays when no sibling
+ * `<n-view>` route matches the current URL.
  *
+ * @slot - Fallback content displayed when no route matches.
  * @system routing
  */
 @Component({
@@ -30,9 +30,8 @@ export class ViewNotFound {
   @Element() el!: HTMLNViewNotFoundElement
 
   /**
-   * The title for this view. This is prefixed
-   * before the app title configured in n-views
-   *
+   * The title for this fallback view. Prefixed before the app title
+   * configured on `<n-app>` (or the document title).
    */
   @Prop() pageTitle = 'Not Found'
 

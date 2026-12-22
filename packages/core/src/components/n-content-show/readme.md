@@ -1,68 +1,144 @@
 # N-CONTENT-SHOW
 
-This tag conditionally renders child elements based on the configured predicate applied to the when value predicate. To learn more about predicates, check out the [expressions](/data/expressions) documentation.
+`<n-content-show>` conditionally displays or hides its child markup by evaluating a declarative predicate expression in its `when` attribute. Whenever data providers or routes update, `<n-content-show>` re-evaluates the predicate automatically—making it easy to build auth-gated panels, dismissible banners, onboarding prompts, and interactive toggles with zero custom JavaScript.
 
-## Element
+## Key Concepts
 
-```html
-<n-content-show 
-  when='<expression>'>
-  ... contents ...
-</n-content-show>
-```
+- **Requires `<n-data>`**: `<n-content-show>` evaluates `when` through the data expression service and listens for `data-changed` and `route-changed` events. Make sure [`<n-data>`](/components/n-data) (and any referenced providers such as [`<n-data-session>`](/components/n-data-session) or [`<n-data-storage>`](/components/n-data-storage)) is mounted on the page.
+- **Toggles the `hidden` attribute**: When `when` evaluates to `false`, `<n-content-show>` sets the standard HTML `hidden` attribute on itself rather than destroying child DOM nodes—preserving state inside forms or nested elements.
+- **Predicate syntax**: Supports simple truthy token checks (`when="{{storage:name}}"`), leading negation (`when="!{{session:dismissed}}"`), and [expr-eval](https://github.com/silentmatt/expr-eval) expressions (`>`, `<`, `==`, `in`, `and`, `or`).
+- **Displaying dynamic values**: `<n-content-show>` controls visibility only and does not interpolate tokens in its inner HTML. Nest [`<n-content-template>`](/components/n-content-template) inside `<n-content-show>` when you also want to render dynamic token text.
+
+## Related
+
+- [`<n-data>`](/components/n-data) — Enables data providers and expression evaluation.
+- [`<n-content-template>`](/components/n-content-template) — Interpolate token values into visible markup.
+- [`<n-action>`](/components/n-action) & [`<n-action-activator>`](/components/n-action-activator) — Update data state declaratively to toggle visibility.
+- [Data Guide](/data) & [Content Guide](/content)
 
 <!-- Auto Generated Below -->
 
 
 ## Overview
 
-This element conditionally renders child elements based on the
-configured predicate applied to the when value predicate.
-To learn more about predicates, check out the
-expressions documentation.
+Conditionally displays child content based on the data predicate
+expression provided in the `when` attribute. When the expression
+evaluates to `false`, the host element receives the `hidden` attribute.
 
 ## Usage
 
 ### Basic
 
-### Show
+Show a section only when a value exists in a [`<n-data>`](/components/n-data) provider such as `storage` or `session`. Pair with [`<n-content-template>`](/components/n-content-template) inside to display the resolved value.
 
 ```html
-<n-content-show 
-  when='true'>
-  
+<n-data>
+  <n-data-storage></n-data-storage>
+</n-data>
+
+<!-- Visible once storage:name has a truthy value -->
+<n-content-show when="{{storage:name}}">
+  <div class="greeting-card">
+    <n-content-template text="Welcome back, {{storage:name}}!"></n-content-template>
+  </div>
 </n-content-show>
 ```
 
-### Hide
-
-```html
-<n-content-show 
-  when='false'>
-  
-</n-content-show>
-```
 
 ### Expressions
 
+Use numeric comparisons, equality checks, and array membership (`in`) expressions in `when` to drive multi-state UI from data provider values.
+
 ```html
-<n-content-show 
-  when='1 in [1,2]'>
-  ... shows! ...
+<n-data>
+  <n-data-session></n-data-session>
+</n-data>
+
+<!-- Numeric comparison -->
+<n-content-show when="{{session:count}} > 0">
+  <span class="badge">
+    <n-content-template text="{{session:count}} items in cart"></n-content-template>
+  </span>
+</n-content-show>
+
+<n-content-show when="{{session:count}} == 0">
+  <p>Your cart is currently empty.</p>
+</n-content-show>
+
+<!-- Membership expression -->
+<n-content-show when="{{session:role}} in ['admin', 'editor']">
+  <a href="/admin">Open Moderation Tools</a>
 </n-content-show>
 ```
 
+
+### Negated-predicate
+
+Prefix a predicate with `!` to display content only when a flag is unset, empty, or `false`—ideal for first-visit onboarding prompts, cookie notices, or dismissible announcement banners.
+
 ```html
-<n-content-show 
-  when='3 in [1,2]'>
-  ... hides! ...
+<n-data>
+  <n-data-session></n-data-session>
+</n-data>
+
+<!-- Shown until session:dismissed becomes truthy -->
+<n-content-show when="!{{session:dismissed}}">
+  <aside class="announcement-banner" role="status">
+    <p>New release available! Check out the updated documentation.</p>
+    <n-action-activator activate="on-element-event">
+      <button type="button">Dismiss</button>
+      <n-action
+        topic="session"
+        command="set-data"
+        data-dismissed="true"
+      ></n-action>
+    </n-action-activator>
+  </aside>
 </n-content-show>
 ```
 
+
+### Toggle-with-actions
+
+Pair `<n-content-show>` with [`<n-action-activator>`](/components/n-action-activator) and [`<n-action>`](/components/n-action) to build interactive tabs, disclosure panels, or mode toggles completely declaratively.
+
 ```html
-<n-content-show 
-  when='5 > 4'>
-  ... shows! ...
+<n-data>
+  <n-data-session></n-data-session>
+</n-data>
+
+<div class="tab-bar" role="tablist">
+  <n-action-activator activate="on-element-event">
+    <button type="button" role="tab">Overview</button>
+    <n-action
+      topic="session"
+      command="set-data"
+      data-tab="overview"
+    ></n-action>
+  </n-action-activator>
+
+  <n-action-activator activate="on-element-event">
+    <button type="button" role="tab">Settings</button>
+    <n-action
+      topic="session"
+      command="set-data"
+      data-tab="settings"
+    ></n-action>
+  </n-action-activator>
+</div>
+
+<n-content-show when="{{session:tab?overview}} == 'overview'">
+  <section role="tabpanel">
+    <h3>Overview</h3>
+    <p>Summary metrics and recent activity.</p>
+  </section>
+</n-content-show>
+
+<n-content-show when="{{session:tab}} == 'settings'">
+  <section role="tabpanel">
+    <h3>Settings</h3>
+    <p>Configure notifications and workspace preferences.</p>
+  </section>
 </n-content-show>
 ```
 
@@ -70,9 +146,16 @@ expressions documentation.
 
 ## Properties
 
-| Property            | Attribute | Description                                                                                               | Type     | Default     |
-| ------------------- | --------- | --------------------------------------------------------------------------------------------------------- | -------- | ----------- |
-| `when` _(required)_ | `when`    | The data expression to obtain a predicate for conditionally rendering the inner-contents of this element. | `string` | `undefined` |
+| Property            | Attribute | Description                                                                                              | Type     | Default     |
+| ------------------- | --------- | -------------------------------------------------------------------------------------------------------- | -------- | ----------- |
+| `when` _(required)_ | `when`    | The data predicate expression evaluated to conditionally show or hide the inner content of this element. | `string` | `undefined` |
+
+
+## Slots
+
+| Slot | Description                                                        |
+| ---- | ------------------------------------------------------------------ |
+|      | Child content shown when the `when` predicate evaluates to `true`. |
 
 
 ----------------------------------------------

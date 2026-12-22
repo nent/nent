@@ -1,5 +1,32 @@
-When used in a menu or navigation system, you can leverage the active-class that is added when the href-route is active.
+Use `<n-view-link>` in a navigation bar or tab strip to highlight the active section automatically. Add `exact` to the root `/` link so it is only active on the home route, while section links like `/products` remain active across nested child routes (such as `/products/pro`).
 
 ```html
-<n-view-link path='/route' active-class='my-active-class'> ... </n-view-link>
+<nav aria-label="Primary">
+  <n-view-link
+    path="/"
+    link-class="nav-link"
+    active-class="is-active"
+    exact
+  >
+    Home
+  </n-view-link>
+
+  <!-- Prefix match: stays active on /products and /products/* -->
+  <n-view-link
+    path="/products"
+    link-class="nav-link"
+    active-class="is-active"
+  >
+    Products
+  </n-view-link>
+
+  <n-view-link
+    path="/contact"
+    link-class="nav-link"
+    active-class="is-active"
+    exact
+  >
+    Contact
+  </n-view-link>
+</nav>
 ```

@@ -8,7 +8,13 @@ import {
 } from '../n-views/services/state'
 
 /**
+ * Renders a navigation link to the previous view in the route hierarchy.
+ * Automatically displays the previous route's page title when neither
+ * `text` nor default slot content is provided.
  *
+ * @slot - Fallback link label rendered when neither `text` nor a resolved route title is available.
+ * @slot start - Content placed before the link label (for example, a back icon).
+ * @slot end - Content placed after the link label.
  * @system routing
  */
 @Component({
@@ -23,12 +29,12 @@ export class ViewLinkBack {
   @State() title?: string
 
   /**
-   * The link text
+   * Explicit link label text. Overrides the previous route's resolved page title.
    */
   @Prop() text?: string
 
   /**
-   * The class to add to the anchor tag.
+   * CSS class name(s) applied to the inner anchor tag.
    */
   @Prop() linkClass?: string
 

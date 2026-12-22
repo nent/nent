@@ -106,8 +106,8 @@ export async function resolveRemoteContentElement(
     const content = await resolveRemoteContent(win, src, mode, tokens)
     if (content == null) return null
 
-    const div = window.document.createElement('div')
-    if (slot) div.slot = 'content'
+    const div = win.document.createElement('div')
+    if (slot) div.slot = slot
     div.innerHTML = content
     div.id = key
     return div
