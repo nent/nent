@@ -1,6 +1,6 @@
 /* istanbul ignore file */
 
-import { createStore } from '@stencil/store'
+import { createStore, ObservableMap } from '@stencil/store'
 
 class StateModel {
   storageProvider!: string
@@ -14,7 +14,8 @@ const store = createStore<StateModel>({
   sessionVisits: [],
 })
 
-const { state, onChange, reset, dispose } = store
+const { state, reset, dispose } = store
+const onChange: ObservableMap<StateModel>['onChange'] = store.onChange
 
 export {
   store as navigationStore,

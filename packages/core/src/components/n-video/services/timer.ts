@@ -10,6 +10,10 @@ import { getTimeDetails } from '../../n-presentation/services/time'
 /* It creates a timer that emits events based on the current time of a video element */
 export class VideoTimer extends EventEmitter implements ITimer {
   public durationSeconds: number = 0
+  private readonly onTimeUpdate?: () => void
+  private readonly onDurationChange?: () => void
+  private readonly onEnd?: () => void
+
   /**
    * It creates a new instance of the `VideoTimer` class, which is a subclass of `EventEmitter`
    * @param {HTMLMediaElement | any} video - HTMLMediaElement | any
@@ -37,7 +41,12 @@ export class VideoTimer extends EventEmitter implements ITimer {
       warn(`n-video-timer: a media element is required`)
       return
     }
-    this.durationSeconds = Number(video[this.durationProperty] || 0)
+    const readDuration = () => {
+      const value = Number(video[this.durationProperty])
+      return Number.isFinite(value) && value > 0 ? value : 0
+    }
+
+    this.durationSeconds = readDuration()
     const start = 0
 
     debugIf(
@@ -45,7 +54,18 @@ export class VideoTimer extends EventEmitter implements ITimer {
       `n-video-timer: creating video timer with duration ${this.durationSeconds}`,
     )
 
-    video.addEventListener(this.timeEvent, () => {
+    this.onDurationChange = () => {
+      const nextDuration = readDuration()
+      if (nextDuration > 0) {
+        this.durationSeconds = nextDuration
+      }
+    }
+
+    this.onTimeUpdate = () => {
+      const nextDuration = readDuration()
+      if (nextDuration > 0) {
+        this.durationSeconds = nextDuration
+      }
       const currentTime = Number(video[this.timeProperty] || 0)
       this.currentTime = getTimeDetails(
         start,
@@ -53,11 +73,15 @@ export class VideoTimer extends EventEmitter implements ITimer {
         this.durationSeconds * 1000,
       )
       this.emit(TIMER_EVENTS.OnInterval, this.currentTime)
-    })
+    }
 
-    video.addEventListener(this.endEvent, () => {
-      this.emit(TIMER_EVENTS.OnEnd)
-    })
+    this.onEnd = () => {
+      this.emit(TIMER_EVENTS.OnEnd, this.currentTime)
+    }
+
+    video.addEventListener('durationchange', this.onDurationChange)
+    video.addEventListener(this.timeEvent, this.onTimeUpdate)
+    video.addEventListener(this.endEvent, this.onEnd)
 
     this.currentTime = getTimeDetails(
       0,
@@ -89,6 +113,23 @@ export class VideoTimer extends EventEmitter implements ITimer {
    */
   public destroy() {
     this.stop()
+    if (this.video) {
+      if (this.onDurationChange) {
+        this.video.removeEventListener(
+          'durationchange',
+          this.onDurationChange,
+        )
+      }
+      if (this.onTimeUpdate) {
+        this.video.removeEventListener(
+          this.timeEvent,
+          this.onTimeUpdate,
+        )
+      }
+      if (this.onEnd) {
+        this.video.removeEventListener(this.endEvent, this.onEnd)
+      }
+    }
     this.removeAllListeners()
   }
 }
