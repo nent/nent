@@ -1,5 +1,8 @@
 import { Component, Element, Prop, State } from '@stencil/core'
-import { CommonStateSubscriber } from '../../services/common'
+import {
+  CommonStateSubscriber,
+  getJsonataSrc,
+} from '../../services/common'
 import { debugIf, warn } from '../../services/common/logging'
 import { commonState } from '../../services/common/state'
 import { fetchJson } from '../../services/content'
@@ -8,6 +11,7 @@ import { resolveChildElementXAttributes } from '../../services/data/elements'
 
 import { DATA_EVENTS } from '../../services/data/interfaces'
 import { filterData } from '../../services/data/jsonata.worker'
+import { dataState } from '../../services/data/state'
 import { resolveTokens } from '../../services/data/tokens'
 import { dedent } from '../n-content/services/utils'
 import { ROUTE_EVENTS } from '../n-views/services/interfaces'
@@ -58,6 +62,20 @@ export class ContentTemplate {
    * see <https://try.jsonata.org> for more info.
    */
   @Prop() filter?: string
+
+  /**
+   * The version of `jsonata` to load at runtime from jsDelivr CDN
+   * when using the `filter` attribute. Falls back to `<n-data jsonata-version>`
+   * or `'2.3.0'`. Overridden by `jsonata-src`.
+   */
+  @Prop() jsonataVersion?: string
+
+  /**
+   * Custom script URL for `jsonata` when using the `filter` attribute.
+   * Overrides `jsonata-version` and `<n-data jsonata-src>`.
+   * Useful for self-hosting or custom CDN/bundle paths.
+   */
+  @Prop() jsonataSrc?: string
 
   /**
    * Turn on debug statements for load, update and render events.
@@ -194,7 +212,14 @@ export class ContentTemplate {
             this.debug,
             `n-content-template: filtering: ${this.filter}`,
           )
-          data = await filterData(this.filter, data)
+          data = await filterData(
+            this.filter,
+            data,
+            getJsonataSrc(
+              this.jsonataSrc || dataState.jsonataSrc,
+              this.jsonataVersion || dataState.jsonataVersion,
+            ),
+          )
         }
       } catch (error) {
         warn(

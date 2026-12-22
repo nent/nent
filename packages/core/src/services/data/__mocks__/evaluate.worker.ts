@@ -15,6 +15,7 @@ const expressionEvaluator = new Parser()
 export async function evalExpression(
   expression: string,
   context: ExpressionContext = {},
+  _scriptSrc?: string,
 ): Promise<number | boolean | string> {
   if (expression == null) return ''
   return expressionEvaluator.evaluate(expression, context)

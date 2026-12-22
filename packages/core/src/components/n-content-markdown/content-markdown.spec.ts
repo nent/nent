@@ -15,9 +15,15 @@ import {
   clearDataProviders,
 } from '../../services/data/factory'
 import { DATA_EVENTS } from '../../services/data/interfaces'
+import * as jsonataWorker from '../../services/data/jsonata.worker'
 import { InMemoryProvider } from '../../services/data/providers/memory'
+import {
+  dataState,
+  dataStateDispose,
+} from '../../services/data/state'
 import { ROUTE_EVENTS } from '../n-views/services/interfaces'
 import { ContentMarkdown } from './content-markdown'
+import * as remarkableWorker from './services/remarkable.worker'
 
 describe('n-content-markdown', () => {
   let session: InMemoryProvider
@@ -37,6 +43,7 @@ describe('n-content-markdown', () => {
     jest.resetAllMocks()
     clearDataProviders()
     contentStateDispose()
+    dataStateDispose()
     commonStateDispose()
   })
 
@@ -499,5 +506,194 @@ describe('n-content-markdown', () => {
     `)
 
     page.root?.remove()
+  })
+
+  it('keeps data subscription active when dataEnabled turns on after mount and cleans up on disconnect', async () => {
+    commonState.dataEnabled = false
+
+    const page = await newSpecPage({
+      components: [ContentMarkdown],
+    })
+
+    await session.set('name', 'Jane')
+
+    await page.setContent(
+      `<n-content-markdown resolve-tokens>
+        <script>
+          # Hello {{session:name}}
+        </script>
+       </n-content-markdown>`,
+    )
+
+    await page.waitForChanges()
+
+    commonState.dataEnabled = true
+
+    eventBus.emit(DATA_EVENTS.DataChanged, {
+      provider: 'session',
+    })
+
+    await page.waitForChanges()
+
+    expect(page.root).toEqualHtml(`
+      <n-content-markdown resolve-tokens>
+        <script>
+          # Hello {{session:name}}
+        </script>
+        <div class="rendered-content">
+          <h1>
+          Hello Jane
+          </h1>
+        </div>
+      </n-content-markdown>
+    `)
+
+    await session.set('name', 'John')
+    eventBus.emit(DATA_EVENTS.DataChanged, {
+      provider: 'session',
+    })
+
+    await page.waitForChanges()
+
+    expect(page.root).toEqualHtml(`
+      <n-content-markdown resolve-tokens>
+        <script>
+          # Hello {{session:name}}
+        </script>
+        <div class="rendered-content">
+          <h1>
+          Hello John
+          </h1>
+        </div>
+      </n-content-markdown>
+    `)
+
+    expect(eventBus.events[DATA_EVENTS.DataChanged]?.length).toBe(1)
+
+    page.root?.remove()
+
+    expect(eventBus.events[DATA_EVENTS.DataChanged]?.length).toBe(0)
+  })
+
+  it('cleans up state subscription if disconnected before dataEnabled turns on', async () => {
+    commonState.dataEnabled = false
+
+    const page = await newSpecPage({
+      components: [ContentMarkdown],
+      html: `<n-content-markdown resolve-tokens>
+        <script>
+          # Hello {{session:name}}
+        </script>
+       </n-content-markdown>`,
+    })
+
+    await page.waitForChanges()
+
+    page.root?.remove()
+
+    commonState.dataEnabled = true
+
+    expect(
+      eventBus.events[DATA_EVENTS.DataChanged]?.length || 0,
+    ).toBe(0)
+  })
+
+  it('forwards remarkable-version and remarkable-src to renderMarkdown', async () => {
+    const spy = jest.spyOn(remarkableWorker, 'renderMarkdown')
+    try {
+      const page = await newSpecPage({
+        components: [ContentMarkdown],
+        html: `<n-content-markdown remarkable-version="2.0.2">
+          <script># Hello</script>
+        </n-content-markdown>`,
+      })
+      await page.waitForChanges()
+
+      expect(spy).toHaveBeenCalledWith(
+        '# Hello',
+        'https://cdn.jsdelivr.net/npm/remarkable@2.0.2/dist/remarkable.min.js',
+      )
+      page.root?.remove()
+
+      spy.mockClear()
+
+      const customPage = await newSpecPage({
+        components: [ContentMarkdown],
+        html: `<n-content-markdown remarkable-version="2.0.2" remarkable-src="https://cdn.example.com/remarkable.min.js">
+          <script># Hello</script>
+        </n-content-markdown>`,
+      })
+      await customPage.waitForChanges()
+
+      expect(spy).toHaveBeenCalledWith(
+        '# Hello',
+        'https://cdn.example.com/remarkable.min.js',
+      )
+      customPage.root?.remove()
+    } finally {
+      spy.mockRestore()
+    }
+  })
+
+  it('forwards jsonata-version, jsonata-src, and dataState fallback to filterData', async () => {
+    const spy = jest.spyOn(jsonataWorker, 'filterData')
+    try {
+      const fetchJson = () =>
+        Promise.resolve({
+          ok: true,
+          text: () => Promise.resolve(`{ "data": "# HI" }`),
+        })
+
+      // dataState fallback
+      dataState.jsonataVersion = '2.4.0'
+      const page1 = await newSpecPage({
+        components: [ContentMarkdown],
+      })
+      page1.win.fetch = jest.fn().mockImplementation(fetchJson)
+      await page1.setContent(
+        `<n-content-markdown json="data" src="fake1.json"></n-content-markdown>`,
+      )
+      expect(spy).toHaveBeenCalledWith(
+        'data',
+        { data: '# HI' },
+        'https://cdn.jsdelivr.net/npm/jsonata@2.4.0/jsonata.min.js',
+      )
+      page1.root?.remove()
+
+      // component jsonata-version overrides dataState.jsonataVersion
+      spy.mockClear()
+      const page2 = await newSpecPage({
+        components: [ContentMarkdown],
+      })
+      page2.win.fetch = jest.fn().mockImplementation(fetchJson)
+      await page2.setContent(
+        `<n-content-markdown json="data" src="fake2.json" jsonata-version="2.1.0"></n-content-markdown>`,
+      )
+      expect(spy).toHaveBeenCalledWith(
+        'data',
+        { data: '# HI' },
+        'https://cdn.jsdelivr.net/npm/jsonata@2.1.0/jsonata.min.js',
+      )
+      page2.root?.remove()
+
+      // component jsonata-src overrides jsonata-version and dataState.jsonataSrc
+      spy.mockClear()
+      dataState.jsonataSrc = 'https://app.example.com/jsonata.min.js'
+      const page3 = await newSpecPage({
+        components: [ContentMarkdown],
+      })
+      page3.win.fetch = jest.fn().mockImplementation(fetchJson)
+      await page3.setContent(
+        `<n-content-markdown json="data" src="fake3.json" jsonata-version="2.1.0" jsonata-src="https://cdn.example.com/jsonata.min.js"></n-content-markdown>`,
+      )
+      expect(spy).toHaveBeenCalledWith(
+        'data',
+        { data: '# HI' },
+        'https://cdn.example.com/jsonata.min.js',
+      )
+      page3.root?.remove()
+    } finally {
+      spy.mockRestore()
+    }
   })
 })
