@@ -95,17 +95,17 @@
     "npm-watch": "0.13.0",
     "onchange": "7.1.0",
     "pinst": "3.0.0",
-    "prettier": "3.10.1",
+    "prettier": "3.10.3",
     "prettier-eslint": "^17.1.0",
     "puppeteer": "25.19.0",
-    "rimraf": "6.1.4",
+    "rimraf": "6.1.6",
     "rollup": "^4.0.0",
     "rollup-plugin-analyzer": "4.0.0",
     "rollup-plugin-visualizer": "7.3.0",
     "serve": "14.2.8",
     "trim-newlines": "5.0.0",
     "typescript": "6.0.3",
-    "yargs": "18.2.0"
+    "yargs": "18.2.1"
   },
   "jest": {
     "preset": "@stencil/core/testing",
