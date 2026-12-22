@@ -6,7 +6,7 @@
     <title>NENT</title>
     <meta charset="utf-8" />
     <link rel="canonical"
-    href="" />
+      href="https://nent.dev/" />
     <meta name="viewport"
       content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0" />
     <meta http-equiv="x-ua-compatible"
@@ -17,12 +17,20 @@
       content="web-components, low-code, no-framework, jam-stack, nent" />
     <meta name="robots"
       content="all" />
-    <meta name="og:title"
+    <meta property="og:type"
+      content="website" />
+    <meta property="og:url"
+      content="https://nent.dev/" />
+    <meta property="og:title"
+      name="og:title"
       content="NENT" />
-    <meta name="og:description"
+    <meta property="og:description"
+      name="og:description"
       content="Functional elements to super-charge your HTML" />
-    <meta name="og:image"
-      content="" />
+    <meta property="og:image"
+      content="https://nent.dev/assets/logo-transparent.png" />
+    <meta name="twitter:card"
+      content="summary" />
     <meta name="msapplication-tap-highlight"
       content="no" />
     <meta name="mobile-web-app-capable"
@@ -34,6 +42,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/icon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/icon/favicon-16x16.png">
+    <link rel="shortcut icon" href="/assets/favicon.ico" />
     <link rel="manifest" href="/manifest.json">
     <link rel="mask-icon" href="/assets/icon/safari-pinned-tab.svg" color="#5bbad5">
     <meta name="msapplication-TileColor" content="#2b5797">
@@ -41,7 +50,7 @@
     <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
     <meta name="color-scheme" content="light dark">
     <link rel="dns-prefetch"
-      href="cdn.jsdelivr.net" />
+      href="//cdn.jsdelivr.net" />
     <link rel="preconnect"
       href="https://cdn.jsdelivr.net" />
     <link rel="preconnect"
@@ -49,12 +58,6 @@
     <link rel="preconnect"
       href="https://fonts.gstatic.com"
       crossorigin />
-    <link rel="icon"
-      type="image/ico"
-      href="/assets/favicon.ico" />
-
-    <link rel="manifest"
-      href="/manifest.json" />
 
     <!-- nent -->
     <script type="module"
@@ -154,6 +157,12 @@
       </n-elements>
       <n-views transition="fade-in"
         not-found>
+        <a href="#main-content" class="skip-link">Skip to main content</a>
+        <div class="sr-only"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          n-route-announcer></div>
         <header class="navbar site-header">
           <div class="container container-fluid">
             <div class="site-header-inner w-100"
@@ -428,12 +437,14 @@
           style-src="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css">
         </n-content-reference>
         <n-content-reference
-          script-src="https://cdn.jsdelivr.net/gh/PrismJS/prism@1/prism.min.js"
-          style-src="https://cdn.jsdelivr.net/gh/PrismJS/prism@1/themes/prism.min.css">
+          script-src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"
+          style-src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism.min.css">
         </n-content-reference>
         <n-content-reference
-          script-src="https://cdn.jsdelivr.net/gh/PrismJS/prism@1/plugins/autoloader/prism-autoloader.min.js">
+          script-src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js">
         </n-content-reference>
+
+        <div id="main-content" tabindex="-1" n-route-focus></div>
 
         <n-view path="/"
           transition="none"
@@ -674,26 +685,28 @@
 
         <n-view path="/home"
           page-title="Home"
-          page-description="Home page description"
-          page-keywords="NENT, low-code"
+          page-description="Overview of NENT declarative Web Components and interactive documentation app"
+          page-keywords="NENT, low-code, web-components"
           content-src="/pages/home/default.html">
           <n-view-prompt path="/home/name"
             page-title="Introductions"
-            when="!{{storage:name}}"
+            visit="optional"
             content-src="/pages/home/intro.html">
           </n-view-prompt>
           <n-view-prompt path="/home/welcome"
             page-title="Welcome"
-            visit="always"
+            visit="optional"
             content-src="/pages/home/welcome.html">
           </n-view-prompt>
           <n-view path="/home/profile"
             page-title="Profile"
+            page-description="View and manage stored session and local storage preferences"
             content-src="/pages/home/profile.html">
           </n-view>
         </n-view>
         <n-view path="/start"
           page-title="Get Started"
+          page-description="Install NENT via CDN or NPM and learn core conventions"
           content-src="/pages/start/default.html">
           <n-view-prompt path="/start/install/select"
             when="!{{storage:installed}}"
@@ -725,6 +738,7 @@
         </n-view>
         <n-view path="/app"
           page-title="App Elements"
+          page-description="Application shell, dark mode theming, native sharing, and analytics elements"
           content-src="/pages/app/default.html">
           <n-view path="/app/theme"
             page-title="Theming"
@@ -741,6 +755,7 @@
         </n-view>
         <n-view path="/actions"
           page-title="Actions"
+          page-description="Declarative event-driven actions and activators for HTML elements and routes"
           content-src="/pages/actions/default.html">
           <n-view path="/actions/activation"
             page-title="Action Activations"
@@ -763,6 +778,7 @@
         </n-view>
         <n-view path="/routing"
           page-title="Routing"
+          page-description="Client-side SPA routing, nested views, guided workflows, and navigation lists"
           content-src="/pages/routing/default.html">
           <n-view path="/routing/lazy"
             page-title="Lazy Loaded"
@@ -843,6 +859,7 @@
         </n-view>
         <n-view path="/content"
           page-title="Content"
+          page-description="Declarative Markdown, JSON templates, repeaters, HTML partials, and scroll reveals"
           content-src="/pages/content/default.html">
           <n-view path="/content/include"
             page-title="Partials"
@@ -867,6 +884,7 @@
         </n-view>
         <n-view path="/audio"
           page-title="Audio"
+          page-description="Declarative background music and event-driven sound orchestration powered by Howler.js"
           src="/pages/audio/routes.html"
           content-src="/pages/audio/default.html">
           <n-view path="/audio/controls"
@@ -897,6 +915,7 @@
         </n-view>
         <n-view path="/presentations"
           page-title="Presentations"
+          page-description="Time-based and Video.js 10 media-synchronized content cues and actions"
           content-src="/pages/presentations/default.html">
           <n-view path="/presentations/element"
             page-title="Element Timer"
@@ -909,6 +928,7 @@
         </n-view>
         <n-view path="/data"
           page-title="Data Extension"
+          page-description="Reactive data providers, storage/session/cookie persistence, tokens, and predicates"
           content-src="/pages/data/default.html">
           <n-view path="/data/expressions"
             page-title="Expressions"
@@ -931,10 +951,12 @@
         </n-view>
         <n-view path="/elements"
           page-title="Elements Extension"
+          page-description="Declarative DOM class/attribute actions and reactive n-* HTML attributes"
           content-src="/pages/elements/default.html">
         </n-view>
         <n-view path="/components"
           page-title="All Components"
+          page-description="Complete reference and live examples for all 40 NENT custom elements"
           src="/pages/components/routes.html"
           content-src="/pages/components/default.html">
         </n-view>
