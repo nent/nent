@@ -214,6 +214,30 @@ describe('remote content service', () => {
       expect(content).toBe('<p>Hi Ada</p>')
     })
 
+    it('escapes token values in content', async () => {
+      await session.set('user', '<img src=x onerror=alert(1)>')
+      const { win } = createMockWindow(
+        jest.fn().mockResolvedValue({
+          status: 200,
+          ok: true,
+          text: jest
+            .fn()
+            .mockResolvedValue('<p>Hi {{session:user}}</p>'),
+        }),
+      )
+
+      const content = await resolveRemoteContent(
+        win,
+        '/page.html',
+        'cors',
+        true,
+      )
+
+      expect(content).toBe(
+        '<p>Hi &lt;img src=x onerror=alert(1)&gt;</p>',
+      )
+    })
+
     it('leaves content tokens unresolved when tokens is false', async () => {
       await session.set('user', 'Ada')
 

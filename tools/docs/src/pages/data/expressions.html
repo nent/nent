@@ -25,6 +25,16 @@
       {{<provider>:<data-key>(?<default>)}}
       ```
 
+      #### HTML in Values
+
+      Values rendered into page content are escaped, so they display as text and can't inject markup. If a value holds HTML that you trust, use triple braces to render it as markup:
+
+      ```html
+      {{{storage:bio}}}
+      ```
+
+      Never use triple braces for values a visitor or URL can control, like `query` or `route`. Always quote attributes that contain tokens, and don't use untrusted values as a whole URL, since escaping does not block `javascript:` links.
+
       > See [custom providers](/components/n-data/custom) to learn how to add custom data providers.
 
       ## Runtime Expression Libraries

@@ -169,9 +169,14 @@ export class ContentTemplate {
     let content: string | null = null
     const data = await this.resolveData()
     if (this.innerTemplate) {
-      content = await resolveTokens(this.innerTemplate, false, data)
+      content = await resolveTokens(
+        this.innerTemplate,
+        false,
+        data,
+        true,
+      )
     } else if (this.text) {
-      content = await resolveTokens(this.text, false, data)
+      content = await resolveTokens(this.text, false, data, true)
     }
     return content
   }
