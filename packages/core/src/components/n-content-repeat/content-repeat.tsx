@@ -189,6 +189,7 @@ export class ContentDataRepeat {
               this.innerTemplate.slice(),
               false,
               item,
+              true,
             ).then(html => {
               resolvedTemplate += html
               return resolvedTemplate

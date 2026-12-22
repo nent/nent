@@ -36,6 +36,22 @@ describe('n-content-template', () => {
     jest.resetAllMocks()
   })
 
+  it('escapes values unless triple-braces are used', async () => {
+    await session.set('html', '<b title="x">hi</b>')
+    const page = await newSpecPage({
+      components: [ContentTemplate],
+      html: `<n-content-template><template><p title="{{session:html}}">{{session:html}}</p><i>{{{session:html}}}</i></template></n-content-template>`,
+    })
+    await page.waitForChanges()
+    const content = page.root!.querySelector('.dynamic')!
+    const paragraph = content.querySelector('p')!
+    expect(paragraph.textContent).toBe('<b title="x">hi</b>')
+    expect(paragraph.getAttribute('title')).toBe('<b title="x">hi</b>')
+    expect(paragraph.querySelector('b')).toBeNull()
+    expect(content.querySelector('i b')).not.toBeNull()
+    page.root?.remove()
+  })
+
   it('renders, delayed enable', async () => {
     commonState.dataEnabled = false
     commonState.routingEnabled = false

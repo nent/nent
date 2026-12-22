@@ -37,6 +37,18 @@ describe('n-content-repeat', () => {
     jest.resetAllMocks()
   })
 
+  it('escapes item values', async () => {
+    const page = await newSpecPage({
+      components: [ContentDataRepeat],
+      html: `<n-content-repeat items='[{"name":"<b>x</b>"}]'><template><p>{{data:name}}</p></template></n-content-repeat>`,
+    })
+    await page.waitForChanges()
+    const paragraph = page.root!.querySelector('.data-content p')!
+    expect(paragraph.textContent).toBe('<b>x</b>')
+    expect(paragraph.querySelector('b')).toBeNull()
+    page.root?.remove()
+  })
+
   it('renders', async () => {
     const page = await newSpecPage({
       components: [ContentDataRepeat],

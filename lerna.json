@@ -1,7 +1,6 @@
 {
   "version": "0.10.8",
   "npmClient": "yarn",
-  "useWorkspaces": false,
   "packages": [
     "packages/core",
     "packages/create"

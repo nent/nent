@@ -590,7 +590,11 @@ export class RouterService {
       scrollTopOffset,
       matchSetter,
       () => {
-        this.routes = this.routes.filter(r => r == route)
+        this.routes = this.routes.filter(r => r != route)
+        if (parent)
+          parent.childRoutes = parent.childRoutes.filter(
+            r => r != route,
+          )
       },
     )
 

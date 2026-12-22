@@ -141,6 +141,70 @@ describe('resolveTokens', () => {
     expect(resultB).toBe('slow-three Bob slow-four Beta')
     expect(getDataProviders().data).toBeUndefined()
   })
+
+  it('keeps replacement patterns in values intact', async () => {
+    await session.set('price', "$& $$5 $1 $` $'")
+    const value = await resolveTokens('[{{session:price}}]')
+    expect(value).toBe("[$& $$5 $1 $` $']")
+  })
+
+  it('does not resolve tokens found inside of values', async () => {
+    await session.set('a', '{{session:b}}')
+    await session.set('b', 'B')
+    const value = await resolveTokens('{{session:a}}|{{session:b}}')
+    expect(value).toBe('{{session:b}}|B')
+  })
+
+  describe('for html', () => {
+    const markup = `<img src=x onerror="alert('1')">`
+    const resolveHtml = (html: string) =>
+      resolveTokens(html, false, undefined, true)
+
+    beforeEach(async () => {
+      await session.set('html', markup)
+    })
+
+    it('leaves values as-is by default', async () => {
+      expect(await resolveTokens('{{session:html}}')).toBe(markup)
+    })
+
+    it('escapes values, but not the template', async () => {
+      expect(await resolveHtml('<p>{{session:html}}</p>')).toBe(
+        '<p>&lt;img src=x onerror=&quot;alert(&#39;1&#39;)&quot;&gt;</p>',
+      )
+    })
+
+    it('escapes unicode sequences', async () => {
+      await session.set('html', '\\u003cimg\\u003e')
+      expect(await resolveHtml('{{session:html}}')).toBe(
+        '&#92;u003cimg&#92;u003e',
+      )
+    })
+
+    it('renders triple-brace values as markup', async () => {
+      expect(await resolveHtml('<p>{{{session:html}}}</p>')).toBe(
+        `<p>${markup}</p>`,
+      )
+    })
+
+    it('keeps JSON valid in scripts without closing them', async () => {
+      await session.set('list', '["</script><b>"]')
+      const html = await resolveHtml(
+        '<script type="application/json">{{session:list}}</script>{{session:list}}',
+      )
+      expect(html).toBe(
+        '<script type="application/json">["\\u003c/script>\\u003cb>"]</script>' +
+          '[&quot;&lt;/script&gt;&lt;b&gt;&quot;]',
+      )
+    })
+
+    it('escapes values in the attributes of a script tag', async () => {
+      await session.set('src', '" onload="x')
+      expect(
+        await resolveHtml('<script src="{{session:src}}"></script>'),
+      ).toBe('<script src="&quot; onload=&quot;x"></script>')
+    })
+  })
 })
 
 describe('hasTokens', () => {

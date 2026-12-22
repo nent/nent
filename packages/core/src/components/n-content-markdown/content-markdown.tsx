@@ -262,7 +262,8 @@ export class ContentMarkdown {
     if (!element?.textContent) return null
 
     let content = dedent(element.textContent)
-    if (this.resolveTokens) content = await resolveTokens(content)
+    if (this.resolveTokens)
+      content = await resolveTokens(content, false, undefined, true)
 
     return content
   }

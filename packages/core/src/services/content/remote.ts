@@ -62,7 +62,7 @@ export async function fetchJson(
 
 /**
  * It fetches the content of a remote URL, and if data services are enabled, it replaces any tokens in
- * the content with their corresponding values
+ * the content with their corresponding values, escaped for HTML
  * @param {Window} win - The window object of the iframe
  * @param {string} src - The URL of the remote content to fetch.
  * @param {RequestMode} mode - RequestMode - This is the mode of the request. It can be 'cors',
@@ -80,7 +80,7 @@ export async function resolveRemoteContent(
   const data = await fetchContent(win, resolvedSrc, mode)
   // Only detokenize if data services are enabled
   return data && tokens && commonState.dataEnabled
-    ? await resolveTokens(data)
+    ? await resolveTokens(data, false, undefined, true)
     : data
 }
 

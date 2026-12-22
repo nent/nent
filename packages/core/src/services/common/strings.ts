@@ -84,6 +84,28 @@ export function slugify(value: string): string {
     .replace(/-{2,}/g, '-') // Replace multiple - with single -
 }
 
+const htmlEntities: Record<string, string> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+  '`': '&#96;',
+  '\\': '&#92;',
+}
+
+/**
+ * Escapes a value for use in HTML text or a quoted attribute.
+ * Back-slashes are included so a value can't smuggle markup in as
+ * a unicode escape, when the HTML is delivered inside of JSON.
+ * @param {string} value
+ * @return {string}
+ */
+export function escapeHtml(value: string): string {
+  if (isNotValue(value)) return value
+  return value.replace(/[&<>"'`\\]/g, char => htmlEntities[char])
+}
+
 /**
  * Removes line feeds
  * @param value
