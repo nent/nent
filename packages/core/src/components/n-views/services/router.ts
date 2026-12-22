@@ -46,6 +46,7 @@ export class RouterService {
   private routeData?: RoutingDataProvider
   private queryData?: RoutingDataProvider
   private visitData?: RoutingDataProvider
+  private hasAnnouncedInitialRoute = false
   public startUrl: string | undefined
   /**
    * It creates a new instance of the NavigationService class
@@ -386,9 +387,10 @@ export class RouterService {
   public async setPageTags(pageData: PageData) {
     const { title, description, keywords, robots } = pageData
     if (this.win.document) {
-      this.win.document.title = [title, this.appTitle]
+      const fullTitle = [title, this.appTitle]
         .filter(v => v)
         .join(' | ')
+      this.win.document.title = fullTitle
 
       const robotElement = this.win.document.querySelector(
         'meta[name=robots]',
@@ -408,7 +410,18 @@ export class RouterService {
       }
 
       this.win.document
-        .querySelectorAll('meta[name*=description]')
+        .querySelectorAll(
+          'meta[name*=title], meta[property="og:title"]',
+        )
+        .forEach((element: Element) => {
+          const metaTag = element as HTMLMetaElement
+          metaTag.content = fullTitle
+        })
+
+      this.win.document
+        .querySelectorAll(
+          'meta[name*=description], meta[property="og:description"]',
+        )
         .forEach((element: Element) => {
           const metaTag = element as HTMLMetaElement
           metaTag.content = description || this.appDescription || ''
@@ -420,6 +433,26 @@ export class RouterService {
           const metaTag = element as HTMLMetaElement
           metaTag.content = keywords || this.appKeywords || ''
         })
+
+      if (this.hasAnnouncedInitialRoute) {
+        this.win.document
+          .querySelectorAll('[n-route-announcer]')
+          .forEach((element: Element) => {
+            element.textContent = fullTitle
+          })
+
+        const focusTarget = this.win.document.querySelector(
+          '[n-route-focus]',
+        ) as HTMLElement | null
+        if (
+          focusTarget &&
+          !focusTarget.contains(this.win.document.activeElement)
+        ) {
+          focusTarget.focus?.({ preventScroll: true })
+        }
+      } else {
+        this.hasAnnouncedInitialRoute = true
+      }
 
       // If the only change to location is a hash change then do not scroll.
       if (this.history?.location?.hash) {
@@ -518,9 +551,13 @@ export class RouterService {
       route.includes('#')
     ) {
       const elId = toPath.substr(toPath.indexOf('#'))
-      this.win.document?.querySelector(elId)?.scrollIntoView({
+      const target = this.win.document?.querySelector(
+        elId,
+      ) as HTMLElement | null
+      target?.scrollIntoView({
         behavior: 'smooth',
       })
+      target?.focus?.({ preventScroll: true })
       return
     }
     this.goToRoute(route)
