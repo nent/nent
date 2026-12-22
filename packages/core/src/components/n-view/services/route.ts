@@ -254,23 +254,23 @@ export class Route implements IRoute {
    * It sets the page title, description, and keywords based on the page data
    */
   public async adjustPageTags() {
-    const data = this.pageData
+    const data = { ...this.pageData }
     data.title = await this.resolvePageTitle()
 
     if (commonState.dataEnabled) {
       if (
-        !this.pageData.description &&
-        hasToken(this.pageData.description!)
+        this.pageData.description &&
+        hasToken(this.pageData.description)
       ) {
         data.description = await resolveTokens(
-          this.pageData.description!,
+          this.pageData.description,
         )
       }
       if (
-        !this.pageData.keywords &&
-        hasToken(this.pageData.keywords!)
+        this.pageData.keywords &&
+        hasToken(this.pageData.keywords)
       ) {
-        data.keywords = await resolveTokens(this.pageData.keywords!)
+        data.keywords = await resolveTokens(this.pageData.keywords)
       }
     }
     this.router.setPageTags(data)

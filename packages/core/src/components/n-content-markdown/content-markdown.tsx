@@ -10,6 +10,10 @@ import {
 import { eventBus } from '../../services/actions'
 import {
   commonState,
+  DEFAULT_MERMAID_VERSION,
+  getJsonataSrc,
+  getMermaidSrc,
+  getRemarkableSrc,
   onCommonStateChange,
 } from '../../services/common'
 import { debugIf, error } from '../../services/common/logging'
@@ -22,9 +26,15 @@ import { resolveChildElementXAttributes } from '../../services/data/elements'
 import { evaluatePredicate } from '../../services/data/expressions'
 import { DATA_EVENTS } from '../../services/data/interfaces'
 import { filterData } from '../../services/data/jsonata.worker'
+import { dataState } from '../../services/data/state'
 import { resolveTokens } from '../../services/data/tokens'
+import { onAppChange } from '../n-app/services/state'
 import { dedent } from '../n-content/services/utils'
 import { routingState } from '../n-views/services/state'
+import {
+  prepareMermaidBlocks,
+  renderMermaidDiagrams,
+} from './services/mermaid'
 import { renderMarkdown } from './services/remarkable.worker'
 
 /**
@@ -41,7 +51,9 @@ import { renderMarkdown } from './services/remarkable.worker'
 })
 export class ContentMarkdown {
   private readonly contentClass = 'rendered-content'
-  private dataSubscription!: () => void
+  private dataSubscription?: () => void
+  private stateSubscription?: () => void
+  private themeSubscription?: () => void
   private renderCache: Record<string, HTMLElement> = {}
   @Element() el!: HTMLNContentMarkdownElement
   @State() location = routingState.location
@@ -61,7 +73,7 @@ export class ContentMarkdown {
   /**
    * Before rendering HTML, replace any data-tokens with their
    * resolved values. This also commands this element to
-   * re-render it's HTML for data-changes. This can affect
+   * re-render its HTML for data-changes. This can affect
    * performance.
    */
   @Prop() resolveTokens: boolean = false
@@ -91,6 +103,45 @@ export class ContentMarkdown {
    */
   @Prop() json?: string
 
+  /**
+   * The version of `remarkable` to load at runtime from jsDelivr CDN
+   * for rendering markdown. Overridden by `remarkable-src`.
+   */
+  @Prop() remarkableVersion: string = '2.0.1'
+
+  /**
+   * Custom script URL for `remarkable` (overrides `remarkable-version`).
+   * Useful for self-hosting or custom CDN/bundle paths.
+   */
+  @Prop() remarkableSrc?: string
+
+  /**
+   * The version of `jsonata` to load at runtime from jsDelivr CDN
+   * when using the `json` filter. Falls back to `<n-data jsonata-version>`
+   * or `'2.3.0'`. Overridden by `jsonata-src`.
+   */
+  @Prop() jsonataVersion?: string
+
+  /**
+   * Custom script URL for `jsonata` when using the `json` filter.
+   * Overrides `jsonata-version` and `<n-data jsonata-src>`.
+   * Useful for self-hosting or custom CDN/bundle paths.
+   */
+  @Prop() jsonataSrc?: string
+
+  /**
+   * The version of `mermaid` to load at runtime from jsDelivr CDN
+   * when markdown contains fenced `mermaid` diagram blocks.
+   * Overridden by `mermaid-src`.
+   */
+  @Prop() mermaidVersion: string = DEFAULT_MERMAID_VERSION
+
+  /**
+   * Custom script URL for `mermaid` when markdown contains fenced `mermaid`
+   * diagram blocks (overrides `mermaid-version`). Useful for self-hosting.
+   */
+  @Prop() mermaidSrc?: string
+
   private async getContentKey() {
     return this.src
       ? await resolveSrc(this.src)
@@ -112,12 +163,13 @@ export class ContentMarkdown {
       if (commonState.dataEnabled) {
         this.subscribeToDataEvents()
       } else {
-        this.dataSubscription = onCommonStateChange(
+        this.stateSubscription = onCommonStateChange(
           'dataEnabled',
           enabled => {
             if (enabled) {
               this.subscribeToDataEvents()
-              this.dataSubscription()
+              this.stateSubscription?.()
+              this.stateSubscription = undefined
             }
           },
         )
@@ -157,11 +209,16 @@ export class ContentMarkdown {
     if (content == null) return null
 
     const div = document.createElement('div')
-    div.innerHTML = (await renderMarkdown(content)) || ''
+    div.innerHTML =
+      (await renderMarkdown(
+        content,
+        getRemarkableSrc(this.remarkableSrc, this.remarkableVersion),
+      )) || ''
     div.className = this.contentClass
     if (commonState.elementsEnabled)
       resolveChildElementXAttributes(div)
     routingState.router?.captureInnerLinks(div)
+    prepareMermaidBlocks(div)
     this.highlight(div)
     if (key && this.canCache) this.renderCache[key] = div
     return div
@@ -181,7 +238,14 @@ export class ContentMarkdown {
           `n-content-markdown: filtering: ${this.json}`,
         )
         const data = JSON.parse(content)
-        content = await filterData(this.json, data)
+        content = await filterData(
+          this.json,
+          data,
+          getJsonataSrc(
+            this.jsonataSrc || dataState.jsonataSrc,
+            this.jsonataVersion || dataState.jsonataVersion,
+          ),
+        )
       }
 
       return content
@@ -211,6 +275,30 @@ export class ContentMarkdown {
     }
   }
 
+  private async renderMermaid(force: boolean = false) {
+    if (!this.contentElement) return
+    const hasMermaid =
+      this.contentElement.querySelector('.mermaid[data-mermaid-source]') !=
+      null
+    if (!hasMermaid) return
+
+    if (!this.themeSubscription) {
+      this.themeSubscription = onAppChange('darkMode', () => {
+        void this.renderMermaid(true)
+      })
+    }
+
+    await renderMermaidDiagrams(
+      this.contentElement,
+      getMermaidSrc(this.mermaidSrc, this.mermaidVersion),
+      force,
+    )
+  }
+
+  componentDidRender() {
+    void this.renderMermaid()
+  }
+
   render() {
     replaceHtmlInElement(
       this.el,
@@ -221,6 +309,11 @@ export class ContentMarkdown {
   }
 
   disconnectedCallback() {
-    this.dataSubscription?.call(this)
+    this.stateSubscription?.()
+    this.stateSubscription = undefined
+    this.dataSubscription?.()
+    this.dataSubscription = undefined
+    this.themeSubscription?.()
+    this.themeSubscription = undefined
   }
 }

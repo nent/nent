@@ -23,13 +23,12 @@ export class Analytics {
   private listener!: AnalyticsActionListener
 
   /**
-   * Turn on debugging to get helpful messages from the
-   * app, routing, data and action systems.
+   * Turn on debugging to log analytics listener activity and received actions.
    */
   @Prop() debug: boolean = false
 
   /**
-   * Raised analytics events.
+   * Emitted when an analytics `send-event` action is received.
    */
   @Event({
     eventName: 'custom-event',
@@ -40,7 +39,7 @@ export class Analytics {
   event!: EventEmitter<any>
 
   /**
-   * Page views.
+   * Emitted when the active route changes or a `send-page-view` action is received.
    */
   @Event({
     eventName: 'page-view',
@@ -51,7 +50,7 @@ export class Analytics {
   pageView!: EventEmitter<LocationSegments>
 
   /**
-   * View percentage views.
+   * Emitted when a `send-view-time` action is received with timing details.
    */
   @Event({
     eventName: 'view-time',

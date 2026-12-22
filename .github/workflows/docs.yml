@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         name: setup-node
         with:
-          node-version: '16.x'
+          node-version: '22.x'
       - name: cached
         id: cache
         uses: actions/cache@v4
@@ -38,6 +38,6 @@ jobs:
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./tools/docs/src
+          path: ./docs
       - uses: actions/deploy-pages@v4
         id: deployment

@@ -1,35 +1,46 @@
 /* istanbul ignore file */
 
-;(self as any).importScripts(
-  'https://cdn.jsdelivr.net/npm/expr-eval@2.0.2/dist/bundle.min.js',
-)
-
 import type { ExpressionContext } from './interfaces'
 
-/**
- * Documentation: https://github.com/silentmatt/expr-eval
- */
-const expressionEvaluator = new (self as any).exprEval.Parser({
-  operators: {
-    in: true,
-    assignment: false,
-  },
-})
+const DEFAULT_EXPR_EVAL_SRC =
+  'https://cdn.jsdelivr.net/npm/expr-eval@2.0.2/dist/bundle.min.js'
+
+let loadedSrc: string | null = null
+let expressionEvaluator: any = null
+
+function getEvaluator(scriptSrc: string) {
+  if (expressionEvaluator == null || loadedSrc !== scriptSrc) {
+    ;(self as any).importScripts(scriptSrc)
+    expressionEvaluator = new (self as any).exprEval.Parser({
+      operators: {
+        in: true,
+        assignment: false,
+      },
+    })
+    loadedSrc = scriptSrc
+  }
+  return expressionEvaluator
+}
 
 /**
  * This base expression parsing is performed by the library: expr-eval
+ * Documentation: https://github.com/silentmatt/expr-eval
  *
- * @export evaluate
+ * @export evalExpression
  * @param {string} expression A js-based expression for value comparisons or calculations
  * @param {object} context An object holding any variables for the expression.
+ * @param {string} scriptSrc Optional CDN or self-hosted URL for expr-eval.
  */
 export async function evalExpression(
   expression: string,
   context: ExpressionContext = {},
+  scriptSrc: string = DEFAULT_EXPR_EVAL_SRC,
 ): Promise<number | boolean | string> {
-  let result = false
+  let result: number | boolean | string = false
   try {
-    result = expressionEvaluator.evaluate(expression, context)
+    result = getEvaluator(
+      scriptSrc || DEFAULT_EXPR_EVAL_SRC,
+    ).evaluate(expression, context)
   } catch (error) {
     console.debug(error)
   }

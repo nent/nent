@@ -13,10 +13,11 @@ import { RouterService } from './services/router'
 import { routingState } from './services/state'
 
 /**
- * The root element is the base container for the view-engine and its
- * child elements. This element should contain root-level HTML that
- * is global to every view along with \<n-view\>
- * elements placed within any global-html.
+ * The root router container for the view engine and its child routes.
+ * Place global layout markup alongside `<n-view>` elements inside this container.
+ *
+ * @slot - Global layout markup and child `<n-view>` route elements.
+ * @slot not-found - Fallback content displayed when `not-found` is enabled and no exact route matches.
  *
  * @system routing
  * @extension actions
@@ -69,9 +70,8 @@ export class ViewRouter {
   @Prop() debug: boolean = false
 
   /**
-   * Enable the not-found display.
-   * To customize it, use:
-   * slot="not-found"
+   * Enable the built-in not-found slot container.
+   * Provide fallback content using `slot="not-found"`.
    */
   @Prop() notFound: boolean = false
 

@@ -7,6 +7,7 @@ import {
   State,
 } from '@stencil/core'
 import { actionBus, eventBus } from '../../services/actions'
+import { getHowlerSrc } from '../../services/common/cdn'
 import { debugIf } from '../../services/common/logging'
 import {
   commonState,
@@ -55,9 +56,16 @@ export class Audio {
   @Prop({ mutable: true }) public actions?: AudioActionListener
 
   /**
-   * The Howler.js Script Reference
+   * The version of Howler.js to load at runtime from jsDelivr CDN.
+   * Overridden by `howler-src`.
    */
   @Prop() howlerVersion: string = '2.2.3'
+
+  /**
+   * Custom script URL for Howler.js (overrides `howler-version`).
+   * Useful for self-hosting or custom CDN/bundle paths.
+   */
+  @Prop() howlerSrc?: string
 
   /**
    * The display mode enabled shows player state and stats.
@@ -216,7 +224,10 @@ export class Audio {
           onReferenced={() => {
             this.registerServices()
           }}
-          script-src={`https://cdn.jsdelivr.net/npm/howler@${this.howlerVersion}/dist/howler.core.min.js`}
+          script-src={getHowlerSrc(
+            this.howlerSrc,
+            this.howlerVersion,
+          )}
         ></n-content-reference>
         {this.actions?.hasAudio() ? this.Audio() : this.NoAudio()}
       </Host>
