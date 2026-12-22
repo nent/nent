@@ -686,13 +686,13 @@
           <n-view-prompt path="/home/name"
             page-title="Introductions"
             page-description="An optional demo prompt that stores a nickname in your browser and reuses it across the NENT docs."
-            when="!{{storage:name}}"
+            visit="optional"
             content-src="/pages/home/intro.html">
           </n-view-prompt>
           <n-view-prompt path="/home/welcome"
             page-title="Welcome"
             page-description="A demo of a greeting prompt route, useful for notifications, consent forms and announcements."
-            visit="always"
+            visit="optional"
             content-src="/pages/home/welcome.html">
           </n-view-prompt>
           <n-view path="/home/profile"
