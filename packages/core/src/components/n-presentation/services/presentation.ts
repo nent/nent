@@ -116,8 +116,8 @@ export class PresentationService {
     })
   }
 
-  private async handleEnded(time: TimeDetails) {
-    if (this.elements) {
+  private async handleEnded(time?: TimeDetails) {
+    if (this.elements && time) {
       resolveElementChildTimedNodesByTime(
         this.el,
         this.timedNodes,

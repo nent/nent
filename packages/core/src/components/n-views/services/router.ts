@@ -514,7 +514,7 @@ export class RouterService {
       : this.normalizeChildUrl(toPath, fromPath || '/')
     if (
       fromPath &&
-      route.startsWith(fromPath) &&
+      route?.startsWith(fromPath) &&
       route.includes('#')
     ) {
       const elId = toPath.substr(toPath.indexOf('#'))
