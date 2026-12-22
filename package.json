@@ -105,7 +105,7 @@
     "serve": "14.2.8",
     "trim-newlines": "5.0.0",
     "typescript": "6.0.3",
-    "yargs": "18.2.0"
+    "yargs": "18.2.1"
   },
   "jest": {
     "preset": "@stencil/core/testing",
