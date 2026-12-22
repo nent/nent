@@ -9,12 +9,11 @@ import {
 } from '../n-video/services/index'
 
 /**
- * This element displays a checkbox to control the autoplay setting,
- * used for video playback - as well as automatic navigation to the
- * next page, when a video ends. Default: enabled
+ * This element renders a checkbox to control the video autoplay setting,
+ * used for video playback as well as automatic navigation to the next page
+ * when a video ends. Enabled by default.
  *
  * @system video
- *
  */
 @Component({
   tag: 'n-video-switch',
@@ -28,17 +27,17 @@ export class VideoSwitch {
   @State() autoPlay = true
 
   /**
-   * Any classes to add to the input-element directly.
+   * CSS class name(s) to apply directly to the rendered checkbox `<input>` element.
    */
   @Prop() inputClass?: string
 
   /**
-   * The id field to add to the input-element directly.
+   * The `id` attribute to apply directly to the rendered checkbox `<input>` element.
    */
   @Prop() inputId?: string
 
   /**
-   * The data provider to store the audio-enabled state in.
+   * The name of the data provider used to persist the video autoplay state.
    */
   @Prop() dataProvider: string = 'storage'
 

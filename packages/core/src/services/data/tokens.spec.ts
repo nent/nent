@@ -2,7 +2,8 @@ jest.mock('../common/logging')
 jest.mock('./evaluate.worker')
 
 import { commonState, commonStateDispose } from '../common/state'
-import { addDataProvider } from './factory'
+import { addDataProvider, getDataProviders } from './factory'
+import { IDataProvider } from './interfaces'
 import { InMemoryProvider } from './providers/memory'
 import { dataStateDispose } from './state'
 import { hasToken, resolveTokens } from './tokens'
@@ -98,6 +99,48 @@ describe('resolveTokens', () => {
     const value = await resolveTokens('{{bad:value}}')
     expect(value).toBe(`{{bad:value}}`)
   })
+
+  it('resolves local data tokens without mutating global providers', async () => {
+    const value = await resolveTokens(
+      '{{data:name}} ({{DATA:role}}) - {{data:item.city}}',
+      false,
+      { name: 'Ada', role: 'Engineer', city: 'London' },
+    )
+
+    expect(value).toBe('Ada (Engineer) - London')
+    expect(getDataProviders().data).toBeUndefined()
+  })
+
+  it('resolves concurrent calls with different data items independently', async () => {
+    const slowProvider: IDataProvider = {
+      get: (key: string) =>
+        new Promise(resolve => {
+          setTimeout(() => resolve(`slow-${key}`), 20)
+        }),
+      set: async () => {},
+    }
+    addDataProvider('slow', slowProvider)
+
+    const itemA = { name: 'Alice', team: 'Alpha' }
+    const itemB = { name: 'Bob', team: 'Beta' }
+
+    const [resultA, resultB] = await Promise.all([
+      resolveTokens(
+        '{{slow:one}} {{data:name}} {{slow:two}} {{data:team}}',
+        false,
+        itemA,
+      ),
+      resolveTokens(
+        '{{slow:three}} {{data:name}} {{slow:four}} {{data:team}}',
+        false,
+        itemB,
+      ),
+    ])
+
+    expect(resultA).toBe('slow-one Alice slow-two Alpha')
+    expect(resultB).toBe('slow-three Bob slow-four Beta')
+    expect(getDataProviders().data).toBeUndefined()
+  })
 })
 
 describe('hasTokens', () => {
@@ -109,5 +152,12 @@ describe('hasTokens', () => {
   it('recognizes dot notated tokens', () => {
     const results = hasToken('{{session:some.word}}')
     expect(results).toBe(true)
+  })
+
+  it('is stateless across repeated calls', () => {
+    expect(hasToken('{{session:a}}')).toBe(true)
+    expect(hasToken('{{session:a}}')).toBe(true)
+    expect(hasToken('plain text')).toBe(false)
+    expect(hasToken('')).toBe(false)
   })
 })

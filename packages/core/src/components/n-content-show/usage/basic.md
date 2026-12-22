@@ -1,40 +1,14 @@
-### Show
+Show a section only when a value exists in a [`<n-data>`](/components/n-data) provider such as `storage` or `session`. Pair with [`<n-content-template>`](/components/n-content-template) inside to display the resolved value.
 
 ```html
-<n-content-show 
-  when='true'>
-  
-</n-content-show>
-```
+<n-data>
+  <n-data-storage></n-data-storage>
+</n-data>
 
-### Hide
-
-```html
-<n-content-show 
-  when='false'>
-  
-</n-content-show>
-```
-
-### Expressions
-
-```html
-<n-content-show 
-  when='1 in [1,2]'>
-  ... shows! ...
-</n-content-show>
-```
-
-```html
-<n-content-show 
-  when='3 in [1,2]'>
-  ... hides! ...
-</n-content-show>
-```
-
-```html
-<n-content-show 
-  when='5 > 4'>
-  ... shows! ...
+<!-- Visible once storage:name has a truthy value -->
+<n-content-show when="{{storage:name}}">
+  <div class="greeting-card">
+    <n-content-template text="Welcome back, {{storage:name}}!"></n-content-template>
+  </div>
 </n-content-show>
 ```

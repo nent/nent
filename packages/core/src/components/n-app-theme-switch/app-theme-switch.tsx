@@ -2,10 +2,10 @@ import { Component, h, Host, Prop } from '@stencil/core'
 import { appState } from '../n-app/services/state'
 
 /**
- * This element displays a checkbox to control the
- * dark-theme setting applied to the ui.
+ * This element renders a checkbox input that toggles the
+ * application's dark-theme state managed by `<n-app-theme>`.
  *
- * Default: user-preference
+ * Default: follows the user's system preference.
  *
  * @system app
  */
@@ -17,12 +17,12 @@ export class AppThemeSwitch {
   private checkbox!: HTMLInputElement
 
   /**
-   * The class to add to the inner input.
+   * CSS class name(s) applied to the inner checkbox input element.
    */
   @Prop() inputClass?: string
 
   /**
-   * The inner input ID
+   * The `id` attribute applied to the inner checkbox input element.
    */
   @Prop() inputId?: string = 'dark-mode'
 

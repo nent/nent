@@ -1,16 +1,19 @@
-#### At Time End
-> ℹ️ Note: The `at-time=end` activation-strategy only works when this element is a child of  [`n-presentation`](/components/n-presentation).
+Activation occurs when the parent presentation timer or video finishes playback.
 
 ```html
-
 <n-presentation>
-  <n-video ...>
+  <n-video ready-event="canplay">
+    <video controls>
+      <source src="/media/intro.mp4" type="video/mp4" />
+    </video>
   </n-video>
-  <n-action-activator activate='AtTime' 
-    time='3'>
-    <n-action ...></n-action>
-    <n-action ...></n-action>
+  <n-action-activator activate="at-time-end">
+    <n-action
+      topic="navigation"
+      command="go-next">
+    </n-action>
   </n-action-activator>
 </n-presentation>
+```
 
-> ℹ️ Note: For more information on presentation and how they work, see  [`n-presentation`](/components/n-presentation)
+> ℹ️ Note: The `at-time-end` activation strategy only works when this element is a child of [`<n-presentation>`](/components/n-presentation).

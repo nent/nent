@@ -44,6 +44,33 @@
       ```
     </script>
   </n-content-markdown>
+  <h2>Configuring JSONata</h2>
+  <p>When using the <code>json</code> attribute to extract HTML from a JSON
+    response,
+    <a href="/components/n-content-include"><b>&lt;n-content-include&gt;</b></a>
+    lazy-loads JSONata at runtime. Set <code>jsonata-version</code> (default
+    <code>2.3.0</code>) or <code>jsonata-src</code> once on
+    <a href="/data"><b>&lt;n-data&gt;</b></a> to apply app-wide, or override
+    them on an individual element (<code>jsonata-src</code> takes precedence
+    over <code>jsonata-version</code>):</p>
+  <n-content-markdown>
+    <script type="text/markdown">
+      ```html
+      <!-- Pin a CDN version or self-host JSONata for this include -->
+      <n-content-include
+        src="/api/fragment.json"
+        json="content.html"
+        jsonata-version="2.3.0"
+      ></n-content-include>
+
+      <n-content-include
+        src="/api/fragment.json"
+        json="content.html"
+        jsonata-src="/vendor/jsonata/jsonata.min.js"
+      ></n-content-include>
+      ```
+    </script>
+  </n-content-markdown>
   <footer>
     <n-view-link-back slot="start"
       link-class="btn btn-primary">

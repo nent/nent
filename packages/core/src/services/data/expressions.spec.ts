@@ -6,7 +6,9 @@ import {
   hasVisited,
   markVisit,
 } from '../../components/n-view/services/visits'
+import { DEFAULT_EXPR_EVAL_VERSION } from '../common/cdn'
 import { commonState, commonStateDispose } from '../common/state'
+import * as evaluateWorker from './evaluate.worker'
 import {
   convertFromJson,
   evaluateExpression,
@@ -14,7 +16,7 @@ import {
 } from './expressions'
 import { addDataProvider } from './factory'
 import { InMemoryProvider } from './providers/memory'
-import { dataStateDispose } from './state'
+import { dataState, dataStateDispose } from './state'
 
 describe('evaluateExpression', () => {
   let session: InMemoryProvider
@@ -75,6 +77,54 @@ describe('evaluateExpression', () => {
       '{{session:value?default}}',
     )
     expect(value).toBe(`'default'`)
+  })
+
+  it('passes default expr-eval CDN URL to worker', async () => {
+    const spy = jest.spyOn(evaluateWorker, 'evalExpression')
+    try {
+      const value = await evaluateExpression('1 + 1')
+      expect(value).toBe(2)
+      expect(spy).toHaveBeenCalledWith(
+        '1 + 1',
+        expect.any(Object),
+        `https://cdn.jsdelivr.net/npm/expr-eval@${DEFAULT_EXPR_EVAL_VERSION}/dist/bundle.min.js`,
+      )
+    } finally {
+      spy.mockRestore()
+    }
+  })
+
+  it('passes configured exprEvalVersion to worker', async () => {
+    dataState.exprEvalVersion = '2.0.3'
+    const spy = jest.spyOn(evaluateWorker, 'evalExpression')
+    try {
+      const value = await evaluateExpression('2 + 3')
+      expect(value).toBe(5)
+      expect(spy).toHaveBeenCalledWith(
+        '2 + 3',
+        expect.any(Object),
+        'https://cdn.jsdelivr.net/npm/expr-eval@2.0.3/dist/bundle.min.js',
+      )
+    } finally {
+      spy.mockRestore()
+    }
+  })
+
+  it('passes configured exprEvalSrc over version to worker', async () => {
+    dataState.exprEvalVersion = '2.0.3'
+    dataState.exprEvalSrc = 'https://static.example.com/expr-eval.js'
+    const spy = jest.spyOn(evaluateWorker, 'evalExpression')
+    try {
+      const value = await evaluateExpression('3 + 4')
+      expect(value).toBe(7)
+      expect(spy).toHaveBeenCalledWith(
+        '3 + 4',
+        expect.any(Object),
+        'https://static.example.com/expr-eval.js',
+      )
+    } finally {
+      spy.mockRestore()
+    }
   })
 })
 

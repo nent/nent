@@ -58,14 +58,15 @@ export class AppActionListener implements IEventActionListener {
       const commandFuncKey = kebabToCamelCase(actionEvent.command)
 
       // Use the registered provider unless it doesn't implement this command
-      let commandFunc = currentProvider
-        ? currentProvider[commandFuncKey]
-        : null
-      if (!commandFunc)
-        commandFunc = this.defaultProvider[commandFuncKey]
+      const targetProvider =
+        currentProvider &&
+        typeof currentProvider[commandFuncKey] === 'function'
+          ? currentProvider
+          : this.defaultProvider
+      const commandFunc = targetProvider?.[commandFuncKey]
 
       if (commandFunc && typeof commandFunc === 'function') {
-        commandFunc.call(this.defaultProvider, actionEvent.data)
+        commandFunc.call(targetProvider, actionEvent.data)
       }
     }
   }
