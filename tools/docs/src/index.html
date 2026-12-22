@@ -159,28 +159,14 @@
             <div class="site-header-inner w-100"
               n-cloak>
               <div class="site-brand">
-                <n-action-activator target-element="#menu-toggle"
-                  target-event="click">
-                  <n-action topic="elements"
-                    command="toggle-class"
-                    data-selector="#site-drawer"
-                    data-class-name="open">
-                  </n-action>
-                  <n-action topic="elements"
-                    command="toggle-class"
-                    data-selector="#site-drawer-backdrop"
-                    data-class-name="open">
-                  </n-action>
-                  <button id="menu-toggle"
-                    type="button"
-                    class="menu-toggle-btn"
-                    title="Open navigation menu"
-                    aria-label="Toggle navigation menu"
-                    aria-controls="site-drawer">
-                    <i class="ri-menu-line" aria-hidden="true"></i>
-                    <span class="menu-toggle-label">Menu</span>
-                  </button>
-                </n-action-activator>
+                <button id="menu-toggle"
+                  type="button"
+                  class="menu-toggle-btn"
+                  title="Open navigation menu"
+                  aria-label="Toggle navigation menu"
+                  aria-controls="site-drawer">
+                  <i class="ri-menu-line" aria-hidden="true"></i>
+                </button>
                 <a href="/home"
                   class="brand-link"
                   title="Home"
@@ -237,6 +223,19 @@
             </div>
           </div>
         </header>
+        <n-action-activator target-element="#menu-toggle"
+          target-event="click">
+          <n-action topic="elements"
+            command="toggle-class"
+            data-selector="#site-drawer"
+            data-class-name="open">
+          </n-action>
+          <n-action topic="elements"
+            command="toggle-class"
+            data-selector="#site-drawer-backdrop"
+            data-class-name="open">
+          </n-action>
+        </n-action-activator>
         <div id="site-drawer-backdrop"
           class="site-drawer-backdrop"
           aria-hidden="true"></div>

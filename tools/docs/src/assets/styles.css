@@ -268,24 +268,22 @@ header.site-header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  width: 36px;
   height: 36px;
-  padding: 0 0.7rem;
+  padding: 0;
   border-radius: 8px;
   border: 1px solid var(--surface-border);
   background-color: var(--surface-subtle);
   color: var(--text-heading);
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
-  font-weight: 600;
   line-height: 1;
   cursor: pointer;
+  flex-shrink: 0;
   transition: background-color 150ms ease, border-color 150ms ease,
     color 150ms ease;
 }
 
 .menu-toggle-btn i {
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   line-height: 1;
 }
 
@@ -293,17 +291,6 @@ header.site-header {
   background-color: var(--primary-soft);
   border-color: var(--primary);
   color: var(--primary);
-}
-
-@media (max-width: 639.98px) {
-  .menu-toggle-btn {
-    width: 36px;
-    padding: 0;
-  }
-
-  .menu-toggle-label {
-    display: none;
-  }
 }
 
 /* SLIDE-OVER HIERARCHICAL NAVIGATION DRAWER ------ */
@@ -1639,6 +1626,10 @@ footer [slot='start'] {
 }
 
 /* NENT ELEMENTS ------ */
+
+n-action {
+  display: none;
+}
 
 n-views,
 n-app {
