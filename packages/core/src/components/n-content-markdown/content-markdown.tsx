@@ -31,6 +31,7 @@ import { resolveTokens } from '../../services/data/tokens'
 import { onAppChange } from '../n-app/services/state'
 import { dedent } from '../n-content/services/utils'
 import { routingState } from '../n-views/services/state'
+import { prepareLiveExamples } from './services/live-examples'
 import {
   prepareMermaidBlocks,
   renderMermaidDiagrams,
@@ -142,6 +143,12 @@ export class ContentMarkdown {
    */
   @Prop() mermaidSrc?: string
 
+  /**
+   * When enabled, fenced `html live` code blocks render a live HTML preview
+   * container (`.live-example`) directly above their syntax-highlighted source code.
+   */
+  @Prop() liveExamples: boolean = false
+
   private async getContentKey() {
     return this.src
       ? await resolveSrc(this.src)
@@ -215,6 +222,7 @@ export class ContentMarkdown {
         getRemarkableSrc(this.remarkableSrc, this.remarkableVersion),
       )) || ''
     div.className = this.contentClass
+    if (this.liveExamples) prepareLiveExamples(div)
     if (commonState.elementsEnabled)
       resolveChildElementXAttributes(div)
     routingState.router?.captureInnerLinks(div)

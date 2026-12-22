@@ -766,4 +766,56 @@ describe('n-content-markdown', () => {
       renderSpy.mockRestore()
     }
   })
+
+  it('renders live HTML previews above fenced html live blocks only when live-examples is enabled', async () => {
+    const md = [
+      '```html live',
+      '<div class="demo-chip">Hello Live</div>',
+      '```',
+      '',
+      '```html',
+      '<div class="static-only">Code Only</div>',
+      '```',
+    ].join('\n')
+
+    const offPage = await newSpecPage({
+      components: [ContentMarkdown],
+    })
+    offPage.win.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      text: () => Promise.resolve(md),
+    })
+    await offPage.setContent(
+      `<n-content-markdown src="demo.md"></n-content-markdown>`,
+    )
+    await offPage.waitForChanges()
+    expect(offPage.root?.querySelector('.live-example')).toBeNull()
+    offPage.root?.remove()
+
+    const onPage = await newSpecPage({
+      components: [ContentMarkdown],
+    })
+    onPage.win.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      text: () => Promise.resolve(md),
+    })
+    await onPage.setContent(
+      `<n-content-markdown live-examples src="demo.md"></n-content-markdown>`,
+    )
+    await onPage.waitForChanges()
+
+    const previews = onPage.root?.querySelectorAll('.live-example')
+    expect(previews?.length).toBe(1)
+    expect(
+      previews?.[0]?.querySelector('.live-example-body .demo-chip')
+        ?.textContent,
+    ).toBe('Hello Live')
+    const codeBlocks = onPage.root?.querySelectorAll('pre > code')
+    expect(codeBlocks?.length).toBe(2)
+    expect(codeBlocks?.[0]?.classList.contains('live')).toBe(false)
+    expect(codeBlocks?.[0]?.classList.contains('language-html')).toBe(
+      true,
+    )
+    onPage.root?.remove()
+  })
 })

@@ -689,6 +689,10 @@
           "description": "The version of `jsonata` to load at runtime from jsDelivr CDN\nwhen using the `json` filter. Falls back to `<n-data jsonata-version>`\nor `'2.3.0'`. Overridden by `jsonata-src`."
         },
         {
+          "name": "live-examples",
+          "description": "When enabled, fenced `html live` code blocks render a live HTML preview\ncontainer (`.live-example`) directly above their syntax-highlighted source code."
+        },
+        {
           "name": "mermaid-src",
           "description": "Custom script URL for `mermaid` when markdown contains fenced `mermaid`\ndiagram blocks (overrides `mermaid-version`). Useful for self-hosting."
         },

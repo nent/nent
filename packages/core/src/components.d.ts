@@ -534,6 +534,11 @@ export namespace Components {
          */
         "jsonataVersion"?: string;
         /**
+          * When enabled, fenced `html live` code blocks render a live HTML preview container (`.live-example`) directly above their syntax-highlighted source code.
+          * @default false
+         */
+        "liveExamples": boolean;
+        /**
           * Custom script URL for `mermaid` when markdown contains fenced `mermaid` diagram blocks (overrides `mermaid-version`). Useful for self-hosting.
          */
         "mermaidSrc"?: string;
@@ -2599,6 +2604,11 @@ declare namespace LocalJSX {
          */
         "jsonataVersion"?: string;
         /**
+          * When enabled, fenced `html live` code blocks render a live HTML preview container (`.live-example`) directly above their syntax-highlighted source code.
+          * @default false
+         */
+        "liveExamples"?: boolean;
+        /**
           * Custom script URL for `mermaid` when markdown contains fenced `mermaid` diagram blocks (overrides `mermaid-version`). Useful for self-hosting.
          */
         "mermaidSrc"?: string;
@@ -3636,6 +3646,7 @@ declare namespace LocalJSX {
         "jsonataSrc": string;
         "mermaidVersion": string;
         "mermaidSrc": string;
+        "liveExamples": boolean;
     }
     interface NContentReferenceAttributes {
         "styleSrc": string;
