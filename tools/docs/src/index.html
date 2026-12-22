@@ -25,7 +25,7 @@
       content="" />
     <meta name="msapplication-tap-highlight"
       content="no" />
-    <meta name="apple-mobile-web-app-capable"
+    <meta name="mobile-web-app-capable"
       content="yes" />
     <meta name="apple-mobile-web-app-title"
       content="NENT" />
@@ -37,13 +37,18 @@
     <link rel="manifest" href="/manifest.json">
     <link rel="mask-icon" href="/assets/icon/safari-pinned-tab.svg" color="#5bbad5">
     <meta name="msapplication-TileColor" content="#2b5797">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
     <link rel="dns-prefetch"
       href="cdn.jsdelivr.net" />
     <link rel="preconnect"
       href="https://cdn.jsdelivr.net" />
     <link rel="preconnect"
-      href="https://fonts.gstatic.com">
+      href="https://fonts.googleapis.com" />
+    <link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin />
     <link rel="icon"
       type="image/ico"
       href="/assets/favicon.ico" />
@@ -112,17 +117,12 @@
     </style>
     <!-- Page Styles -->
     <link rel="stylesheet"
-      href="/lib/docs.css"
-      />
-    <link rel="stylesheet"
-      href="/assets/styles.css"
-      me-dia="print"
-      onload="this.media = 'all'" />
+      href="/lib/docs.css" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Blinker:wght@200;400&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media = 'all'" />
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet"
+      href="/assets/styles.css" />
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script defer
       src="https://www.googletagmanager.com/gtag/js?id=G-XYMNMQ1G1X"></script>
@@ -152,104 +152,129 @@
       </n-data>
       <n-views transition="fade-in"
         not-found>
-        <header class="navbar">
+        <header class="navbar site-header">
           <div class="container container-fluid">
-            <div class="flex-row d-flex"
+            <div class="site-header-inner w-100"
               n-cloak>
-              <div class="flex flex-grow-1">
+              <div class="site-brand">
                 <a href="/home"
-                title="home">
-                <img src="/assets/logo-transparent-white-text.png" width="45%"/></a>
+                  class="brand-link"
+                  title="Home"
+                  aria-label="NENT Home">
+                  <img src="/assets/logo-transparent.png"
+                    alt="NENT"
+                    class="brand-logo show-light"
+                    height="30" />
+                  <img src="/assets/logo-transparent-white-text.png"
+                    alt="NENT"
+                    class="brand-logo show-dark"
+                    height="30" />
+                </a>
+                <span class="brand-badge">Docs</span>
               </div>
-              <n-app-share headline="nent: function elements"
-                title="Share"
-                class="nav-link text-white fs-2 ps-0"
-                text="Functional elements to make web-applications without leaving the comfort of HTML.">
-                <i class="ri-share-line"></i>
-              </n-app-share>
-              <a href="https://github.com/nent/nent"
-                title="GitHub"
-                target="_blank"
-                class="nav-link text-white fs-2 d-none d-sm-flex"
-                rel="noopener">
-                <i class="ri-github-line"></i>
-              </a>
-              <a href="https://www.npmjs.com/package/@nent/core"
-                title="NPM"
-                target="_blank"
-                class="nav-link text-white fs-2 d-none d-sm-flex"
-                rel="noopener">
-                <i class="ri-npmjs-line"></i>
-              </a>
-              <a href="/home/profile"
-                title="Profile"
-                class="nav-link text-white fs-2">
-                <i class="ri-user-5-line"></i>
-              </a>
-
-              <n-app-theme-switch class="nav-link text-white fs-2"
-                title="Dark Mode"
-                input-id="themeSwitch">
-                <i class="ri-moon-line show-light"></i>
-                <i class="ri-sun-line show-dark"></i>
-
-              </n-app-theme-switch>
-
+              <div class="header-actions">
+                <n-app-share headline="nent: functional elements"
+                  title="Share"
+                  aria-label="Share"
+                  class="nav-link header-icon-link"
+                  text="Functional elements to make web-applications without leaving the comfort of HTML.">
+                  <i class="ri-share-line" aria-hidden="true"></i>
+                </n-app-share>
+                <a href="https://github.com/nent/nent"
+                  title="GitHub"
+                  aria-label="GitHub"
+                  target="_blank"
+                  class="nav-link header-icon-link"
+                  rel="noopener">
+                  <i class="ri-github-line" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.npmjs.com/package/@nent/core"
+                  title="NPM"
+                  aria-label="NPM"
+                  target="_blank"
+                  class="nav-link header-icon-link"
+                  rel="noopener">
+                  <i class="ri-npmjs-line" aria-hidden="true"></i>
+                </a>
+                <a href="/home/profile"
+                  title="Profile"
+                  aria-label="Profile"
+                  class="nav-link header-icon-link">
+                  <i class="ri-user-5-line" aria-hidden="true"></i>
+                </a>
+                <n-app-theme-switch class="nav-link header-icon-link"
+                  title="Toggle Dark/Light Theme"
+                  aria-label="Toggle Dark/Light Theme"
+                  input-id="themeSwitch">
+                  <i class="ri-moon-line show-light" aria-hidden="true"></i>
+                  <i class="ri-sun-line show-dark" aria-hidden="true"></i>
+                </n-app-theme-switch>
+              </div>
             </div>
-
           </div>
         </header>
-        <nav class="navbar-nav bg-dark sticky-top">
+        <nav aria-label="Primary navigation"
+          class="navbar-nav site-nav sticky-top">
           <div class="container container-fluid d-flex flex-row">
-            <n-view-link class="nav-link flex-fill"
+            <n-view-link class="nav-link"
               title="Get Started"
               path="/start">
-              <i class="ri-rocket-line"></i>
+              <i class="ri-rocket-line" aria-hidden="true"></i>
+              <span class="nav-label">Start</span>
             </n-view-link>
-            <n-view-link class="nav-link flex-fill"
+            <n-view-link class="nav-link"
               title="App"
               path="/app">
-              <i class="ri-install-line"></i>
+              <i class="ri-install-line" aria-hidden="true"></i>
+              <span class="nav-label">App</span>
             </n-view-link>
-            <n-view-link class="nav-link flex-fill"
+            <n-view-link class="nav-link"
               title="Actions"
               path="/actions">
-              <i class="ri-flashlight-line"></i>
+              <i class="ri-flashlight-line" aria-hidden="true"></i>
+              <span class="nav-label">Actions</span>
             </n-view-link>
-            <n-view-link class="nav-link flex-fill"
+            <n-view-link class="nav-link"
               title="Routing"
               path="/routing">
-              <i class="ri-route-line"></i>
+              <i class="ri-route-line" aria-hidden="true"></i>
+              <span class="nav-label">Routing</span>
             </n-view-link>
-            <n-view-link class="nav-link flex-fill"
+            <n-view-link class="nav-link"
               title="Content"
               path="/content">
-              <i class="ri-code-box-line"></i>
+              <i class="ri-code-box-line" aria-hidden="true"></i>
+              <span class="nav-label">Content</span>
             </n-view-link>
-            <n-view-link class="nav-link flex-fill"
+            <n-view-link class="nav-link"
               title="Audio"
               path="/audio">
-              <i class="ri-music-line"></i>
+              <i class="ri-music-line" aria-hidden="true"></i>
+              <span class="nav-label">Audio</span>
             </n-view-link>
-            <n-view-link class="nav-link flex-fill"
+            <n-view-link class="nav-link"
               title="Presentations"
               path="/presentations">
-              <i class="ri-movie-line"></i>
+              <i class="ri-movie-line" aria-hidden="true"></i>
+              <span class="nav-label">Present</span>
             </n-view-link>
-            <n-view-link class="nav-link flex-fill"
-              title="Data "
+            <n-view-link class="nav-link"
+              title="Data"
               path="/data">
-              <i class="ri-database-2-line"></i>
+              <i class="ri-database-2-line" aria-hidden="true"></i>
+              <span class="nav-label">Data</span>
             </n-view-link>
-            <n-view-link class="nav-link flex-fill "
+            <n-view-link class="nav-link"
               title="Elements"
               path="/elements">
-              <i class="ri-plug-line"></i>
+              <i class="ri-plug-line" aria-hidden="true"></i>
+              <span class="nav-label">Elements</span>
             </n-view-link>
-            <n-view-link class="nav-link flex-shrink-0"
+            <n-view-link class="nav-link"
               title="Components"
               path="/components">
-              <i class="ri-settings-6-line"></i>
+              <i class="ri-settings-6-line" aria-hidden="true"></i>
+              <span class="nav-label">Components</span>
             </n-view-link>
 
           </div>
@@ -275,64 +300,110 @@
           exact>
 
           <div slot="content">
-            <h2>Functional Elements</h2>
-            <p class="lead"> Application functionality without leaving the
-              comfort of HTML </p>
-            <div id="features">
-              <div>
-                <h3 id="app">
-                  <i class="ri-install-line"></i> <a href="app">App Elements</a>
-                </h3>
-                <p>Independent elements related to the file as an application.
-                </p>
+            <section class="hero" aria-label="Introduction">
+              <div class="hero-badge">
+                <i class="ri-sparkling-line" aria-hidden="true"></i>
+                <span>Web Components &bull; Zero Framework &bull; &lt; 1 KB Loader</span>
+              </div>
+              <h1 class="hero-title">
+                Supercharge static HTML with
+                <span class="hero-accent">declarative Web Components</span>
+              </h1>
+              <p class="hero-subtitle">
+                Build rich single-page experiences with SPA routing, reactive data expressions, markdown rendering, audio orchestration, and native app behaviors &mdash; without leaving the comfort of HTML.
+              </p>
+              <div class="hero-actions">
+                <a href="/home" class="btn btn-primary btn-lg hero-cta">
+                  <i class="ri-rocket-line" aria-hidden="true"></i>
+                  Get Started
+                </a>
+                <a href="/components" class="btn btn-secondary btn-lg hero-cta">
+                  <i class="ri-settings-6-line" aria-hidden="true"></i>
+                  Browse 40 Elements
+                </a>
+              </div>
+              <div class="hero-snippet" aria-label="Quick CDN install">
+                <span class="hero-snippet-label">CDN</span>
+                <code class="hero-snippet-code">&lt;script type="module" src="https://cdn.jsdelivr.net/npm/@nent/core/dist/nent/nent.esm.js"&gt;&lt;/script&gt;</code>
+                <button type="button"
+                  class="hero-copy-btn"
+                  aria-label="Copy CDN script tag"
+                  onclick="navigator.clipboard && navigator.clipboard.writeText(this.previousElementSibling.textContent.trim()).then(() => { const label = this.querySelector('span'); if (label) { label.textContent = 'Copied'; setTimeout(() => { label.textContent = 'Copy'; }, 1800); } });">
+                  <i class="ri-file-copy-line" aria-hidden="true"></i>
+                  <span>Copy</span>
+                </button>
+              </div>
+            </section>
+
+            <div class="section-header">
+              <h2>Functional Element Systems</h2>
+              <p>Composable, lazy-loaded custom elements that work alongside any design system or framework.</p>
+            </div>
+
+            <div id="features" class="features-grid">
+              <div class="feature-card">
+                <div class="feature-card-header">
+                  <span class="feature-icon" aria-hidden="true">
+                    <i class="ri-install-line"></i>
+                  </span>
+                  <h3 id="app">
+                    <a href="app">App Elements</a>
+                  </h3>
+                </div>
+                <p>Independent elements related to the file as an application.</p>
                 <ul>
                   <li>App Console Logging</li>
                   <li>App Theme Detection &amp; Control</li>
-                  <li>UI Component Kit Integrations (Ionic, shoelace, Material,
-                    etc) </li>
+                  <li>UI Component Kit Integrations (Ionic, Shoelace, Material, etc.)</li>
                   <li>PWA Support (coming)</li>
                   <li>Expose Event/Actions to the DOM</li>
                 </ul>
-
               </div>
-              <div>
-                <h3 id="actions">
-                  <i class="ri-flashlight-line"></i> <a href="actions">Action
-                    Elements</a>
-                </h3>
-                <p>Action elements to declare event-based functionality for NENT
-                  and custom components.</p>
+              <div class="feature-card">
+                <div class="feature-card-header">
+                  <span class="feature-icon" aria-hidden="true">
+                    <i class="ri-flashlight-line"></i>
+                  </span>
+                  <h3 id="actions">
+                    <a href="actions">Action Elements</a>
+                  </h3>
+                </div>
+                <p>Action elements to declare event-based functionality for NENT and custom components.</p>
                 <ul>
                   <li>Declared Actions</li>
                   <li>Reactive Activators</li>
                   <li>Add Custom Async Functions</li>
                 </ul>
-
               </div>
-              <div>
-                <h3 id="routing">
-                  <i class="ri-route-line"></i> <a href="routing">Routing
-                    Elements</a>
-                </h3>
+              <div class="feature-card">
+                <div class="feature-card-header">
+                  <span class="feature-icon" aria-hidden="true">
+                    <i class="ri-route-line"></i>
+                  </span>
+                  <h3 id="routing">
+                    <a href="routing">Routing Elements</a>
+                  </h3>
+                </div>
                 <p>Independent view routing and navigation system.</p>
                 <ul>
                   <li>Single Page Application Routing</li>
                   <li>Fast navigation between views</li>
-                  <li>Page History</li>
-                  <li>Route Transitions</li>
+                  <li>Page History &amp; Route Transitions</li>
                   <li>Nested Layouts</li>
                   <li>Nav Links with Active Route detection</li>
-                  <li>Nav Lists: <br> Nav-Bars, Child Menus, and Breadcrumbs
-                  </li>
+                  <li>Nav Lists: Nav-Bars, Child Menus, and Breadcrumbs</li>
                   <li>Guided Navigation</li>
                 </ul>
-
               </div>
-              <div>
-                <h3 id="content">
-                  <i class="ri-code-box-line"></i> <a href="content">Content
-                    Elements</a>
-                </h3>
+              <div class="feature-card">
+                <div class="feature-card-header">
+                  <span class="feature-icon" aria-hidden="true">
+                    <i class="ri-code-box-line"></i>
+                  </span>
+                  <h3 id="content">
+                    <a href="content">Content Elements</a>
+                  </h3>
+                </div>
                 <p>Independent elements for features around content HTML.</p>
                 <ul>
                   <li>Content Templates</li>
@@ -341,88 +412,117 @@
                   <li>Markdown Rendering</li>
                   <li>Remote HTML / Partials</li>
                 </ul>
-
               </div>
-              <div>
-                <h3 id="audio">
-                  <i class="ri-music-line"></i> <a href="audio">Audio
-                    Elements</a>
-                </h3>
-                <p>Optional elements to display a global player for declared
-                  audio commands. The player orchestrates audio playback in a
-                  declared, reactive and unobtrusive way.</p>
+              <div class="feature-card">
+                <div class="feature-card-header">
+                  <span class="feature-icon" aria-hidden="true">
+                    <i class="ri-music-line"></i>
+                  </span>
+                  <h3 id="audio">
+                    <a href="audio">Audio Elements</a>
+                  </h3>
+                </div>
+                <p>Optional elements to display a global player for declared audio commands. The player orchestrates audio playback in a declared, reactive and unobtrusive way.</p>
                 <ul>
                   <li>Voice-over Audio</li>
                   <li>Event-based Sounds</li>
                   <li>Route-driven Background Music</li>
                 </ul>
-
               </div>
-              <div>
-                <h3 id="presentation">
-                  <i class="ri-movie-line"></i> <a
-                    href="presentations">Presentation
-                    Elements</a>
-                </h3>
-                <p>Optional elements to normalize timing events between various
-                  video players or time on route</p>
+              <div class="feature-card">
+                <div class="feature-card-header">
+                  <span class="feature-icon" aria-hidden="true">
+                    <i class="ri-movie-line"></i>
+                  </span>
+                  <h3 id="presentation">
+                    <a href="presentations">Presentation Elements</a>
+                  </h3>
+                </div>
+                <p>Optional elements to normalize timing events between various video players or time on route.</p>
                 <ul>
                   <li>Time-based Action Activation</li>
                   <li>Automatic Navigation by Time or Media Events</li>
                   <li>Video-based Content Updates</li>
                 </ul>
-
               </div>
-              <div>
-                <h3 id="data">
-                  <i class="ri-database-2-line"></i> <a href="data">Data
-                    Extension</a>
-                </h3>
-                <p>Optional enhancements elements to add data-functionality and
-                  data-providers.</p>
+              <div class="feature-card">
+                <div class="feature-card-header">
+                  <span class="feature-icon" aria-hidden="true">
+                    <i class="ri-database-2-line"></i>
+                  </span>
+                  <h3 id="data">
+                    <a href="data">Data Extension</a>
+                  </h3>
+                </div>
+                <p>Optional enhancement elements to add data-functionality and data-providers.</p>
                 <ul>
                   <li>Data Expression Evaluations for Conditioned Elements</li>
                   <li>Data Token Resolution for any Data Provider</li>
                   <li>Conditional Rule Evaluation for Guided Navigation</li>
                 </ul>
-
               </div>
-              <div>
-                <h3 id="elements">
-                  <i class="ri-plug-line"></i> <a href="elements">Element
-                    Extension</a>
-                </h3>
-                <p>Optional extension that allows for light DOM manipulation</p>
+              <div class="feature-card">
+                <div class="feature-card-header">
+                  <span class="feature-icon" aria-hidden="true">
+                    <i class="ri-plug-line"></i>
+                  </span>
+                  <h3 id="elements">
+                    <a href="elements">Element Extension</a>
+                  </h3>
+                </div>
+                <p>Optional extension that allows for light DOM manipulation.</p>
                 <ul>
                   <li>Declarative HTML Manipulation</li>
                   <li>Special Attributes for Conditional on Any Element</li>
                   <li>Conditional Rule Evaluation</li>
                 </ul>
-
               </div>
-
             </div>
 
-            <h2>Built with Love</h2>
-            <ul>
-              <li>
-                <b>Fast:</b> <a href="/dist/stats.html"
-                  target="_blank">Lightweight</a> and <a
-                  href="https://developers.google.com/speed/pagespeed/insights/?url=https://nent.dev&tab=desktop"
-                  rel="noreferrer"
-                  target="_blank"> lightening fast</a>: No Framework & Lazy
-                Loaded
-              </li>
-              <li><b>Themeable:</b> BYO UI System, designs and themes. <b
-                  class="brand">NENT</b> stays out of the way.</li>
-              <li><b>Extensible:</b> BYO Data with a plugin system to easily
-                connect your data</li>
-              <li><b>Typed:</b> Built with TypeScript so you can enjoy
-                completely typed components</li>
-              <li><b>Portable:</b> Native web components with hooks to integrate
-                with any framework</li>
-              <li><b>Trackable:</b> Analytics & Behavior Tracking Plugins</li>
-            </ul>
+            <section class="highlights-section" aria-labelledby="built-with-love">
+              <div class="section-header">
+                <h2 id="built-with-love">Built with Love</h2>
+                <p>Standards-first architecture crafted for speed, flexibility, and longevity.</p>
+              </div>
+              <div class="highlights-grid">
+                <div class="highlight-card">
+                  <span class="highlight-icon" aria-hidden="true"><i class="ri-flashlight-line"></i></span>
+                  <h3>Fast</h3>
+                  <p>
+                    <a href="/dist/stats.html" target="_blank">Lightweight</a> and
+                    <a href="https://developers.google.com/speed/pagespeed/insights/?url=https://nent.dev&tab=desktop"
+                      rel="noreferrer"
+                      target="_blank">lightning fast</a>: no framework overhead &amp; lazy loaded.
+                  </p>
+                </div>
+                <div class="highlight-card">
+                  <span class="highlight-icon" aria-hidden="true"><i class="ri-palette-line"></i></span>
+                  <h3>Themeable</h3>
+                  <p>BYO UI system, designs and themes. <b class="brand">NENT</b> stays out of the way.</p>
+                </div>
+                <div class="highlight-card">
+                  <span class="highlight-icon" aria-hidden="true"><i class="ri-plug-line"></i></span>
+                  <h3>Extensible</h3>
+                  <p>BYO Data with a clean plugin system to easily connect any data source.</p>
+                </div>
+                <div class="highlight-card">
+                  <span class="highlight-icon" aria-hidden="true"><i class="ri-code-s-slash-line"></i></span>
+                  <h3>Typed</h3>
+                  <p>Built with TypeScript so you enjoy completely typed custom elements.</p>
+                </div>
+                <div class="highlight-card">
+                  <span class="highlight-icon" aria-hidden="true"><i class="ri-global-line"></i></span>
+                  <h3>Portable</h3>
+                  <p>Native Web Components with hooks to integrate smoothly with any framework.</p>
+                </div>
+                <div class="highlight-card">
+                  <span class="highlight-icon" aria-hidden="true"><i class="ri-bar-chart-grouped-line"></i></span>
+                  <h3>Trackable</h3>
+                  <p>Built-in analytics &amp; behavior tracking plugin architecture.</p>
+                </div>
+              </div>
+            </section>
+
             <footer>
               <a href="/home"
                 n-cloak
