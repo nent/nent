@@ -1,33 +1,32 @@
-Nest `<n-view-prompt>` elements inside a parent `<n-view>` to create guided steps, onboarding prompts, or conditional workflows. Use `visit` (`once`, `always`, or `optional`) or a `when` data expression to control when the parent view automatically sequences into each prompt.
+Gate access to a parent `<n-view>` until a required value exists in storage using `when="!{{storage:name}}"`. Once the visitor submits their name, `<n-view-link-next>` returns to the parent route and reveals its `slot="content"`.
 
 ```html
+<n-data>
+  <n-data-storage></n-data-storage>
+</n-data>
+
 <n-views>
-  <n-view path="/onboarding" page-title="Onboarding">
+  <n-view path="/workspace" page-title="Workspace">
     <n-view-prompt
-      path="/onboarding/welcome"
+      path="/workspace/welcome"
       page-title="Welcome"
-      visit="once"
+      when="!{{storage:name}}"
       transition="fade-in"
-      scroll-top-offset="64"
     >
-      <h1>Welcome!</h1>
-      <p>This step is shown once and remembered across visits.</p>
-      <n-view-link-next text="Continue"></n-view-link-next>
+      <h1>Welcome! Tell us your name</h1>
+      <n-action-activator activate="on-element-event">
+        <label for="name">Display Name</label>
+        <input id="name" name="name" type="text" required />
+
+        <n-action topic="storage" command="set-data"></n-action>
+        <n-view-link-next text="Enter Workspace" link-class="btn-primary"></n-view-link-next>
+      </n-action-activator>
     </n-view-prompt>
 
-    <n-view-prompt
-      path="/onboarding/profile"
-      page-title="Profile Setup"
-      when="!{{session:profileCompleted}}"
-      content-src="/partials/profile-form.html"
-    ></n-view-prompt>
-
     <section slot="content">
-      <h1>All Set!</h1>
-      <p>You have completed onboarding.</p>
+      <h1>Workspace</h1>
+      <n-content-template text="Welcome back, {{storage:name}}!"></n-content-template>
     </section>
   </n-view>
 </n-views>
 ```
-
-> Note: When `when` is provided, it overrides `visit`. Evaluating to `true` sequences the prompt (`visit="always"` behavior), while `false` skips automatic sequencing (`visit="optional"` behavior).

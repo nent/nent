@@ -2,11 +2,13 @@ import {
   DEFAULT_EXPR_EVAL_VERSION,
   DEFAULT_HOWLER_VERSION,
   DEFAULT_JSONATA_VERSION,
+  DEFAULT_MERMAID_VERSION,
   DEFAULT_REMARKABLE_VERSION,
   DEFAULT_VIDEOJS_VERSION,
   getExprEvalSrc,
   getHowlerSrc,
   getJsonataSrc,
+  getMermaidSrc,
   getRemarkableSrc,
   getVideojsSrc,
   resolveCdnScriptSrc,
@@ -103,6 +105,9 @@ describe('cdn helpers', () => {
       expect(getHowlerSrc()).toBe(
         `https://cdn.jsdelivr.net/npm/howler@${DEFAULT_HOWLER_VERSION}/dist/howler.core.min.js`,
       )
+      expect(getMermaidSrc()).toBe(
+        `https://cdn.jsdelivr.net/npm/mermaid@${DEFAULT_MERMAID_VERSION}/dist/mermaid.min.js`,
+      )
       expect(getVideojsSrc()).toBe(
         `https://cdn.jsdelivr.net/npm/@videojs/cdn@${DEFAULT_VIDEOJS_VERSION}/video.js`,
       )
@@ -120,6 +125,9 @@ describe('cdn helpers', () => {
       )
       expect(getHowlerSrc(undefined, '2.2.4')).toBe(
         'https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.core.min.js',
+      )
+      expect(getMermaidSrc(undefined, '11.3.0')).toBe(
+        'https://cdn.jsdelivr.net/npm/mermaid@11.3.0/dist/mermaid.min.js',
       )
       expect(getVideojsSrc(undefined, '10.9.0', 'video-neutral')).toBe(
         'https://cdn.jsdelivr.net/npm/@videojs/cdn@10.9.0/video-neutral.js',
@@ -148,6 +156,9 @@ describe('cdn helpers', () => {
       expect(
         getHowlerSrc('https://static.example.com/howler.js', '2.2.4'),
       ).toBe('https://static.example.com/howler.js')
+      expect(
+        getMermaidSrc('https://static.example.com/mermaid.js', '11.3.0'),
+      ).toBe('https://static.example.com/mermaid.js')
       expect(
         getVideojsSrc(
           'https://static.example.com/videojs.js',

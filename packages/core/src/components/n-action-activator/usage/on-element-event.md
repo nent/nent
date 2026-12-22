@@ -1,4 +1,4 @@
-The default activation strategy is `on-element-event` and the default `target-event` is `click,keydown`. If no `target-element` selector is provided, `<n-action-activator>` attaches listeners to child `a`, `button`, and `input[type=button]` elements.
+The default activation strategy is `on-element-event`. When `target-element` is omitted, `<n-action-activator>` attaches listeners to child `a`, `button`, and `input[type=button]` elements. Explicitly set `target-event="click"` on buttons so keys like `Tab` do not trigger the default `click,keydown` listener.
 
 ```html
 <n-action-activator target-event="click">

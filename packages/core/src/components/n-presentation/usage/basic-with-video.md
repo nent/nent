@@ -1,23 +1,27 @@
-Drive timed presentation actions directly from a video's playback timeline by placing an `<n-video>` element inside `<n-presentation>`.
+Drive timed presentation actions directly from a [Video.js 10](https://videojs.org) player by nesting `<n-video>` with `<video-player>` and `<video-skin>` inside `<n-presentation>`. Native `<video>` elements are also supported by setting `ready-event="canplay"` on `<n-video>`.
 
 ```html
 <n-elements></n-elements>
 
-<n-presentation>
-  <n-video ready-event="canplay">
-    <video controls>
-      <source src="/media/intro.mp4" type="video/mp4" />
-    </video>
+<n-presentation analytics-event="intro-video">
+  <n-video videojs-version="10.10.0">
+    <video-player>
+      <video-skin>
+        <video src="/media/intro.mp4" playsinline></video>
+      </video-skin>
+    </video-player>
   </n-video>
-  <div id="animation">Featured Callout</div>
+
+  <div id="callout">Featured Callout</div>
+
   <n-presentation-action
     time="2"
     topic="elements"
     command="add-classes"
-    data-selector="#animation"
-    data-classes="fadeIn">
+    data-selector="#callout"
+    data-classes="fade-in">
   </n-presentation-action>
 </n-presentation>
 ```
 
-> ℹ️ Note: When using `<n-video>`, the video's playback time acts as the timing source, so scrubbing, pausing, and seeking are reflected in timed actions and elements.
+> Note: When using `<n-video>`, the video's playback time acts as the timing source, so scrubbing, pausing, and seeking stay synchronized with timed actions and elements.

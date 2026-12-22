@@ -1,8 +1,8 @@
-Forward NENT `custom-event`, `page-view`, and `view-time` events directly to Google Tag Manager / Google Analytics (`gtag`).
+Forward NENT `page-view`, `custom-event`, and `view-time` events directly to Google Analytics 4 / Google Tag Manager (`gtag`). Because `<n-views>` handles client-side navigation, listening to `page-view` keeps SPA route transitions accurately recorded in GA4.
 
 ```html
 <head>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <!-- Google tag (gtag.js) -->
   <script
     async
     src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"
@@ -13,7 +13,7 @@ Forward NENT `custom-event`, `page-view`, and `view-time` events directly to Goo
       dataLayer.push(arguments)
     }
     gtag('js', new Date())
-    gtag('config', 'G-XXXXXXXXXX')
+    gtag('config', 'G-XXXXXXXXXX', { send_page_view: false })
   </script>
 </head>
 <body>
@@ -24,16 +24,18 @@ Forward NENT `custom-event`, `page-view`, and `view-time` events directly to Goo
   <script>
     const analytics = document.getElementById('analytics')
 
-    analytics.addEventListener('custom-event', event => {
-      Object.entries(event.detail).forEach(([name, params]) => {
-        gtag('event', name, params)
-      })
-    })
-
     analytics.addEventListener('page-view', event => {
       gtag('event', 'page_view', {
         page_path: event.detail.pathname,
+        page_title: document.title,
       })
+    })
+
+    analytics.addEventListener('custom-event', event => {
+      const { name, ...params } = event.detail
+      if (name) {
+        gtag('event', name, params)
+      }
     })
 
     analytics.addEventListener('view-time', event => {

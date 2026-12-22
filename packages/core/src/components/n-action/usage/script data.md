@@ -1,16 +1,29 @@
-For nested or complex data shapes, define the action payload as JSON inside a child `<script type="application/json">` element.
+Use a child `<script type="application/json">` element when an action requires typed values (booleans, numbers, arrays) or nested JSON payloads that cannot be expressed cleanly with string `data-*` attributes.
 
 ```html
-<n-action-activator>
-  <n-action topic="elements" command="set-attribute">
-    <script type="application/json">
-      {
-        "selector": "#banner",
-        "attribute": "data-status",
-        "value": "ready"
-      }
-    </script>
-  </n-action>
-  <button type="button">Update Banner</button>
-</n-action-activator>
+<n-app>
+  <n-app-theme></n-app-theme>
+  <n-elements></n-elements>
+
+  <n-action-activator target-event="click">
+    <!-- Boolean payload: sets darkMode to false rather than the string "false" -->
+    <n-action topic="app" command="set-dark-mode">
+      <script type="application/json">
+        {
+          "value": false
+        }
+      </script>
+    </n-action>
+    <n-action topic="elements" command="set-attribute">
+      <script type="application/json">
+        {
+          "selector": "#banner",
+          "attribute": "data-theme-mode",
+          "value": "light"
+        }
+      </script>
+    </n-action>
+    <button type="button">Switch to Light Mode</button>
+  </n-action-activator>
+</n-app>
 ```

@@ -3,6 +3,7 @@ export const DEFAULT_JSONATA_VERSION = '2.3.0'
 export const DEFAULT_REMARKABLE_VERSION = '2.0.1'
 export const DEFAULT_HOWLER_VERSION = '2.2.3'
 export const DEFAULT_VIDEOJS_VERSION = '10.10.0'
+export const DEFAULT_MERMAID_VERSION = '11.4.1'
 
 const CDN_BASE_URL = 'https://cdn.jsdelivr.net/npm'
 const SAFE_VERSION_RE = /^[0-9A-Za-z._-]+$/
@@ -75,6 +76,18 @@ export function getHowlerSrc(
     'howler',
     version,
     'dist/howler.core.min.js',
+    src,
+  )
+}
+
+export function getMermaidSrc(
+  src?: string,
+  version: string = DEFAULT_MERMAID_VERSION,
+): string {
+  return resolveCdnScriptSrc(
+    'mermaid',
+    version,
+    'dist/mermaid.min.js',
     src,
   )
 }

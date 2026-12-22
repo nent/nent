@@ -1,13 +1,11 @@
-Pin the runtime jsDelivr CDN version of Howler.js using `howler-version` (default `'2.2.3'`), or load a self-hosted / custom build with `howler-src` (which overrides `howler-version`).
-
-#### Pinning CDN Version
+Pin a specific runtime jsDelivr CDN version of Howler.js using `howler-version` (default `'2.2.3'`), or point to a self-hosted or custom CDN bundle with `howler-src` (which overrides `howler-version`) for offline apps or strict Content Security Policies.
 
 ```html
-<n-audio howler-version="2.2.3"></n-audio>
+<!-- Pin a specific Howler.js version from jsDelivr -->
+<n-audio howler-version="2.2.4"></n-audio>
 ```
 
-#### Custom / Self-Hosted Script URL
-
 ```html
+<!-- Load a self-hosted Howler.js build (overrides howler-version) -->
 <n-audio howler-src="/vendor/howler/howler.core.min.js"></n-audio>
 ```

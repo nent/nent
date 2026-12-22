@@ -10,7 +10,9 @@ import {
 import { eventBus } from '../../services/actions'
 import {
   commonState,
+  DEFAULT_MERMAID_VERSION,
   getJsonataSrc,
+  getMermaidSrc,
   getRemarkableSrc,
   onCommonStateChange,
 } from '../../services/common'
@@ -26,8 +28,13 @@ import { DATA_EVENTS } from '../../services/data/interfaces'
 import { filterData } from '../../services/data/jsonata.worker'
 import { dataState } from '../../services/data/state'
 import { resolveTokens } from '../../services/data/tokens'
+import { onAppChange } from '../n-app/services/state'
 import { dedent } from '../n-content/services/utils'
 import { routingState } from '../n-views/services/state'
+import {
+  prepareMermaidBlocks,
+  renderMermaidDiagrams,
+} from './services/mermaid'
 import { renderMarkdown } from './services/remarkable.worker'
 
 /**
@@ -46,6 +53,7 @@ export class ContentMarkdown {
   private readonly contentClass = 'rendered-content'
   private dataSubscription?: () => void
   private stateSubscription?: () => void
+  private themeSubscription?: () => void
   private renderCache: Record<string, HTMLElement> = {}
   @Element() el!: HTMLNContentMarkdownElement
   @State() location = routingState.location
@@ -120,6 +128,19 @@ export class ContentMarkdown {
    * Useful for self-hosting or custom CDN/bundle paths.
    */
   @Prop() jsonataSrc?: string
+
+  /**
+   * The version of `mermaid` to load at runtime from jsDelivr CDN
+   * when markdown contains fenced `mermaid` diagram blocks.
+   * Overridden by `mermaid-src`.
+   */
+  @Prop() mermaidVersion: string = DEFAULT_MERMAID_VERSION
+
+  /**
+   * Custom script URL for `mermaid` when markdown contains fenced `mermaid`
+   * diagram blocks (overrides `mermaid-version`). Useful for self-hosting.
+   */
+  @Prop() mermaidSrc?: string
 
   private async getContentKey() {
     return this.src
@@ -197,6 +218,7 @@ export class ContentMarkdown {
     if (commonState.elementsEnabled)
       resolveChildElementXAttributes(div)
     routingState.router?.captureInnerLinks(div)
+    prepareMermaidBlocks(div)
     this.highlight(div)
     if (key && this.canCache) this.renderCache[key] = div
     return div
@@ -253,6 +275,30 @@ export class ContentMarkdown {
     }
   }
 
+  private async renderMermaid(force: boolean = false) {
+    if (!this.contentElement) return
+    const hasMermaid =
+      this.contentElement.querySelector('.mermaid[data-mermaid-source]') !=
+      null
+    if (!hasMermaid) return
+
+    if (!this.themeSubscription) {
+      this.themeSubscription = onAppChange('darkMode', () => {
+        void this.renderMermaid(true)
+      })
+    }
+
+    await renderMermaidDiagrams(
+      this.contentElement,
+      getMermaidSrc(this.mermaidSrc, this.mermaidVersion),
+      force,
+    )
+  }
+
+  componentDidRender() {
+    void this.renderMermaid()
+  }
+
   render() {
     replaceHtmlInElement(
       this.el,
@@ -267,5 +313,7 @@ export class ContentMarkdown {
     this.stateSubscription = undefined
     this.dataSubscription?.()
     this.dataSubscription = undefined
+    this.themeSubscription?.()
+    this.themeSubscription = undefined
   }
 }

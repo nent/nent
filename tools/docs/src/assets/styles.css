@@ -1759,6 +1759,39 @@ n-content-markdown img {
   border-radius: 8px;
 }
 
+n-content-markdown .mermaid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  padding: 1.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--surface-border);
+  background-color: var(--surface-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+n-content-markdown .mermaid svg {
+  max-width: 100%;
+  height: auto;
+  font-family: var(--font-sans) !important;
+}
+
+body.dark n-content-markdown .mermaid [style*='#f9f'],
+body.dark n-content-markdown .mermaid [style*='rgb(255, 153, 255)'] {
+  fill: rgba(167, 139, 250, 0.24) !important;
+  stroke: var(--primary) !important;
+  stroke-width: 2px !important;
+}
+
+n-content-markdown .mermaid [style*='#f9f'],
+n-content-markdown .mermaid [style*='rgb(255, 153, 255)'] {
+  fill: var(--primary-soft) !important;
+  stroke: var(--primary) !important;
+  stroke-width: 2px !important;
+}
+
 n-doc-log {
   display: block;
   margin-top: 1rem;

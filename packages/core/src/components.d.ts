@@ -534,6 +534,15 @@ export namespace Components {
          */
         "jsonataVersion"?: string;
         /**
+          * Custom script URL for `mermaid` when markdown contains fenced `mermaid` diagram blocks (overrides `mermaid-version`). Useful for self-hosting.
+         */
+        "mermaidSrc"?: string;
+        /**
+          * The version of `mermaid` to load at runtime from jsDelivr CDN when markdown contains fenced `mermaid` diagram blocks. Overridden by `mermaid-src`.
+          * @default '11.4.1'
+         */
+        "mermaidVersion": string;
+        /**
           * Cross Origin Mode
           * @default 'cors'
          */
@@ -2590,6 +2599,15 @@ declare namespace LocalJSX {
          */
         "jsonataVersion"?: string;
         /**
+          * Custom script URL for `mermaid` when markdown contains fenced `mermaid` diagram blocks (overrides `mermaid-version`). Useful for self-hosting.
+         */
+        "mermaidSrc"?: string;
+        /**
+          * The version of `mermaid` to load at runtime from jsDelivr CDN when markdown contains fenced `mermaid` diagram blocks. Overridden by `mermaid-src`.
+          * @default '11.4.1'
+         */
+        "mermaidVersion"?: string;
+        /**
           * Cross Origin Mode
           * @default 'cors'
          */
@@ -3616,6 +3634,8 @@ declare namespace LocalJSX {
         "remarkableSrc": string;
         "jsonataVersion": string;
         "jsonataSrc": string;
+        "mermaidVersion": string;
+        "mermaidSrc": string;
     }
     interface NContentReferenceAttributes {
         "styleSrc": string;

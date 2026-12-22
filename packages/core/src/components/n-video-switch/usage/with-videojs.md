@@ -1,7 +1,9 @@
 Pair `<n-video-switch>` with an `<n-video>` wrapper around a [Video.js 10](https://videojs.org) `<video-player>` inside `<n-presentation>`. When `<video-player>` is present, `<n-video>` automatically loads `@videojs/cdn` at runtime (configurable via `videojs-version`, `videojs-skin`, or `videojs-src`).
 
 ```html
-<n-data></n-data>
+<n-data>
+  <n-data-storage></n-data-storage>
+</n-data>
 <n-elements></n-elements>
 
 <label for="videojs-autoplay">

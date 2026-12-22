@@ -1,12 +1,31 @@
-Add `<n-app-theme>` near the top of your application to automatically apply the `dark` class to `<body>` based on the user's `prefers-color-scheme` setting. Enable `display` to render a sun/moon icon, and pair it with `<n-app-theme-switch>` to let users toggle the theme manually.
+Add `<n-app-theme>` near the top of `<n-app>` to automatically detect `prefers-color-scheme: dark` and toggle the `dark` class on `<body>`. Define CSS custom properties on `:root` and override them under `body.dark` for zero-JavaScript theming.
 
 ```html
-<n-app>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #0f172a;
+    --surface: #f1f5f9;
+  }
+
+  body.dark {
+    --bg: #0f172a;
+    --fg: #f8fafc;
+    --surface: #1e293b;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+  }
+</style>
+
+<n-app app-title="My App">
   <n-app-theme></n-app-theme>
 
-  <header>
-    <n-app-theme display switch></n-app-theme>
-    <n-app-theme-switch input-id="theme-toggle"></n-app-theme-switch>
-  </header>
+  <main>
+    <h1>Automatic Dark Mode</h1>
+    <p>Follows your OS color scheme automatically.</p>
+  </main>
 </n-app>
 ```

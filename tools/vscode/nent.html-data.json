@@ -689,6 +689,14 @@
           "description": "The version of `jsonata` to load at runtime from jsDelivr CDN\nwhen using the `json` filter. Falls back to `<n-data jsonata-version>`\nor `'2.3.0'`. Overridden by `jsonata-src`."
         },
         {
+          "name": "mermaid-src",
+          "description": "Custom script URL for `mermaid` when markdown contains fenced `mermaid`\ndiagram blocks (overrides `mermaid-version`). Useful for self-hosting."
+        },
+        {
+          "name": "mermaid-version",
+          "description": "The version of `mermaid` to load at runtime from jsDelivr CDN\nwhen markdown contains fenced `mermaid` diagram blocks.\nOverridden by `mermaid-src`."
+        },
+        {
           "name": "mode",
           "description": "Cross Origin Mode",
           "values": [

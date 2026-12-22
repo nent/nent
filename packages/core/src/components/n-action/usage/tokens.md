@@ -1,14 +1,16 @@
-When `<n-data>` is enabled, you can use token expressions in `data-*` attributes to resolve dynamic values from any registered data provider when the action runs.
+With `<n-data>` enabled, embed `{{provider:key}}` tokens inside `data-*` attributes (or child input values) to resolve dynamic values from storage, session, cookie, or route providers right before the action fires.
 
 ```html
-<n-data></n-data>
+<n-data>
+  <n-data-storage></n-data-storage>
+</n-data>
 
-<n-action-activator>
+<n-action-activator target-event="click">
   <n-action
     topic="navigation"
     command="go-to"
-    data-path="{{storage:next-path}}">
-  </n-action>
-  <button type="button">Next</button>
+    data-path="/projects/{{storage:last-project}}"
+  ></n-action>
+  <button type="button">Resume Last Project</button>
 </n-action-activator>
 ```

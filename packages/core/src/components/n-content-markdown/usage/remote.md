@@ -1,26 +1,38 @@
-Set the `src` attribute to fetch and render a remote markdown file. Updating `src` dynamically loads and renders the new markdown file.
+Set `src` to fetch and render a remote `.md` file. Combine with `defer-load` to avoid fetching off-screen or inactive route content upfront, or add `no-cache` when you want updates on every data or route change.
 
 ```html
-<n-content-markdown src="https://example.com/markdown.md"></n-content-markdown>
+<n-content-markdown src="/docs/changelog.md"></n-content-markdown>
 ```
 
-#### Delayed Rendering
+#### Lazy-Loading Inside a Route View
 
-Use `defer-load` to delay fetching the markdown file until it is needed.
+When nested inside [`<n-view>`](/components/n-view) or [`<n-view-prompt>`](/components/n-view-prompt), `defer-load` is removed automatically when the route activates.
+
+```html
+<n-views>
+  <n-view path="/guide" page-title="Guide">
+    <n-content-markdown
+      src="/docs/guide.md"
+      defer-load
+    ></n-content-markdown>
+  </n-view>
+</n-views>
+```
+
+#### Triggering a Deferred Load Programmatically
+
+Remove `defer-load` from JavaScript to start fetching on demand:
 
 ```html
 <n-content-markdown
-  id="markdown"
-  src="/docs/guide.md"
+  id="release-notes"
+  src="/docs/release-notes.md"
   defer-load
 ></n-content-markdown>
+
+<script>
+  document
+    .querySelector('#release-notes')
+    .removeAttribute('defer-load')
+</script>
 ```
-
-Remove the attribute programmatically to trigger the fetch:
-
-```javascript
-const markdown = document.querySelector('#markdown')
-markdown.removeAttribute('defer-load')
-```
-
-Or include it inside an [`n-view`](/components/n-view) or [`n-view-prompt`](/components/n-view-prompt) element, which automatically removes `defer-load` on child elements when the route activates.

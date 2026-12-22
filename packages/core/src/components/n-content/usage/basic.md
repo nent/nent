@@ -1,11 +1,12 @@
-Wrap the primary content of a standalone remote HTML page in `<n-content>` so `<n-view>`, `<n-view-prompt>`, or `<n-content-include>` can prioritize and extract just the main content during SPA navigation while preserving a complete HTML document for direct loads and SEO.
+Wrap the primary content of a standalone HTML page in `<n-content>` when loading routes via [`<n-view>`](/components/n-view). Direct requests to `/about/index.html` receive a complete document for SEO, while SPA navigation loads the route content inside the app shell.
 
 #### `/index.html`
 
 ```html
-<html>
+<!doctype html>
+<html lang="en">
   <head>
-    <title>My Site</title>
+    <title>Acme Docs</title>
   </head>
   <body>
     <header>
@@ -16,8 +17,8 @@ Wrap the primary content of a standalone remote HTML page in `<n-content>` so `<
     </header>
     <main>
       <n-views>
-        <n-view path="/" page-title="Home">
-          <h1>Welcome</h1>
+        <n-view path="/" page-title="Home" exact>
+          <h1>Welcome to Acme</h1>
         </n-view>
         <n-view
           path="/about"
@@ -33,9 +34,10 @@ Wrap the primary content of a standalone remote HTML page in `<n-content>` so `<
 #### `/about/index.html`
 
 ```html
-<html>
+<!doctype html>
+<html lang="en">
   <head>
-    <title>About Us</title>
+    <title>About Us — Acme Docs</title>
   </head>
   <body>
     <header>
@@ -45,7 +47,7 @@ Wrap the primary content of a standalone remote HTML page in `<n-content>` so `<
       <n-content>
         <section>
           <h1>About Us</h1>
-          <p>Only the inner content of n-content is injected into the view.</p>
+          <p>We build fast, HTML-first web applications.</p>
         </section>
       </n-content>
     </main>

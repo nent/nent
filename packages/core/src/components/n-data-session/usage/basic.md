@@ -6,7 +6,7 @@ Add `<n-data-session>` inside `<n-data>` to enable the `session` data provider b
 </n-data>
 
 <!-- Read session values with data tokens -->
-<n-content-template text="Hello, {{session:name}}!"></n-content-template>
+<n-content-template text="Hello, {{session:name?Visitor}}!"></n-content-template>
 
 <!-- Write session values with an action -->
 <n-action-activator activate="on-element-event">
@@ -14,8 +14,8 @@ Add `<n-data-session>` inside `<n-data>` to enable the `session` data provider b
   <n-action
     topic="session"
     command="set-data"
-    data-name="Alex"
-  ></n-action>
+    data-name="Alex">
+  </n-action>
 </n-action-activator>
 ```
 

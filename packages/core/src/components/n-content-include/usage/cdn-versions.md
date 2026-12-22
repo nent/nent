@@ -1,4 +1,4 @@
-When using the `json` attribute to extract HTML from a JSON response with JSONata, `<n-content-include>` inherits `jsonata-version` (default `'2.3.0'`) and `jsonata-src` from `<n-data>`. Override either attribute per element if needed.
+When using the `json` attribute to extract an HTML string from a JSON API response via JSONata, `<n-content-include>` inherits `jsonata-version` (default `'2.3.0'`) and `jsonata-src` from [`<n-data>`](/components/n-data). Override either attribute per element to pin a CDN version or load a self-hosted copy.
 
 ```html
 <!-- Pin a specific JSONata CDN version for this element -->

@@ -1,63 +1,26 @@
 # N-AUDIO-ACTION-MUSIC-LOAD
 
-This component declares audio playback. The [`n-audio-action-music-load`](/components/n-audio-action-music-load) element represents audio files and play behaviors. They are sent to the audio player to pre-load or play when the route is active. The player manages them according to their settings.
+The `<n-audio-action-music-load>` element declaratively loads, queues, or plays background music tracks in [`<n-audio>`](/components/n-audio). Place it at the document level for a site-wide soundtrack or inside [`<n-view>`](/components/n-view) / [`<n-view-prompt>`](/components/n-view-prompt) routes to tie music directly to navigation.
 
-> ℹ️ Note: See the [audio](/audio) systems documentation for more information.
+When rendered (unless `defer-load` is set), the element automatically dispatches a music load action on the `audio` topic and waits for `<n-audio>` to finish initializing if Howler.js is still loading.
 
-## Usage
+## Key Concepts
 
-```html
-<n-view-prompt>
-  <n-audio-action-music-load
-    mode='play|load'
-    track-id='<unique-id>'
-    src='<url>'
-    discard='route|video|next|none'
-    loop
-    track
-  ></n-audio-action-music-load>
-</n-view-prompt>
-```
+- **Load Modes (`mode`)**:
+  - `queue` *(default)* — Appends the track to the music queue. If nothing is currently playing, it starts immediately; otherwise it plays after the active track finishes.
+  - `play` — Loads the file and immediately starts playing it, stopping any active music track.
+  - `load` — Preloads the audio file silently into the music loader without playing. Start it later with [`<n-audio-action-music command="start" track-id="...">`](/components/n-audio-action-music).
+- **Discard Strategies (`discard`)**:
+  - `route` *(default)* — Stops and unloads the track whenever the active route changes.
+  - `next` — Discards the track when another music track starts playing or when the route changes.
+  - `none` — Keeps the track alive across route changes until explicitly replaced or destroyed.
+- **Looping (`loop`)**: Off by default (`false`). Add `loop` to repeat the music track continuously until it is discarded or replaced.
+- **Deferred & Conditional Loading (`defer-load`)**: Add `defer-load` to skip automatic loading on render. Trigger loading later by removing the attribute, setting `deferLoad = false`, calling `sendAction()`, or wrapping the element inside an [`<n-action-activator>`](/components/n-action-activator).
 
-### Simple
+## Related
 
-```html
-<n-view-prompt>
-  <n-audio-action-music-load 
-    track-id='<unique-id>' 
-    src='<url>'>
-  </n-audio-action-music-load>
-</n-view-prompt>
-```
-
-```html
-<n-view-prompt>
-  <n-audio-action-music-load
-    mode='queue' 
-    id='<unique-id>' 
-    src='<url>' 
-    discard='none' 
-    loop>
-  </n-audio-action-music-load>
-</n-view-prompt>
-```
-
-#### Mode
-
-- **queue**: (default) plays after the previous audio is complete or when it's requested.
-- **play**: stop any playing audio and play now, buffering be-damned.
-- **wait**: wait for action before playing, any currently playing audio continues.
-
-#### Discard
-
-- **video**: when any video plays (default for sound)
-- **state**: state changes
-- **event**: wait for a stop event (or any other activation)
-- **none**: loop until stopped or updated by new state (default for music)
-
-#### Track
-
-If audio has replay set to true, re-entry to the originating state will re-activate the audio if the previous audio has been deactivated. The default is false.
+- [Audio Guide](/audio) · [Actions Guide](/actions) · [Routing Guide](/routing)
+- [`<n-audio>`](/components/n-audio) · [`<n-audio-action-music>`](/components/n-audio-action-music) · [`<n-audio-action-sound-load>`](/components/n-audio-action-sound-load) · [`<n-action-activator>`](/components/n-action-activator)
 
 <!-- Auto Generated Below -->
 
@@ -75,33 +38,163 @@ managing its lifecycle according to the configured settings.
 
 ### Basic
 
-Use `<n-audio-action-music-load>` to load, queue, or immediately play a background music track in `<n-audio>`. Use `mode` to control whether the track plays immediately (`play`), queues behind the current track (`queue`), or preloads silently (`load`), and `discard` to control when it is unloaded across route changes.
+Preload a looping background track in a view (`mode="load"`) so it buffers immediately without interrupting playback, then start it on demand with `<n-audio-action-music>`.
 
 ```html
 <n-audio></n-audio>
 
-<!-- Play looping background music and keep it across route changes -->
 <n-audio-action-music-load
   track-id="ambient-bg"
   src="/audio/ambient-loop.mp3"
-  mode="play"
-  discard="none"
-  loop>
-</n-audio-action-music-load>
-
-<!-- Preload a second track to trigger later with <n-audio-action-music> -->
-<n-audio-action-music-load
-  track-id="boss-theme"
-  src="/audio/boss-theme.mp3"
   mode="load"
   discard="route"
   loop>
 </n-audio-action-music-load>
 
-<!-- Adjust playback volume after loading -->
+<n-action-activator target-event="click">
+  <n-audio-action-music command="start" track-id="ambient-bg"></n-audio-action-music>
+  <button type="button">Start Background Music</button>
+</n-action-activator>
+
+<!-- Set an initial playback volume on render -->
 <n-action-activator activate="on-render" once>
   <n-audio-action-music command="volume" value="0.6"></n-audio-action-music>
 </n-action-activator>
+```
+
+
+### Cross-route-soundtrack
+
+Control whether background music persists across navigation or stops when leaving a route using `discard`. Use `discard="none"` for a continuous soundtrack across views and `discard="route"` for music scoped to a single view.
+
+```html
+<n-audio></n-audio>
+
+<!-- Global soundtrack that keeps playing across route changes -->
+<n-audio-action-music-load
+  track-id="world-theme"
+  src="/audio/world-theme.mp3"
+  mode="play"
+  discard="none"
+  loop>
+</n-audio-action-music-load>
+
+<n-views>
+  <n-view path="/" exact page-title="Lobby">
+    <h1>Lobby</h1>
+    <p>World theme continues playing while browsing standard views.</p>
+    <n-view-link path="/boss-room">Enter Boss Room</n-view-link>
+  </n-view>
+
+  <n-view path="/boss-room" page-title="Boss Room">
+    <!-- Immediately replace the soundtrack and discard when leaving /boss-room -->
+    <n-audio-action-music-load
+      track-id="boss-theme"
+      src="/audio/boss-theme.mp3"
+      mode="play"
+      discard="route"
+      loop>
+    </n-audio-action-music-load>
+
+    <h1>Boss Room</h1>
+    <n-view-link path="/">Return to Lobby</n-view-link>
+  </n-view>
+</n-views>
+```
+
+
+### Deferred-loading
+
+Use `defer-load` to prevent large music files from downloading on initial page render, then load and play them only when the user interacts with a control or reaches a specific state.
+
+```html
+<n-audio></n-audio>
+
+<!-- Defer fetching until the button is clicked -->
+<n-action-activator target-event="click" once>
+  <n-audio-action-music-load
+    track-id="bonus-track"
+    src="/audio/bonus-high-res.mp3"
+    mode="play"
+    discard="none"
+    loop
+    defer-load>
+  </n-audio-action-music-load>
+  <button type="button">Load &amp; Play Bonus Soundtrack</button>
+</n-action-activator>
+```
+
+You can also trigger a deferred loader programmatically with `sendAction()` or by toggling `deferLoad`:
+
+```html
+<n-audio-action-music-load
+  id="lazy-theme"
+  track-id="lazy-theme"
+  src="/audio/lazy-theme.mp3"
+  mode="load"
+  loop
+  defer-load>
+</n-audio-action-music-load>
+
+<script>
+  const loader = document.getElementById('lazy-theme')
+  // Load only when audio is explicitly requested
+  loader.sendAction()
+</script>
+```
+
+
+### Playlist-queue
+
+Define multiple tracks with unique `track-id` values to queue sequential non-looping tracks (`mode="queue"`) or preload selectable themes (`mode="load"`) that users can switch between interactively.
+
+```html
+<n-audio></n-audio>
+
+<!-- Sequential intro followed by looping main theme via the music queue -->
+<n-audio-action-music-load
+  track-id="intro-fanfare"
+  src="/audio/intro-fanfare.mp3"
+  mode="queue"
+  discard="next">
+</n-audio-action-music-load>
+
+<n-audio-action-music-load
+  track-id="main-loop"
+  src="/audio/main-loop.mp3"
+  mode="queue"
+  discard="none"
+  loop>
+</n-audio-action-music-load>
+
+<!-- Additional preloaded themes for manual switching -->
+<n-audio-action-music-load
+  track-id="calm-piano"
+  src="/audio/calm-piano.mp3"
+  mode="load"
+  discard="none"
+  loop>
+</n-audio-action-music-load>
+
+<n-audio-action-music-load
+  track-id="upbeat-synth"
+  src="/audio/upbeat-synth.mp3"
+  mode="load"
+  discard="none"
+  loop>
+</n-audio-action-music-load>
+
+<div role="group" aria-label="Select soundtrack">
+  <n-action-activator target-event="click">
+    <n-audio-action-music command="start" track-id="calm-piano"></n-audio-action-music>
+    <button type="button">Calm Piano</button>
+  </n-action-activator>
+
+  <n-action-activator target-event="click">
+    <n-audio-action-music command="start" track-id="upbeat-synth"></n-audio-action-music>
+    <button type="button">Upbeat Synth</button>
+  </n-action-activator>
+</div>
 ```
 
 

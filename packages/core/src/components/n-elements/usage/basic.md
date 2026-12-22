@@ -7,7 +7,7 @@ Add `<n-elements>` to enable reactive element attributes (`n-show-when`, `n-hide
 <n-elements></n-elements>
 
 <!-- Reactive attributes evaluated against data expressions -->
-<p n-show-when="{{session:loggedIn}} == true">Welcome back!</p>
+<p hidden n-show-when="{{session:loggedIn}} == true">Welcome back!</p>
 <p n-hide-when="{{session:loggedIn}} == true">Please sign in.</p>
 <div id="banner" n-class="highlight" n-class-when="{{session:featured}} == true">
   Featured announcement
@@ -21,14 +21,14 @@ Add `<n-elements>` to enable reactive element attributes (`n-show-when`, `n-hide
     topic="elements"
     command="toggle-class"
     data-selector="#panel"
-    data-class-name="open"
-  ></n-action>
+    data-class-name="open">
+  </n-action>
   <n-action
     topic="elements"
     command="set-attribute"
     data-selector="#panel"
     data-attribute="aria-expanded"
-    data-value="true"
-  ></n-action>
+    data-value="true">
+  </n-action>
 </n-action-activator>
 ```

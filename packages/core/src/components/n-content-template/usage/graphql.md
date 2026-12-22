@@ -1,4 +1,4 @@
-Add the `graphql` attribute to `POST` a GraphQL query placed inside a child `<script>` tag to the `src` endpoint, optionally transforming the JSON response with a JSONata `filter`.
+Add the `graphql` attribute to `POST` a GraphQL query from a child `<script>` tag to the `src` endpoint. Use `filter` with a JSONata expression to extract or aggregate fields from the GraphQL JSON response (access scalar filter results via `{{data:item}}`).
 
 ```html
 <n-content-template
@@ -17,12 +17,12 @@ Add the `graphql` attribute to `POST` a GraphQL query placed inside a child `<sc
     }
   </script>
   <template>
-    Total: {{data:item}}
+    Total: ${{data:item}}
   </template>
 </n-content-template>
 ```
 
-#### GraphQL Response
+#### Example GraphQL Response
 
 ```json
 {
@@ -30,14 +30,8 @@ Add the `graphql` attribute to `POST` a GraphQL query placed inside a child `<sc
     "cart": [
       {
         "items": [
-          {
-            "count": 3,
-            "cost": 5
-          },
-          {
-            "count": 3,
-            "cost": 8
-          }
+          { "count": 3, "cost": 5 },
+          { "count": 3, "cost": 8 }
         ],
         "effective": "2022-06-01"
       }
@@ -46,10 +40,10 @@ Add the `graphql` attribute to `POST` a GraphQL query placed inside a child `<sc
 }
 ```
 
-#### Filtered Result
+#### Rendered Output
 
-The JSONata `filter` expression reduces the response above to `39`, which renders inside `<template>` as:
+The JSONata `filter` reduces the response above to `39`, which renders inside `<template>` as:
 
 ```html
-Total: 39
+Total: $39
 ```

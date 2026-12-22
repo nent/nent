@@ -1,6 +1,8 @@
-Pin the runtime jsDelivr CDN version of `remarkable` using `remarkable-version` (default `'2.0.1'`), or supply a self-hosted script URL with `remarkable-src` (which overrides `remarkable-version`).
+Control which CDN version or self-hosted script URL provides Remarkable, JSONata, and Mermaid at runtime:
 
-When using the `json` attribute to extract markdown from a JSON response, `jsonata-version` (default `'2.3.0'`) and `jsonata-src` are inherited from `<n-data>` and can be overridden on this element.
+- `remarkable-version` (default `'2.0.1'`) / `remarkable-src` — Markdown renderer loaded in a Web Worker.
+- `jsonata-version` (default `'2.3.0'`) / `jsonata-src` — Used with `json` to extract Markdown from a JSON response (inherits defaults from [`<n-data>`](/components/n-data)).
+- `mermaid-version` (default `'11.4.1'`) / `mermaid-src` — Loaded on demand when rendered Markdown contains fenced `mermaid` diagram blocks.
 
 #### Pinning CDN Versions
 
@@ -10,6 +12,7 @@ When using the `json` attribute to extract markdown from a JSON response, `jsona
   json="article.bodyMarkdown"
   remarkable-version="2.0.1"
   jsonata-version="2.3.0"
+  mermaid-version="11.4.1"
 ></n-content-markdown>
 ```
 
@@ -21,5 +24,6 @@ When using the `json` attribute to extract markdown from a JSON response, `jsona
   json="article.bodyMarkdown"
   remarkable-src="/vendor/remarkable/remarkable.min.js"
   jsonata-src="/vendor/jsonata/jsonata.min.js"
+  mermaid-src="/vendor/mermaid/mermaid.min.js"
 ></n-content-markdown>
 ```

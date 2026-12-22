@@ -1,29 +1,14 @@
-Conditionally show or hide child elements using a data predicate expression in the `when` attribute.
-
-#### Boolean Predicates
+Show a section only when a value exists in a [`<n-data>`](/components/n-data) provider such as `storage` or `session`. Pair with [`<n-content-template>`](/components/n-content-template) inside to display the resolved value.
 
 ```html
-<n-content-show when="true">
-  <p>This content is visible.</p>
-</n-content-show>
+<n-data>
+  <n-data-storage></n-data-storage>
+</n-data>
 
-<n-content-show when="false">
-  <p>This content is hidden.</p>
-</n-content-show>
-```
-
-#### Expressions and Data Tokens
-
-```html
-<n-content-show when="1 in [1,2]">
-  <p>Shown because 1 is in the array.</p>
-</n-content-show>
-
-<n-content-show when="3 in [1,2]">
-  <p>Hidden because 3 is not in the array.</p>
-</n-content-show>
-
-<n-content-show when="{{session:loggedIn}} == true">
-  <p>Welcome back, {{session:name}}!</p>
+<!-- Visible once storage:name has a truthy value -->
+<n-content-show when="{{storage:name}}">
+  <div class="greeting-card">
+    <n-content-template text="Welcome back, {{storage:name}}!"></n-content-template>
+  </div>
 </n-content-show>
 ```

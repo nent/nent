@@ -1,4 +1,4 @@
-Place `<n-view-not-found>` inside `<n-views>` after your `<n-view>` routes to display fallback content whenever no route matches the active URL.
+Place `<n-view-not-found>` inside `<n-views>` after your `<n-view>` routes to display an inline 404 page whenever no route matches the active URL.
 
 ```html
 <n-views>
@@ -15,9 +15,11 @@ Place `<n-view-not-found>` inside `<n-views>` after your `<n-view>` routes to di
     transition="fade-in"
     scroll-top-offset="64"
   >
-    <h1>404 - Page Not Found</h1>
-    <p>The page you requested could not be found.</p>
-    <n-view-link path="/">Return Home</n-view-link>
+    <section class="error-page">
+      <h1>404 &mdash; Page Not Found</h1>
+      <p>The page you requested could not be found.</p>
+      <n-view-link path="/" link-class="btn">Return Home</n-view-link>
+    </section>
   </n-view-not-found>
 </n-views>
 ```

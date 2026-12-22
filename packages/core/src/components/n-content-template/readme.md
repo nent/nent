@@ -1,16 +1,25 @@
 # N-CONTENT-TEMPLATE
 
-Render data directly into HTML using declarative expressions. This element renders the expression with all data-tokens replaced with the values provided by the provider.
+`<n-content-template>` renders dynamic text or HTML by replacing `{{provider:key}}` tokens with live values from [`<n-data>`](/components/n-data) providers, host `data-*` attributes, inline JSON, REST endpoints, or GraphQL APIs. Whenever data or routes change, `<n-content-template>` re-renders its output automatically so your HTML stays in sync without writing boilerplate DOM update code.
 
-## Element
+## Key Concepts
 
-```html
-<n-content-template>
-  <template>
-    <any>{{expression}}</any>
-  </template>
-</n-content-template>
-```
+- **Inline text vs. HTML template**:
+  - Set the `text` attribute for lightweight inline text (rendered inside `<span class="dynamic">`).
+  - Provide a child `<template>` element for structured HTML (rendered inside `<div class="dynamic">`).
+- **Flexible local & remote data sources**: Tokens prefixed with `data:` read from the element's resolved data context, which supports:
+  1. Host `data-*` attributes (for example, `data-greeting="Hello"` -> `{{data:greeting}}`).
+  2. An inline `<script type="application/json">` block (when `graphql` is not set).
+  3. A remote JSON endpoint via `src` (fetched with `GET`, or `POST` with `{ query }` from the child `<script>` when `graphql` is set), optionally transformed by a [JSONata](https://try.jsonata.org) `filter`. When `filter` returns a primitive scalar, access it with `{{data:item}}`.
+  4. Any registered `<n-data>` provider (`{{session:...}}`, `{{storage:...}}`, `{{route:...}}`, etc.), with optional fallback defaults (`{{session:name?Guest}}`).
+- **Deferred rendering & integration**: Use `when` and `defer-load` to control when remote requests or renders run (parent [`<n-view>`](/components/n-view) routes clear `defer-load` automatically). Rendered markup automatically resolves [`<n-elements>`](/components/n-elements) attributes and captures internal [`<n-views>`](/components/n-views) links.
+
+## Related
+
+- [`<n-content-repeat>`](/components/n-content-repeat) — Render a `<template>` once per item in an array.
+- [`<n-content-show>`](/components/n-content-show) — Conditionally toggle visibility with a `when` predicate.
+- [`<n-data>`](/components/n-data) — Enables data providers, token resolution, and default JSONata settings.
+- [Content Guide](/content) & [Data Guide](/data)
 
 <!-- Auto Generated Below -->
 
@@ -25,20 +34,29 @@ replaced with the values provided by the provider.
 
 ### Basic
 
-Render a single text expression with tokens from any registered data provider using the `text` attribute.
+Use the `text` attribute to inject inline values from any registered [`<n-data>`](/components/n-data) provider, or nest a `<template>` element for multi-tag HTML. Host `data-*` attributes are also exposed through the `data:` token prefix.
+
+#### Inline Text Token
 
 ```html
-<n-content-template text="Hello, {{session:name}}!"></n-content-template>
+<n-data>
+  <n-data-session></n-data-session>
+</n-data>
+
+<p>
+  <n-content-template text="Hello, {{session:name?Guest}}!"></n-content-template>
+</p>
 ```
 
-#### Template Interpolation
-
-Provide a child `<template>` element to render interpolated HTML. Tokens inside the `<template>` are resolved against registered data providers, `data-*` attributes, inline JSON, or remote `src` data.
+#### Child `<template>` with Host `data-*` Attributes
 
 ```html
-<n-content-template>
+<n-content-template data-greeting="Welcome back" data-role="Editor">
   <template>
-    <h1>Hello {{session:name}}!</h1>
+    <div class="profile-banner">
+      <h2>{{data:greeting}}, {{session:name?Friend}}</h2>
+      <span class="pill">{{data:role}}</span>
+    </div>
   </template>
 </n-content-template>
 ```
@@ -48,7 +66,7 @@ Provide a child `<template>` element to render interpolated HTML. Tokens inside 
 
 ### Cdn-versions
 
-When using the `filter` attribute to query or transform remote JSON with JSONata, `<n-content-template>` inherits `jsonata-version` (default `'2.3.0'`) and `jsonata-src` from `<n-data>`. Override either attribute per element if needed.
+When using `filter` to query or transform remote JSON with JSONata, `<n-content-template>` inherits `jsonata-version` (default `'2.3.0'`) and `jsonata-src` from [`<n-data>`](/components/n-data). Override either attribute per element to pin a CDN version or serve a self-hosted copy.
 
 ```html
 <!-- Pin a specific JSONata CDN version for this element -->
@@ -77,7 +95,7 @@ When using the `filter` attribute to query or transform remote JSON with JSONata
 
 ### Graphql
 
-Add the `graphql` attribute to `POST` a GraphQL query placed inside a child `<script>` tag to the `src` endpoint, optionally transforming the JSON response with a JSONata `filter`.
+Add the `graphql` attribute to `POST` a GraphQL query from a child `<script>` tag to the `src` endpoint. Use `filter` with a JSONata expression to extract or aggregate fields from the GraphQL JSON response (access scalar filter results via `{{data:item}}`).
 
 ```html
 <n-content-template
@@ -96,12 +114,12 @@ Add the `graphql` attribute to `POST` a GraphQL query placed inside a child `<sc
     }
   </script>
   <template>
-    Total: {{data:item}}
+    Total: ${{data:item}}
   </template>
 </n-content-template>
 ```
 
-#### GraphQL Response
+#### Example GraphQL Response
 
 ```json
 {
@@ -109,14 +127,8 @@ Add the `graphql` attribute to `POST` a GraphQL query placed inside a child `<sc
     "cart": [
       {
         "items": [
-          {
-            "count": 3,
-            "cost": 5
-          },
-          {
-            "count": 3,
-            "cost": 8
-          }
+          { "count": 3, "cost": 5 },
+          { "count": 3, "cost": 8 }
         ],
         "effective": "2022-06-01"
       }
@@ -125,29 +137,63 @@ Add the `graphql` attribute to `POST` a GraphQL query placed inside a child `<sc
 }
 ```
 
-#### Filtered Result
+#### Rendered Output
 
-The JSONata `filter` expression reduces the response above to `39`, which renders inside `<template>` as:
+The JSONata `filter` reduces the response above to `39`, which renders inside `<template>` as:
 
 ```html
-Total: 39
+Total: $39
 ```
 
 
 ### Json
 
-Provide inline JSON data to a template using a child `<script type="application/json">` tag.
+Provide structured inline JSON data via a child `<script type="application/json">` tag and bind top-level or nested properties with `{{data:...}}` tokens—including optional fallback values using `?default`.
 
 ```html
 <n-content-template>
   <script type="application/json">
     {
       "name": "Stella",
-      "age": 35
+      "age": 35,
+      "team": {
+        "department": "Engineering"
+      }
     }
   </script>
   <template>
-    <h1>{{data:name}} is {{data:age}}</h1>
+    <article class="profile-card">
+      <h2>{{data:name}} ({{data:age}})</h2>
+      <p>Department: {{data:team.department}}</p>
+      <p>Title: {{data:team.title?Team Member}}</p>
+    </article>
+  </template>
+</n-content-template>
+```
+
+
+### Remote-json
+
+Fetch a JSON object from a REST endpoint with `src`, optionally reshape or aggregate the payload with a [JSONata](https://try.jsonata.org) `filter`, and gate fetching with `when` or `defer-load`.
+
+```html
+<n-data>
+  <n-data-session></n-data-session>
+</n-data>
+
+<n-content-template
+  src="/api/summary.json"
+  filter="{ 'totalOrders': $count(orders), 'revenue': $sum(orders.total) }"
+  when="{{session:authenticated}} == true"
+  defer-load
+>
+  <template>
+    <dl class="kpi-summary">
+      <dt>Orders</dt>
+      <dd>{{data:totalOrders}}</dd>
+      <dt>Total Revenue</dt>
+      <dd>${{data:revenue}}</dd>
+    </dl>
   </template>
 </n-content-template>
 ```

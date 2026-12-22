@@ -1,17 +1,19 @@
 # N-CONTENT-REFERENCE
 
-This element makes a single reference to script and CSS sources. It can be used by HTML fragments to ensure a reference is made, without worrying that it will create duplicate references.
+`<n-content-reference>` declaratively loads external stylesheets (`style-src`) and scripts (`script-src`) once per document, automatically deduplicating URLs across views and HTML fragments. Use it to co-locate third-party CSS and JavaScript dependencies (such as PrismJS, icon fonts, or charting libraries) with the views or partials that actually need them instead of loading every asset upfront in `<head>`.
 
-If inline is present, the source would be nested inside this element, otherwise, it is appended to the head.
+## Key Concepts
 
-## Element 
+- **Automatic deduplication**: URLs are tracked atomically in shared content state, so placing the same `<n-content-reference>` inside multiple views, fragments, or concurrent components injects only a single `<link>` or `<script>` tag.
+- **View-scoped lazy loading**: Combine `defer-load` with [`<n-view>`](/components/n-view) or [`<n-view-prompt>`](/components/n-view-prompt) so heavy third-party assets are fetched only when a user navigates to that route, keeping initial page load fast and `<head>` clean.
+- **Stylesheet-first ordering & placement**: When both `style-src` and `script-src` are configured, the stylesheet is awaited before the script is injected. Tags are appended to `document.head` by default, or inside `<n-content-reference>` when `inline` is set.
+- **ES modules & load events**: Use `module` (`type="module"`) or `no-module` (`nomodule`) for modern/legacy script loading. Listen to the bubbling `referenced` event (`{ type, loaded }`) to react when each asset finishes loading or exceeds `timeout` (default `1000` ms).
 
-```html
-<n-content-reference
-  script-src='<url>'
-  style-src='<url>'>
-</n-content-reference>
-```
+## Related
+
+- [`<n-content-markdown>`](/components/n-content-markdown) — Automatically uses PrismJS when loaded via `<n-content-reference>`.
+- [`<n-view>`](/components/n-view) & [`<n-view-prompt>`](/components/n-view-prompt) — Automatically clear `defer-load` when a route activates.
+- [Content Guide](/content)
 
 <!-- Auto Generated Below -->
 
@@ -26,83 +28,148 @@ is loaded once without creating duplicate `<script>` or `<link>` elements.
 
 ### Basic
 
-Add `<n-content-reference>` inside any page or HTML fragment to load external stylesheets (`style-src`) and scripts (`script-src`) once per document without creating duplicate `<link>` or `<script>` tags.
+Declare paired stylesheet and script dependencies inside any page or HTML fragment. `<n-content-reference>` loads the stylesheet first, then the script, and guarantees each URL is only injected once per document.
 
 ```html
+<!-- Load a library's CSS and JS together -->
 <n-content-reference
-  style-src="/assets/widget.css"
-  script-src="/assets/widget.js"
+  style-src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism.min.css"
+  script-src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"
+  timeout="3000"
 ></n-content-reference>
 
-<!-- Load an ES module script -->
+<!-- Load an ES module script with a legacy fallback -->
 <n-content-reference
   script-src="/assets/widget.mjs"
   module
 ></n-content-reference>
+<n-content-reference
+  script-src="/assets/widget.legacy.js"
+  no-module
+></n-content-reference>
+```
+
+Listen to the `referenced` event if you need to initialize a widget once its script finishes loading:
+
+```html
+<n-content-reference
+  id="widget-ref"
+  script-src="/assets/widget.js"
+  timeout="3000"
+></n-content-reference>
+
+<script>
+  document
+    .querySelector('#widget-ref')
+    .addEventListener('referenced', event => {
+      if (event.detail.type === 'script' && event.detail.loaded) {
+        window.MyWidget?.init()
+      }
+    })
+</script>
 ```
 
 
 ### Inline
 
-Set `inline` to append the `<link>` or `<script>` tag inside the `<n-content-reference>` element instead of `document.head`.
+Set `inline` when you want the generated `<link>` or `<script>` element appended directly inside `<n-content-reference>` instead of `document.head` (for example, to preserve stylesheet cascade order relative to nearby markup).
 
 ```html
 <html>
   <head></head>
   <body>
-    <n-content-reference
-      style-src="assets/styles.css"
-      inline
-    ></n-content-reference>
+    <section class="pricing-widget">
+      <n-content-reference
+        style-src="/assets/pricing.css"
+        inline
+      ></n-content-reference>
+    </section>
   </body>
 </html>
 ```
 
-**Results**:
+**Rendered DOM**:
 
 ```html
 <html>
   <head></head>
   <body>
-    <n-content-reference style-src="assets/styles.css" inline>
-      <link rel="stylesheet" href="assets/styles.css" />
-    </n-content-reference>
+    <section class="pricing-widget">
+      <n-content-reference style-src="/assets/pricing.css" inline>
+        <link rel="stylesheet" href="/assets/pricing.css" />
+      </n-content-reference>
+    </section>
   </body>
 </html>
+```
+
+
+### Lazy-loading
+
+Place `<n-content-reference defer-load>` inside [`<n-view>`](/components/n-view) routes to lazy-load heavy third-party libraries (such as charts, syntax highlighters, or icon fonts) only when a visitor navigates to the view that uses them—without bloating the global `<head>` upfront.
+
+```html
+<n-views>
+  <n-view path="/" page-title="Home" exact>
+    <h1>Welcome</h1>
+    <p>Zero extra third-party scripts or styles are loaded on the home page.</p>
+  </n-view>
+
+  <n-view path="/docs" page-title="Documentation">
+    <!-- Loaded only when /docs activates -->
+    <n-content-reference
+      style-src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css"
+      script-src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"
+      timeout="3000"
+      defer-load
+    ></n-content-reference>
+    <n-content-markdown src="/docs/intro.md" defer-load></n-content-markdown>
+  </n-view>
+
+  <n-view path="/analytics" page-title="Analytics">
+    <!-- Loaded only when /analytics activates -->
+    <n-content-reference
+      script-src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
+      timeout="4000"
+      defer-load
+    ></n-content-reference>
+    <canvas id="revenue-chart"></canvas>
+  </n-view>
+</n-views>
 ```
 
 
 ### Scripts
 
-Ensure a script is added to `<head>` only once even when referenced across multiple views.
+Declare the same `script-src` inside every view or fragment that depends on it—`<n-content-reference>` deduplicates the URL automatically so `<head>` receives only one `<script>` tag.
 
 ```html
 <html>
   <head></head>
   <body>
     <n-view path="/home">
-      <n-content-reference script-src="lib/script.js"></n-content-reference>
+      <n-content-reference script-src="/lib/charts.js"></n-content-reference>
     </n-view>
-    <n-view path="/page-1">
-      <n-content-reference script-src="lib/script.js"></n-content-reference>
+    <n-view path="/reports">
+      <n-content-reference script-src="/lib/charts.js"></n-content-reference>
     </n-view>
   </body>
 </html>
 ```
 
-**Results**:
+**Rendered DOM**:
 
 ```html
 <html>
   <head>
-    <script src="lib/script.js"></script>
+    <script src="/lib/charts.js"></script>
   </head>
   <body>
     <n-view path="/home">
-      <n-content-reference script-src="lib/script.js"></n-content-reference>
+      <n-content-reference script-src="/lib/charts.js"></n-content-reference>
     </n-view>
-    <n-view path="/page-1">
-      <n-content-reference script-src="lib/script.js"></n-content-reference>
+    <n-view path="/reports">
+      <n-content-reference script-src="/lib/charts.js"></n-content-reference>
     </n-view>
   </body>
 </html>
@@ -111,26 +178,37 @@ Ensure a script is added to `<head>` only once even when referenced across multi
 
 ### Styles
 
-Add a stylesheet reference to `<head>` once without duplicates.
+Load external stylesheets—such as icon fonts or feature-specific CSS—into `document.head` once without creating duplicate `<link>` elements across partials.
 
 ```html
 <html>
   <head></head>
   <body>
-    <n-content-reference style-src="assets/styles.css"></n-content-reference>
+    <n-content-reference
+      style-src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      timeout="3000"
+    ></n-content-reference>
+    <i class="bi bi-check-circle"></i> Ready
   </body>
 </html>
 ```
 
-**Results**:
+**Rendered DOM**:
 
 ```html
 <html>
   <head>
-    <link rel="stylesheet" href="assets/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
   </head>
   <body>
-    <n-content-reference style-src="assets/styles.css"></n-content-reference>
+    <n-content-reference
+      style-src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      timeout="3000"
+    ></n-content-reference>
+    <i class="bi bi-check-circle"></i> Ready
   </body>
 </html>
 ```

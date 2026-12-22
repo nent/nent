@@ -1,11 +1,23 @@
 # N-CONTENT-MARKDOWN
 
-This element converts markdown text to HTML. It can render from an inline-template or a remote source. 
+`<n-content-markdown>` converts Markdown into HTML directly in the browser using [Remarkable](https://github.com/jonschlinkert/remarkable) running inside a Web Worker. Author documentation, blog posts, release notes, or help articles inline or in standalone `.md` files—or pull Markdown fields from a JSON API—without a build-time static site generator.
 
-## Styling
+## Key Concepts
 
-By default, there is no styling added to the rendered HTML, so it blends with your site's styles. 
+- **Three content sources**:
+  - **Inline Markdown**: Omit `src` and place a child `<script type="text/markdown">` element inside `<n-content-markdown>`. Leading indentation is automatically stripped so your HTML stays readable.
+  - **Remote Markdown**: Set `src` to fetch a `.md` file (supporting data tokens in the URL when [`<n-data>`](/components/n-data) is active).
+  - **JSON API extraction**: Combine `src` with a [JSONata](https://try.jsonata.org) `json` expression to extract a Markdown field from a JSON payload.
+- **Remarkable runtime & defaults**: Remarkable is loaded on demand at runtime from jsDelivr CDN (pinned via `remarkable-version`, default `'2.0.1'`, or self-hosted via `remarkable-src`). It runs with `html`, `typographer`, `breaks`, and `linkify` enabled, and automatically adds `target="_blank" rel="noopener noreferrer"` to external `http(s)://` links.
+- **Styling, PrismJS & Mermaid diagrams**: No CSS is bundled, so rendered HTML inherits your site's typography inside `<div class="rendered-content">`. If [PrismJS](https://prismjs.com) is available on `window.Prism` (for example, loaded via [`<n-content-reference>`](/components/n-content-reference)), fenced code blocks are highlighted automatically after each render. Fenced `mermaid` blocks are also rendered on demand via Mermaid (loaded from jsDelivr CDN using `mermaid-version`, default `'11.4.1'`, or `mermaid-src`) and automatically re-render when [`<n-app>`](/components/n-app) switches dark mode.
+- **Caching, routing & data reactivity**: Rendered output is cached per source key unless `no-cache` or `resolve-tokens` is enabled. Internal links are captured by [`<n-views>`](/components/n-views), and [`<n-elements>`](/components/n-elements) attributes inside rendered HTML are resolved automatically.
 
+## Related
+
+- [`<n-content-reference>`](/components/n-content-reference) — Lazy-load PrismJS CSS and JS for syntax highlighting.
+- [`<n-content-include>`](/components/n-content-include) — Fetch and inject raw HTML fragments.
+- [`<n-content-template>`](/components/n-content-template) — Interpolate structured JSON or GraphQL data into HTML.
+- [Content Guide](/content) & [Data Guide](/data)
 
 <!-- Auto Generated Below -->
 
@@ -19,9 +31,11 @@ from an inline-template or from a remote source.
 
 ### Cdn-versions
 
-Pin the runtime jsDelivr CDN version of `remarkable` using `remarkable-version` (default `'2.0.1'`), or supply a self-hosted script URL with `remarkable-src` (which overrides `remarkable-version`).
+Control which CDN version or self-hosted script URL provides Remarkable, JSONata, and Mermaid at runtime:
 
-When using the `json` attribute to extract markdown from a JSON response, `jsonata-version` (default `'2.3.0'`) and `jsonata-src` are inherited from `<n-data>` and can be overridden on this element.
+- `remarkable-version` (default `'2.0.1'`) / `remarkable-src` — Markdown renderer loaded in a Web Worker.
+- `jsonata-version` (default `'2.3.0'`) / `jsonata-src` — Used with `json` to extract Markdown from a JSON response (inherits defaults from [`<n-data>`](/components/n-data)).
+- `mermaid-version` (default `'11.4.1'`) / `mermaid-src` — Loaded on demand when rendered Markdown contains fenced `mermaid` diagram blocks.
 
 #### Pinning CDN Versions
 
@@ -31,6 +45,7 @@ When using the `json` attribute to extract markdown from a JSON response, `jsona
   json="article.bodyMarkdown"
   remarkable-version="2.0.1"
   jsonata-version="2.3.0"
+  mermaid-version="11.4.1"
 ></n-content-markdown>
 ```
 
@@ -42,35 +57,79 @@ When using the `json` attribute to extract markdown from a JSON response, `jsona
   json="article.bodyMarkdown"
   remarkable-src="/vendor/remarkable/remarkable.min.js"
   jsonata-src="/vendor/jsonata/jsonata.min.js"
+  mermaid-src="/vendor/mermaid/mermaid.min.js"
 ></n-content-markdown>
 ```
 
 
 ### Data-tokens
 
-This element can optionally resolve data tokens directly without wrapping in [`n-content-template`](/components/n-content-template). Add the `resolve-tokens` attribute to replace tokens and re-render when data changes.
+Add `resolve-tokens` when [`<n-data>`](/components/n-data) is active to interpolate data tokens directly inside inline or remote Markdown and automatically re-render when provider values change.
+
+#### Inline Markdown with Data Tokens
 
 ```html
-<!-- Do not set the `src` attribute when using inline markdown -->
+<n-data>
+  <n-data-session></n-data-session>
+</n-data>
+
 <n-content-markdown resolve-tokens>
   <script type="text/markdown">
-    # **This** is a value from session: {{session:name}}
+    # Welcome back, **{{session:name?Guest}}**
+
+    Your current workspace is `{{session:workspace?default}}`.
   </script>
 </n-content-markdown>
+```
+
+#### Dynamic Remote URL with `when` Guard
+
+Pair a tokenized `src` with `when` so the file is only fetched once the required token has a value:
+
+```html
+<n-content-markdown
+  src="/docs/{{session:locale}}/welcome.md"
+  when="{{session:locale}}"
+  resolve-tokens
+></n-content-markdown>
 ```
 
 
 ### Inline
 
-Insert a child `<script type="text/markdown">` tag to provide inline markdown content when `src` is not set.
+Embed Markdown directly inside an HTML page using a child `<script type="text/markdown">` tag (omit `src`). Leading whitespace is stripped automatically, external links open in a new tab with `rel="noopener noreferrer"`, and inline HTML is supported.
 
 ```html
-<!-- Do not set the `src` attribute when using inline markdown -->
+<!-- Omit `src` when providing inline markdown -->
 <n-content-markdown>
   <script type="text/markdown">
-    # **This** is my [markdown](https://example.com)
+    # Getting Started
 
-    Inline HTML is sanitized by Remarkable by default.
+    Write **bold**, _italic_, and [external links](https://example.com) directly in HTML.
+
+    - Automatic typographer quotes & line breaks
+    - Auto-linked URLs like https://nent.dev
+    - Inline HTML tags such as <kbd>Cmd</kbd> + <kbd>K</kbd> work out of the box
+  </script>
+</n-content-markdown>
+```
+
+
+### Mermaid-diagrams
+
+Fenced `mermaid` code blocks inside Markdown are automatically converted into themed SVG diagrams by lazy-loading [Mermaid](https://mermaid.js.org/) at runtime (only when a `mermaid` block is present). Diagrams also re-render automatically when `<n-app-theme>` toggles dark/light mode.
+
+```html
+<n-content-markdown>
+  <script type="text/markdown">
+    ## Request Flow
+
+    ```mermaid
+    flowchart LR
+      Browser --> NENT["<n-views>"]
+      NENT --> View["<n-view content-src>"]
+      View --> Markdown["<n-content-markdown>"]
+    ```
   </script>
 </n-content-markdown>
 ```
@@ -78,32 +137,66 @@ Insert a child `<script type="text/markdown">` tag to provide inline markdown co
 
 ### Remote
 
-Set the `src` attribute to fetch and render a remote markdown file. Updating `src` dynamically loads and renders the new markdown file.
+Set `src` to fetch and render a remote `.md` file. Combine with `defer-load` to avoid fetching off-screen or inactive route content upfront, or add `no-cache` when you want updates on every data or route change.
 
 ```html
-<n-content-markdown src="https://example.com/markdown.md"></n-content-markdown>
+<n-content-markdown src="/docs/changelog.md"></n-content-markdown>
 ```
 
-#### Delayed Rendering
+#### Lazy-Loading Inside a Route View
 
-Use `defer-load` to delay fetching the markdown file until it is needed.
+When nested inside [`<n-view>`](/components/n-view) or [`<n-view-prompt>`](/components/n-view-prompt), `defer-load` is removed automatically when the route activates.
+
+```html
+<n-views>
+  <n-view path="/guide" page-title="Guide">
+    <n-content-markdown
+      src="/docs/guide.md"
+      defer-load
+    ></n-content-markdown>
+  </n-view>
+</n-views>
+```
+
+#### Triggering a Deferred Load Programmatically
+
+Remove `defer-load` from JavaScript to start fetching on demand:
 
 ```html
 <n-content-markdown
-  id="markdown"
-  src="/docs/guide.md"
+  id="release-notes"
+  src="/docs/release-notes.md"
   defer-load
 ></n-content-markdown>
+
+<script>
+  document
+    .querySelector('#release-notes')
+    .removeAttribute('defer-load')
+</script>
 ```
 
-Remove the attribute programmatically to trigger the fetch:
 
-```javascript
-const markdown = document.querySelector('#markdown')
-markdown.removeAttribute('defer-load')
+### Syntax-highlighting
+
+Pair `<n-content-markdown>` with [`<n-content-reference>`](/components/n-content-reference) to load [PrismJS](https://prismjs.com) CSS and JavaScript on demand. Whenever `window.Prism` is present, `<n-content-markdown>` automatically calls `Prism.highlightAllUnder()` on its rendered output.
+
+```html
+<n-content-reference
+  style-src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css"
+  script-src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"
+></n-content-reference>
+
+<n-content-markdown>
+  <script type="text/markdown">
+    ## Example Snippet
+
+    ```html
+    <n-content-include src="/partials/banner.html"></n-content-include>
+    ```
+  </script>
+</n-content-markdown>
 ```
-
-Or include it inside an [`n-view`](/components/n-view) or [`n-view-prompt`](/components/n-view-prompt) element, which automatically removes `defer-load` on child elements when the route activates.
 
 
 
@@ -115,6 +208,8 @@ Or include it inside an [`n-view`](/components/n-view) or [`n-view-prompt`](/com
 | `json`              | `json`               | The JSONata expression to select the markdown from a json response. see <https://try.jsonata.org> for more info.                                                                | `string`, `undefined`                                | `undefined` |
 | `jsonataSrc`        | `jsonata-src`        | Custom script URL for `jsonata` when using the `json` filter. Overrides `jsonata-version` and `<n-data jsonata-src>`. Useful for self-hosting or custom CDN/bundle paths.       | `string`, `undefined`                                | `undefined` |
 | `jsonataVersion`    | `jsonata-version`    | The version of `jsonata` to load at runtime from jsDelivr CDN when using the `json` filter. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`. | `string`, `undefined`                                | `undefined` |
+| `mermaidSrc`        | `mermaid-src`        | Custom script URL for `mermaid` when markdown contains fenced `mermaid` diagram blocks (overrides `mermaid-version`). Useful for self-hosting.                                  | `string`, `undefined`                                | `undefined` |
+| `mermaidVersion`    | `mermaid-version`    | The version of `mermaid` to load at runtime from jsDelivr CDN when markdown contains fenced `mermaid` diagram blocks. Overridden by `mermaid-src`.                              | `string`                                             | `'11.4.1'`  |
 | `mode`              | `mode`               | Cross Origin Mode                                                                                                                                                               | `"cors"`, `"navigate"`, `"no-cors"`, `"same-origin"` | `'cors'`    |
 | `noCache`           | `no-cache`           | Force render with data & route changes.                                                                                                                                         | `boolean`                                            | `false`     |
 | `remarkableSrc`     | `remarkable-src`     | Custom script URL for `remarkable` (overrides `remarkable-version`). Useful for self-hosting or custom CDN/bundle paths.                                                        | `string`, `undefined`                                | `undefined` |

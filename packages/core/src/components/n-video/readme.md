@@ -1,6 +1,15 @@
 # N-VIDEO
 
+`<n-video>` wraps a native HTML `<video>` or a [Video.js 10](https://videojs.org) `<video-player>` so it can serve as a live playback timeline for [`<n-presentation>`](/components/n-presentation) and respond to declarative commands on the `video` action topic.
 
+## Key Concepts
+
+- **Native `<video>` Support**: By default, `<n-video>` queries its first child `video` element (`target-element="video"`). Because native `<video>` elements emit `canplay` / `loadedmetadata` rather than `ready`, set `ready-event="canplay"` (or `ready-event="loadedmetadata"`) when wrapping a plain `<video>`.
+- **Built-in Video.js 10 Integration**: When `<n-video>` contains a `<video-player>` child (or sets `videojs`, `videojs-version`, or `videojs-src`), it automatically loads `@videojs/cdn` v10 at runtime from jsDelivr CDN and observes `loadedmetadata` and `canplay` automatically. You can pick a skin preset with `videojs-skin` (`video`, `video-neutral`, `video-compat`, `video-scaffold`, or `video-player`) or self-host via `videojs-src`.
+- **Presentation Timeline Sync**: Once ready, `<n-video>` exposes a `VideoTimer` instance and emits `ready`. Place it inside [`<n-presentation>`](/components/n-presentation) to drive timed elements (`n-in-time`, `n-out-time`, `n-time-to`, `n-percentage-to`), timed actions (`activate="at-time"`, `activate="at-time-end"`), view-time analytics, and `next-after` route navigation.
+- **Declarative Playback Actions**: Any [`<n-action topic="video">`](/actions) can control the wrapped media element using `play`, `pause`, `resume`, and `mute` (`{ "value": true | false }`).
+
+> See [`<n-presentation>`](/components/n-presentation), [`<n-video-switch>`](/components/n-video-switch), [`<n-elements>`](/components/n-elements), and the [Actions guide](/actions) for related documentation.
 
 <!-- Auto Generated Below -->
 
@@ -52,6 +61,93 @@ Wrap a native `<video>` (or compatible media player element) inside `<n-video>` 
   <n-action topic="video" command="pause"></n-action>
   <button type="button">Pause Video</button>
 </n-action-activator>
+```
+
+
+### Playback-actions
+
+Control playback declaratively from anywhere on the page using `<n-action topic="video">` with the `play`, `pause`, `resume`, and `mute` commands.
+
+```html
+<n-video videojs-version="10.10.0">
+  <video-player>
+    <video-skin>
+      <video src="/media/product-tour.mp4" playsinline></video>
+    </video-skin>
+  </video-player>
+</n-video>
+
+<div class="controls">
+  <n-action-activator activate="on-element-event" target-event="click">
+    <button type="button">Play</button>
+    <n-action topic="video" command="play"></n-action>
+  </n-action-activator>
+
+  <n-action-activator activate="on-element-event" target-event="click">
+    <button type="button">Pause</button>
+    <n-action topic="video" command="pause"></n-action>
+  </n-action-activator>
+
+  <n-action-activator activate="on-element-event" target-event="click">
+    <button type="button">Mute</button>
+    <n-action topic="video" command="mute">
+      <script type="application/json">{ "value": true }</script>
+    </n-action>
+  </n-action-activator>
+
+  <n-action-activator activate="on-element-event" target-event="click">
+    <button type="button">Unmute</button>
+    <n-action topic="video" command="mute">
+      <script type="application/json">{ "value": false }</script>
+    </n-action>
+  </n-action-activator>
+</div>
+```
+
+
+### Timed-actions-and-navigation
+
+Trigger actions at specific video timestamps with `<n-action-activator activate="at-time">` and handle completion with `activate="at-time-end"` or `<n-presentation next-after>` for interactive video lessons and guided product tours.
+
+```html
+<n-data>
+  <n-data-storage></n-data-storage>
+</n-data>
+<n-elements></n-elements>
+
+<n-presentation next-after="/lesson-2" analytics-event="lesson-1-video">
+  <n-video videojs-version="10.10.0">
+    <video-player>
+      <video-skin>
+        <video src="/media/lesson-1.mp4" playsinline></video>
+      </video-skin>
+    </video-player>
+  </n-video>
+
+  <aside id="chapter-cta" hidden>
+    <p>Download the companion worksheet while watching this section.</p>
+    <a href="/downloads/lesson-1.pdf" target="_blank">Download PDF</a>
+  </aside>
+
+  <!-- Reveal a resource banner 10 seconds into the video -->
+  <n-action-activator activate="at-time" time="10">
+    <n-action
+      topic="elements"
+      command="remove-attribute"
+      data-selector="#chapter-cta"
+      data-attribute="hidden">
+    </n-action>
+  </n-action-activator>
+
+  <!-- Record completion before navigating to /lesson-2 -->
+  <n-action-activator activate="at-time-end">
+    <n-action
+      topic="storage"
+      command="set-data"
+      data-lesson1-complete="true">
+    </n-action>
+  </n-action-activator>
+</n-presentation>
 ```
 
 

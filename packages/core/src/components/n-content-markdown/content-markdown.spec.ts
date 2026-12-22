@@ -23,6 +23,7 @@ import {
 } from '../../services/data/state'
 import { ROUTE_EVENTS } from '../n-views/services/interfaces'
 import { ContentMarkdown } from './content-markdown'
+import * as mermaidService from './services/mermaid'
 import * as remarkableWorker from './services/remarkable.worker'
 
 describe('n-content-markdown', () => {
@@ -694,6 +695,75 @@ describe('n-content-markdown', () => {
       page3.root?.remove()
     } finally {
       spy.mockRestore()
+    }
+  })
+
+  it('prepares and renders fenced mermaid blocks lazily with mermaid-version and mermaid-src', async () => {
+    const mermaidRenderMock = jest.fn().mockResolvedValue({
+      svg: '<svg class="mock-mermaid"><g></g></svg>',
+    })
+    const mermaidInitMock = jest.fn()
+    const renderSpy = jest.spyOn(mermaidService, 'renderMermaidDiagrams')
+
+    try {
+      const page = await newSpecPage({
+        components: [ContentMarkdown],
+      })
+      ;(page.win as any).mermaid = {
+        initialize: mermaidInitMock,
+        render: mermaidRenderMock,
+      }
+      await page.setContent(
+        `<n-content-markdown mermaid-version="11.3.0">
+          <script>
+            \`\`\`mermaid
+            graph TD;
+              a --> b
+            \`\`\`
+          </script>
+        </n-content-markdown>`,
+      )
+      await page.waitForChanges()
+      await Promise.resolve()
+
+      expect(renderSpy).toHaveBeenCalledWith(
+        expect.any(Object),
+        'https://cdn.jsdelivr.net/npm/mermaid@11.3.0/dist/mermaid.min.js',
+        false,
+      )
+      expect(mermaidInitMock).toHaveBeenCalled()
+      expect(mermaidRenderMock).toHaveBeenCalledWith(
+        expect.stringMatching(/^nent-mermaid-\d+$/),
+        expect.stringContaining('a --> b'),
+      )
+
+      const mermaidDiv = page.root?.querySelector('.mermaid')
+      expect(mermaidDiv).not.toBeNull()
+      expect(mermaidDiv?.querySelector('svg.mock-mermaid')).not.toBeNull()
+
+      page.root?.remove()
+    } finally {
+      renderSpy.mockRestore()
+      mermaidService.resetMermaidLoader()
+    }
+  })
+
+  it('does not load mermaid when markdown has no mermaid blocks', async () => {
+    const renderSpy = jest.spyOn(mermaidService, 'renderMermaidDiagrams')
+    try {
+      const page = await newSpecPage({
+        components: [ContentMarkdown],
+        html: `<n-content-markdown>
+          <script># Regular heading</script>
+        </n-content-markdown>`,
+      })
+      await page.waitForChanges()
+      await Promise.resolve()
+
+      expect(renderSpy).not.toHaveBeenCalled()
+      page.root?.remove()
+    } finally {
+      renderSpy.mockRestore()
     }
   })
 })

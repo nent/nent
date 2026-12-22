@@ -1,4 +1,4 @@
-Wrap a button, icon, or label inside `<n-app-share>` to trigger the browser's Web Share API on click. If `url` is omitted, the page's canonical link or current URL is shared automatically.
+Wrap any button or label inside `<n-app-share>` with explicit `headline`, `text`, and `url` attributes to open the device's native share sheet when clicked.
 
 ```html
 <n-app-share

@@ -5,17 +5,17 @@ Add `<n-data-storage>` inside `<n-data>` to enable the `storage` data provider b
   <n-data-storage></n-data-storage>
 </n-data>
 
-<!-- Read persistent storage values with data tokens -->
-<n-content-template text="Saved theme: {{storage:theme}}"></n-content-template>
+<!-- Read persistent storage values with fallback defaults -->
+<n-content-template text="Saved theme: {{storage:theme?light}}"></n-content-template>
 
-<!-- Persist values across sessions with an action -->
+<!-- Persist values across visits with an action -->
 <n-action-activator activate="on-element-event">
   <button type="button">Save Dark Mode</button>
   <n-action
     topic="storage"
     command="set-data"
-    data-theme="dark"
-  ></n-action>
+    data-theme="dark">
+  </n-action>
 </n-action-activator>
 ```
 

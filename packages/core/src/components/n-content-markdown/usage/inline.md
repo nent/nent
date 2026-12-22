@@ -1,12 +1,16 @@
-Insert a child `<script type="text/markdown">` tag to provide inline markdown content when `src` is not set.
+Embed Markdown directly inside an HTML page using a child `<script type="text/markdown">` tag (omit `src`). Leading whitespace is stripped automatically, external links open in a new tab with `rel="noopener noreferrer"`, and inline HTML is supported.
 
 ```html
-<!-- Do not set the `src` attribute when using inline markdown -->
+<!-- Omit `src` when providing inline markdown -->
 <n-content-markdown>
   <script type="text/markdown">
-    # **This** is my [markdown](https://example.com)
+    # Getting Started
 
-    Inline HTML is sanitized by Remarkable by default.
+    Write **bold**, _italic_, and [external links](https://example.com) directly in HTML.
+
+    - Automatic typographer quotes & line breaks
+    - Auto-linked URLs like https://nent.dev
+    - Inline HTML tags such as <kbd>Cmd</kbd> + <kbd>K</kbd> work out of the box
   </script>
 </n-content-markdown>
 ```
