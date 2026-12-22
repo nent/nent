@@ -9,36 +9,38 @@ user and sets the interface state: theme, accordingly.
 
 ## Overview
 
-This element checks for the preferred light/dark theme preference of the
-user and sets the ui state: theme, accordingly.
+This element detects the user's preferred light or dark color scheme,
+toggles a dark-mode CSS class on the configured target element, and
+optionally renders a sun/moon SVG icon reflecting the active theme.
 
 ## Usage
 
 ### Basic
 
-Add this tag somewhere close to the top of the application to auto-adjust the theme class
-based on the user's preferences.
-
-Use it in conjunction with the [`n-app-theme-switch`](/components/n-app-theme-switch) element
-to give users control of which theme should be applied.
+Add `<n-app-theme>` near the top of your application to automatically apply the `dark` class to `<body>` based on the user's `prefers-color-scheme` setting. Enable `display` to render a sun/moon icon, and pair it with `<n-app-theme-switch>` to let users toggle the theme manually.
 
 ```html
 <n-app>
-  <n-app-theme>    
-  </n-app-theme>
+  <n-app-theme></n-app-theme>
+
+  <header>
+    <n-app-theme display switch></n-app-theme>
+    <n-app-theme-switch input-id="theme-toggle"></n-app-theme-switch>
+  </header>
 </n-app>
 ```
 
 
 ### Custom-class
 
-To set a custom class name:
+Use `dark-class` and `target-element` to apply a custom dark-mode CSS class to a specific element instead of `body`.
 
 ```html
 <n-app>
-  <n-app-theme 
-    dark-class='midnight'>
-  </n-app-theme>
+  <n-app-theme
+    target-element="html"
+    dark-class="midnight"
+  ></n-app-theme>
 </n-app>
 ```
 
@@ -48,10 +50,10 @@ To set a custom class name:
 
 | Property        | Attribute        | Description                                                                                        | Type      | Default  |
 | --------------- | ---------------- | -------------------------------------------------------------------------------------------------- | --------- | -------- |
-| `darkClass`     | `dark-class`     | Change the class name that is added to the target element when the theme is determined to be dark. | `string`  | `'dark'` |
-| `display`       | `display`        | Display the user's system preference.                                                              | `boolean` | `false`  |
-| `switch`        | `switch`         | This element displays the current theme, unless in switch-mode, it will show the opposite.         | `boolean` | `false`  |
-| `targetElement` | `target-element` | Change the element that is decorated with the dark-mode class                                      | `string`  | `'body'` |
+| `darkClass`     | `dark-class`     | CSS class name added to the target element when dark mode is active.                               | `string`  | `'dark'` |
+| `display`       | `display`        | Render a sun or moon SVG icon reflecting the current theme state.                                  | `boolean` | `false`  |
+| `switch`        | `switch`         | When `display` is enabled, invert the icon to show the theme that will be activated when switched. | `boolean` | `false`  |
+| `targetElement` | `target-element` | CSS selector (or `'body'`) for the element decorated with the dark-mode class.                     | `string`  | `'body'` |
 
 
 ----------------------------------------------

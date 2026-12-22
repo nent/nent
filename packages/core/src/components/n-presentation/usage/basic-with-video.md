@@ -1,14 +1,23 @@
+Drive timed presentation actions directly from a video's playback timeline by placing an `<n-video>` element inside `<n-presentation>`.
+
 ```html
+<n-elements></n-elements>
+
 <n-presentation>
-  <n-video src="my.mov">
+  <n-video ready-event="canplay">
+    <video controls>
+      <source src="/media/intro.mp4" type="video/mp4" />
+    </video>
   </n-video>
-  <n-presentation-action time="2" 
+  <div id="animation">Featured Callout</div>
+  <n-presentation-action
+    time="2"
     topic="elements"
-    command="add-class" 
+    command="add-classes"
     data-selector="#animation"
-    data-class=".fadeIn">
+    data-classes="fadeIn">
   </n-presentation-action>
 </n-presentation>
 ```
 
-> ℹ️ Note: When using a video, the timed data from the video is used as the timing-source. This means scrub, pause and skip are all respected with the timed actions and elements.
+> ℹ️ Note: When using `<n-video>`, the video's playback time acts as the timing source, so scrubbing, pausing, and seeking are reflected in timed actions and elements.

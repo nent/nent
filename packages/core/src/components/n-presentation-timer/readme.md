@@ -7,21 +7,22 @@ The `n-presentation-timer` is useful when you want to create a timeline to stage
 
 ## Overview
 
-This element creates a timer for the presentation
-element to use in place of a video, to time actions
-or manipulate HTML by time.
+This element creates an animation-frame timer for `<n-presentation>`
+to use in place of a video, enabling timed actions and timed HTML element updates.
 
 ## Usage
 
 ### Basic
 
+Use `<n-presentation-timer>` inside `<n-presentation>` to drive timed elements (`n-in-time` / `n-out-time`) and timed actions without a video. Add `display` to render the elapsed seconds.
+
 ```html
 <n-elements></n-elements>
+
 <n-presentation>
-  <n-presentation-timer duration="3">
-  </n-presentation-timer>
-  <div hidden n-show-at="1" n-hide-at="3">
-    A temp message!
+  <n-presentation-timer duration="5" interval="200" display></n-presentation-timer>
+  <div hidden n-in-time="1" n-out-time="4">
+    A temporary message shown from 1s to 4s!
   </div>
 </n-presentation>
 ```
@@ -30,29 +31,28 @@ or manipulate HTML by time.
 
 ## Properties
 
-| Property             | Attribute    | Description                                                                                                                                           | Type      | Default     |
-| -------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------- |
-| `debug`              | `debug`      | To debug timed elements, set this value to true.                                                                                                      | `boolean` | `false`     |
-| `deferLoad`          | `defer-load` | If set, disables auto-starting the timer on render. This will be removed if in a view, when the view is activated or when the start method is called. | `boolean` | `false`     |
-| `display`            | `display`    | Display elapsed seconds                                                                                                                               | `boolean` | `false`     |
-| `duration`           | `duration`   | Duration before the timer stops and raises the ended event (seconds). 0 = never                                                                       | `number`  | `0`         |
-| `interval`           | `interval`   | Interval in milliseconds to request between the getAnimationFrame. This affects the precision.                                                        | `number`  | `200`       |
-| `timer` _(required)_ | --           | Normalized timer.                                                                                                                                     | `ITimer`  | `undefined` |
+| Property             | Attribute    | Description                                                                                            | Type      | Default     |
+| -------------------- | ------------ | ------------------------------------------------------------------------------------------------------ | --------- | ----------- |
+| `debug`              | `debug`      | Enable debug logging for timer ticks and lifecycle events.                                             | `boolean` | `false`     |
+| `deferLoad`          | `defer-load` | When `true`, marks the timer to defer initial loading until activated or `begin()` is called.          | `boolean` | `false`     |
+| `display`            | `display`    | When `true`, renders the elapsed time in seconds inside the element.                                   | `boolean` | `false`     |
+| `duration`           | `duration`   | Duration in seconds before the timer stops and raises the ended event. Set to `0` to run indefinitely. | `number`  | `0`         |
+| `interval`           | `interval`   | Interval in milliseconds between animation frame updates, controlling timer precision.                 | `number`  | `200`       |
+| `timer` _(required)_ | --           | Normalized `ITimer` instance exposed to `<n-presentation>`.                                            | `ITimer`  | `undefined` |
 
 
 ## Events
 
-| Event   | Description                                                   | Type               |
-| ------- | ------------------------------------------------------------- | ------------------ |
-| `ready` | Ready event letting the presentation layer know it can begin. | `CustomEvent<any>` |
+| Event   | Description                                                                            | Type               |
+| ------- | -------------------------------------------------------------------------------------- | ------------------ |
+| `ready` | Emitted once the timer is initialized, signaling `<n-presentation>` that it can begin. | `CustomEvent<any>` |
 
 
 ## Methods
 
 ### `begin() => Promise<void>`
 
-Begin the timer. This is called automatically
-by the presentation element.
+Begin the timer. Called automatically on load or when the parent route becomes active.
 
 #### Returns
 

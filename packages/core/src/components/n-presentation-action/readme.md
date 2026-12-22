@@ -9,24 +9,38 @@ For use in the `n-presentation` element only. Action activation occurs when the 
 
 ## Overview
 
-This specialized action contains the time attribute,
-allowing it to be activated directly within the n-presentation
-element (no n-action-activator needed)
+This specialized action includes a `time` attribute, allowing it to be
+activated directly within an `<n-presentation>` element without needing
+an `<n-action-activator>` wrapper.
 
 ## Usage
 
 ### Basic
 
+Place `<n-presentation-action>` directly inside `<n-presentation>` to fire an action at a given timestamp in seconds (`time="2"`) or when the presentation finishes (`time="end"`).
+
 ```html
+<n-elements></n-elements>
+
 <n-presentation>
-  <n-video ...>
+  <n-video ready-event="canplay">
+    <video controls>
+      <source src="/media/intro.mp4" type="video/mp4" />
+    </video>
   </n-video>
-  <n-presentation-action time="2" 
+  <div id="animation">Highlight</div>
+  <n-presentation-action
+    time="2"
     topic="elements"
-    command="add-class" 
+    command="add-classes"
     data-selector="#animation"
-    data-class=".fadeIn">
-  </n-n-presentation-action>
+    data-classes="fadeIn">
+  </n-presentation-action>
+  <n-presentation-action
+    time="end"
+    topic="navigation"
+    command="go-next">
+  </n-presentation-action>
 </n-presentation>
 ```
 
@@ -34,19 +48,19 @@ element (no n-action-activator needed)
 
 ## Properties
 
-| Property               | Attribute | Description                                          | Type                           | Default     |
-| ---------------------- | --------- | ---------------------------------------------------- | ------------------------------ | ----------- |
-| `command` _(required)_ | `command` | The command to execute.                              | `string`                       | `undefined` |
-| `time`                 | `time`    | The time this should execute                         | `"end"`, `number`, `undefined` | `undefined` |
-| `topic` _(required)_   | `topic`   | This is the topic this action-command is targeting.  | `string`                       | `undefined` |
-| `when`                 | `when`    | A predicate to evaluate prior to sending the action. | `string`, `undefined`          | `undefined` |
+| Property               | Attribute | Description                                                                                                            | Type                           | Default     |
+| ---------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ----------- |
+| `command` _(required)_ | `command` | The command to execute.                                                                                                | `string`                       | `undefined` |
+| `time`                 | `time`    | The elapsed time in seconds at which this action should execute, or `'end'` to execute when the presentation finishes. | `"end"`, `number`, `undefined` | `undefined` |
+| `topic` _(required)_   | `topic`   | The topic this action command is targeting.                                                                            | `string`                       | `undefined` |
+| `when`                 | `when`    | A predicate expression to evaluate prior to sending the action.                                                        | `string`, `undefined`          | `undefined` |
 
 
 ## Methods
 
 ### `getAction() => Promise<EventAction<any> | null>`
 
-Get the underlying actionEvent instance. Used by the n-action-activator element.
+Get the underlying action event instance.
 
 #### Returns
 
@@ -56,13 +70,13 @@ Type: `Promise<EventAction<any> | null>`
 
 ### `sendAction(data?: Record<string, any>) => Promise<void>`
 
-Send this action to the action messaging system.
+Send this action to the action messaging system (executes at most once).
 
 #### Parameters
 
-| Name   | Type                               | Description |
-| ------ | ---------------------------------- | ----------- |
-| `data` | `Record<string, any>`, `undefined` |             |
+| Name   | Type                               | Description                                                            |
+| ------ | ---------------------------------- | ---------------------------------------------------------------------- |
+| `data` | `Record<string, any>`, `undefined` | Optional key-value data merged into the action payload before sending. |
 
 #### Returns
 

@@ -1,4 +1,4 @@
-Enable the data provider system and add storage data as a provider.
+Enable the data provider system and add session data as a provider.
 
 ```html
 <n-data>

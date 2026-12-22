@@ -42,25 +42,49 @@ At that point, the inner HTML content is finally revealed. Using this convention
 ## Overview
 
 The View element holds a segment of content visible only when
-a URL path matches. It defines a route and its content.
-This provides the declarative mechanism
-for in-page content/component routing by URL.
+a URL path matches. It defines a route and its content,
+providing a declarative mechanism for in-page content and
+component routing by URL.
 
 ## Usage
 
 ### Basic
 
+Define each route with `<n-view>` inside `<n-views>`. Place shared parent layout in the default slot, exact-route markup in `slot="content"`, or load remote HTML using `content-src`.
+
 ```html
 <n-views>
-  <n-view path='/'
-    page-title='Home'
-    transition='fade-in'>
-    ...
+  <n-view
+    path="/"
+    page-title="Home"
+    page-description="Welcome page"
+    transition="fade-in"
+    exact
+  >
+    <h1>Home</h1>
+    <p>Only visible on the exact root route.</p>
   </n-view>
-  <n-view path='/about'
-    page-title='About Us'
-    scroll-top-offset='20'>
-    ...
+
+  <n-view
+    path="/docs"
+    page-title="Documentation"
+    scroll-top-offset="64"
+  >
+    <aside>
+      <n-view-link path="/docs" exact>Overview</n-view-link>
+      <n-view-link path="/docs/getting-started">Getting Started</n-view-link>
+    </aside>
+
+    <section slot="content">
+      <h1>Documentation Overview</h1>
+      <p>Displayed only when /docs matches exactly.</p>
+    </section>
+
+    <n-view
+      path="/docs/getting-started"
+      page-title="Getting Started"
+      content-src="/partials/getting-started.html"
+    ></n-view>
   </n-view>
 </n-views>
 ```
@@ -69,23 +93,23 @@ for in-page content/component routing by URL.
 
 ## Properties
 
-| Property             | Attribute           | Description                                                                                                                                                                                                                   | Type                                                 | Default     |
-| -------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------- |
-| `contentSrc`         | `content-src`       | Remote URL for this Route's content.                                                                                                                                                                                          | `string`, `undefined`                                | `undefined` |
-| `debug`              | `debug`             | Turn on debug statements for load, update and render events.                                                                                                                                                                  | `boolean`                                            | `false`     |
-| `exact`              | `exact`             | The path for this route should only be matched when it is exact.                                                                                                                                                              | `boolean`                                            | `false`     |
-| `mode`               | `mode`              | Cross Origin Mode if the content is pulled from a remote location                                                                                                                                                             | `"cors"`, `"navigate"`, `"no-cors"`, `"same-origin"` | `'cors'`    |
-| `noCache`            | `no-cache`          | Force render with data & route changes.                                                                                                                                                                                       | `boolean`                                            | `false`     |
-| `pageDescription`    | `page-description`  | The page description for this view.                                                                                                                                                                                           | `string`                                             | `''`        |
-| `pageKeywords`       | `page-keywords`     | The keywords to add to the keywords meta-tag for this view.                                                                                                                                                                   | `string`                                             | `''`        |
-| `pageRobots`         | `page-robots`       | The robots instruction for search indexing                                                                                                                                                                                    | `"all"`, `"nofollow"`, `"noindex"`, `"none"`         | `'all'`     |
-| `pageTitle`          | `page-title`        | The title for this view. This is prefixed before the app title configured in n-views                                                                                                                                          | `string`                                             | `''`        |
-| `path` _(required)_  | `path`              | The path for this route, including the parent's routes, excluding the router's root.                                                                                                                                          | `string`                                             | `undefined` |
-| `resolveTokens`      | `resolve-tokens`    | Before rendering remote HTML, replace any data-tokens with their resolved values. This also commands this element to re-render it's HTML for data-changes. This can affect performance.  IMPORTANT: ONLY WORKS ON REMOTE HTML | `boolean`                                            | `false`     |
-| `route` _(required)_ | --                  | Route information                                                                                                                                                                                                             | `Route`                                              | `undefined` |
-| `scrollTopOffset`    | `scroll-top-offset` | Header height or offset for scroll-top on this view.                                                                                                                                                                          | `number`                                             | `0`         |
-| `src`                | `src`               | Remote URL for this route's HTML. HTML from this URL will be not be assigned to any slot.  You can add slot='content' to any containers within this HTML if you have a mix of HTML for this exact-route and its children.     | `string`, `undefined`                                | `undefined` |
-| `transition`         | `transition`        | Navigation transition between routes. This is a CSS animation class.                                                                                                                                                          | `string`, `undefined`                                | `undefined` |
+| Property             | Attribute           | Description                                                                                                                                                                                                 | Type                                                 | Default     |
+| -------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------- |
+| `contentSrc`         | `content-src`       | Remote URL for this route's exact-match HTML content, injected into the `content` slot.                                                                                                                     | `string`, `undefined`                                | `undefined` |
+| `debug`              | `debug`             | Turn on debug statements for load, update and render events.                                                                                                                                                | `boolean`                                            | `false`     |
+| `exact`              | `exact`             | The path for this route should only be matched when it is exact.                                                                                                                                            | `boolean`                                            | `false`     |
+| `mode`               | `mode`              | Cross-origin fetch mode when loading remote HTML content.                                                                                                                                                   | `"cors"`, `"navigate"`, `"no-cors"`, `"same-origin"` | `'cors'`    |
+| `noCache`            | `no-cache`          | Force render with data & route changes.                                                                                                                                                                     | `boolean`                                            | `false`     |
+| `pageDescription`    | `page-description`  | The page description for this view.                                                                                                                                                                         | `string`                                             | `''`        |
+| `pageKeywords`       | `page-keywords`     | The keywords to add to the keywords meta-tag for this view.                                                                                                                                                 | `string`                                             | `''`        |
+| `pageRobots`         | `page-robots`       | The robots instruction for search indexing                                                                                                                                                                  | `"all"`, `"nofollow"`, `"noindex"`, `"none"`         | `'all'`     |
+| `pageTitle`          | `page-title`        | The title for this view. Prefixed before the app title configured on `<n-app>` (or the document title).                                                                                                     | `string`                                             | `''`        |
+| `path` _(required)_  | `path`              | The path for this route, including the parent's routes, excluding the router's root.                                                                                                                        | `string`                                             | `undefined` |
+| `resolveTokens`      | `resolve-tokens`    | Before rendering remote HTML, replace any data tokens with their resolved values and re-render when data changes. This can affect performance.  IMPORTANT: ONLY WORKS ON REMOTE HTML                        | `boolean`                                            | `false`     |
+| `route` _(required)_ | --                  | Route information                                                                                                                                                                                           | `Route`                                              | `undefined` |
+| `scrollTopOffset`    | `scroll-top-offset` | Header height or offset for scroll-top on this view.                                                                                                                                                        | `number`                                             | `0`         |
+| `src`                | `src`               | Remote URL for this route's HTML. HTML from this URL will not be assigned to any named slot.  You can add `slot="content"` to containers within this HTML when mixing exact-route content and child routes. | `string`, `undefined`                                | `undefined` |
+| `transition`         | `transition`        | Navigation transition between routes. This is a CSS animation class.                                                                                                                                        | `string`, `undefined`                                | `undefined` |
 
 
 ## Methods
@@ -104,10 +128,10 @@ Type: `Promise<{ activators: HTMLNActionActivatorElement[]; views: HTMLNViewElem
 
 ## Slots
 
-| Slot        | Description                                                                                                                                                       |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"content"` | The content route is rendered only when the route           matches EXACTLY. Note: This HTML is removed when the           route changes.                         |
-| `"default"` | The default slot is rendered when this route is           activated, visible by default to all routes matching           the route URL (typically, child routes). |
+| Slot        | Description                                                                                          |
+| ----------- | ---------------------------------------------------------------------------------------------------- |
+|             | Rendered when this route is active, including when child routes match.                               |
+| `"content"` | Rendered only when this route matches exactly. Content in this slot is removed when navigating away. |
 
 
 ----------------------------------------------

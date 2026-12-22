@@ -15,12 +15,13 @@ import {
 } from '../n-views/services/state'
 
 /**
- * The element should be used in-place of an `a` tag to navigate without
- * refreshing the page. This element supports an active-class that will
- * be applied when the route in **href** matches the route of the app.
+ * Navigates between `<n-view>` routes without a full page reload, replacing
+ * standard `<a>` tags for client-side routing. Applies an active CSS class
+ * whenever the route specified in `path` matches the active application route.
  *
- * This is helpful for displaying active routes in menus, bread-crumbs and tabs.
+ * Helpful for highlighting active routes in menus, breadcrumbs, and tabs.
  *
+ * @slot - Link text or child markup rendered inside the anchor element.
  * @system routing
  */
 @Component({
@@ -49,15 +50,14 @@ export class ViewLink {
   @Prop() activeClass: string = 'active'
 
   /**
-   * Only active on the exact href match,
-   * and not on child routes
+   * Only apply the active class on an exact path match,
+   * and not on child routes.
    */
   @Prop() exact: boolean = false
 
   /**
-   * Only active on the exact href match
-   * using every aspect of the URL including
-   * parameters.
+   * Require a strict path match including trailing slashes
+   * and case sensitivity.
    */
   @Prop() strict: boolean = true
 

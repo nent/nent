@@ -1,14 +1,20 @@
-### On Element Event
-
-The default activation is OnElementEvent and the default event is click. Also, if no target-element is supplied, it looks for the first element that isn't an action or script and attaches to its event. If no target-event is defined, it assumes 'click'
+The default activation strategy is `on-element-event` and the default `target-event` is `click,keydown`. If no `target-element` selector is provided, `<n-action-activator>` attaches listeners to child `a`, `button`, and `input[type=button]` elements.
 
 ```html
-<n-action-activator>
-  <n-action ...></n-action>
-  <n-action ...></n-action>
-  <n-action ...></n-action>
-  <button>Click Me</button>
+<n-action-activator target-event="click">
+  <n-action
+    topic="data"
+    command="set-data"
+    data-provider="storage"
+    data-visited="true">
+  </n-action>
+  <n-action
+    topic="navigation"
+    command="go-to"
+    data-path="/next-step">
+  </n-action>
+  <button type="button">Continue</button>
 </n-action-activator>
 ```
 
-> ℹ️ Note: _PRO-TIP:_ This element appends any child input element's values to the actions it fires.
+> ℹ️ Note: Any child `<input>`, `<select>`, or `<textarea>` values inside `<n-action-activator>` are validated and appended to the payload of every action it fires.

@@ -7,28 +7,29 @@ This component automatically links to the next route, as defined in the HTML. It
 
 ## Overview
 
-This element will automatically go to the next
-view in the view.
+Renders a navigation link to the next view in the route sequence,
+validating any form inputs in the current view before navigating.
+Automatically displays the next route's page title when neither
+`text` nor default slot content is provided.
 
 ## Usage
 
 ### Auto
 
-The link will automatically contain the page title as text, if none is specified and the route as a title.
+When no `text` attribute is provided, `<n-view-link-next>` automatically displays the next route's `page-title` and validates inputs in the current view before navigating.
 
 ```html
-<n-view-link-next>
-</n-view-link-next>
+<n-view-link-next link-class="btn-next"></n-view-link-next>
 ```
 
 
 ### Wrapped
 
-The link will wrap whatever HTML you include between the tags.
+Use `text` to set a custom label and the `start` or `end` slots to place icons or badges around it. Default slot content is used as a fallback when neither `text` nor a next route `page-title` is set.
 
 ```html
-<n-view-link-next>
-    <icon/> Next
+<n-view-link-next text="Next" link-class="btn-next">
+  <span slot="end" aria-hidden="true">&rarr;</span>
 </n-view-link-next>
 ```
 
@@ -36,10 +37,19 @@ The link will wrap whatever HTML you include between the tags.
 
 ## Properties
 
-| Property    | Attribute    | Description                         | Type                  | Default     |
-| ----------- | ------------ | ----------------------------------- | --------------------- | ----------- |
-| `linkClass` | `link-class` | The class to add to the anchor tag. | `string`, `undefined` | `undefined` |
-| `text`      | `text`       | The link text                       | `string`, `undefined` | `undefined` |
+| Property    | Attribute    | Description                                                               | Type                  | Default     |
+| ----------- | ------------ | ------------------------------------------------------------------------- | --------------------- | ----------- |
+| `linkClass` | `link-class` | CSS class name(s) applied to the inner anchor tag.                        | `string`, `undefined` | `undefined` |
+| `text`      | `text`       | Explicit link label text. Overrides the next route's resolved page title. | `string`, `undefined` | `undefined` |
+
+
+## Slots
+
+| Slot      | Description                                                                               |
+| --------- | ----------------------------------------------------------------------------------------- |
+|           | Fallback link label rendered when neither `text` nor a resolved route title is available. |
+| `"end"`   | Content placed after the link label (for example, a forward icon).                        |
+| `"start"` | Content placed before the link label.                                                     |
 
 
 ## Dependencies

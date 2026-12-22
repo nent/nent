@@ -1,25 +1,29 @@
+Add the `graphql` attribute to `POST` a GraphQL query placed inside a child `<script>` tag to the `src` endpoint, optionally transforming the JSON response with a JSONata `filter`.
 
 ```html
-<n-content-template graphql 
-  src='https://content.io/graphql'
+<n-content-template
+  graphql
+  src="https://content.io/graphql"
   filter="$sum(data.cart.items.(cost*count))"
-  >
-  <n-query data-value="{{user:id}}">
-    query cart(id: $value) {
-      items {
-        count
-        cost
+>
+  <script type="application/graphql">
+    query {
+      cart {
+        items {
+          count
+          cost
+        }
       }
     }
-  </n-query>
+  </script>
   <template>
-    {{data:item}}
+    Total: {{data:item}}
   </template>
-  
-  </n-content-template>
+</n-content-template>
 ```
 
-### GraphQL Response
+#### GraphQL Response
+
 ```json
 {
   "data": {
@@ -42,8 +46,10 @@
 }
 ```
 
-### JSON Filter transforms the response data to this:
+#### Filtered Result
 
-The expression can be any string or an expression with tokens from a registered provider.
+The JSONata `filter` expression reduces the response above to `39`, which renders inside `<template>` as:
 
-
+```html
+Total: 39
+```

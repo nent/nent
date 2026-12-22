@@ -1,21 +1,14 @@
-
-For most action-argument data, it is easiest to specify them as key-value pairs using the `data-*` attributes within the `n-action` tag. The name of the argument should be prefixed with `data-`. A
-
-```html
-<n-action topic='<topic>'
-  command='<command>'
-  data-(key)='value'>
-</n-action>
-```
-
-> ℹ️ Note: If a listener declares an argument using 'camelCase', it should be converted to 'kebab-case' in HTML, (words separated by dashes, all lowercase). It will be converted to 'camelCase' automatically when activated.
-
-
-#### Real example
+For most action arguments, specify key-value pairs using `data-*` attributes on the `<n-action>` element inside an `<n-action-activator>`.
 
 ```html
-<n-action topic='navigation'
-  command='go-to'
-  data-path='/some/path'>
-</n-action>
+<n-action-activator>
+  <n-action
+    topic="navigation"
+    command="go-to"
+    data-path="/some/path">
+  </n-action>
+  <button type="button">Go to Page</button>
+</n-action-activator>
 ```
+
+> ℹ️ Note: If a listener expects a `camelCase` argument name, write it in `kebab-case` in HTML (for example, `data-class-name="active"`). It is converted to `camelCase` automatically when activated.

@@ -12,8 +12,8 @@ import { DATA_COMMANDS, SetData } from '../n-data/services/interfaces'
 import { StorageService } from './services/storage'
 
 /**
- * This element enables the **Storage Data Provider**, that
- * leverages the browsers 'long-term' data storage.
+ * This element enables the **Storage Data Provider**, backed by
+ * persistent browser `localStorage`.
  *
  * @system data
  * @extension actions
@@ -29,12 +29,12 @@ export class DataStorage {
   @Element() el!: HTMLNDataStorageElement
 
   /**
-   * The key prefix to use in storage
+   * Optional key prefix prepended to keys stored in `localStorage`.
    */
   @Prop() keyPrefix?: string
 
   /**
-   * Provider name to use in nent expressions.
+   * Provider name to use in NENT data expressions and action topics.
    */
   @Prop() name: string = 'storage'
 

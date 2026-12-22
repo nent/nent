@@ -44,22 +44,22 @@ data provider as well as the item in the array.
 
 ### Attributes
 
-The `items` attribute can be any array-string or an [expression](/data/expressions) to pull data from a registered provider.
+The `items` attribute can be any JSON array string or a [data expression](/data/expressions) that resolves to a JSON array from a registered provider.
 
-### Items from Attribute (Simple Array)
+#### Items from Attribute (Simple Array)
 
 ```html
-<n-content-repeat items="['one','two','three']">
+<n-content-repeat items='["one","two","three"]'>
   <template>
     <div>{{data:item}}</div>
   </template>
 </n-content-repeat>
 ```
 
-### Items from Attribute (Provider Array)
+#### Items from Attribute (Provider Array)
 
 ```html
-<n-content-repeat items='{{storage:cart-items}}'>
+<n-content-repeat items="{{storage:cart-items}}">
   <template>
     <div>{{data:productName}}</div>
   </template>
@@ -67,14 +67,43 @@ The `items` attribute can be any array-string or an [expression](/data/expressio
 ```
 
 
-### Remote
+### Cdn-versions
 
-### Items from Remote URL (Remote Array)
+When using the `filter` attribute to query or transform items with JSONata, `<n-content-repeat>` inherits `jsonata-version` (default `'2.3.0'`) and `jsonata-src` from `<n-data>`. Override either attribute per element if needed.
 
 ```html
-<n-content-repeat items-src='/data/items.json'>
+<!-- Pin a specific JSONata CDN version for this element -->
+<n-content-repeat
+  items-src="/data/orders.json"
+  filter="[Account.Order.Product.SKU]"
+  jsonata-version="2.3.0"
+>
   <template>
-    <div style='color: {{data:color}};'>{{data:name}}</div>
+    <div>{{data:item}}</div>
+  </template>
+</n-content-repeat>
+
+<!-- Load a self-hosted JSONata script (overrides jsonata-version and <n-data>) -->
+<n-content-repeat
+  items-src="/data/orders.json"
+  filter="[Account.Order.Product.SKU]"
+  jsonata-src="/vendor/jsonata/jsonata.min.js"
+>
+  <template>
+    <div>{{data:item}}</div>
+  </template>
+</n-content-repeat>
+```
+
+
+### Remote
+
+Fetch an array of items from a remote JSON endpoint using `items-src`.
+
+```html
+<n-content-repeat items-src="/data/items.json">
+  <template>
+    <div style="color: {{data:color}};">{{data:name}}</div>
   </template>
 </n-content-repeat>
 ```
@@ -82,18 +111,18 @@ The `items` attribute can be any array-string or an [expression](/data/expressio
 
 ### Script
 
-### Items from Inline Script (Object Array)
+Provide an inline JSON array inside a child `<script type="application/json">` element.
 
 ```html
 <n-content-repeat>
-  <script type='application/json'>
+  <script type="application/json">
     [
-      { 'color': 'blue', 'name': 'Bob' },
-      { 'color': 'red', 'name': 'Sally' }
+      { "color": "blue", "name": "Bob" },
+      { "color": "red", "name": "Sally" }
     ]
   </script>
   <template>
-    <div style='color: {{data:color}};'>{{data:name}}</div>
+    <div style="color: {{data:color}};">{{data:name}}</div>
   </template>
 </n-content-repeat>
 ```
@@ -102,15 +131,24 @@ The `items` attribute can be any array-string or an [expression](/data/expressio
 
 ## Properties
 
-| Property    | Attribute    | Description                                                                                                                                   | Type                  | Default     |
-| ----------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ----------- |
-| `debug`     | `debug`      | Turn on debug statements for load, update and render events.                                                                                  | `boolean`             | `false`     |
-| `deferLoad` | `defer-load` | If set, disables auto-rendering of this instance. To fetch the contents change to false or remove attribute.                                  | `boolean`             | `false`     |
-| `filter`    | `filter`     | The JSONata query to filter the json items see <https://try.jsonata.org> for more info.                                                       | `string`, `undefined` | `undefined` |
-| `items`     | `items`      | The array-string or data expression to obtain a collection for rendering the template. {{session:cart.items}}                                 | `string`, `undefined` | `undefined` |
-| `itemsSrc`  | `items-src`  | The URL to remote JSON collection to use for the items.                                                                                       | `string`, `undefined` | `undefined` |
-| `noCache`   | `no-cache`   | Force render with data & route changes.                                                                                                       | `boolean`             | `false`     |
-| `when`      | `when`       | A data-token predicate to advise this element when to render (useful if used in a dynamic route or if tokens are used in the 'src' attribute) | `string`, `undefined` | `undefined` |
+| Property         | Attribute         | Description                                                                                                                                                                          | Type                  | Default     |
+| ---------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- | ----------- |
+| `debug`          | `debug`           | Turn on debug statements for load, update and render events.                                                                                                                         | `boolean`             | `false`     |
+| `deferLoad`      | `defer-load`      | If set, disables auto-rendering of this instance. To fetch the contents change to false or remove attribute.                                                                         | `boolean`             | `false`     |
+| `filter`         | `filter`          | The JSONata query to filter the json items see <https://try.jsonata.org> for more info.                                                                                              | `string`, `undefined` | `undefined` |
+| `items`          | `items`           | The array-string or data expression to obtain a collection for rendering the template. {{session:cart.items}}                                                                        | `string`, `undefined` | `undefined` |
+| `itemsSrc`       | `items-src`       | The URL to remote JSON collection to use for the items.                                                                                                                              | `string`, `undefined` | `undefined` |
+| `jsonataSrc`     | `jsonata-src`     | Custom script URL for `jsonata` when using the `filter` attribute. Overrides `jsonata-version` and `<n-data jsonata-src>`. Useful for self-hosting or custom CDN/bundle paths.       | `string`, `undefined` | `undefined` |
+| `jsonataVersion` | `jsonata-version` | The version of `jsonata` to load at runtime from jsDelivr CDN when using the `filter` attribute. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`. | `string`, `undefined` | `undefined` |
+| `noCache`        | `no-cache`        | Force render with data & route changes.                                                                                                                                              | `boolean`             | `false`     |
+| `when`           | `when`            | A data-token predicate to advise this element when to render (useful if used in a dynamic route or if tokens are used in the 'src' attribute)                                        | `string`, `undefined` | `undefined` |
+
+
+## Slots
+
+| Slot | Description                                                                                        |
+| ---- | -------------------------------------------------------------------------------------------------- |
+|      | Child `<template>` element (and optional inline JSON `<script>` element) used to render each item. |
 
 
 ----------------------------------------------

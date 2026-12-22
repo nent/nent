@@ -9,65 +9,65 @@ Default: enabled
 
 ## Overview
 
-This element displays a checkbox to control the autoplay setting,
-used for video playback - as well as automatic navigation to the
-next page, when a video ends. Default: enabled
+This element renders a checkbox to control the video autoplay setting,
+used for video playback as well as automatic navigation to the next page
+when a video ends. Enabled by default.
 
 ## Usage
 
 ### Basic
 
-Add the `<n-video-switch>` element to any page to allow the user to adjust the autoplay setting. You can style it using standard CSS and if necessary, add CSS styles directly to the input element using the **classes** attribute.
+Add `<n-video-switch>` to any page to let users toggle the video autoplay preference. Use `input-id` to associate a `<label>`, `input-class` to style the rendered `<input type="checkbox">`, and `data-provider` to configure where the preference is persisted (default `storage`).
 
 ```html
-<n-video-switch ...>
-</n-video-switch>
+<n-data></n-data>
+
+<label for="video-autoplay">
+  <n-video-switch
+    input-id="video-autoplay"
+    input-class="form-check-input"
+    data-provider="storage">
+  </n-video-switch>
+  Autoplay Videos
+</label>
 ```
 
 
-### With-vime
+### With-videojs
+
+Pair `<n-video-switch>` with an `<n-video>` wrapper around a [Video.js 10](https://videojs.org) `<video-player>` inside `<n-presentation>`. When `<video-player>` is present, `<n-video>` automatically loads `@videojs/cdn` at runtime (configurable via `videojs-version`, `videojs-skin`, or `videojs-src`).
 
 ```html
-<n-content-reference module
-  script-src="https://cdn.jsdelivr.net/npm/@vime/core@^5/dist/vime/vime.esm.js"
-  style-src="https://cdn.jsdelivr.net/npm/@vime/core@^5/themes/default.css">
-</n-content-reference>
-<n-presentation next-after
-  analytics-event="pres-video">
-  <n-video target-element="vm-player"
-    time-event="vmCurrentTimeChange"
-    end-event="vmPlaybackEnded"
-    ready-event="vmPlaybackReady"
-    time-property="currentTime"
-    duration-property="duration">
+<n-data></n-data>
+<n-elements></n-elements>
 
-    <vm-player no-controls>
-      <vm-video>
-        <source cross-origin="anonymous"
-          data-src="https://cdn.videvo.net/videvo_files/video/premium/video0290/small_watermarked/_LightShow86_preview.webm"
-          type="video/webm" />
-      </vm-video>
-      <vm-default-ui></vm-default-ui>
-    </vm-player>
+<label for="videojs-autoplay">
+  <n-video-switch input-id="videojs-autoplay"></n-video-switch>
+  Autoplay Video
+</label>
+
+<n-presentation next-after analytics-event="pres-video">
+  <n-video videojs-version="10.10.0">
+    <video-player>
+      <video-skin>
+        <video
+          src="/media/intro.mp4"
+          crossorigin="anonymous"
+          playsinline
+        ></video>
+      </video-skin>
+    </video-player>
   </n-video>
-  <div hidden
-    n-in-time="0"
-    class="fade-in"
-    n-out-time="3">
+
+  <div hidden n-in-time="0" n-out-time="3" class="fade-in">
     <h3>First</h3>
     <p>This content appears for the first 3 seconds.</p>
   </div>
-  <div hidden
-    n-in-time="3"
-    class="fade-in"
-    n-out-time="6">
-    <h3>THEN...</h3>
-    <p>This content appears for the until 6 seconds has passed.</p>
+  <div hidden n-in-time="3" n-out-time="6" class="fade-in">
+    <h3>Then...</h3>
+    <p>This content appears from 3 to 6 seconds.</p>
   </div>
-  <div hidden
-    n-in-time="6"
-    class="fade-in"
-    n-out-time="10">
+  <div hidden n-in-time="6" n-out-time="10" class="fade-in">
     <h3>Finally...</h3>
     <p>This content shows until the end.</p>
   </div>
@@ -78,11 +78,11 @@ Add the `<n-video-switch>` element to any page to allow the user to adjust the a
 
 ## Properties
 
-| Property       | Attribute       | Description                                            | Type                  | Default     |
-| -------------- | --------------- | ------------------------------------------------------ | --------------------- | ----------- |
-| `dataProvider` | `data-provider` | The data provider to store the audio-enabled state in. | `string`              | `'storage'` |
-| `inputClass`   | `input-class`   | Any classes to add to the input-element directly.      | `string`, `undefined` | `undefined` |
-| `inputId`      | `input-id`      | The id field to add to the input-element directly.     | `string`, `undefined` | `undefined` |
+| Property       | Attribute       | Description                                                                      | Type                  | Default     |
+| -------------- | --------------- | -------------------------------------------------------------------------------- | --------------------- | ----------- |
+| `dataProvider` | `data-provider` | The name of the data provider used to persist the video autoplay state.          | `string`              | `'storage'` |
+| `inputClass`   | `input-class`   | CSS class name(s) to apply directly to the rendered checkbox `<input>` element.  | `string`, `undefined` | `undefined` |
+| `inputId`      | `input-id`      | The `id` attribute to apply directly to the rendered checkbox `<input>` element. | `string`, `undefined` | `undefined` |
 
 
 ----------------------------------------------

@@ -1,10 +1,9 @@
-
-### Items from Remote URL (Remote Array)
+Fetch an array of items from a remote JSON endpoint using `items-src`.
 
 ```html
-<n-content-repeat items-src='/data/items.json'>
+<n-content-repeat items-src="/data/items.json">
   <template>
-    <div style='color: {{data:color}};'>{{data:name}}</div>
+    <div style="color: {{data:color}};">{{data:name}}</div>
   </template>
 </n-content-repeat>
 ```

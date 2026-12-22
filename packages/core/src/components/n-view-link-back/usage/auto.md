@@ -1,7 +1,5 @@
-
-The link will automatically contain the page title as text, if none is specified and the route as a title.
+When no `text` attribute is provided, `<n-view-link-back>` automatically displays the previous route's `page-title` as its label.
 
 ```html
-<n-view-link-back>
-</n-view-link-back>
+<n-view-link-back link-class="btn-back"></n-view-link-back>
 ```

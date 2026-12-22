@@ -70,26 +70,41 @@ It will add a CDN reference to Howler.js:
 
 ### Basic
 
-## Display
-
-This player can be configured to display or remain hidden. When displayed, it shows a single icon when a file is loaded and a different icon when it is playing. Clicking it should toggle pause for both of the players simultaneously.
-
+Add `<n-audio>` once per page to enable the audio system. By default the element stays hidden; add the `display` attribute to show player state and music/sound queue counts.
 
 ```html
-<n-audio display> </n-audio>
+<n-audio display></n-audio>
+```
+
+
+### Cdn-versions
+
+Pin the runtime jsDelivr CDN version of Howler.js using `howler-version` (default `'2.2.3'`), or load a self-hosted / custom build with `howler-src` (which overrides `howler-version`).
+
+#### Pinning CDN Version
+
+```html
+<n-audio howler-version="2.2.3"></n-audio>
+```
+
+#### Custom / Self-Hosted Script URL
+
+```html
+<n-audio howler-src="/vendor/howler/howler.core.min.js"></n-audio>
 ```
 
 
 
 ## Properties
 
-| Property        | Attribute        | Description                                                                                                 | Type                               | Default     |
-| --------------- | ---------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------- | ----------- |
-| `actions`       | --               | A reference to the action listener for testing.                                                             | `AudioActionListener`, `undefined` | `undefined` |
-| `dataProvider`  | `data-provider`  | Experimental support for providing audio-data in the data-provider system.                                  | `boolean`                          | `false`     |
-| `debug`         | `debug`          | Use debug for verbose logging. Useful for figuring things out.                                              | `boolean`                          | `false`     |
-| `display`       | `display`        | The display mode enabled shows player state and stats. No track information or duration is to be displayed. | `boolean`                          | `false`     |
-| `howlerVersion` | `howler-version` | The Howler.js Script Reference                                                                              | `string`                           | `'2.2.3'`   |
+| Property        | Attribute        | Description                                                                                                       | Type                               | Default     |
+| --------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ----------- |
+| `actions`       | --               | A reference to the action listener for testing.                                                                   | `AudioActionListener`, `undefined` | `undefined` |
+| `dataProvider`  | `data-provider`  | Experimental support for providing audio-data in the data-provider system.                                        | `boolean`                          | `false`     |
+| `debug`         | `debug`          | Use debug for verbose logging. Useful for figuring things out.                                                    | `boolean`                          | `false`     |
+| `display`       | `display`        | The display mode enabled shows player state and stats. No track information or duration is to be displayed.       | `boolean`                          | `false`     |
+| `howlerSrc`     | `howler-src`     | Custom script URL for Howler.js (overrides `howler-version`). Useful for self-hosting or custom CDN/bundle paths. | `string`, `undefined`              | `undefined` |
+| `howlerVersion` | `howler-version` | The version of Howler.js to load at runtime from jsDelivr CDN. Overridden by `howler-src`.                        | `string`                           | `'2.2.3'`   |
 
 
 ## Dependencies

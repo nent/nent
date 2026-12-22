@@ -96,60 +96,80 @@ This evaluation has to take place before the route is activated as the underlyin
 
 ## Overview
 
-This element represents a specialized child-route for a parent \<n-view\> element.
-It represents a sub-route that has required and workflow behaviors.
+Represents a specialized child route for a parent `<n-view>` element
+that adds required-step and conditional workflow behaviors.
 
-They are used to create, wizards, input workflows, or step by step instructions or
-wherever you want guided or automatic navigation.
+Use `<n-view-prompt>` to build wizards, onboarding flows, input prompts,
+or step-by-step instructions with guided or automatic navigation.
 
 ## Usage
 
 ### Basic
 
-Much like its parent, [`n-view`](/components/n-view), basic routing information is required.
+Nest `<n-view-prompt>` elements inside a parent `<n-view>` to create guided steps, onboarding prompts, or conditional workflows. Use `visit` (`once`, `always`, or `optional`) or a `when` data expression to control when the parent view automatically sequences into each prompt.
 
 ```html
-<n-view ...>
-  <n-view-prompt
-    path='<sub-path>'
-    page-title='<route title>'
-    visit='always|once|optional'
-    when='<expression predicate>'
-    src='<remote html with route sand children>'
-    content-src='<remote content html>'
-    transition='<animation-enter>'
-    scroll-top-offset=''
-  >
-    ...
-  </n-view-prompt>
-  ...
-</n-view>
+<n-views>
+  <n-view path="/onboarding" page-title="Onboarding">
+    <n-view-prompt
+      path="/onboarding/welcome"
+      page-title="Welcome"
+      visit="once"
+      transition="fade-in"
+      scroll-top-offset="64"
+    >
+      <h1>Welcome!</h1>
+      <p>This step is shown once and remembered across visits.</p>
+      <n-view-link-next text="Continue"></n-view-link-next>
+    </n-view-prompt>
+
+    <n-view-prompt
+      path="/onboarding/profile"
+      page-title="Profile Setup"
+      when="!{{session:profileCompleted}}"
+      content-src="/partials/profile-form.html"
+    ></n-view-prompt>
+
+    <section slot="content">
+      <h1>All Set!</h1>
+      <p>You have completed onboarding.</p>
+    </section>
+  </n-view>
+</n-views>
 ```
 
-> ℹ️ Note: The **when** attribute is a data expression that overrides the **visit** strategy. It is a predicate that produces a boolean result. **true: visit=always** false: visit=optional
+> Note: When `when` is provided, it overrides `visit`. Evaluating to `true` sequences the prompt (`visit="always"` behavior), while `false` skips automatic sequencing (`visit="optional"` behavior).
 
 
 
 ## Properties
 
-| Property             | Attribute           | Description                                                                                                                                                                                                                     | Type                                                 | Default     |
-| -------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------- |
-| `contentSrc`         | `content-src`       | Remote URL for HTML content. Content from this URL will be assigned the 'content' slot.                                                                                                                                         | `string`, `undefined`                                | `undefined` |
-| `debug`              | `debug`             | To debug timed elements, set this value to true.                                                                                                                                                                                | `boolean`                                            | `false`     |
-| `exact`              | `exact`             | The url for this route should only be matched when it is exact.                                                                                                                                                                 | `boolean`                                            | `true`      |
-| `mode`               | `mode`              | Cross Origin Mode if the content is pulled from a remote location                                                                                                                                                               | `"cors"`, `"navigate"`, `"no-cors"`, `"same-origin"` | `'cors'`    |
-| `noCache`            | `no-cache`          | Force render with data & route changes.                                                                                                                                                                                         | `boolean`                                            | `false`     |
-| `pageDescription`    | `page-description`  | The page description for this view.                                                                                                                                                                                             | `string`                                             | `''`        |
-| `pageKeywords`       | `page-keywords`     | The keywords to add to the keywords meta-tag for this view.                                                                                                                                                                     | `string`                                             | `''`        |
-| `pageRobots`         | `page-robots`       | The robots instruction for search indexing                                                                                                                                                                                      | `"all"`, `"nofollow"`, `"noindex"`, `"none"`         | `'none'`    |
-| `pageTitle`          | `page-title`        | The title for this view. This is prefixed before the app title configured in n-views                                                                                                                                            | `string`                                             | `''`        |
-| `path` _(required)_  | `path`              | The path for this prompt route, including the parent's routes, excluding the router's root.                                                                                                                                     | `string`                                             | `undefined` |
-| `resolveTokens`      | `resolve-tokens`    | Before rendering remote HTML, replace any data-tokens with their resolved values. This also commands this component to re-render it's HTML for data-changes. This can affect performance.  IMPORTANT: ONLY WORKS ON REMOTE HTML | `boolean`                                            | `false`     |
-| `route` _(required)_ | --                  | Route information                                                                                                                                                                                                               | `Route`                                              | `undefined` |
-| `scrollTopOffset`    | `scroll-top-offset` | Header height or offset for scroll-top on this view.                                                                                                                                                                            | `number`, `undefined`                                | `undefined` |
-| `transition`         | `transition`        | Navigation transition between routes. This is a CSS animation class.                                                                                                                                                            | `string`, `undefined`                                | `undefined` |
-| `visit`              | `visit`             | The visit strategy for this do. once: persist the visit and never force it again always: do not persist, but don't don't show again in-session optional: do not force this view-do ever. It will be available by URL            | `"always"`, `"once"`, `"optional"`                   | `'once'`    |
-| `when`               | `when`              | If present, the expression must evaluate to true for this route to be sequenced by the parent view. The existence of this value overrides the visit strategy                                                                    | `string`, `undefined`                                | `undefined` |
+| Property             | Attribute           | Description                                                                                                                                                                                                                                              | Type                                                 | Default     |
+| -------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------- |
+| `contentSrc`         | `content-src`       | Remote URL for HTML content. Content fetched from this URL is injected into the `content` slot.                                                                                                                                                          | `string`, `undefined`                                | `undefined` |
+| `debug`              | `debug`             | Turn on debug logging for load, update, and render events.                                                                                                                                                                                               | `boolean`                                            | `false`     |
+| `exact`              | `exact`             | The url for this route should only be matched when it is exact.                                                                                                                                                                                          | `boolean`                                            | `true`      |
+| `mode`               | `mode`              | Cross-origin fetch mode when loading remote HTML content.                                                                                                                                                                                                | `"cors"`, `"navigate"`, `"no-cors"`, `"same-origin"` | `'cors'`    |
+| `noCache`            | `no-cache`          | Force remote content to be re-fetched on subsequent route changes.                                                                                                                                                                                       | `boolean`                                            | `false`     |
+| `pageDescription`    | `page-description`  | The page description for this view.                                                                                                                                                                                                                      | `string`                                             | `''`        |
+| `pageKeywords`       | `page-keywords`     | The keywords to add to the keywords meta-tag for this view.                                                                                                                                                                                              | `string`                                             | `''`        |
+| `pageRobots`         | `page-robots`       | The robots instruction for search indexing                                                                                                                                                                                                               | `"all"`, `"nofollow"`, `"noindex"`, `"none"`         | `'none'`    |
+| `pageTitle`          | `page-title`        | The title for this prompt view. Prefixed before the app title configured on `<n-app>` (or the document title).                                                                                                                                           | `string`                                             | `''`        |
+| `path` _(required)_  | `path`              | The path for this prompt route, including the parent's routes, excluding the router's root.                                                                                                                                                              | `string`                                             | `undefined` |
+| `resolveTokens`      | `resolve-tokens`    | Before rendering remote HTML, replace any data tokens with their resolved values and re-render when data changes. This can affect performance.  IMPORTANT: ONLY WORKS ON REMOTE HTML                                                                     | `boolean`                                            | `false`     |
+| `route` _(required)_ | --                  | Route information                                                                                                                                                                                                                                        | `Route`                                              | `undefined` |
+| `scrollTopOffset`    | `scroll-top-offset` | Header height or offset for scroll-top on this view.                                                                                                                                                                                                     | `number`, `undefined`                                | `undefined` |
+| `transition`         | `transition`        | Navigation transition between routes. This is a CSS animation class.                                                                                                                                                                                     | `string`, `undefined`                                | `undefined` |
+| `visit`              | `visit`             | The visit strategy for this prompt: - `once`: persist the visit and do not force it again. - `always`: do not persist, and do not show again within the current session. - `optional`: never redirect automatically; remains accessible directly by URL. | `"always"`, `"once"`, `"optional"`                   | `'once'`    |
+| `when`               | `when`              | Optional data expression predicate that overrides `visit`. When it evaluates to true, the parent view sequences this prompt automatically.                                                                                                               | `string`, `undefined`                                | `undefined` |
+
+
+## Slots
+
+| Slot        | Description                                                                            |
+| ----------- | -------------------------------------------------------------------------------------- |
+|             | Default content rendered when this prompt route matches exactly.                       |
+| `"content"` | Exact-match content slot, also populated when remote HTML is loaded via `content-src`. |
 
 
 ----------------------------------------------

@@ -20,12 +20,14 @@ functions to be consumed by various analytics snippets.
 
 ### GTM
 
+Forward NENT `custom-event`, `page-view`, and `view-time` events directly to Google Tag Manager / Google Analytics (`gtag`).
+
 ```html
 <head>
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script
     async
-    src='https://www.googletagmanager.com/gtag/js?id=G-ZZZ'
+    src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"
   ></script>
   <script>
     window.dataLayer = window.dataLayer || []
@@ -33,54 +35,85 @@ functions to be consumed by various analytics snippets.
       dataLayer.push(arguments)
     }
     gtag('js', new Date())
-    gtag('config', 'G-ZZZZ')
+    gtag('config', 'G-XXXXXXXXXX')
   </script>
 </head>
 <body>
-  ...
-  <n-app-analytics id='analytics'>
-    <script>
-      analytics.addEventListener( 'custom-event', ( e ) => {
-        console.log(`event: ${JSON.stringify(e.detail)}`)
-        Object.getOwnPropertyNames(e.detail).forEach(n => {
-          gtag( n, e.detail[n] )
-          console.debug(`gtag('${n}', '${e.detail[n]})'`)
-        })
-      } )
-      analytics.addEventListener('page-view', e => {
-        console.log(`event: ${JSON.stringify(e.detail)}`)
-        gtag('page_view', e.detail.pathname)
+  <n-app app-title="My App">
+    <n-app-analytics id="analytics"></n-app-analytics>
+  </n-app>
+
+  <script>
+    const analytics = document.getElementById('analytics')
+
+    analytics.addEventListener('custom-event', event => {
+      Object.entries(event.detail).forEach(([name, params]) => {
+        gtag('event', name, params)
       })
-      analytics.addEventListener('view-time', e => {
-        console.log(`event: ${JSON.stringify(e.detail)}`)
-        gtag(e.detail.key, e.detail.value)
+    })
+
+    analytics.addEventListener('page-view', event => {
+      gtag('event', 'page_view', {
+        page_path: event.detail.pathname,
       })
-    </script>
-  </n-app-analytics>
+    })
+
+    analytics.addEventListener('view-time', event => {
+      gtag('event', event.detail.event, event.detail.time)
+    })
+  </script>
 </body>
 ```
 
 
 ### Basic
 
-Using the [`n-app-analytics`](/components/n-app-analytics) element is simple, but does require some scripting.
+Place `<n-app-analytics>` inside your application and attach DOM event listeners for `page-view`, `custom-event`, and `view-time` to forward analytics data to any provider.
+
+```html
+<n-app app-title="My App">
+  <n-app-analytics id="analytics"></n-app-analytics>
+
+  <n-views>
+    <n-view path="/" page-title="Home" exact>
+      <h1>Home</h1>
+    </n-view>
+  </n-views>
+</n-app>
+
+<script>
+  const analytics = document.getElementById('analytics')
+
+  analytics.addEventListener('page-view', event => {
+    console.log('Page view:', event.detail.pathname)
+  })
+
+  analytics.addEventListener('custom-event', event => {
+    console.log('Custom event:', event.detail)
+  })
+
+  analytics.addEventListener('view-time', event => {
+    console.log('View time:', event.detail.event, event.detail.time)
+  })
+</script>
+```
 
 
 
 ## Properties
 
-| Property | Attribute | Description                                                                               | Type      | Default |
-| -------- | --------- | ----------------------------------------------------------------------------------------- | --------- | ------- |
-| `debug`  | `debug`   | Turn on debugging to get helpful messages from the app, routing, data and action systems. | `boolean` | `false` |
+| Property | Attribute | Description                                                                | Type      | Default |
+| -------- | --------- | -------------------------------------------------------------------------- | --------- | ------- |
+| `debug`  | `debug`   | Turn on debugging to log analytics listener activity and received actions. | `boolean` | `false` |
 
 
 ## Events
 
-| Event          | Description              | Type                            |
-| -------------- | ------------------------ | ------------------------------- |
-| `custom-event` | Raised analytics events. | `CustomEvent<any>`              |
-| `page-view`    | Page views.              | `CustomEvent<LocationSegments>` |
-| `view-time`    | View percentage views.   | `CustomEvent<ViewTime>`         |
+| Event          | Description                                                                     | Type                            |
+| -------------- | ------------------------------------------------------------------------------- | ------------------------------- |
+| `custom-event` | Emitted when an analytics `send-event` action is received.                      | `CustomEvent<any>`              |
+| `page-view`    | Emitted when the active route changes or a `send-page-view` action is received. | `CustomEvent<LocationSegments>` |
+| `view-time`    | Emitted when a `send-view-time` action is received with timing details.         | `CustomEvent<ViewTime>`         |
 
 
 ----------------------------------------------

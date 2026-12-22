@@ -1,11 +1,11 @@
-
-For most data, it is easy to specify key-value pairs using the `data-*` attributes within the `n-action` tag.
+You can supply action parameters using child `<input>`, `<select>`, or `<textarea>` elements inside `<n-action>`. Each element's `name` (or `id`) becomes a key in the action payload.
 
 ```html
-<n-action topic='<topic>'
-  command='<command>'>
-  <input type='hidden'
-    name='arg1'
-    value='Hello World'>
-</n-action>
+<n-action-activator>
+  <n-action topic="data" command="set-data">
+    <input type="hidden" name="provider" value="storage" />
+    <input type="hidden" name="greeting" value="Hello World" />
+  </n-action>
+  <button type="button">Save Greeting</button>
+</n-action-activator>
 ```

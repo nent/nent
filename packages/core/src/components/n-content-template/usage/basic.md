@@ -1,21 +1,19 @@
+Render a single text expression with tokens from any registered data provider using the `text` attribute.
 
 ```html
-<n-content-template text='{{expression}}'> </n-content-template>
+<n-content-template text="Hello, {{session:name}}!"></n-content-template>
 ```
 
-The expression can be any string or an expression with tokens from a registered provider.
+#### Template Interpolation
 
-### Template Interpolation
-
-This element supports HTML string interpolation within a child template tag. The values get resolved, just like the expression. The values in the attributes replace the tokens in the content.
+Provide a child `<template>` element to render interpolated HTML. Tokens inside the `<template>` are resolved against registered data providers, `data-*` attributes, inline JSON, or remote `src` data.
 
 ```html
 <n-content-template>
   <template>
-    <h1>Hello {{expression}}!</h1>
+    <h1>Hello {{session:name}}!</h1>
   </template>
 </n-content-template>
 ```
 
-> ℹ️ Note: This element only supports template interpolation within the **\<template\>** tag.
-
+> Note: HTML template interpolation is supported only inside a child `<template>` element.

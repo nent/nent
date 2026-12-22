@@ -33,24 +33,58 @@ The above example will toggle to the active slot when the app route is a child o
 
 ## Overview
 
-Hide or show content based on the active route.
+Conditionally renders slotted content based on whether the active route matches.
+
+## Usage
+
+### Basic
+
+Use `<n-view-detect>` to swap between `slot="active"` and `slot="inactive"` content depending on whether the current URL matches `route` (or a regular expression via `route-match`).
+
+```html
+<n-views>
+  <header>
+    <n-view-detect route="/settings" exact>
+      <span slot="active">Viewing Settings</span>
+      <n-view-link slot="inactive" path="/settings">Open Settings</n-view-link>
+    </n-view-detect>
+
+    <n-view-detect route="/docs" route-match="^/docs/.*">
+      <p slot="active">You are browsing a documentation guide.</p>
+      <p slot="inactive">Explore the docs to learn more.</p>
+    </n-view-detect>
+  </header>
+
+  <n-view path="/" exact>
+    <h1>Home</h1>
+  </n-view>
+  <n-view path="/settings">
+    <h1>Settings</h1>
+  </n-view>
+  <n-view path="/docs/intro">
+    <h1>Introduction</h1>
+  </n-view>
+</n-views>
+```
+
+
 
 ## Properties
 
-| Property             | Attribute     | Description                                                                             | Type                                                    | Default     |
-| -------------------- | ------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------- | ----------- |
-| `exact`              | `exact`       | Only active on the exact href match, and not on child routes                            | `boolean`                                               | `false`     |
-| `route` _(required)_ | `route`       | The route that will toggle the active slot of this component                            | `string`                                                | `undefined` |
-| `routeMatch`         | `route-match` | Optional Regex value to route match on                                                  | `(string`, `RegExp)[]`, `RegExp`, `string`, `undefined` | `undefined` |
-| `strict`             | `strict`      | Only active on the exact href match using every aspect of the URL including parameters. | `boolean`                                               | `true`      |
+| Property             | Attribute     | Description                                                                       | Type                                                    | Default     |
+| -------------------- | ------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------- | ----------- |
+| `exact`              | `exact`       | Only match when the active route matches `route` exactly, excluding child routes. | `boolean`                                               | `false`     |
+| `route` _(required)_ | `route`       | The route path that activates the `active` slot when matched.                     | `string`                                                | `undefined` |
+| `routeMatch`         | `route-match` | Optional regular expression pattern to match against the active route.            | `(string`, `RegExp)[]`, `RegExp`, `string`, `undefined` | `undefined` |
+| `strict`             | `strict`      | Match strictly, including trailing slashes and case sensitivity.                  | `boolean`                                               | `true`      |
 
 
 ## Slots
 
-| Slot         | Description                            |
-| ------------ | -------------------------------------- |
-| `"active"`   | content to display when route match    |
-| `"inactive"` | content to display when no route match |
+| Slot         | Description                                             |
+| ------------ | ------------------------------------------------------- |
+| `"active"`   | Content displayed when the active route matches.        |
+| `"inactive"` | Content displayed when the active route does not match. |
 
 
 ----------------------------------------------

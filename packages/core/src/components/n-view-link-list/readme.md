@@ -11,49 +11,64 @@ This makes it easy to list child-routes programmatically, versus hard-coded link
 
 ## Overview
 
-Display a list of routes related to the current route.
-Modes:
-**siblings**: all routes at the same depth level (nav)
-**parents**: all parent routes. (breadcrumbs)
-**children**: all child routes within a hierarchy. (sub-menu)
+Displays a list of navigation links for routes related to the current route.
+
+Supported modes:
+- **siblings**: All routes at the same hierarchy level (navigation menus).
+- **parents**: All ancestor routes (breadcrumbs).
+- **children**: All direct child routes within the current hierarchy (sub-menus).
 
 ## Usage
 
 ### Breadcrumbs
 
-A breadcrumb menu that displays the current route and it parent routes.
+Render a breadcrumb trail of the current route and its parent routes using `mode="parents"`. Add `exclude-root` to omit the root `/` route from the trail.
 
 ```html
-<nav aria-label="breadcrumb"
-  class="bread-nav container text-end">
-  <n-view-link-list class="" mode="parents"
-    list-class="breadcrumb justify-content-start"
-    active-class="active"
+<nav aria-label="Breadcrumb">
+  <n-view-link-list
+    mode="parents"
+    list-class="breadcrumb"
     item-class="breadcrumb-item"
-    exclude-root>
-  </n-view-link-list>
+    link-class="breadcrumb-link"
+    active-class="active"
+    exclude-root
+  ></n-view-link-list>
 </nav>
 ```
 
 
 ### Menu
 
-A menu that displays the current routes sibling routes.
+Render a navigation menu of the current route's sibling routes using `mode="siblings"`.
 
 ```html
-
-<n-view-link-list mode="siblings">
-</n-view-link-list>
+<nav aria-label="Section Navigation">
+  <n-view-link-list
+    mode="siblings"
+    list-class="nav-list"
+    item-class="nav-item"
+    link-class="nav-link"
+    active-class="active"
+  ></n-view-link-list>
+</nav>
 ```
 
 
 ### Submenu
 
-A menu that displays the current route's child routes.
+Render a sub-menu of the current route's direct child routes using `mode="children"`.
 
 ```html
-<n-view-link-list mode="children">
-</n-view-link-list>
+<nav aria-label="Sub-navigation">
+  <n-view-link-list
+    mode="children"
+    list-class="submenu-list"
+    item-class="submenu-item"
+    link-class="submenu-link"
+    active-class="active"
+  ></n-view-link-list>
+</nav>
 ```
 
 

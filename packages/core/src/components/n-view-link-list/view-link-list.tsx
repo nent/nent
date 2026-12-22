@@ -11,11 +11,12 @@ import {
 } from '../n-views/services/state'
 
 /**
- * Display a list of routes related to the current route.
- * Modes:
- * **siblings**: all routes at the same depth level (nav)
- * **parents**: all parent routes. (breadcrumbs)
- * **children**: all child routes within a hierarchy. (sub-menu)
+ * Displays a list of navigation links for routes related to the current route.
+ *
+ * Supported modes:
+ * - **siblings**: All routes at the same hierarchy level (navigation menus).
+ * - **parents**: All ancestor routes (breadcrumbs).
+ * - **children**: All direct child routes within the current hierarchy (sub-menus).
  *
  * @system routing
  */

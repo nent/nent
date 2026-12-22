@@ -9,25 +9,37 @@ Default: user-preference
 
 ## Overview
 
-This element displays a checkbox to control the
-dark-theme setting applied to the ui.
+This element renders a checkbox input that toggles the
+application's dark-theme state managed by `<n-app-theme>`.
 
-Default: user-preference
+Default: follows the user's system preference.
 
 ## Usage
 
 ### Basic
 
-Add the `<n-app-theme-switch>` element to any page to allow the user to adjust the setting. You can style it using standard CSS and if necessary, add CSS styles directly to the input element using the **classes** attribute.
+Add `<n-app-theme-switch>` anywhere on the page to render a checkbox that toggles dark mode. Customize the inner checkbox with `input-class` and `input-id` so it can be styled and associated with a `<label>`.
+
+```html
+<n-app>
+  <n-app-theme></n-app-theme>
+
+  <label for="dark-mode-toggle">Dark Mode</label>
+  <n-app-theme-switch
+    input-id="dark-mode-toggle"
+    input-class="theme-checkbox"
+  ></n-app-theme-switch>
+</n-app>
+```
 
 
 
 ## Properties
 
-| Property     | Attribute     | Description                          | Type                  | Default       |
-| ------------ | ------------- | ------------------------------------ | --------------------- | ------------- |
-| `inputClass` | `input-class` | The class to add to the inner input. | `string`, `undefined` | `undefined`   |
-| `inputId`    | `input-id`    | The inner input ID                   | `string`, `undefined` | `'dark-mode'` |
+| Property     | Attribute     | Description                                                     | Type                  | Default       |
+| ------------ | ------------- | --------------------------------------------------------------- | --------------------- | ------------- |
+| `inputClass` | `input-class` | CSS class name(s) applied to the inner checkbox input element.  | `string`, `undefined` | `undefined`   |
+| `inputId`    | `input-id`    | The `id` attribute applied to the inner checkbox input element. | `string`, `undefined` | `'dark-mode'` |
 
 
 ----------------------------------------------

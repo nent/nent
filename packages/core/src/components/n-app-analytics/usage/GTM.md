@@ -1,11 +1,11 @@
-
+Forward NENT `custom-event`, `page-view`, and `view-time` events directly to Google Tag Manager / Google Analytics (`gtag`).
 
 ```html
 <head>
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script
     async
-    src='https://www.googletagmanager.com/gtag/js?id=G-ZZZ'
+    src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"
   ></script>
   <script>
     window.dataLayer = window.dataLayer || []
@@ -13,29 +13,32 @@
       dataLayer.push(arguments)
     }
     gtag('js', new Date())
-    gtag('config', 'G-ZZZZ')
+    gtag('config', 'G-XXXXXXXXXX')
   </script>
 </head>
 <body>
-  ...
-  <n-app-analytics id='analytics'>
-    <script>
-      analytics.addEventListener( 'custom-event', ( e ) => {
-        console.log(`event: ${JSON.stringify(e.detail)}`)
-        Object.getOwnPropertyNames(e.detail).forEach(n => {
-          gtag( n, e.detail[n] )
-          console.debug(`gtag('${n}', '${e.detail[n]})'`)
-        })
-      } )
-      analytics.addEventListener('page-view', e => {
-        console.log(`event: ${JSON.stringify(e.detail)}`)
-        gtag('page_view', e.detail.pathname)
+  <n-app app-title="My App">
+    <n-app-analytics id="analytics"></n-app-analytics>
+  </n-app>
+
+  <script>
+    const analytics = document.getElementById('analytics')
+
+    analytics.addEventListener('custom-event', event => {
+      Object.entries(event.detail).forEach(([name, params]) => {
+        gtag('event', name, params)
       })
-      analytics.addEventListener('view-time', e => {
-        console.log(`event: ${JSON.stringify(e.detail)}`)
-        gtag(e.detail.key, e.detail.value)
+    })
+
+    analytics.addEventListener('page-view', event => {
+      gtag('event', 'page_view', {
+        page_path: event.detail.pathname,
       })
-    </script>
-  </n-app-analytics>
+    })
+
+    analytics.addEventListener('view-time', event => {
+      gtag('event', event.detail.event, event.detail.time)
+    })
+  </script>
 </body>
 ```

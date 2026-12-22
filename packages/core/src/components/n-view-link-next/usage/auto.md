@@ -1,7 +1,5 @@
-
-The link will automatically contain the page title as text, if none is specified and the route as a title.
+When no `text` attribute is provided, `<n-view-link-next>` automatically displays the next route's `page-title` and validates inputs in the current view before navigating.
 
 ```html
-<n-view-link-next>
-</n-view-link-next>
+<n-view-link-next link-class="btn-next"></n-view-link-next>
 ```

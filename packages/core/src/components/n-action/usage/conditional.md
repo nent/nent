@@ -1,24 +1,17 @@
-To add a condition to your actions, add a when attribute to the action element with your predicate expression.
+Add a `when` attribute with a predicate expression to send the action only when the condition evaluates to truthy.
 
 ```html
-<n-action topic='<topic>'
-  command='<command>'
-  when='<expression>'
-  data-(key)='value'>
-</n-action>
-...
 <n-data></n-data>
+
+<n-action-activator>
+  <n-action
+    topic="navigation"
+    command="go-to"
+    when="{{storage:auto-navigate}}"
+    data-path="/some/path">
+  </n-action>
+  <button type="button">Continue</button>
+</n-action-activator>
 ```
 
-> ℹ️ Note: You must enable data services, by adding an `n-data` element to the page.
-
-
-#### Real example
-
-```html
-<n-action topic='navigation'
-  command='go-to'
-  when='{{storage:auto-navigate}}'
-  data-path='/some/path'>
-</n-action>
-```
+> ℹ️ Note: Conditional expressions require data services to be enabled by adding an `<n-data>` element to the page.

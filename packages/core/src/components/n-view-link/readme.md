@@ -9,29 +9,56 @@ The element should be used in place of an `a` tag to navigate without refreshing
 
 ## Overview
 
-The element should be used in-place of an `a` tag to navigate without
-refreshing the page. This element supports an active-class that will
-be applied when the route in **href** matches the route of the app.
+Navigates between `<n-view>` routes without a full page reload, replacing
+standard `<a>` tags for client-side routing. Applies an active CSS class
+whenever the route specified in `path` matches the active application route.
 
-This is helpful for displaying active routes in menus, bread-crumbs and tabs.
+Helpful for highlighting active routes in menus, breadcrumbs, and tabs.
 
 ## Usage
 
 ### Menu
 
-When used in a menu or navigation system, you can leverage the active-class that is added when the href-route is active.
+When used in a navigation menu or tab bar, `<n-view-link>` automatically applies `active-class` (defaulting to `active`) whenever its `path` matches the current route. Add `exact` on root links so they are not marked active on child routes.
 
 ```html
-<n-view-link path='/route' active-class='my-active-class'> ... </n-view-link>
+<nav aria-label="Primary">
+  <n-view-link
+    path="/"
+    link-class="nav-link"
+    active-class="is-active"
+    exact
+  >
+    Home
+  </n-view-link>
+  <n-view-link
+    path="/products"
+    link-class="nav-link"
+    active-class="is-active"
+  >
+    Products
+  </n-view-link>
+  <n-view-link
+    path="/contact"
+    link-class="nav-link"
+    active-class="is-active"
+  >
+    Contact
+  </n-view-link>
+</nav>
 ```
 
 
 ### View
 
-To create a link to a route, simply use the route in the `href` attribute.
+Create client-side navigation links by setting the destination route on the `path` attribute. Add `validate` to prevent navigation when inputs in the active view are invalid.
 
 ```html
-<n-view-link path='/route'> ... </n-view-link>
+<n-view-link path="/about">About Us</n-view-link>
+
+<n-view-link path="/checkout/confirm" link-class="btn" validate>
+  Continue to Confirmation
+</n-view-link>
 ```
 
 
@@ -42,11 +69,18 @@ To create a link to a route, simply use the route in the `href` attribute.
 | ------------------- | -------------- | ---------------------------------------------------------------------------------------------------- | --------------------- | ----------- |
 | `activeClass`       | `active-class` | The class to add when the matching route is active in the browser                                    | `string`              | `'active'`  |
 | `debug`             | `debug`        | Provide log messages for path matching.                                                              | `boolean`             | `false`     |
-| `exact`             | `exact`        | Only active on the exact href match, and not on child routes                                         | `boolean`             | `false`     |
+| `exact`             | `exact`        | Only apply the active class on an exact path match, and not on child routes.                         | `boolean`             | `false`     |
 | `linkClass`         | `link-class`   | The class to add to the anchor tag.                                                                  | `string`, `undefined` | `undefined` |
 | `path` _(required)_ | `path`         | The destination route for this link                                                                  | `string`              | `undefined` |
-| `strict`            | `strict`       | Only active on the exact href match using every aspect of the URL including parameters.              | `boolean`             | `true`      |
+| `strict`            | `strict`       | Require a strict path match including trailing slashes and case sensitivity.                         | `boolean`             | `true`      |
 | `validate`          | `validate`     | Validates any current-route inputs before navigating. Disables navigation if any inputs are invalid. | `boolean`             | `false`     |
+
+
+## Slots
+
+| Slot | Description                                                   |
+| ---- | ------------------------------------------------------------- |
+|      | Link text or child markup rendered inside the anchor element. |
 
 
 ## Dependencies

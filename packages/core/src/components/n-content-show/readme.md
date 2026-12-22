@@ -16,53 +16,41 @@ This tag conditionally renders child elements based on the configured predicate 
 
 ## Overview
 
-This element conditionally renders child elements based on the
-configured predicate applied to the when value predicate.
-To learn more about predicates, check out the
-expressions documentation.
+Conditionally displays child content based on the data predicate
+expression provided in the `when` attribute. When the expression
+evaluates to `false`, the host element receives the `hidden` attribute.
 
 ## Usage
 
 ### Basic
 
-### Show
+Conditionally show or hide child elements using a data predicate expression in the `when` attribute.
+
+#### Boolean Predicates
 
 ```html
-<n-content-show 
-  when='true'>
-  
+<n-content-show when="true">
+  <p>This content is visible.</p>
+</n-content-show>
+
+<n-content-show when="false">
+  <p>This content is hidden.</p>
 </n-content-show>
 ```
 
-### Hide
+#### Expressions and Data Tokens
 
 ```html
-<n-content-show 
-  when='false'>
-  
+<n-content-show when="1 in [1,2]">
+  <p>Shown because 1 is in the array.</p>
 </n-content-show>
-```
 
-### Expressions
-
-```html
-<n-content-show 
-  when='1 in [1,2]'>
-  ... shows! ...
+<n-content-show when="3 in [1,2]">
+  <p>Hidden because 3 is not in the array.</p>
 </n-content-show>
-```
 
-```html
-<n-content-show 
-  when='3 in [1,2]'>
-  ... hides! ...
-</n-content-show>
-```
-
-```html
-<n-content-show 
-  when='5 > 4'>
-  ... shows! ...
+<n-content-show when="{{session:loggedIn}} == true">
+  <p>Welcome back, {{session:name}}!</p>
 </n-content-show>
 ```
 
@@ -70,9 +58,16 @@ expressions documentation.
 
 ## Properties
 
-| Property            | Attribute | Description                                                                                               | Type     | Default     |
-| ------------------- | --------- | --------------------------------------------------------------------------------------------------------- | -------- | ----------- |
-| `when` _(required)_ | `when`    | The data expression to obtain a predicate for conditionally rendering the inner-contents of this element. | `string` | `undefined` |
+| Property            | Attribute | Description                                                                                              | Type     | Default     |
+| ------------------- | --------- | -------------------------------------------------------------------------------------------------------- | -------- | ----------- |
+| `when` _(required)_ | `when`    | The data predicate expression evaluated to conditionally show or hide the inner content of this element. | `string` | `undefined` |
+
+
+## Slots
+
+| Slot | Description                                                        |
+| ---- | ------------------------------------------------------------------ |
+|      | Child content shown when the `when` predicate evaluates to `true`. |
 
 
 ----------------------------------------------

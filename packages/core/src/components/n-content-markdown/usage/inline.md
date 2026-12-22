@@ -1,15 +1,12 @@
-
-### Inline Markdown
-
-A `<script>` tag can be inserted inside of the element to provide the markdown source. It overrides the markdown and src attributes. Support for changing this markdown source dynamically is not yet implemented.
+Insert a child `<script type="text/markdown">` tag to provide inline markdown content when `src` is not set.
 
 ```html
-<!-- Do not set the `src` attribute -->
+<!-- Do not set the `src` attribute when using inline markdown -->
 <n-content-markdown>
-  <!-- Write your markdown inside a `<script type='text/markdown'>` tag -->
-  <script type='text/markdown'>
+  <script type="text/markdown">
     # **This** is my [markdown](https://example.com)
-    This <button onclick="alert('JavaScript executed')">button</button> is evil
+
+    Inline HTML is sanitized by Remarkable by default.
   </script>
 </n-content-markdown>
 ```

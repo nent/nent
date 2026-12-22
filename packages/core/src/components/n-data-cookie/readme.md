@@ -35,24 +35,47 @@ Alternatively, you can skip this by including the 'skip-consent' attribute.
 
 ## Overview
 
-This element enables the *Cookie Data Provider*,
-after requesting consent from the user. The consent
-message and the accept/reject button are customizable.
+This element enables the **Cookie Data Provider** after requesting
+consent from the user. The consent message and accept/reject controls
+are customizable via slots.
 
 ## Usage
 
 ### Basic
 
+Add `<n-data-cookie>` inside `<n-data>` to display a customizable cookie consent banner and register the `cookie` data provider once the user accepts. Use `skip-consent` if consent is managed externally.
 
+```html
+<n-data>
+  <n-data-cookie>
+    <p>We use cookies to remember your preferences.</p>
+    <button slot="accept" type="button">Accept Cookies</button>
+    <button slot="reject" type="button">Decline</button>
+  </n-data-cookie>
+</n-data>
+
+<!-- Read cookie values with data tokens -->
+<n-content-template text="Preferred theme: {{cookie:theme}}"></n-content-template>
+
+<!-- Write cookie values with an action -->
+<n-action-activator activate="on-element-event">
+  <button type="button">Use Dark Theme</button>
+  <n-action
+    topic="cookie"
+    command="set-data"
+    data-theme="dark"
+  ></n-action>
+</n-action-activator>
+```
 
 
 
 ## Properties
 
-| Property      | Attribute      | Description                                                                                             | Type      | Default    |
-| ------------- | -------------- | ------------------------------------------------------------------------------------------------------- | --------- | ---------- |
-| `name`        | `name`         | Provider name to use in nent expressions.                                                               | `string`  | `'cookie'` |
-| `skipConsent` | `skip-consent` | When skipConsent is true, the accept-cookies banner will not be displayed before accessing cookie-data. | `boolean` | `false`    |
+| Property      | Attribute      | Description                                                                                                       | Type      | Default    |
+| ------------- | -------------- | ----------------------------------------------------------------------------------------------------------------- | --------- | ---------- |
+| `name`        | `name`         | Provider name to use in NENT data expressions and action topics.                                                  | `string`  | `'cookie'` |
+| `skipConsent` | `skip-consent` | When `skip-consent` is true, the consent banner is hidden and the cookie data provider is registered immediately. | `boolean` | `false`    |
 
 
 ## Events
@@ -66,13 +89,22 @@ message and the accept/reject button are customizable.
 
 ### `registerProvider() => Promise<void>`
 
-Immediately register the provider.
+Immediately register the cookie data provider and record consent.
 
 #### Returns
 
 Type: `Promise<void>`
 
 
+
+
+## Slots
+
+| Slot       | Description                                                                  |
+| ---------- | ---------------------------------------------------------------------------- |
+|            | Consent banner message displayed before the user accepts or rejects cookies. |
+| `"accept"` | Custom content for the accept control (defaults to "Accept").                |
+| `"reject"` | Custom content for the reject control (defaults to "Reject").                |
 
 
 ----------------------------------------------

@@ -74,37 +74,62 @@ If audio has replay set to true, re-entry to the originating state will re-activ
 
 ## Overview
 
-This element declares audio used within this \<n-view-prompt\> route.
-The \<n-audio-action-sound-load\> instructs the player to load audio files
-while defining play behaviors.
+This element declares sound effect or voice-over audio to load for a page or `<n-view>` / `<n-view-prompt>` route.
+`<n-audio-action-sound-load>` instructs the `<n-audio>` player to load or play sound files
+while defining playback and discard behaviors.
 
-The audio player will pre-load or play when the route is active.
-The player manages them according to their settings.
+The audio player preloads or plays the track when rendered or activated,
+managing its lifecycle according to the configured settings.
 
 ## Usage
 
 ### Basic
 
+Use `<n-audio-action-sound-load>` to preload sound effects (`mode="load"`) or automatically play a voice-over track (`mode="play"`) when a view or page renders.
 
+```html
+<n-audio></n-audio>
+
+<!-- Play a voice-over track automatically and discard it on route change -->
+<n-audio-action-sound-load
+  track-id="intro-narration"
+  src="/audio/intro-voiceover.mp3"
+  mode="play"
+  discard="route">
+</n-audio-action-sound-load>
+
+<!-- Preload a UI sound effect so it plays instantly on click -->
+<n-audio-action-sound-load
+  track-id="button-click"
+  src="/audio/click.mp3"
+  mode="load"
+  discard="none">
+</n-audio-action-sound-load>
+
+<n-action-activator target-event="click">
+  <n-audio-action-sound command="start" track-id="button-click"></n-audio-action-sound>
+  <button type="button">Confirm</button>
+</n-action-activator>
+```
 
 
 
 ## Properties
 
-| Property               | Attribute    | Description                                                                                                  | Type                          | Default     |
-| ---------------------- | ------------ | ------------------------------------------------------------------------------------------------------------ | ----------------------------- | ----------- |
-| `deferLoad`            | `defer-load` | If set, disables auto-rendering of this instance. To fetch the contents change to false or remove attribute. | `boolean`                     | `false`     |
-| `discard`              | `discard`    | The discard strategy the player should use for this file.                                                    | `"next"`, `"none"`, `"route"` | `'route'`   |
-| `mode`                 | `mode`       | This is the loading strategy that determines what it should do after the file is retrieved.                  | `"load"`, `"play"`, `"queue"` | `'load'`    |
-| `src` _(required)_     | `src`        | The path to the audio-file.                                                                                  | `string`                      | `undefined` |
-| `trackId` _(required)_ | `track-id`   | The identifier for this music track                                                                          | `string`                      | `undefined` |
+| Property               | Attribute    | Description                                                                                                                  | Type                          | Default     |
+| ---------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ----------- |
+| `deferLoad`            | `defer-load` | When `true`, defers sending the load action on render. Change to `false` or call `sendAction()` to load the track.           | `boolean`                     | `false`     |
+| `discard`              | `discard`    | The discard strategy the audio player should use for this track when routes change (`route`, `next`, or `none`).             | `"next"`, `"none"`, `"route"` | `'route'`   |
+| `mode`                 | `mode`       | The loading strategy that determines what the audio player should do after retrieving the file (`load`, `play`, or `queue`). | `"load"`, `"play"`, `"queue"` | `'load'`    |
+| `src` _(required)_     | `src`        | The URL or path to the sound audio file.                                                                                     | `string`                      | `undefined` |
+| `trackId` _(required)_ | `track-id`   | The unique identifier for this sound track.                                                                                  | `string`                      | `undefined` |
 
 
 ## Methods
 
 ### `getAction() => Promise<EventAction<AudioInfo | AudioRequest | any>>`
 
-Get the underlying actionEvent instance.
+Get the underlying action event instance.
 
 #### Returns
 
@@ -114,13 +139,13 @@ Type: `Promise<EventAction<any>>`
 
 ### `sendAction(data?: Record<string, any>) => Promise<void>`
 
-Send this action to the the action messaging system.
+Send this action to the action messaging system.
 
 #### Parameters
 
-| Name   | Type                               | Description |
-| ------ | ---------------------------------- | ----------- |
-| `data` | `Record<string, any>`, `undefined` |             |
+| Name   | Type                               | Description                                                            |
+| ------ | ---------------------------------- | ---------------------------------------------------------------------- |
+| `data` | `Record<string, any>`, `undefined` | Optional key-value data merged into the action payload before sending. |
 
 #### Returns
 

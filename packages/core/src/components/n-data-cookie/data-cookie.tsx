@@ -23,13 +23,16 @@ import { CookieConsent } from './services/interfaces'
 import { CookieService } from './services/cookie'
 
 /**
- * This element enables the *Cookie Data Provider*,
- * after requesting consent from the user. The consent
- * message and the accept/reject button are customizable.
+ * This element enables the **Cookie Data Provider** after requesting
+ * consent from the user. The consent message and accept/reject controls
+ * are customizable via slots.
  *
  * @system data
  * @extension actions
  * @extension provider
+ * @slot - Consent banner message displayed before the user accepts or rejects cookies.
+ * @slot accept - Custom content for the accept control (defaults to "Accept").
+ * @slot reject - Custom content for the reject control (defaults to "Reject").
  */
 @Component({
   tag: 'n-data-cookie',
@@ -45,13 +48,13 @@ export class DataCookie {
   @State() hide: boolean = false
 
   /**
-   * When skipConsent is true, the accept-cookies banner will not
-   * be displayed before accessing cookie-data.
+   * When `skip-consent` is true, the consent banner is hidden and the
+   * cookie data provider is registered immediately.
    */
   @Prop() skipConsent: boolean = false
 
   /**
-   * Provider name to use in nent expressions.
+   * Provider name to use in NENT data expressions and action topics.
    */
   @Prop() name: string = 'cookie'
 
@@ -67,7 +70,7 @@ export class DataCookie {
   didConsent!: EventEmitter<CookieConsent>
 
   /**
-   * Immediately register the provider.
+   * Immediately register the cookie data provider and record consent.
    */
   @Method({
     name: 'registerProvider',

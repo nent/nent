@@ -7,25 +7,30 @@ This component automatically links to the previous route, as defined in the HTML
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Renders a navigation link to the previous view in the route hierarchy.
+Automatically displays the previous route's page title when neither
+`text` nor default slot content is provided.
+
 ## Usage
 
 ### Auto
 
-The link will automatically contain the page title as text, if none is specified and the route as a title.
+When no `text` attribute is provided, `<n-view-link-back>` automatically displays the previous route's `page-title` as its label.
 
 ```html
-<n-view-link-back>
-</n-view-link-back>
+<n-view-link-back link-class="btn-back"></n-view-link-back>
 ```
 
 
 ### Wrapped
 
-The link will wrap whatever HTML you include between the tags.
+Use `text` to set a custom label and the `start` or `end` slots to place icons or badges around it. Default slot content is used as a fallback when neither `text` nor a previous route `page-title` is set.
 
 ```html
-<n-view-link-back>
-    <icon/> Back
+<n-view-link-back text="Back" link-class="btn-back">
+  <span slot="start" aria-hidden="true">&larr;</span>
 </n-view-link-back>
 ```
 
@@ -33,10 +38,19 @@ The link will wrap whatever HTML you include between the tags.
 
 ## Properties
 
-| Property    | Attribute    | Description                         | Type                  | Default     |
-| ----------- | ------------ | ----------------------------------- | --------------------- | ----------- |
-| `linkClass` | `link-class` | The class to add to the anchor tag. | `string`, `undefined` | `undefined` |
-| `text`      | `text`       | The link text                       | `string`, `undefined` | `undefined` |
+| Property    | Attribute    | Description                                                                   | Type                  | Default     |
+| ----------- | ------------ | ----------------------------------------------------------------------------- | --------------------- | ----------- |
+| `linkClass` | `link-class` | CSS class name(s) applied to the inner anchor tag.                            | `string`, `undefined` | `undefined` |
+| `text`      | `text`       | Explicit link label text. Overrides the previous route's resolved page title. | `string`, `undefined` | `undefined` |
+
+
+## Slots
+
+| Slot      | Description                                                                               |
+| --------- | ----------------------------------------------------------------------------------------- |
+|           | Fallback link label rendered when neither `text` nor a resolved route title is available. |
+| `"end"`   | Content placed after the link label.                                                      |
+| `"start"` | Content placed before the link label (for example, a back icon).                          |
 
 
 ## Dependencies

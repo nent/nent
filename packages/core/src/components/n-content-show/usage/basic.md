@@ -1,40 +1,29 @@
-### Show
+Conditionally show or hide child elements using a data predicate expression in the `when` attribute.
+
+#### Boolean Predicates
 
 ```html
-<n-content-show 
-  when='true'>
-  
+<n-content-show when="true">
+  <p>This content is visible.</p>
+</n-content-show>
+
+<n-content-show when="false">
+  <p>This content is hidden.</p>
 </n-content-show>
 ```
 
-### Hide
+#### Expressions and Data Tokens
 
 ```html
-<n-content-show 
-  when='false'>
-  
+<n-content-show when="1 in [1,2]">
+  <p>Shown because 1 is in the array.</p>
 </n-content-show>
-```
 
-### Expressions
-
-```html
-<n-content-show 
-  when='1 in [1,2]'>
-  ... shows! ...
+<n-content-show when="3 in [1,2]">
+  <p>Hidden because 3 is not in the array.</p>
 </n-content-show>
-```
 
-```html
-<n-content-show 
-  when='3 in [1,2]'>
-  ... hides! ...
-</n-content-show>
-```
-
-```html
-<n-content-show 
-  when='5 > 4'>
-  ... shows! ...
+<n-content-show when="{{session:loggedIn}} == true">
+  <p>Welcome back, {{session:name}}!</p>
 </n-content-show>
 ```
