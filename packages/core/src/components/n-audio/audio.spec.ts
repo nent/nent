@@ -57,6 +57,48 @@ describe('n-audio', () => {
     page.root!.remove()
   })
 
+  it('uses custom howler-version for CDN script URL', async () => {
+    const page = await newSpecPage({
+      components: [Audio, ContentReference],
+      html: `<n-audio howler-version="2.2.4"></n-audio>`,
+    })
+
+    await page.waitForChanges()
+
+    expect(page.root).toEqualHtml(`
+    <n-audio hidden="" howler-version="2.2.4">
+      <mock:shadow-root>
+        <n-content-reference script-src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.core.min.js">
+          <script src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.core.min.js"></script>
+        </n-content-reference>
+      </mock:shadow-root>
+    </n-audio>
+    `)
+
+    page.root!.remove()
+  })
+
+  it('uses custom howler-src overriding howler-version', async () => {
+    const page = await newSpecPage({
+      components: [Audio, ContentReference],
+      html: `<n-audio howler-version="2.2.4" howler-src="https://cdn.example.com/howler.min.js"></n-audio>`,
+    })
+
+    await page.waitForChanges()
+
+    expect(page.root).toEqualHtml(`
+    <n-audio hidden="" howler-src="https://cdn.example.com/howler.min.js" howler-version="2.2.4">
+      <mock:shadow-root>
+        <n-content-reference script-src="https://cdn.example.com/howler.min.js">
+          <script src="https://cdn.example.com/howler.min.js"></script>
+        </n-content-reference>
+      </mock:shadow-root>
+    </n-audio>
+    `)
+
+    page.root!.remove()
+  })
+
   it('display, no error', async () => {
     const page = await newSpecPage({
       components: [Audio, ContentReference],

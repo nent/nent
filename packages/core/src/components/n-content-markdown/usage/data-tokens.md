@@ -1,14 +1,29 @@
+Add `resolve-tokens` when [`<n-data>`](/components/n-data) is active to interpolate data tokens directly inside inline or remote Markdown and automatically re-render when provider values change.
 
-### Resolve Tokens
-
-This element can optionally render data-tokens directly without the need for the [`n-content-template`](/components/n-content-template) element. Just add the **resolve-tokens** attribute.
+#### Inline Markdown with Data Tokens
 
 ```html
-<!-- Do not set the `src` attribute -->
+<n-data>
+  <n-data-session></n-data-session>
+</n-data>
+
 <n-content-markdown resolve-tokens>
-  <!-- Write your markdown -->
-  <script type='text/markdown'>
-    # **This** is a value from session: {{session:name}}
+  <script type="text/markdown">
+    # Welcome back, **{{session:name?Guest}}**
+
+    Your current workspace is `{{session:workspace?default}}`.
   </script>
 </n-content-markdown>
+```
+
+#### Dynamic Remote URL with `when` Guard
+
+Pair a tokenized `src` with `when` so the file is only fetched once the required token has a value:
+
+```html
+<n-content-markdown
+  src="/docs/{{session:locale}}/welcome.md"
+  when="{{session:locale}}"
+  resolve-tokens
+></n-content-markdown>
 ```

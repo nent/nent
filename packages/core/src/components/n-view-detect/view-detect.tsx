@@ -7,10 +7,10 @@ import {
 import { Path } from '../n-views/services/utils/path-regex'
 
 /**
- * Hide or show content based on the active route.
+ * Conditionally renders slotted content based on whether the active route matches.
  *
- * @slot active - content to display when route match
- * @slot inactive - content to display when no route match
+ * @slot active - Content displayed when the active route matches.
+ * @slot inactive - Content displayed when the active route does not match.
  *
  * @system routing
  */
@@ -23,22 +23,20 @@ export class ViewDetect {
   @State() match?: MatchResults | null
   @Element() el!: HTMLNViewDetectElement
   /**
-   * The route that will toggle the active slot of this component
+   * The route path that activates the `active` slot when matched.
    */
   @Prop({ mutable: true }) route!: string
   /**
-   * Optional Regex value to route match on
+   * Optional regular expression pattern to match against the active route.
    */
   @Prop({ mutable: true }) routeMatch?: Path
   /**
-   * Only active on the exact href match,
-   * and not on child routes
+   * Only match when the active route matches `route` exactly,
+   * excluding child routes.
    */
   @Prop() exact: boolean = false
   /**
-   * Only active on the exact href match
-   * using every aspect of the URL including
-   * parameters.
+   * Match strictly, including trailing slashes and case sensitivity.
    */
   @Prop() strict: boolean = true
 

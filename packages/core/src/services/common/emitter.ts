@@ -60,22 +60,17 @@ export class EventEmitter implements IEventEmitter {
       })
     }
 
-    if (event !== '*') {
+    if (event !== '*' && !event.endsWith('*')) {
       this.emit('*', event, ...args)
-      return
-    }
 
-    for (const rawWcEvent of this.wildcardEvents) {
-      const wcEvent = rawWcEvent.slice(
-        0,
-        rawWcEvent.endsWith('.*') ? -2 : -1,
-      )
-      if (
-        !event.endsWith('*') &&
-        event !== wcEvent &&
-        event.startsWith(wcEvent)
-      ) {
-        this.emit(rawWcEvent, event, ...args)
+      for (const rawWcEvent of this.wildcardEvents) {
+        if (rawWcEvent === '*') {
+          continue
+        }
+        const prefix = rawWcEvent.slice(0, -1)
+        if (event.startsWith(prefix)) {
+          this.emit(rawWcEvent, event, ...args)
+        }
       }
     }
   }

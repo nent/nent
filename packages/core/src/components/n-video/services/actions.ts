@@ -78,7 +78,7 @@ export class VideoActionListener {
    * It plays the video.
    */
   public async play() {
-    await this.childVideo?.play?.call(this)
+    await this.childVideo?.play?.call(this.childVideo)
     this.eventBus.emit(VIDEO_EVENTS.Played)
   }
 
@@ -86,7 +86,7 @@ export class VideoActionListener {
    * If the childVideo object has a pause method, call it
    */
   public pause() {
-    this.childVideo?.pause?.call(this)
+    this.childVideo?.pause?.call(this.childVideo)
     this.eventBus.emit(VIDEO_EVENTS.Paused)
   }
 
@@ -94,7 +94,7 @@ export class VideoActionListener {
    * It resumes the video.
    */
   public async resume() {
-    await this.childVideo?.play?.call(this)
+    await this.childVideo?.play?.call(this.childVideo)
     this.eventBus.emit(VIDEO_EVENTS.Resumed)
   }
 

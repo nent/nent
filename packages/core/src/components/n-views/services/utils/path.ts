@@ -10,7 +10,9 @@ import { LocationSegments } from '../interfaces'
  * @returns
  */
 export function ensureBasename(path: string, prefix: string) {
-  let result = hasBasename(path, prefix) ? path : `${prefix}/${path}`
+  let result = hasBasename(path, prefix)
+    ? path
+    : `${prefix}/${path || ''}`
   result = result.replace(/\/{2,}/g, '/') // stripTrailingSlash()
   return addLeadingSlash(result)
 }
@@ -20,9 +22,13 @@ export function ensureBasename(path: string, prefix: string) {
  * @param path
  * @param prefix
  */
-export const hasBasename = (path: string, prefix: string = '/') =>
-  path.startsWith(prefix) ||
-  new RegExp(`^${prefix}(\\/|\\?|#|$)`, 'i').test(path)
+export const hasBasename = (path: string, prefix: string = '/') => {
+  if (!path) return false
+  return (
+    path.startsWith(prefix) ||
+    new RegExp(`^${prefix}(\\/|\\?|#|$)`, 'i').test(path)
+  )
+}
 
 /**
  * Paths strip basename
@@ -48,7 +54,7 @@ export const isFilename = (path: string) => path.includes('.')
  * @param path
  */
 export const addLeadingSlash = (path: string) =>
-  path?.startsWith('/') ? path : `/${path}`
+  path?.startsWith('/') ? path : `/${path || ''}`
 
 /**
  * Paths strip leading slash
