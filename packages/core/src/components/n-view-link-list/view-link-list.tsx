@@ -10,6 +10,13 @@ import {
   routingState,
 } from '../n-views/services/state'
 
+interface RouteLinkItem {
+  route?: Route
+  path?: string
+  title?: string
+  children?: RouteLinkItem[]
+}
+
 /**
  * Displays a list of navigation links for routes related to the current route.
  *
@@ -17,6 +24,7 @@ import {
  * - **siblings**: All routes at the same hierarchy level (navigation menus).
  * - **parents**: All ancestor routes (breadcrumbs).
  * - **children**: All direct child routes within the current hierarchy (sub-menus).
+ * - **tree**: Full hierarchical navigation tree of all registered routes and nested child routes.
  *
  * @system routing
  */
@@ -28,17 +36,17 @@ export class ViewLinkList {
   @Element() el!: HTMLNViewLinkListElement
   @State() route: Route | null = null
   @State() match: MatchResults | null = null
+  @State() treeVersion: number = 0
   private matchSubscription?: () => void
-  @State() routes: Array<{
-    route?: Route
-    path?: string
-    title?: string
-  }> = []
+  private treeSubscriptions: Array<() => void> = []
+  @State() routes: Array<RouteLinkItem> = []
 
   /**
-   * The display mode for which routes to display.
+   * The display mode for which routes to display:
+   * `'parents'` (breadcrumbs), `'siblings'`, `'children'`, or `'tree'` (full nested hierarchy).
    */
-  @Prop() mode: 'children' | 'parents' | 'siblings' = 'parents'
+  @Prop() mode: 'children' | 'parents' | 'siblings' | 'tree' =
+    'parents'
 
   /**
    * The active-class to use with the n-view-link elements.
@@ -90,10 +98,12 @@ export class ViewLinkList {
   }
 
   private setupRoute() {
-    if (this.parentViewPrompt) {
-      this.route = this.parentViewPrompt?.route || null
-    } else if (this.parentView) {
-      this.route = this.parentView?.route || null
+    if (this.mode !== 'tree') {
+      if (this.parentViewPrompt) {
+        this.route = this.parentViewPrompt?.route || null
+      } else if (this.parentView) {
+        this.route = this.parentView?.route || null
+      }
     }
 
     if (this.route == null) this.subscribe()
@@ -105,14 +115,30 @@ export class ViewLinkList {
       ({ route, match }: { route: Route; match: MatchResults }) => {
         this.route = route
         this.match = match
-        if (this.inView) {
+        if (this.mode === 'tree') {
+          this.treeVersion++
+        } else if (this.inView) {
           this.matchSubscription!.call(this)
         }
       },
     )
 
+    if (this.mode === 'tree') {
+      const refreshTree = () => {
+        this.treeVersion++
+      }
+      this.treeSubscriptions = [
+        eventBus.on(ROUTE_EVENTS.Initialized, refreshTree),
+        eventBus.on(ROUTE_EVENTS.RouteChanged, refreshTree),
+        eventBus.on(ROUTE_EVENTS.RouteChangeFinish, refreshTree),
+      ]
+    }
+
     this.route = routingState.router?.exactRoute || null
     this.match = routingState.router?.exactRoute?.match || null
+    if (this.mode === 'tree') {
+      this.treeVersion++
+    }
   }
 
   async componentWillRender() {
@@ -131,7 +157,49 @@ export class ViewLinkList {
     this.routes = routes || []
   }
 
-  private async getRoutes() {
+  private sortDomRoutes(routes: Route[]): Route[] {
+    return [...routes].sort((a, b) =>
+      a.routeElement.compareDocumentPosition(b.routeElement) &
+      Node.DOCUMENT_POSITION_FOLLOWING
+        ? -1
+        : 1,
+    )
+  }
+
+  private async buildTreeNodes(
+    routes: Route[],
+  ): Promise<RouteLinkItem[]> {
+    const sorted = this.sortDomRoutes(routes).filter(
+      route => !route.path.includes(':'),
+    )
+    const nodes = await Promise.all(
+      sorted.map(async route => {
+        const path = route.match?.path.toString() || route.path
+        const title = (await route.resolvePageTitle()) || route.path
+        const children = route.childRoutes.length
+          ? await this.buildTreeNodes(route.childRoutes)
+          : []
+        return {
+          route,
+          path,
+          title,
+          children,
+        }
+      }),
+    )
+    return nodes
+  }
+
+  private async getTreeRoutes(): Promise<RouteLinkItem[]> {
+    const allRoutes = routingState.router?.routes || []
+    let roots = allRoutes.filter(r => r.parentRoute == null)
+    if (this.excludeRoot) {
+      roots = roots.filter(r => r.path !== '/')
+    }
+    return await this.buildTreeNodes(roots)
+  }
+
+  private async getRoutes(): Promise<RouteLinkItem[] | undefined> {
     switch (this.mode) {
       case 'parents':
         return await this.route?.getParentRoutes()
@@ -139,10 +207,13 @@ export class ViewLinkList {
         return await this.route?.getSiblingRoutes()
       case 'children':
         return await this.route?.getChildRoutes()
+      case 'tree':
+        return await this.getTreeRoutes()
     }
   }
 
-  private getUrl(route: Route) {
+  private getUrl(route?: Route) {
+    if (!route) return ''
     let url = route.match?.url || route.path
     if (this.match) {
       Object.keys(this.match?.params).forEach(param => {
@@ -153,10 +224,10 @@ export class ViewLinkList {
     return url
   }
 
-  render() {
+  private renderItems(items: RouteLinkItem[]) {
     return (
       <ul class={this.listClass}>
-        {this.routes?.map((r: any) => [
+        {items?.map(r => (
           <li class={this.itemClass}>
             <n-view-link
               path={this.getUrl(r.route)}
@@ -166,13 +237,22 @@ export class ViewLinkList {
             >
               {r.title}
             </n-view-link>
-          </li>,
-        ])}
+            {r.children && r.children.length > 0
+              ? this.renderItems(r.children)
+              : null}
+          </li>
+        ))}
       </ul>
     )
   }
 
+  render() {
+    return this.renderItems(this.routes)
+  }
+
   disconnectedCallback() {
     this.matchSubscription?.call(this)
+    this.treeSubscriptions.forEach(dispose => dispose())
+    this.treeSubscriptions = []
   }
 }

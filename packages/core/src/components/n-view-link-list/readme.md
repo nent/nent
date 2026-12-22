@@ -17,6 +17,7 @@ Supported modes:
 - **siblings**: All routes at the same hierarchy level (navigation menus).
 - **parents**: All ancestor routes (breadcrumbs).
 - **children**: All direct child routes within the current hierarchy (sub-menus).
+- **tree**: Full hierarchical navigation tree of all registered routes and nested child routes.
 
 ## Usage
 
@@ -72,17 +73,43 @@ Render a sub-menu of the current route's direct child routes using `mode="childr
 ```
 
 
+### Tree
+
+Use `mode="tree"` to automatically render a full hierarchical navigation menu of all registered routes and their nested child routes—without hardcoding links.
+
+```html
+<n-views>
+  <aside id="site-drawer">
+    <n-view-link-list
+      mode="tree"
+      exclude-root
+      list-class="nav-tree"
+      item-class="nav-tree-item"
+      link-class="nav-tree-link"
+      active-class="active">
+    </n-view-link-list>
+  </aside>
+
+  <n-view path="/" page-title="Home" exact></n-view>
+  <n-view path="/guide" page-title="Guide">
+    <n-view path="/guide/install" page-title="Install"></n-view>
+    <n-view path="/guide/usage" page-title="Usage"></n-view>
+  </n-view>
+</n-views>
+```
+
+
 
 ## Properties
 
-| Property      | Attribute      | Description                                             | Type                                    | Default     |
-| ------------- | -------------- | ------------------------------------------------------- | --------------------------------------- | ----------- |
-| `activeClass` | `active-class` | The active-class to use with the n-view-link elements.  | `string`, `undefined`                   | `'active'`  |
-| `excludeRoot` | `exclude-root` | Specify if the '/' route should be skipped in the list. | `boolean`                               | `false`     |
-| `itemClass`   | `item-class`   | The list-item-class to use with the li tag              | `string`, `undefined`                   | `''`        |
-| `linkClass`   | `link-class`   | The class to add to the anchor tag.                     | `string`, `undefined`                   | `''`        |
-| `listClass`   | `list-class`   | The list-class to use with the UL tag                   | `string`, `undefined`                   | `''`        |
-| `mode`        | `mode`         | The display mode for which routes to display.           | `"children"`, `"parents"`, `"siblings"` | `'parents'` |
+| Property      | Attribute      | Description                                                                                                                               | Type                                              | Default     |
+| ------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ----------- |
+| `activeClass` | `active-class` | The active-class to use with the n-view-link elements.                                                                                    | `string`, `undefined`                             | `'active'`  |
+| `excludeRoot` | `exclude-root` | Specify if the '/' route should be skipped in the list.                                                                                   | `boolean`                                         | `false`     |
+| `itemClass`   | `item-class`   | The list-item-class to use with the li tag                                                                                                | `string`, `undefined`                             | `''`        |
+| `linkClass`   | `link-class`   | The class to add to the anchor tag.                                                                                                       | `string`, `undefined`                             | `''`        |
+| `listClass`   | `list-class`   | The list-class to use with the UL tag                                                                                                     | `string`, `undefined`                             | `''`        |
+| `mode`        | `mode`         | The display mode for which routes to display: `'parents'` (breadcrumbs), `'siblings'`, `'children'`, or `'tree'` (full nested hierarchy). | `"children"`, `"parents"`, `"siblings"`, `"tree"` | `'parents'` |
 
 
 ## Dependencies

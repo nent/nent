@@ -110,7 +110,6 @@ export class ViewLink {
     ) {
       return true
     } else {
-      e.stopImmediatePropagation()
       e.preventDefault()
       if (
         this.validate == false ||

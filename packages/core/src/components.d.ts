@@ -1256,6 +1256,7 @@ export namespace Components {
      * - **siblings**: All routes at the same hierarchy level (navigation menus).
      * - **parents**: All ancestor routes (breadcrumbs).
      * - **children**: All direct child routes within the current hierarchy (sub-menus).
+     * - **tree**: Full hierarchical navigation tree of all registered routes and nested child routes.
      * @system routing
      */
     interface NViewLinkList {
@@ -1285,10 +1286,10 @@ export namespace Components {
          */
         "listClass"?: string;
         /**
-          * The display mode for which routes to display.
+          * The display mode for which routes to display: `'parents'` (breadcrumbs), `'siblings'`, `'children'`, or `'tree'` (full nested hierarchy).
           * @default 'parents'
          */
-        "mode": 'children' | 'parents' | 'siblings';
+        "mode": 'children' | 'parents' | 'siblings' | 'tree';
     }
     /**
      * Renders a navigation link to the next view in the route sequence,
@@ -2012,6 +2013,7 @@ declare global {
      * - **siblings**: All routes at the same hierarchy level (navigation menus).
      * - **parents**: All ancestor routes (breadcrumbs).
      * - **children**: All direct child routes within the current hierarchy (sub-menus).
+     * - **tree**: Full hierarchical navigation tree of all registered routes and nested child routes.
      * @system routing
      */
     interface HTMLNViewLinkListElement extends Components.NViewLinkList, HTMLStencilElement {
@@ -3297,6 +3299,7 @@ declare namespace LocalJSX {
      * - **siblings**: All routes at the same hierarchy level (navigation menus).
      * - **parents**: All ancestor routes (breadcrumbs).
      * - **children**: All direct child routes within the current hierarchy (sub-menus).
+     * - **tree**: Full hierarchical navigation tree of all registered routes and nested child routes.
      * @system routing
      */
     interface NViewLinkList {
@@ -3326,10 +3329,10 @@ declare namespace LocalJSX {
          */
         "listClass"?: string;
         /**
-          * The display mode for which routes to display.
+          * The display mode for which routes to display: `'parents'` (breadcrumbs), `'siblings'`, `'children'`, or `'tree'` (full nested hierarchy).
           * @default 'parents'
          */
-        "mode"?: 'children' | 'parents' | 'siblings';
+        "mode"?: 'children' | 'parents' | 'siblings' | 'tree';
     }
     /**
      * Renders a navigation link to the next view in the route sequence,
@@ -3757,7 +3760,7 @@ declare namespace LocalJSX {
         "linkClass": string;
     }
     interface NViewLinkListAttributes {
-        "mode": 'children' | 'parents' | 'siblings';
+        "mode": 'children' | 'parents' | 'siblings' | 'tree';
         "activeClass": string;
         "linkClass": string;
         "listClass": string;
@@ -4134,6 +4137,7 @@ declare module "@stencil/core" {
              * - **siblings**: All routes at the same hierarchy level (navigation menus).
              * - **parents**: All ancestor routes (breadcrumbs).
              * - **children**: All direct child routes within the current hierarchy (sub-menus).
+             * - **tree**: Full hierarchical navigation tree of all registered routes and nested child routes.
              * @system routing
              */
             "n-view-link-list": LocalJSX.IntrinsicElements["n-view-link-list"] & JSXBase.HTMLAttributes<HTMLNViewLinkListElement>;

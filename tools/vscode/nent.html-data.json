@@ -1585,7 +1585,7 @@
       "name": "n-view-link-list",
       "description": {
         "kind": "markdown",
-        "value": "Displays a list of navigation links for routes related to the current route.\n\nSupported modes:\n- **siblings**: All routes at the same hierarchy level (navigation menus).\n- **parents**: All ancestor routes (breadcrumbs).\n- **children**: All direct child routes within the current hierarchy (sub-menus)."
+        "value": "Displays a list of navigation links for routes related to the current route.\n\nSupported modes:\n- **siblings**: All routes at the same hierarchy level (navigation menus).\n- **parents**: All ancestor routes (breadcrumbs).\n- **children**: All direct child routes within the current hierarchy (sub-menus).\n- **tree**: Full hierarchical navigation tree of all registered routes and nested child routes."
       },
       "attributes": [
         {
@@ -1610,7 +1610,7 @@
         },
         {
           "name": "mode",
-          "description": "The display mode for which routes to display.",
+          "description": "The display mode for which routes to display:\n`'parents'` (breadcrumbs), `'siblings'`, `'children'`, or `'tree'` (full nested hierarchy).",
           "values": [
             {
               "name": "children"
@@ -1620,6 +1620,9 @@
             },
             {
               "name": "siblings"
+            },
+            {
+              "name": "tree"
             }
           ]
         }
