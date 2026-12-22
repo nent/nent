@@ -608,6 +608,15 @@
       </n-elements>
       <n-app-analytics id="analytics">
         <script async>
+          analytics.addEventListener( 'custom-event', ( e ) => {
+            Object.getOwnPropertyNames( e.detail || {} ).forEach( ( n ) => {
+              gtag( 'event', n, { value: e.detail[ n ] } )
+              console.info( `analytics: custom-event → ${ n }: ${ e.detail[ n ] }` )
+            } )
+            if ( e.detail && typeof e.detail === 'object' ) {
+              console.log( e.detail )
+            }
+          } )
           analytics.addEventListener( 'page-view', ( e ) => {
             gtag( 'page_view', e.detail.pathname )
           } )
