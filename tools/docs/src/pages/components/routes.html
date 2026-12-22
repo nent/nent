@@ -25,6 +25,7 @@
     class="component-detail"
     path="/components/:component"
     page-title="<{{route:component?Details}}>"
+    page-description="Properties, events, methods and usage examples for the NENT element {{route:component}}."
     content-src="/pages/components/component.html">
 
   </n-view>
@@ -32,7 +33,8 @@
     exact
     class="component-detail"
     path="/components/:component/:extension"
-    page-title="{{route:extension}}">
+    page-title="{{route:extension}}"
+    page-description="How the NENT element {{route:component}} works with the {{route:extension}} extension.">
     <div class="content">
       <n-content-markdown when="{{route:extension}}"
         src="/pages/components/{{route:component}}/{{route:extension}}.md"
