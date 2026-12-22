@@ -9,15 +9,11 @@ import {
   requireValue,
   warn,
 } from '../common'
-import {
-  addDataProvider,
-  getDataProvider,
-  removeDataProvider,
-} from './factory'
+import { getDataProvider } from './factory'
 import { DataItemProvider } from './providers/item'
 
-const tokenRegEx =
-  /\{\{([\w-]*):(\w*)((?:\[\d+\]|\.)[\w.\-\]]+)?(?:\?([\w.-]*))?\}\}/g
+const tokenPattern =
+  /\{\{([\w-]*):(\w*)((?:\[\d+\]|\.)[\w.\-\]]+)?(?:\?([\w.-]*))?\}\}/
 const escapeStringsRegex = /['"]?([a-z/][\w-/?.]+)['"]?/gi
 
 /**
@@ -26,7 +22,7 @@ const escapeStringsRegex = /['"]?([a-z/][\w-/?.]+)['"]?/gi
  * @returns A boolean value.
  */
 export function hasToken(value: string) {
-  return (value?.match(tokenRegEx)?.length || 0) > 0
+  return value ? tokenPattern.test(value) : false
 }
 
 /**
@@ -59,12 +55,14 @@ export async function resolveTokens(
     return result
   }
 
-  if (data != undefined && data != null) {
-    addDataProvider('data', new DataItemProvider(data))
-  }
+  const itemProvider =
+    data != undefined && data != null
+      ? new DataItemProvider(data)
+      : null
 
   // Replace each match
-  let match: string | RegExpExecArray | null
+  const tokenRegEx = new RegExp(tokenPattern.source, 'g')
+  let match: RegExpExecArray | null
 
   while ((match = tokenRegEx.exec(textWithTokens))) {
     const expression = match[0]
@@ -73,7 +71,10 @@ export async function resolveTokens(
     const propKey = match[3] || ''
     const defaultValue = match[4] || null
 
-    const provider = await getDataProvider(providerKey)
+    const provider =
+      providerKey.toLowerCase() === 'data' && itemProvider
+        ? itemProvider
+        : await getDataProvider(providerKey)
 
     if (provider == null && !forExpression) continue
 
@@ -87,8 +88,8 @@ export async function resolveTokens(
       value = isString(resolved)
         ? resolved
         : isObject(resolved)
-        ? JSON.stringify(resolved)
-        : `${resolved}`
+          ? JSON.stringify(resolved)
+          : `${resolved}`
     }
 
     let replacement = isObject(value)
@@ -101,10 +102,6 @@ export async function resolveTokens(
     }
 
     result = result.replace(expression, replacement)
-  }
-
-  if (data) {
-    removeDataProvider('data')
   }
 
   return result
