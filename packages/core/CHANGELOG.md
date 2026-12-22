@@ -7,25 +7,15 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 **Note:** Version bump only for package @nent/core
 
-
-
-
-
 ## [0.10.7](https://github.com/nent/nent/compare/v0.10.6...v0.10.7) (2022-08-04)
-
 
 ### Bug Fixes
 
 * **🔧:** update to the vscode extension ([9704676](https://github.com/nent/nent/commit/970467632aa489a02a1260033d1a2220aceabc7f))
 
-
 ### Reverts
 
 * **🔙:** removed 'not found' title change ([d164c96](https://github.com/nent/nent/commit/d164c967e4f7f4745e698d6be4418b90a2bc8b5c))
-
-
-
-
 
 ## [0.10.6](https://github.com/nent/nent/compare/v0.10.5...v0.10.6) (2022-08-02)
 
@@ -55,11 +45,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 **Note:** Version bump only for package @nent/core
 
-# [0.10.0](https://github.com/nent/nent/compare/v0.9.11...v0.10.0) (2022-06-06)
+## [0.10.0](https://github.com/nent/nent/compare/v0.9.11...v0.10.0) (2022-06-06)
 
 ### Features
 
-* initial n-view-detect component implementation ([#333](https://github.com/nent/nent/issues/333)) ([6df7cba](https://github.com/nent/nent/commit/6df7cba5069687dc4a2d9eee01bfad1013687d84))
+* initial n-view-detect component implementation
+  ([#333](https://github.com/nent/nent/issues/333))
+  ([6df7cba](https://github.com/nent/nent/commit/6df7cba5069687dc4a2d9eee01bfad1013687d84))
 
 ## [0.9.11](https://github.com/nent/nent/compare/v0.9.10...v0.9.11) (2022-06-02)
 
@@ -109,7 +101,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 **Note:** Version bump only for package @nent/core
 
-# 0.9.0 (2022-04-15)
+## 0.9.0 (2022-04-15)
 
 **Note:** Version bump only for package @nent/core
 
@@ -201,7 +193,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 **Note:** Version bump only for package @nent/core
 
-# 0.8.0 (2022-01-26)
+## 0.8.0 (2022-01-26)
 
 **Note:** Version bump only for package @nent/core
 
@@ -217,7 +209,8 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Features
 
-* **✨:** exposed valid and getAction now respects when to provide expression functionality ([ddbbadc](https://github.com/nent/nent/commit/ddbbadcea3c5bde799d254f84187c26479a9082f))
+* **✨:** exposed valid and getAction now respects when to provide expression
+  functionality ([ddbbadc](https://github.com/nent/nent/commit/ddbbadcea3c5bde799d254f84187c26479a9082f))
 
 ## 0.7.5 (2021-10-05)
 
@@ -233,7 +226,8 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Bug Fixes
 
-* **🔧:** fixed the audio-bug where the action listener was initialized before howler is loaded ([2744858](https://github.com/nent/nent/commit/2744858f09cf17cf93df504d48e8b5e6fdeaf7d6))
+* **🔧:** fixed the audio-bug where the action listener was initialized before
+  howler is loaded ([2744858](https://github.com/nent/nent/commit/2744858f09cf17cf93df504d48e8b5e6fdeaf7d6))
 
 ## 0.7.2 (2021-09-30)
 
@@ -243,7 +237,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 **Note:** Version bump only for package @nent/core
 
-# 0.7.0 (2021-09-29)
+## 0.7.0 (2021-09-29)
 
 ### Features
 

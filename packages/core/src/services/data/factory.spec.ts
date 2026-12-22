@@ -48,4 +48,63 @@ describe('provider-factory', () => {
     const provider = await getDataProvider('custom')
     expect(provider).toBe(null)
   })
+
+  it('handles mixed-case names consistently across add, get, and remove', async () => {
+    const mixed = new InMemoryProvider()
+    addDataProvider('MyMixedProvider', mixed)
+
+    expect(await getDataProvider('mymixedprovider')).toBe(mixed)
+    expect(await getDataProvider('MYMIXEDPROVIDER')).toBe(mixed)
+    expect(await getDataProvider('MyMixedProvider')).toBe(mixed)
+
+    removeDataProvider('MYMIXEDPROVIDER')
+    expect(await getDataProvider('MyMixedProvider')).toBe(null)
+  })
+
+  it('resolves delayed getDataProvider registration regardless of casing', async () => {
+    const delayed = new InMemoryProvider()
+    const pending = getDataProvider('DelayedProvider')
+
+    setTimeout(() => {
+      addDataProvider('delayedprovider', delayed)
+    }, 10)
+
+    const resolved = await pending
+    expect(resolved).toBe(delayed)
+  })
+
+  it('disposes previous listener when re-registering a provider', () => {
+    const first = new InMemoryProvider()
+    const second = new InMemoryProvider()
+
+    addDataProvider('ReReg', first)
+    expect(first.changed.events['*'].length).toBe(1)
+
+    addDataProvider('rereg', second)
+    expect(first.changed.events['*'].length).toBe(0)
+    expect(second.changed.events['*'].length).toBe(1)
+  })
+
+  it('disposes provider listener on removeDataProvider and clearDataProviders with mixed case', () => {
+    const first = new InMemoryProvider()
+    const second = new InMemoryProvider()
+
+    addDataProvider('UpperOne', first)
+    addDataProvider('UpperTwo', second)
+
+    expect(first.changed.events['*'].length).toBe(1)
+    expect(second.changed.events['*'].length).toBe(1)
+
+    removeDataProvider('upperone')
+    expect(first.changed.events['*'].length).toBe(0)
+
+    clearDataProviders()
+    expect(second.changed.events['*'].length).toBe(0)
+  })
+
+  it('throws TypeError if provider does not implement get()', () => {
+    expect(() => addDataProvider('invalid', {} as any)).toThrow(
+      TypeError,
+    )
+  })
 })

@@ -1,3 +1,21 @@
+<n-content-reveal direction="left"
+  delay="500"
+  duration="1000"
+  animation-distance="60%"
+  trigger-distance="50%">
+  <ul
+    class="component-list list-group btn-group-xl float-end ms-1 d-none d-sm-block">
+    <li class="list-group-item fw-bold text-capitalize"> App Elements </li>
+    <n-content-repeat items-src="/dist/components.json"
+      filter="components[docsTags[name='system' and text='app']]">
+      <template>
+        <li class="list-group-item">
+          <a href="/components/{{data:tag}}?group=app"> &lt;{{data:tag}}&gt; </a>
+        </li>
+      </template>
+    </n-content-repeat>
+  </ul>
+</n-content-reveal>
 <div class="content">
   <h1>App Elements</h1>
   <p class="lead">These elements add native-app functionality to your HTML page.
@@ -7,12 +25,6 @@
     typically available only to native apps.
     As the browser's functionality expands, watch this space for new elements
     that take advantage of them for users of NENT.</p>
-  <h2>Coming Soon!</h2>
-  <p>
-    In the near future, we will publish elements for creating installable
-    applications with
-    features like offline-mode, pre-cached routes and low-code service-workers.
-  </p>
   <h3>App Elements</h3>
   <p>Currently, we support system-themes detection and control (dark or
     light-mode), native-sharing and the

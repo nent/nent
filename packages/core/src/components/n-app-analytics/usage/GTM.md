@@ -1,11 +1,11 @@
-
+Forward NENT `page-view`, `custom-event`, and `view-time` events directly to Google Analytics 4 / Google Tag Manager (`gtag`). Because `<n-views>` handles client-side navigation, listening to `page-view` keeps SPA route transitions accurately recorded in GA4.
 
 ```html
 <head>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <!-- Google tag (gtag.js) -->
   <script
     async
-    src='https://www.googletagmanager.com/gtag/js?id=G-ZZZ'
+    src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"
   ></script>
   <script>
     window.dataLayer = window.dataLayer || []
@@ -13,29 +13,34 @@
       dataLayer.push(arguments)
     }
     gtag('js', new Date())
-    gtag('config', 'G-ZZZZ')
+    gtag('config', 'G-XXXXXXXXXX', { send_page_view: false })
   </script>
 </head>
 <body>
-  ...
-  <n-app-analytics id='analytics'>
-    <script>
-      analytics.addEventListener( 'custom-event', ( e ) => {
-        console.log(`event: ${JSON.stringify(e.detail)}`)
-        Object.getOwnPropertyNames(e.detail).forEach(n => {
-          gtag( n, e.detail[n] )
-          console.debug(`gtag('${n}', '${e.detail[n]})'`)
-        })
-      } )
-      analytics.addEventListener('page-view', e => {
-        console.log(`event: ${JSON.stringify(e.detail)}`)
-        gtag('page_view', e.detail.pathname)
+  <n-app app-title="My App">
+    <n-app-analytics id="analytics"></n-app-analytics>
+  </n-app>
+
+  <script>
+    const analytics = document.getElementById('analytics')
+
+    analytics.addEventListener('page-view', event => {
+      gtag('event', 'page_view', {
+        page_path: event.detail.pathname,
+        page_title: document.title,
       })
-      analytics.addEventListener('view-time', e => {
-        console.log(`event: ${JSON.stringify(e.detail)}`)
-        gtag(e.detail.key, e.detail.value)
-      })
-    </script>
-  </n-app-analytics>
+    })
+
+    analytics.addEventListener('custom-event', event => {
+      const { name, ...params } = event.detail
+      if (name) {
+        gtag('event', name, params)
+      }
+    })
+
+    analytics.addEventListener('view-time', event => {
+      gtag('event', event.detail.event, event.detail.time)
+    })
+  </script>
 </body>
 ```

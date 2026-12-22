@@ -1,6 +1,6 @@
 /* istanbul ignore file */
 
-import { createStore } from '@stencil/store'
+import { createStore, ObservableMap } from '@stencil/store'
 
 class StateModel {
   hasAudioComponent!: boolean
@@ -16,7 +16,8 @@ const store = createStore<StateModel>({
   tracksPlayed: [],
 })
 
-const { state, onChange, dispose, reset } = store
+const { state, dispose, reset } = store
+const onChange: ObservableMap<StateModel>['onChange'] = store.onChange
 
 export {
   store as audioStore,
