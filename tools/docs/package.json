@@ -19,7 +19,7 @@
     "build": "stencil build --www",
     "build:ssg": "stencil build --prerender",
     "build:dev": "stencil build --dev --www",
-    "postbuild": "npm run copy",
+    "postbuild": "npm run copy && cp ../../docs/index.html ../../docs/404.html",
     "publish": ""
   },
   "devDependencies": {
