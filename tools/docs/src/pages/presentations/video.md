@@ -1,20 +1,14 @@
 ```html
-<n-presentation>
-  <n-video analytics
-    target-element="vm-player"
-    time-event="vmCurrentTimeChange"
-    end-event="vmPlaybackEnded"
-    ready-event="vmPlaybackReady"
-    time-property="currentTime"
-    duration-property="duration">
-    <vm-player no-controls>
-      <vm-video>
-        <source cross-origin="anonymous"
-          data-src="https://cdn.videvo.net/videvo_files/video/premium/video0290/small_watermarked/_LightShow86_preview.webm"
-          type="video/webm" />
-      </vm-video>
-      <vm-default-ui></vm-default-ui>
-    </vm-player>
+<n-presentation next-after analytics-event="pres-video">
+  <n-video videojs-version="10.10.0">
+    <video-player>
+      <video-skin>
+        <video
+          src="/assets/demo.webm"
+          playsinline>
+        </video>
+      </video-skin>
+    </video-player>
   </n-video>
   <progress max="1.0"
     value="0"
@@ -36,7 +30,7 @@
   <div hidden
     n-in-time="6"
     class="fade-in"
-    n-out-time="10">
+    n-out-time="12">
     <h3>Finally...</h3>
   </div>
 </n-presentation>

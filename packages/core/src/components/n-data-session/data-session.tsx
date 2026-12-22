@@ -12,8 +12,8 @@ import { DATA_COMMANDS, SetData } from '../n-data/services/interfaces'
 import { SessionService } from './services/session'
 
 /**
- * This element enables the **Session Data Provider**.
- * It leverages the short-lived browser storage.
+ * This element enables the **Session Data Provider**, backed by
+ * short-lived browser `sessionStorage`.
  *
  * @system data
  * @extension actions
@@ -29,12 +29,12 @@ export class DataSession {
   @Element() el!: HTMLNDataSessionElement
 
   /**
-   * The key prefix to use in storage
+   * Optional key prefix prepended to keys stored in `sessionStorage`.
    */
   @Prop() keyPrefix?: string
 
   /**
-   * Provider name to use in nent expressions.
+   * Provider name to use in NENT data expressions and action topics.
    */
   @Prop() name: string = 'session'
 

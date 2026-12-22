@@ -4,6 +4,7 @@ import { Remarkable } from 'remarkable'
 import { linkify } from 'remarkable/linkify'
 export async function renderMarkdown(
   content: string,
+  _scriptSrc?: string,
 ): Promise<string | undefined> {
   const markdown = new Remarkable({
     html: true,

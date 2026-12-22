@@ -1,30 +1,38 @@
-
-The `src` attribute can be used to load a markdown file through AJAX. It overrides the markdown attribute. The source can be dynamically updated to change the markdown file displayed.
-
-```html
-<!-- Simply set the `src` attribute and win -->
-<n-content-markdown 
-  src='https://example.com/markdown.md'>
-</n-content-markdown>
-```
-
-#### Delayed Rendering
-
-When using this element, you may want to delay the fetch until the content is needed. The **defer-load** attribute will prevent the HTML from being fetched until that attribute is removed.
+Set `src` to fetch and render a remote `.md` file. Combine with `defer-load` to avoid fetching off-screen or inactive route content upfront, or add `no-cache` when you want updates on every data or route change.
 
 ```html
-<n-content-markdown 
-  id='markdown' 
-  src='<url-to-html>' 
-  defer-load> 
-</n-content-markdown>
+<n-content-markdown src="/docs/changelog.md"></n-content-markdown>
 ```
 
-You can remove the attribute programmatically to force the fetch:
+#### Lazy-Loading Inside a Route View
 
-```javascript
-const include = document.querySelector('#markdown);
-include.removeAttribute('defer-load');
+When nested inside [`<n-view>`](/components/n-view) or [`<n-view-prompt>`](/components/n-view-prompt), `defer-load` is removed automatically when the route activates.
+
+```html
+<n-views>
+  <n-view path="/guide" page-title="Guide">
+    <n-content-markdown
+      src="/docs/guide.md"
+      defer-load
+    ></n-content-markdown>
+  </n-view>
+</n-views>
 ```
 
-Or, just include it in one of the [`n-view`](/components/n-view) or [`n-view-prompt`](/components/n-view-prompt) elements. These elements remove any **defer-load** attributes on child elements once their route is activated, giving us lazy-loaded routes with this element.
+#### Triggering a Deferred Load Programmatically
+
+Remove `defer-load` from JavaScript to start fetching on demand:
+
+```html
+<n-content-markdown
+  id="release-notes"
+  src="/docs/release-notes.md"
+  defer-load
+></n-content-markdown>
+
+<script>
+  document
+    .querySelector('#release-notes')
+    .removeAttribute('defer-load')
+</script>
+```

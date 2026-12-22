@@ -1,39 +1,37 @@
+Add the `graphql` attribute to `POST` a GraphQL query from a child `<script>` tag to the `src` endpoint. Use `filter` with a JSONata expression to extract or aggregate fields from the GraphQL JSON response (access scalar filter results via `{{data:item}}`).
 
 ```html
-<n-content-template graphql 
-  src='https://content.io/graphql'
+<n-content-template
+  graphql
+  src="https://content.io/graphql"
   filter="$sum(data.cart.items.(cost*count))"
-  >
-  <n-query data-value="{{user:id}}">
-    query cart(id: $value) {
-      items {
-        count
-        cost
+>
+  <script type="application/graphql">
+    query {
+      cart {
+        items {
+          count
+          cost
+        }
       }
     }
-  </n-query>
+  </script>
   <template>
-    {{data:item}}
+    Total: ${{data:item}}
   </template>
-  
-  </n-content-template>
+</n-content-template>
 ```
 
-### GraphQL Response
+#### Example GraphQL Response
+
 ```json
 {
   "data": {
     "cart": [
       {
         "items": [
-          {
-            "count": 3,
-            "cost": 5
-          },
-          {
-            "count": 3,
-            "cost": 8
-          }
+          { "count": 3, "cost": 5 },
+          { "count": 3, "cost": 8 }
         ],
         "effective": "2022-06-01"
       }
@@ -42,8 +40,10 @@
 }
 ```
 
-### JSON Filter transforms the response data to this:
+#### Rendered Output
 
-The expression can be any string or an expression with tokens from a registered provider.
+The JSONata `filter` reduces the response above to `39`, which renders inside `<template>` as:
 
-
+```html
+Total: $39
+```

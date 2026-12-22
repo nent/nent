@@ -1,11 +1,21 @@
-
-For most data, it is easy to specify key-value pairs using the `data-*` attributes within the `n-action` tag.
+Supply action parameters from child `<input>`, `<select>`, or `<textarea>` elements inside `<n-action>`. Each control's `id` (or `name`) becomes a key in the payload, and native HTML5 validation (`required`, `type="email"`, `minlength`, etc.) runs automatically before the action dispatches.
 
 ```html
-<n-action topic='<topic>'
-  command='<command>'>
-  <input type='hidden'
-    name='arg1'
-    value='Hello World'>
-</n-action>
+<n-data>
+  <n-data-storage></n-data-storage>
+</n-data>
+
+<n-action-activator target-event="click">
+  <n-action topic="storage" command="set-data">
+    <label for="displayName">Display Name</label>
+    <input id="displayName" name="displayName" type="text" required />
+
+    <label for="role">Role</label>
+    <select id="role" name="role">
+      <option value="developer">Developer</option>
+      <option value="designer">Designer</option>
+    </select>
+  </n-action>
+  <button type="button">Save Profile</button>
+</n-action-activator>
 ```

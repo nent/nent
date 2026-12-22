@@ -1,11 +1,12 @@
 import { Component, Element, h, Prop } from '@stencil/core'
 
 /**
- * Use this element to add a little flair to any HTML.
- * It creates an entrance animation using the configured
- * attributes to add pop to any page.
+ * Adds an entrance animation to any wrapped HTML when it scrolls into view
+ * using an `IntersectionObserver` and the configured direction, timing, and
+ * distance attributes.
  *
  * @system content
+ * @slot - Content to animate into view when scrolled past the trigger threshold.
  */
 @Component({
   tag: 'n-content-reveal',

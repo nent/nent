@@ -1,24 +1,30 @@
-### Ensure Inline Reference
+Set `inline` when you want the generated `<link>` or `<script>` element appended directly inside `<n-content-reference>` instead of `document.head` (for example, to preserve stylesheet cascade order relative to nearby markup).
 
 ```html
 <html>
   <head></head>
   <body>
-    <n-content-reference style-src='assets/styles.css' inline />
+    <section class="pricing-widget">
+      <n-content-reference
+        style-src="/assets/pricing.css"
+        inline
+      ></n-content-reference>
+    </section>
   </body>
 </html>
 ```
 
-**Results**:
+**Rendered DOM**:
 
 ```html
 <html>
   <head></head>
   <body>
-    <n-content-reference style-src='assets/styles.css'>
-      <link rel='stylesheet' href='assets/styles.css' />
-    </n-content-reference>
+    <section class="pricing-widget">
+      <n-content-reference style-src="/assets/pricing.css" inline>
+        <link rel="stylesheet" href="/assets/pricing.css" />
+      </n-content-reference>
+    </section>
   </body>
 </html>
 ```
-

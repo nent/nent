@@ -1,22 +1,23 @@
 <div class="content">
-  <ul class="float-end">
+  <div class="component-extensions"
+    aria-label="Component extensions">
     <n-content-repeat
       items-src="/dist/components.json"
       when="{{route:component}}"
+      no-cache
       filter="components[tag='{{route:component}}'].docsTags[name='extension']">
       <template>
-        <li class="text-end">
-          <n-view-link link-class="text-capitalize m-0 fs-4"
-            path="/components/{{route:component}}/{{data:text}}">
-           {{data:text}}
-          </n-view-link>
-        </li>
-    </template>
+        <n-view-link link-class="extension-pill text-capitalize"
+          path="/components/{{route:component}}/{{data:text}}">
+          {{data:text}}
+        </n-view-link>
+      </template>
     </n-content-repeat>
-  </ul>
-  <n-content-markdown no-cache when="{{route:component}}"
+  </div>
+  <n-content-markdown no-cache
+    when="{{route:component}}"
     src="/pages/components/{{route:component}}/readme.md"
-    class="flex-shrink fade-in">
+    class="fade-in">
   </n-content-markdown>
 </div>
 
