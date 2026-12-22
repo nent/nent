@@ -28,6 +28,8 @@ export function addDataProvider(
     )
   }
 
+  const key = name.toLowerCase()
+
   const debouncedChanges = debounce(
     1000,
     (...args: any[]) => {
@@ -39,16 +41,22 @@ export function addDataProvider(
     false,
   )
 
+  disposers[key]?.call(this)
+
   const dispose = provider.changed?.on('*', (...args: any[]) => {
     debouncedChanges(args)
   })
-  disposers[name] = dispose!
+  if (dispose) {
+    disposers[key] = dispose
+  } else {
+    delete disposers[key]
+  }
 
-  dataState.providers[name.toLowerCase()] = provider
-  emitter.emit(NEW_PROVIDER_ADDED, name.toLocaleLowerCase())
+  dataState.providers[key] = provider
+  emitter.emit(NEW_PROVIDER_ADDED, key)
 
   debugIf(
-    dataState.debug && name !== 'data',
+    dataState.debug && key !== 'data',
     `data-provider: ${name} registered`,
   )
 }
@@ -62,27 +70,28 @@ export function addDataProvider(
 export async function getDataProvider(
   name: string,
 ): Promise<IDataProvider | null> {
+  requireValue(name, 'provider name')
   const key = name.toLowerCase()
 
-  requireValue(name, 'provider name')
   if (Object.keys(dataState.providers).includes(key))
     return dataState.providers[key]
 
   return new Promise(resolve => {
-    const timeout = setTimeout(() => {
-      resolve(null)
-    }, dataState.providerTimeout * 1000)
-
     const dispose = emitter.on(
       NEW_PROVIDER_ADDED,
       (registered: string) => {
-        if (name == registered) {
+        if (key === registered) {
           clearTimeout(timeout)
           dispose()
           resolve(dataState.providers[key])
         }
       },
     )
+
+    const timeout = setTimeout(() => {
+      dispose()
+      resolve(null)
+    }, dataState.providerTimeout * 1000)
   })
 }
 
@@ -100,9 +109,10 @@ export function getDataProviders() {
  * @param {string} name - The name of the data provider.
  */
 export function removeDataProvider(name: string) {
-  delete dataState.providers[name]
-  disposers[name]?.call(this)
-  delete disposers[name]
+  const key = name.toLowerCase()
+  delete dataState.providers[key]
+  disposers[key]?.call(this)
+  delete disposers[key]
 }
 
 /**

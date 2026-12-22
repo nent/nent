@@ -3,6 +3,7 @@ import {
   commonState,
   CommonStateSubscriber,
   debugIf,
+  getJsonataSrc,
   warn,
 } from '../../services/common'
 import { replaceHtmlInElement } from '../../services/content/elements'
@@ -10,12 +11,13 @@ import { resolveRemoteContent } from '../../services/content/remote'
 import { resolveChildElementXAttributes } from '../../services/data/elements'
 import { DATA_EVENTS } from '../../services/data/interfaces'
 import { filterData } from '../../services/data/jsonata.worker'
+import { dataState } from '../../services/data/state'
 import { ROUTE_EVENTS } from '../n-views/services/interfaces'
 import { routingState } from '../n-views/services/state'
 
 /**
  * This element fetches remote HTML and renders it safely and directly
- * into the page when and where you tell it too, as soon as it renders.
+ * into the page when and where you tell it to, as soon as it renders.
  *
  * @system content
  * @extension data
@@ -48,7 +50,7 @@ export class ContentInclude {
   /**
    * Before rendering HTML, replace any data-tokens with their
    * resolved values. This also commands this element to
-   * re-render it's HTML for data-changes. This can affect
+   * re-render its HTML for data-changes. This can affect
    * performance.
    */
   @Prop() resolveTokens: boolean = false
@@ -72,6 +74,20 @@ export class ContentInclude {
    * see <https://try.jsonata.org> for more info.
    */
   @Prop() json?: string
+
+  /**
+   * The version of `jsonata` to load at runtime from jsDelivr CDN
+   * when using the `json` filter. Falls back to `<n-data jsonata-version>`
+   * or `'2.3.0'`. Overridden by `jsonata-src`.
+   */
+  @Prop() jsonataVersion?: string
+
+  /**
+   * Custom script URL for `jsonata` when using the `json` filter.
+   * Overrides `jsonata-version` and `<n-data jsonata-src>`.
+   * Useful for self-hosting or custom CDN/bundle paths.
+   */
+  @Prop() jsonataSrc?: string
 
   componentWillLoad() {
     if (this.resolveTokens || this.when != undefined) {
@@ -120,7 +136,14 @@ export class ContentInclude {
           `n-content-include: filtering: ${this.json}`,
         )
         const data = JSON.parse(content)
-        content = await filterData(this.json, data)
+        content = await filterData(
+          this.json,
+          data,
+          getJsonataSrc(
+            this.jsonataSrc || dataState.jsonataSrc,
+            this.jsonataVersion || dataState.jsonataVersion,
+          ),
+        )
       }
 
       if (content == null) return null
