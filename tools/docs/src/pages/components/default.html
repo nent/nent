@@ -1,17 +1,38 @@
 <div class="page-header">
   <h1>All Components</h1>
-  <p class="page-subtitle">Explore every custom element in <code>@nent/core</code>. Click any component to view its properties, events, methods, and live documentation.</p>
+  <p class="page-subtitle">Explore every custom element in <code>@nent/core</code>. Filter by tag or capability, or click any component to view its properties, events, methods, and live examples.</p>
 </div>
+
+<div class="component-search-bar" role="search" aria-label="Filter components">
+  <div class="component-search-field">
+    <i class="ri-search-line component-search-icon" aria-hidden="true"></i>
+    <label for="componentSearch" class="sr-only">Filter components by tag or description</label>
+    <n-action-activator target-element="#componentSearch" target-event="input">
+      <n-action topic="session" command="set-data">
+        <input
+          id="componentSearch"
+          name="componentSearch"
+          type="search"
+          class="form-control component-search-input"
+          placeholder="Filter 40 elements by tag or capability (e.g. audio, route, markdown, theme)..."
+          autocomplete="off"
+          pattern="[A-Za-z0-9 \-<>_]*"
+          n-value-from="{{session:componentSearch}}" />
+      </n-action>
+    </n-action-activator>
+  </div>
+</div>
+
 <n-content-repeat class="components-index"
   items-src="/dist/components.json"
-  filter="components.{'tag': tag, 'docs': $replace($replace($replace($replace($replace(docs ? docs : '', '&amp;', '&amp;amp;'), '&lt;', '&amp;lt;'), '&gt;', '&amp;gt;'), /`([^`]+)`/, '&lt;code&gt;$1&lt;/code&gt;'), /\*\*([^*]+)\*\*/, '&lt;strong&gt;$1&lt;/strong&gt;')}">
+  no-cache
+  filter="components[$contains($lowercase(tag &amp; ' ' &amp; (docs ? docs : '')), $lowercase('{{session:componentSearch}}'))].{'tag': tag, 'docs': $replace($replace($replace($replace($replace(docs ? docs : '', '&amp;', '&amp;amp;'), '&lt;', '&amp;lt;'), '&gt;', '&amp;gt;'), /`([^`]+)`/, '&lt;code&gt;$1&lt;/code&gt;'), /\*\*([^*]+)\*\*/, '&lt;strong&gt;$1&lt;/strong&gt;')}">
   <template>
     <div class="component-item component-card">
       <n-view-link path="/components/{{data:tag}}">
         <h4><span class="component-tag">&lt;{{data:tag}}&gt;</span></h4>
-        <p>{{data:docs}}</p>
+        <p>{{{data:docs}}}</p>
       </n-view-link>
     </div>
   </template>
 </n-content-repeat>
-

@@ -236,6 +236,48 @@ n-app-theme-switch:focus-visible {
   border-radius: 6px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+.skip-link,
+.skip-link:link,
+.skip-link:visited {
+  position: fixed;
+  top: 0.6rem;
+  left: 0.75rem;
+  z-index: 2000;
+  padding: 0.55rem 0.95rem;
+  border-radius: 8px;
+  background-color: var(--primary);
+  color: #ffffff !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-200%);
+  transition: transform 150ms ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 /* HEADER & FROSTED CHROME ------ */
 
 header.site-header {
@@ -1627,8 +1669,10 @@ footer [slot='start'] {
 
 /* NENT ELEMENTS ------ */
 
+/* Actions generate no box (so empty ones never add flex/grid gaps), while
+   any inputs nested inside an action still render normally. */
 n-action {
-  display: none;
+  display: contents;
 }
 
 n-views,
@@ -1792,6 +1836,53 @@ n-content-markdown .mermaid [style*='rgb(255, 153, 255)'] {
   stroke-width: 2px !important;
 }
 
+/* LIVE EXAMPLES ------ */
+
+n-content-markdown .live-example {
+  margin: 1.25rem 0 0;
+  border: 1px solid var(--surface-border);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  background-color: var(--surface-bg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+n-content-markdown .live-example-header {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  background-color: var(--surface-subtle);
+  border-bottom: 1px solid var(--surface-border);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+n-content-markdown .live-example-header::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: var(--success);
+}
+
+n-content-markdown .live-example-body {
+  padding: 1.15rem 1.25rem;
+  color: var(--text-color);
+}
+
+n-content-markdown .live-example + pre.live-example-code,
+n-content-markdown pre.live-example-code {
+  margin-top: 0 !important;
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+
 n-doc-log {
   display: block;
   margin-top: 1rem;
@@ -1827,6 +1918,47 @@ n-audio {
 }
 
 /* COMPONENTS INDEX & DETAIL ------ */
+
+.component-search-bar {
+  margin: 0 0 1.25rem;
+}
+
+.component-search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.component-search-icon {
+  position: absolute;
+  left: 0.95rem;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.component-search-input {
+  width: 100%;
+  padding: 0.72rem 1rem 0.72rem 2.6rem !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--surface-border-strong) !important;
+  background-color: var(--surface-bg) !important;
+  color: var(--text-heading) !important;
+  font-size: 0.95rem !important;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.component-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.component-search-input:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+  outline: none;
+}
 
 .components-grid,
 .components-index .data-content {
