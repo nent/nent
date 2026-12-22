@@ -4,6 +4,7 @@ jest.mock('../../services/data/evaluate.worker')
 import { newSpecPage } from '@stencil/core/testing'
 import { actionBus, eventBus } from '../../services/actions'
 import { commonStateDispose } from '../../services/common'
+import { View } from '../n-view/view'
 import { routingState, routingStateDispose } from './services/state'
 import { ViewRouter } from './views'
 
@@ -14,6 +15,35 @@ describe('n-views', () => {
     actionBus.removeAllListeners()
     eventBus.removeAllListeners()
     jest.resetAllMocks()
+  })
+
+  it('removes only the route of a removed view', async () => {
+    const page = await newSpecPage({
+      components: [ViewRouter, View],
+      html: `
+        <n-views>
+          <n-view path="/a"></n-view>
+          <n-view path="/b">
+            <n-view path="/one"></n-view>
+            <n-view path="/two"></n-view>
+          </n-view>
+          <n-view path="/c"></n-view>
+        </n-views>`,
+    })
+    await page.waitForChanges()
+    const router = routingState.router!
+    const paths = () => router.routes.map(r => r.path).sort()
+    expect(paths()).toEqual(['/a', '/b', '/b/one', '/b/two', '/c'])
+
+    const parent = router.routes.find(r => r.path == '/b')!
+    page.body.querySelector('n-view[path="/b/one"]')!.remove()
+    expect(paths()).toEqual(['/a', '/b', '/b/two', '/c'])
+    expect(parent.childRoutes.map(r => r.path)).toEqual(['/b/two'])
+
+    page.body.querySelector('n-view[path="/a"]')!.remove()
+    expect(paths()).toEqual(['/b', '/b/two', '/c'])
+
+    page.body.querySelector('n-views')!.remove()
   })
 
   it('navigates to the start page', async () => {
