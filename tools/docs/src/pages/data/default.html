@@ -98,11 +98,56 @@
     </ul>
     <h3>Custom Provider</h3>
     <p>You can also register your own data provider through the <a
-        href="/components/n-data">n-data</a> element. </a></p>
+        href="/components/n-data">n-data</a> element.</p>
     <div class="button-nav">
       <a class="btn btn-secondary"
         href="/components/n-data/custom">Custom Providers</a>
     </div>
+    <h2>Runtime Dependencies</h2>
+    <p>Expression evaluation and JSON filtering libraries are lazy-loaded from
+      jsDelivr at runtime only when your page uses predicates or JSONata
+      queries. You can pin specific versions or self-host these scripts on the
+      <a href="/components/n-data"><b>&lt;n-data&gt;</b></a> element:</p>
+    <ul>
+      <li><code>expr-eval-version</code> (default <code>2.0.2</code>) &mdash;
+        jsDelivr version for <code>expr-eval</code>
+        (<code>dist/bundle.min.js</code>).</li>
+      <li><code>expr-eval-src</code> &mdash; full custom script URL override for
+        <code>expr-eval</code>.</li>
+      <li><code>jsonata-version</code> (default <code>2.3.0</code>) &mdash;
+        app-wide default jsDelivr version for <code>jsonata</code>
+        (<code>jsonata.min.js</code>).</li>
+      <li><code>jsonata-src</code> &mdash; app-wide default full custom script
+        URL override for <code>jsonata</code>.</li>
+    </ul>
+    <p>Setting <code>expr-eval-src</code> or <code>jsonata-src</code> takes
+      precedence over the corresponding <code>*-version</code> attribute,
+      allowing you to self-host dependencies or point to custom bundle paths.
+      The <code>jsonata-version</code> and <code>jsonata-src</code> settings on
+      <code>&lt;n-data&gt;</code> apply app-wide to content elements
+      (<code>&lt;n-content-repeat&gt;</code>,
+      <code>&lt;n-content-template&gt;</code>,
+      <code>&lt;n-content-include&gt;</code>, and
+      <code>&lt;n-content-markdown&gt;</code>), which can also override them
+      individually.</p>
+    <n-content-markdown>
+      <script type="text/markdown">
+        ```html
+        <!-- Pin specific CDN versions -->
+        <n-data expr-eval-version="2.0.2" jsonata-version="2.3.0">
+          <n-data-storage></n-data-storage>
+        </n-data>
+
+        <!-- Or self-host / override with custom script URLs -->
+        <n-data
+          expr-eval-src="/vendor/expr-eval/bundle.min.js"
+          jsonata-src="/vendor/jsonata/jsonata.min.js"
+        >
+          <n-data-storage></n-data-storage>
+        </n-data>
+        ```
+      </script>
+    </n-content-markdown>
     <footer>
       <n-view-link-back slot="start"
         class="btn btn-primary btn-lg">
