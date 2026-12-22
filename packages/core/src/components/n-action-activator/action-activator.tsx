@@ -15,16 +15,18 @@ import { debugIf, isValue, warn } from '../../services/common'
 
 /**
  * This element defines how or when a group of actions are
- * activated. The actions activated must be included between
- * this elements tags.
+ * activated. The actions to activate must be included inside
+ * this element's tags.
  *
  * @system actions
+ * @slot - Action elements (such as `<n-action>`), optional trigger elements (such as `<button>` or `<a>`), and optional form inputs whose values are appended to activated actions.
  */
 @Component({
   tag: 'n-action-activator',
   shadow: false,
 })
 export class ActionActivator {
+  private eventDisposers: Array<() => void> = []
   @State() actions: Array<IActionElement> = []
   @Element() el!: HTMLNActionActivatorElement
   @State() activated = false
@@ -41,46 +43,46 @@ export class ActionActivator {
     | 'on-exit' = 'on-element-event'
 
   /**
-   * The element or elements to watch for events when using the OnElementEvent
-   * activation strategy. This element uses the HTML Element querySelectorAll
-   * function to find the element/s based on the query in this attribute.
+   * The element or elements to watch for events when using the `on-element-event`
+   * activation strategy. Uses `document.querySelectorAll` to find elements matching
+   * this CSS selector.
    *
    * If left blank, this element looks for child elements matching:
-   * 'a,button,input[type=button]'
+   * `'a,button,input[type=button]'`
    *
-   * For use with activate="on-element-event" and "at-time"
+   * For use with `activate="on-element-event"`.
    */
   @Prop() targetElement?: string
 
   /**
-   * This is the name of the event/s to listen to on the target element
-   * separated by comma.
+   * The comma-separated list of DOM event names to listen for on the target element(s).
    */
   @Prop() targetEvent: string = 'click,keydown'
 
   /**
-   * The time, in seconds at which the contained actions should be submitted.
+   * The time, in seconds, at which the contained actions should be submitted.
    *
-   * For use with activate="at-time" Only!
+   * For use with `activate="at-time"` only.
    */
   @Prop() time?: number
 
   /**
-   * Turn on debug statements for load, update and render events.
+   * Turn on debug statements for load, update, and activation events.
    */
   @Prop() debug: boolean = false
 
   /**
-   * Limit the activation to ONCE. This could be helpful if an action
-   * has side-effects if it is run multiple times.
+   * Limit activation to once. Helpful when an action has side effects
+   * if executed multiple times.
    *
-   * Note: the activation
-   * state is stored in memory and does not persist across refreshes.
+   * Note: the activation state is stored in memory and does not persist across page refreshes.
    */
   @Prop() once: boolean = false
 
   /**
    * Manually activate all actions within this activator.
+   *
+   * @param once When `true`, prevents re-activating if this activator has already been triggered.
    */
   @Method()
   async activateActions(once: boolean = false): Promise<void> {
@@ -162,21 +164,32 @@ export class ActionActivator {
             .filter(e => isValue(e))
 
           events.forEach(event => {
-            this.debug,
+            debugIf(
+              this.debug,
               `n-action-activator: element event ${event} registered on ${element.nodeName}`,
-              element.addEventListener(event, async () => {
-                debugIf(
-                  this.debug,
-                  `n-action-activator: received ${element.nodeName} ${this.targetEvent} event`,
-                )
-                await this.activateActions()
-              })
+            )
+            const listener = async () => {
+              debugIf(
+                this.debug,
+                `n-action-activator: received ${element.nodeName} ${this.targetEvent} event`,
+              )
+              await this.activateActions()
+            }
+            element.addEventListener(event, listener)
+            this.eventDisposers.push(() => {
+              element.removeEventListener(event, listener)
+            })
           })
         })
       }
     } else if (this.activate === ActionActivationStrategy.OnRender) {
       await this.activateActions()
     }
+  }
+
+  disconnectedCallback() {
+    this.eventDisposers.forEach(dispose => dispose())
+    this.eventDisposers = []
   }
 
   render() {

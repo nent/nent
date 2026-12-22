@@ -292,6 +292,43 @@ describe('n-action-activator', () => {
     activator?.remove()
   })
 
+  it('cleans up external target element event listeners on disconnect', async () => {
+    const page = await newSpecPage({
+      components: [ActionActivator, Action],
+      html: `<div>
+               <button id="external-btn" type="button">Click Me</button>
+               <n-action-activator activate="on-element-event" target-element="#external-btn" target-event="click">
+                 <n-action topic="test" command="pass"></n-action>
+               </n-action-activator>
+             </div>`,
+    })
+
+    await page.waitForChanges()
+
+    const activator = page.body.querySelector('n-action-activator')
+    const button = page.body.querySelector(
+      '#external-btn',
+    ) as HTMLButtonElement | null
+    expect(activator).toBeDefined()
+    expect(button).toBeDefined()
+
+    const received: Array<EventAction<any>> = []
+    actionBus.on('test', e => {
+      received.push(e)
+    })
+
+    button?.click()
+    await page.waitForChanges()
+    expect(received.length).toBe(1)
+
+    activator?.remove()
+    await page.waitForChanges()
+
+    button?.click()
+    await page.waitForChanges()
+    expect(received.length).toBe(1)
+  })
+
   it('timed-actions only send once', async () => {
     const sentActions: Array<EventAction<any>> = []
     actionBus.on('test', e => {

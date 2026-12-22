@@ -10,12 +10,14 @@ import {
   commonState,
   CommonStateSubscriber,
   debugIf,
+  getJsonataSrc,
   valueToArray,
   warnIf,
 } from '../../services/common'
 import { resolveChildElementXAttributes } from '../../services/data/elements'
 import { DATA_EVENTS } from '../../services/data/interfaces'
 import { filterData } from '../../services/data/jsonata.worker'
+import { dataState } from '../../services/data/state'
 import { hasToken, resolveTokens } from '../../services/data/tokens'
 import { ROUTE_EVENTS } from '../n-views/services/interfaces'
 import { routingState } from '../n-views/services/state'
@@ -28,6 +30,7 @@ import { routingState } from '../n-views/services/state'
  * @system content
  * @extension data
  * @extension elements
+ * @slot - Child `<template>` element (and optional inline JSON `<script>` element) used to render each item.
  */
 @Component({
   tag: 'n-content-repeat',
@@ -59,6 +62,20 @@ export class ContentDataRepeat {
    * see <https://try.jsonata.org> for more info.
    */
   @Prop() filter?: string
+
+  /**
+   * The version of `jsonata` to load at runtime from jsDelivr CDN
+   * when using the `filter` attribute. Falls back to `<n-data jsonata-version>`
+   * or `'2.3.0'`. Overridden by `jsonata-src`.
+   */
+  @Prop() jsonataVersion?: string
+
+  /**
+   * Custom script URL for `jsonata` when using the `filter` attribute.
+   * Overrides `jsonata-version` and `<n-data jsonata-src>`.
+   * Useful for self-hosting or custom CDN/bundle paths.
+   */
+  @Prop() jsonataSrc?: string
 
   /**
    * If set, disables auto-rendering of this instance.
@@ -140,7 +157,6 @@ export class ContentDataRepeat {
       if (commonState.elementsEnabled) {
         resolveChildElementXAttributes(this.dynamicContent!)
       }
-      this.dynamicContent!.innerHTML = innerContent
       if (routingState?.router) {
         routingState.router?.captureInnerLinks(this.dynamicContent!)
       }
@@ -221,7 +237,16 @@ export class ContentDataRepeat {
         this.debug,
         `n-content-repeat: filtering: ${filterString}`,
       )
-      items = valueToArray(await filterData(filterString, items))
+      items = valueToArray(
+        await filterData(
+          filterString,
+          items,
+          getJsonataSrc(
+            this.jsonataSrc || dataState.jsonataSrc,
+            this.jsonataVersion || dataState.jsonataVersion,
+          ),
+        ),
+      )
     }
     return items
   }

@@ -1,46 +1,72 @@
 # N-CONTENT
 
-This component should surround the inner-content of a remote HTML file that can be prioritized during SPA navigation. When pulled in using `n-content-include`, `n-view`, or `n-view-prompt` the content area inside will be fetched with the rest of the HTML ignored. This provides a hybrid SSG+SPA approach to navigation for great SEO scores and snappy navigation.
+`<n-content>` is a lightweight wrapper that marks the primary body content of a standalone HTML document so it can be prioritized during single-page application (SPA) navigation. By wrapping your page's main section in `<n-content>`, remote HTML files can remain complete, indexable documents for direct visits and search crawlers while keeping client-side navigation fast and clean.
 
-## Example
-#### /index.html
+## Key Concepts
+
+- **Zero layout impact**: `<n-content>` renders in the light DOM with `display: contents`, so it does not introduce an extra layout box or interfere with CSS Grid or Flexbox parents.
+- **Hybrid SSG + SPA architecture**: Keep full `<html>`, `<head>`, `<header>`, and `<footer>` markup in each static route file for SEO and direct URL loads, while wrapping the unique page body in `<n-content>` for reuse inside [`<n-view>`](/components/n-view), [`<n-view-prompt>`](/components/n-view-prompt), or [`<n-content-include>`](/components/n-content-include).
+- **Single default slot**: Place the primary markup directly between `<n-content>` and `</n-content>`. The element has no required attributes.
+
+## Related
+
+- [`<n-view>`](/components/n-view) & [`<n-view-prompt>`](/components/n-view-prompt) — Load remote route HTML via `src` or `content-src`.
+- [`<n-content-include>`](/components/n-content-include) — Embed remote HTML fragments directly in a page.
+- [Content Guide](/content) & [Routing Guide](/routing)
+
+<!-- Auto Generated Below -->
+
+
+## Overview
+
+Surrounds the primary inner content of a remote HTML document so it can be
+prioritized and extracted during SPA navigation with `<n-view>`, `<n-view-prompt>`,
+or `<n-content-include>`.
+
+## Usage
+
+### Basic
+
+Wrap the primary content of a standalone HTML page in `<n-content>` when loading routes via [`<n-view>`](/components/n-view). Direct requests to `/about/index.html` receive a complete document for SEO, while SPA navigation loads the route content inside the app shell.
+
+#### `/index.html`
+
 ```html
-<html>
+<!doctype html>
+<html lang="en">
   <head>
-    ...
+    <title>Acme Docs</title>
   </head>
   <body>
     <header>
-      <nav>...</nav>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+      </nav>
     </header>
     <main>
       <n-views>
-        <n-view path="/" 
-          page-title="Home">
-          Home Page Content
+        <n-view path="/" page-title="Home" exact>
+          <h1>Welcome to Acme</h1>
         </n-view>
-        <n-view path="about-us"
-          page-title="About Us" 
-          src="/about-us/index.html">
-          <!-- Only the n-content's innerHTML is rendered:
-          <section>
-            My page's content.
-          </section>
-           -->
-        </n-view>
+        <n-view
+          path="/about"
+          page-title="About Us"
+          src="/about/index.html"
+        ></n-view>
       </n-views>
     </main>
-    <footer>
-      ...
-    </footer>
   </body>
+</html>
 ```
 
-#### /about-us/index.html
+#### `/about/index.html`
+
 ```html
-<html>
+<!doctype html>
+<html lang="en">
   <head>
-    ...
+    <title>About Us — Acme Docs</title>
   </head>
   <body>
     <header>
@@ -49,26 +75,90 @@ This component should surround the inner-content of a remote HTML file that can 
     <main>
       <n-content>
         <section>
-          My page's content.
+          <h1>About Us</h1>
+          <p>We build fast, HTML-first web applications.</p>
         </section>
       </n-content>
     </main>
-    <footer>
-      ...
-    </footer>
   </body>
+</html>
 ```
+
+
+### Content-include
+
+Use `<n-content>` inside reusable HTML fragments or micro-pages fetched by [`<n-content-include>`](/components/n-content-include) to keep the primary markup clearly delineated without adding an extra CSS layout container.
+
+#### `/pages/dashboard.html`
 
 ```html
-<>
+<section class="dashboard-grid">
+  <aside class="sidebar">
+    <n-content-include src="/partials/release-notes.html"></n-content-include>
+  </aside>
+  <div class="workspace">
+    <!-- Dashboard content -->
+  </div>
+</section>
 ```
 
-<!-- Auto Generated Below -->
+#### `/partials/release-notes.html`
+
+```html
+<n-content>
+  <article class="release-card">
+    <h2>What's New</h2>
+    <ul>
+      <li>Faster route transitions</li>
+      <li>Improved markdown syntax highlighting</li>
+    </ul>
+  </article>
+</n-content>
+```
 
 
-## Overview
+### View-prompt
 
-This component should surround the inner-content of a remote HTML file that can be prioritized during SPA navigation.
+Pair `<n-content>` with [`<n-view-prompt>`](/components/n-view-prompt) when building multi-step onboarding or guided flows where each step is authored as its own HTML file and loaded via `content-src`.
+
+#### `/index.html`
+
+```html
+<n-views>
+  <n-view path="/onboarding" page-title="Get Started">
+    <n-view-prompt
+      path="/step-1"
+      page-title="Choose a Plan"
+      content-src="/onboarding/step-1.html"
+    ></n-view-prompt>
+    <n-view-prompt
+      path="/step-2"
+      page-title="Confirm Details"
+      content-src="/onboarding/step-2.html"
+    ></n-view-prompt>
+  </n-view>
+</n-views>
+```
+
+#### `/onboarding/step-1.html`
+
+```html
+<n-content>
+  <section class="step-panel">
+    <h2>Step 1: Choose Your Plan</h2>
+    <p>Select the tier that fits your team's workflow.</p>
+  </section>
+</n-content>
+```
+
+
+
+## Slots
+
+| Slot | Description                                                                  |
+| ---- | ---------------------------------------------------------------------------- |
+|      | Primary page content to render and prioritize during remote HTML navigation. |
+
 
 ----------------------------------------------
 

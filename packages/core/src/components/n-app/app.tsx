@@ -41,30 +41,29 @@ export class App {
   @Element() el!: HTMLNAppElement
 
   /**
-   * This is the application / site title.
-   * If the views have titles,
-   * this is added as a suffix.
+   * The application or site title. When child views define a page title,
+   * this value is appended as a suffix.
    */
   @Prop() appTitle?: string
 
   /**
-   * This is the application default page description.
+   * The default page description for the application.
    */
   @Prop() appDescription?: string
 
   /**
-   * This is the application default page keywords.
+   * The default page keywords for the application.
    */
   @Prop() appKeywords?: string
 
   /**
-   * Turn on debugging to get helpful messages from the
-   * app, routing, data and action systems.
+   * Turn on debugging to log messages from the
+   * app, routing, data, and action systems.
    */
   @Prop() debug = false
 
   /**
-   * Listen for events that occurred within the nent event system.
+   * Emitted when events occur within the NENT event bus.
    */
   @Event({
     eventName: 'nent:events',
@@ -75,8 +74,8 @@ export class App {
   events!: EventEmitter
 
   /**
-   * These events are command-requests for action handlers to perform tasks.
-   * Any outside handlers should cancel the event.
+   * Emitted when command actions are dispatched on the NENT action bus.
+   * External handlers that process the action should cancel the event.
    */
   @Event({
     eventName: 'nent:actions',

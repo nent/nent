@@ -1,4 +1,4 @@
-# Session Data Providers
+# Cookie Data Provider
 
 This provider uses a browser cookie to store key-value pairs. The data provider allows for displaying or using cookie data in NENT.
 

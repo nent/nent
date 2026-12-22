@@ -1,8 +1,8 @@
 ```html
 <ul>
-  <n-content-repeat items="{{session:visits}}">
-    <script>
-      ['one', 'two', 'three']
+  <n-content-repeat>
+    <script type="application/json">
+      ["one", "two", "three"]
     </script>
     <template>
       <li>{{data:item}}</li>

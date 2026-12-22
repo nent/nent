@@ -20,9 +20,8 @@ import {
 } from '../n-audio/services/state'
 
 /**
- * This element represents an action to be fired. This
- * specialized action encapsulates required parameters
- * needed for audio-based actions, for music.
+ * This element represents a specialized audio action for controlling background
+ * music tracks. Place it inside an `<n-action-activator>` element.
  *
  * @system audio
  * @system actions
@@ -53,13 +52,12 @@ export class AudioMusicAction implements IActionElement {
   }
 
   /**
-   * Readonly topic
-   *
+   * Readonly action topic (`audio`).
    */
   @Prop() readonly topic = AUDIO_TOPIC
 
   /**
-   * The command to execute.
+   * The music command to execute (`start`, `pause`, `resume`, `mute`, `volume`, or `seek`).
    */
   @Prop() command!:
     | 'start'
@@ -70,17 +68,17 @@ export class AudioMusicAction implements IActionElement {
     | 'seek'
 
   /**
-   * The track to target.
+   * The identifier of the music track to target (used with `start` and `seek`).
    */
   @Prop() trackId?: string
 
   /**
-   * The value payload for the command.
+   * The value payload for the command (for example, `true`/`false` for `mute`, a level from `0` to `1` for `volume`, or seconds for `seek`).
    */
   @Prop() value?: string | boolean | number
 
   /**
-   * A predicate to evaluate prior to sending the action.
+   * A predicate expression to evaluate prior to sending the action.
    */
   @Prop() when?: string
 
@@ -93,7 +91,7 @@ export class AudioMusicAction implements IActionElement {
   }
 
   /**
-   * Get the underlying actionEvent instance. Used by the n-action-activator element.
+   * Get the underlying action event instance. Used by `<n-action-activator>`.
    */
   @Method()
   async getAction(): Promise<EventAction<any> | null> {
@@ -103,7 +101,9 @@ export class AudioMusicAction implements IActionElement {
     return action
   }
   /**
-   * Send this action to the the action messaging system.
+   * Send this action to the action messaging system.
+   *
+   * @param data Optional key-value data merged into the action payload before sending.
    */
   @Method()
   async sendAction(data?: Record<string, any>) {

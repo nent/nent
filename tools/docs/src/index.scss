@@ -1,6 +1,4 @@
-@import '../../../node_modules/bootstrap/scss/bootstrap';
-
-
+@use '~bootstrap/scss/bootstrap';
 
 @keyframes fade-in {
   0% {
@@ -13,7 +11,17 @@
 
 // Animation classes
 .fade-in {
-  -webkit-animation: fade-in 2s cubic-bezier(0.39, 0.575, 0.565, 1)
-    both;
-  animation: fade-in 2s cubic-bezier(0.39, 0.575, 0.565, 1) both;
+  -webkit-animation: fade-in 200ms ease-out both;
+  animation: fade-in 200ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .fade-in {
+    -webkit-animation: none;
+    animation: none;
+  }
 }
