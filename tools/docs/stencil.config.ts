@@ -11,7 +11,10 @@ const config: Config = {
   hashFileNames: true,
   invisiblePrehydration: false,
   plugins: [
-    sass(),
+    sass({
+      includePaths: ['../../node_modules'],
+      quietDeps: true,
+    }),
     postcss({
       plugins: [
         purgecss({

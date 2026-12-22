@@ -2,7 +2,7 @@
 
 This element enables the **Session Data Provider**.
 
-## Cookie Data Provider
+## Session Data Provider
 
 This store is short-lived within the browsing session of an exact browser. This provider enables you to use session data in your HTML.
 

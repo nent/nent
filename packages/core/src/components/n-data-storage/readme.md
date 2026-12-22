@@ -2,7 +2,7 @@
 
 This element enables the **Storage Data Provider**.
 
-## Cookie Data Provider
+## Storage Data Provider
 
 This store is short-lived within the browsing storage of an exact browser. This provider enables you to use storage data in your HTML.
 
