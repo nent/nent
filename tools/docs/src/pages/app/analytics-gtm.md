@@ -22,8 +22,8 @@
     <script>
       analytics.addEventListener( 'custom-event', ( e ) => {
         Object.getOwnPropertyNames(e.detail).forEach(n => {
-          gtag( n, e.detail[n] )
-          console.debug(`gtag('${n}', '${e.detail[n]})'`)
+          gtag( 'event', n, { value: e.detail[n] } )
+          console.debug(`gtag('event', '${n}', { value: '${e.detail[n]}' })`)
         })
       } )
       analytics.addEventListener('page-view', e => {
@@ -32,7 +32,7 @@
       })
       analytics.addEventListener('view-time', e => {
         console.log(`event: ${JSON.stringify(e.detail)}`)
-        gtag(e.detail.key, e.detail.value)
+        gtag(e.detail.event, e.detail.time.elapsed)
       })
     </script>
   </n-app-analytics>

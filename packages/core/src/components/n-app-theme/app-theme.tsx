@@ -2,8 +2,9 @@ import { Component, Element, h, Host, Prop } from '@stencil/core'
 import { appState, onAppChange } from '../n-app/services/state'
 
 /**
- * This element checks for the preferred light/dark theme preference of the
- * user and sets the ui state: theme, accordingly.
+ * This element detects the user's preferred light or dark color scheme,
+ * toggles a dark-mode CSS class on the configured target element, and
+ * optionally renders a sun/moon SVG icon reflecting the active theme.
  *
  * @system app
  */
@@ -17,26 +18,25 @@ export class AppTheme {
   private stateSubscription!: () => void
 
   /**
-   * Change the element that is decorated with
-   * the dark-mode class
+   * CSS selector (or `'body'`) for the element decorated with
+   * the dark-mode class.
    */
   @Prop() targetElement: string = 'body'
 
   /**
-   * Change the class name that is added to the
-   * target element when the theme is determined to
-   * be dark.
+   * CSS class name added to the target element when
+   * dark mode is active.
    */
   @Prop() darkClass: string = 'dark'
 
   /**
-   * Display the user's system preference.
+   * Render a sun or moon SVG icon reflecting the current theme state.
    */
   @Prop() display: boolean = false
 
   /**
-   * This element displays the current theme,
-   * unless in switch-mode, it will show the opposite.
+   * When `display` is enabled, invert the icon to show the theme
+   * that will be activated when switched.
    */
   @Prop() switch: boolean = false
 

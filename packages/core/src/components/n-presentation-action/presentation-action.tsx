@@ -14,9 +14,9 @@ import {
 import { ActionService } from '../../services/actions/service'
 
 /**
- * This specialized action contains the time attribute,
- * allowing it to be activated directly within the n-presentation
- * element (no n-action-activator needed)
+ * This specialized action includes a `time` attribute, allowing it to be
+ * activated directly within an `<n-presentation>` element without needing
+ * an `<n-action-activator>` wrapper.
  *
  * @system presentation
  * @system actions
@@ -39,8 +39,7 @@ export class PresentationAction implements IActionElement {
   }
 
   /**
-   * This is the topic this action-command is targeting.
-   *
+   * The topic this action command is targeting.
    */
   @Prop() topic!: string
 
@@ -50,17 +49,18 @@ export class PresentationAction implements IActionElement {
   @Prop() command!: string
 
   /**
-   * The time this should execute
+   * The elapsed time in seconds at which this action should execute,
+   * or `'end'` to execute when the presentation finishes.
    */
   @Prop() time?: number | 'end'
 
   /**
-   * A predicate to evaluate prior to sending the action.
+   * A predicate expression to evaluate prior to sending the action.
    */
   @Prop() when?: string
 
   /**
-   * Get the underlying actionEvent instance. Used by the n-action-activator element.
+   * Get the underlying action event instance.
    */
   @Method()
   getAction(): Promise<EventAction<any> | null> {
@@ -68,7 +68,9 @@ export class PresentationAction implements IActionElement {
   }
 
   /**
-   * Send this action to the action messaging system.
+   * Send this action to the action messaging system (executes at most once).
+   *
+   * @param data Optional key-value data merged into the action payload before sending.
    */
   @Method()
   async sendAction(data?: Record<string, any>) {

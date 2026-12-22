@@ -17,6 +17,7 @@
     "doctoc",
     "editorconfig",
     "errored",
+    "eslintcache",
     "eval",
     "fakehtml",
     "frontmatter",
@@ -100,9 +101,9 @@
     "youtube"
   ],
   "editor.codeActionsOnSave": {
-    "source.fixAll.markdownlint": true,
-    "source.organizeImports": true,
-    "source.fixAll.eslint": true
+    "source.fixAll.markdownlint": "explicit",
+    "source.organizeImports": "explicit",
+    "source.fixAll.eslint": "explicit"
   },
   "[markdown]": {
     "editor.wordWrap": "on",
@@ -113,22 +114,16 @@
     },
     "editor.formatOnSave": false
   },
-  "html.customData": [
-    "./tools/vscode/nent.html-data.json"
-  ],
+  "html.customData": ["./tools/vscode/nent.html-data.json"],
   "vsicons.associations.files": [
     {
       "icon": "node",
-      "extensions": [
-        ".rc"
-      ],
+      "extensions": [".rc"],
       "format": "svg"
     },
     {
       "icon": "config",
-      "extensions": [
-        ".config.js"
-      ],
+      "extensions": [".config.js"],
       "format": "svg"
     }
   ],
@@ -316,6 +311,4 @@
   "jestTestExplorer.pathToJest": "${workFolder}/node_modules/.bin/jest",
   "jestTestExplorer.debugOutput": "internalConsole",
   "jestTestExplorer.flattenExplorer": false
-
-
 }

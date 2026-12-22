@@ -460,4 +460,41 @@ describe('n-view-link-list', () => {
 
     page.root?.remove()
   })
+
+  it('renders hierarchical route tree in tree mode', async () => {
+    const page = await newSpecPage({
+      components: [ViewRouter, View, ViewLinkList, ViewLink],
+      html: `
+      <n-views>
+        <n-view-link-list mode="tree" exclude-root></n-view-link-list>
+        <n-view path="/" page-title="Root"></n-view>
+        <n-view path="/guide" page-title="Guide">
+          <n-view path="/guide/install" page-title="Install"></n-view>
+          <n-view path="/guide/:dynamic" page-title="Dynamic"></n-view>
+        </n-view>
+        <n-view path="/about" page-title="About"></n-view>
+      </n-views>`,
+      url: 'http://local.com/guide/install',
+    })
+
+    await page.waitForChanges()
+    await page.waitForChanges()
+    await page.waitForChanges()
+
+    const list = page.body.querySelector('n-view-link-list')!
+    const links = Array.from(list.querySelectorAll('a')).map(a => ({
+      href: a.getAttribute('href'),
+      text: a.textContent?.trim(),
+      active: a.classList.contains('active'),
+    }))
+
+    expect(links).toEqual([
+      { href: '/guide', text: 'Guide', active: false },
+      { href: '/guide/install', text: 'Install', active: true },
+      { href: '/about', text: 'About', active: false },
+    ])
+    expect(list.querySelectorAll('ul ul').length).toBe(1)
+
+    page.root?.remove()
+  })
 })

@@ -13,13 +13,13 @@ import { DATA_EVENTS } from '../../services/data/interfaces'
 import { ROUTE_EVENTS } from '../n-views/services/interfaces'
 
 /**
- * This element conditionally renders child elements based on the
- * configured predicate applied to the when value predicate.
- * To learn more about predicates, check out the
- * expressions documentation.
+ * Conditionally displays child content based on the data predicate
+ * expression provided in the `when` attribute. When the expression
+ * evaluates to `false`, the host element receives the `hidden` attribute.
  *
  * @system content
  * @extension data
+ * @slot - Child content shown when the `when` predicate evaluates to `true`.
  */
 @Component({
   tag: 'n-content-show',
@@ -32,8 +32,8 @@ export class ContentShow {
   @State() show = false
 
   /**
-   The data expression to obtain a predicate for conditionally rendering
-   the inner-contents of this element.
+   * The data predicate expression evaluated to conditionally show or hide
+   * the inner content of this element.
    */
   @Prop() when!: string
 

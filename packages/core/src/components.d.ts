@@ -31,8 +31,8 @@ export { Route } from "./components/n-view/services/route";
 export { Path } from "./components/n-views/services/utils/path-regex";
 export namespace Components {
     /**
-     * This element just holds data to express the actionEvent to fire. This element
-     * should always be the child of an n-action-activator.
+     * This element declares an action event to fire through the actions messaging system.
+     * It is typically placed as a child of an `<n-action-activator>` element.
      * @system actions
      */
     interface NAction {
@@ -41,26 +41,27 @@ export namespace Components {
          */
         "command": string;
         /**
-          * Get the underlying actionEvent instance. Used by the n-action-activator element.
+          * Get the underlying action event instance. Used by `<n-action-activator>`.
          */
         "getAction": () => Promise<EventAction<any> | null>;
         /**
           * Send this action to the action messaging system.
+          * @param data Optional key-value data merged into the action payload before sending.
          */
         "sendAction": (data?: Record<string, any>) => Promise<void>;
         /**
-          * This is the topic this action-command is targeting.
+          * The topic this action command is targeting.
          */
         "topic": string;
         /**
-          * A predicate to evaluate prior to sending the action.
+          * A predicate expression to evaluate prior to sending the action.
          */
         "when"?: string;
     }
     /**
      * This element defines how or when a group of actions are
-     * activated. The actions activated must be included between
-     * this elements tags.
+     * activated. The actions to activate must be included inside
+     * this element's tags.
      * @system actions
      */
     interface NActionActivator {
@@ -76,29 +77,30 @@ export namespace Components {
     | 'on-exit';
         /**
           * Manually activate all actions within this activator.
+          * @param once When `true`, prevents re-activating if this activator has already been triggered.
          */
         "activateActions": (once?: boolean) => Promise<void>;
         /**
-          * Turn on debug statements for load, update and render events.
+          * Turn on debug statements for load, update, and activation events.
           * @default false
          */
         "debug": boolean;
         /**
-          * Limit the activation to ONCE. This could be helpful if an action has side-effects if it is run multiple times.  Note: the activation state is stored in memory and does not persist across refreshes.
+          * Limit activation to once. Helpful when an action has side effects if executed multiple times.  Note: the activation state is stored in memory and does not persist across page refreshes.
           * @default false
          */
         "once": boolean;
         /**
-          * The element or elements to watch for events when using the OnElementEvent activation strategy. This element uses the HTML Element querySelectorAll function to find the element/s based on the query in this attribute.  If left blank, this element looks for child elements matching: 'a,button,input[type=button]'  For use with activate="on-element-event" and "at-time"
+          * The element or elements to watch for events when using the `on-element-event` activation strategy. Uses `document.querySelectorAll` to find elements matching this CSS selector.  If left blank, this element looks for child elements matching: `'a,button,input[type=button]'`  For use with `activate="on-element-event"`.
          */
         "targetElement"?: string;
         /**
-          * This is the name of the event/s to listen to on the target element separated by comma.
+          * The comma-separated list of DOM event names to listen for on the target element(s).
           * @default 'click,keydown'
          */
         "targetEvent": string;
         /**
-          * The time, in seconds at which the contained actions should be submitted.  For use with activate="at-time" Only!
+          * The time, in seconds, at which the contained actions should be submitted.  For use with `activate="at-time"` only.
          */
         "time"?: number;
     }
@@ -114,19 +116,19 @@ export namespace Components {
      */
     interface NApp {
         /**
-          * This is the application default page description.
+          * The default page description for the application.
          */
         "appDescription"?: string;
         /**
-          * This is the application default page keywords.
+          * The default page keywords for the application.
          */
         "appKeywords"?: string;
         /**
-          * This is the application / site title. If the views have titles, this is added as a suffix.
+          * The application or site title. When child views define a page title, this value is appended as a suffix.
          */
         "appTitle"?: string;
         /**
-          * Turn on debugging to get helpful messages from the app, routing, data and action systems.
+          * Turn on debugging to log messages from the app, routing, data, and action systems.
           * @default false
          */
         "debug": boolean;
@@ -139,75 +141,76 @@ export namespace Components {
      */
     interface NAppAnalytics {
         /**
-          * Turn on debugging to get helpful messages from the app, routing, data and action systems.
+          * Turn on debugging to log analytics listener activity and received actions.
           * @default false
          */
         "debug": boolean;
     }
     /**
-     * This element leverages the browser's web-share
-     * API to give the application a native-app feel.
+     * This element leverages the browser's Web Share API
+     * to share a title, text, and URL using native share targets.
      * @system app
      */
     interface NAppShare {
         /**
-          * Headline for the share
+          * Title or headline for the shared content. Falls back to `document.title` when omitted.
          */
         "headline"?: string;
         /**
-          * Manual share method for more complex scenarios
-          * @param data
+          * Programmatically invoke the Web Share API with optional overrides.
+          * @param data - Optional share payload overriding the element's headline, text, and url properties.
          */
         "share": (data?: { title?: string; text?: string; url?: string; } | null) => Promise<void>;
         /**
-          * The textual body of web share
+          * Descriptive text body for the shared content.
          */
         "text"?: string;
         /**
-          * The URL we are sharing
+          * The URL to share. Defaults to the page's canonical link or current location when omitted.
          */
         "url"?: string;
     }
     /**
-     * This element checks for the preferred light/dark theme preference of the
-     * user and sets the ui state: theme, accordingly.
+     * This element detects the user's preferred light or dark color scheme,
+     * toggles a dark-mode CSS class on the configured target element, and
+     * optionally renders a sun/moon SVG icon reflecting the active theme.
      * @system app
      */
     interface NAppTheme {
         /**
-          * Change the class name that is added to the target element when the theme is determined to be dark.
+          * CSS class name added to the target element when dark mode is active.
           * @default 'dark'
          */
         "darkClass": string;
         /**
-          * Display the user's system preference.
+          * Render a sun or moon SVG icon reflecting the current theme state.
           * @default false
          */
         "display": boolean;
         /**
-          * This element displays the current theme, unless in switch-mode, it will show the opposite.
+          * When `display` is enabled, invert the icon to show the theme that will be activated when switched.
           * @default false
          */
         "switch": boolean;
         /**
-          * Change the element that is decorated with the dark-mode class
+          * CSS selector (or `'body'`) for the element decorated with the dark-mode class.
           * @default 'body'
          */
         "targetElement": string;
     }
     /**
-     * This element displays a checkbox to control the
-     * dark-theme setting applied to the ui.
-     * Default: user-preference
+     * This element renders a checkbox input that toggles the
+     * application's dark-theme state managed by `<n-app-theme>`.
+     * Default: follows the user's system preference.
      * @system app
      */
     interface NAppThemeSwitch {
         /**
-          * The class to add to the inner input.
+          * CSS class name(s) applied to the inner checkbox input element.
          */
         "inputClass"?: string;
         /**
-          * The inner input ID
+          * The `id` attribute applied to the inner checkbox input element.
           * @default 'dark-mode'
          */
         "inputId"?: string;
@@ -241,21 +244,24 @@ export namespace Components {
          */
         "display": boolean;
         /**
-          * The Howler.js Script Reference
+          * Custom script URL for Howler.js (overrides `howler-version`). Useful for self-hosting or custom CDN/bundle paths.
+         */
+        "howlerSrc"?: string;
+        /**
+          * The version of Howler.js to load at runtime from jsDelivr CDN. Overridden by `howler-src`.
           * @default '2.2.3'
          */
         "howlerVersion": string;
     }
     /**
-     * This element represents an action to be fired. This
-     * specialized action encapsulates required parameters
-     * needed for audio-based actions, for music.
+     * This element represents a specialized audio action for controlling background
+     * music tracks. Place it inside an `<n-action-activator>` element.
      * @system audio
      * @system actions
      */
     interface NAudioActionMusic {
         /**
-          * The command to execute.
+          * The music command to execute (`start`, `pause`, `resume`, `mute`, `volume`, or `seek`).
          */
         "command": | 'start'
     | 'pause'
@@ -264,89 +270,90 @@ export namespace Components {
     | 'volume'
     | 'seek';
         /**
-          * Get the underlying actionEvent instance. Used by the n-action-activator element.
+          * Get the underlying action event instance. Used by `<n-action-activator>`.
          */
         "getAction": () => Promise<EventAction<any> | null>;
         /**
-          * Send this action to the the action messaging system.
+          * Send this action to the action messaging system.
+          * @param data Optional key-value data merged into the action payload before sending.
          */
         "sendAction": (data?: Record<string, any>) => Promise<void>;
         /**
-          * Readonly topic
-          * @default AUDIO_TOPIC
+          * Readonly action topic (`audio`).
+          * @default 'audio'
          */
         "topic": "audio";
         /**
-          * The track to target.
+          * The identifier of the music track to target (used with `start` and `seek`).
          */
         "trackId"?: string;
         /**
-          * The value payload for the command.
+          * The value payload for the command (for example, `true`/`false` for `mute`, a level from `0` to `1` for `volume`, or seconds for `seek`).
          */
         "value"?: string | boolean | number;
         /**
-          * A predicate to evaluate prior to sending the action.
+          * A predicate expression to evaluate prior to sending the action.
          */
         "when"?: string;
     }
     /**
-     * This element declares audio used within this \<n-view-prompt\> route.
-     * The \<n-audio-action-sound-load\> instructs the player to load audio files
-     * while defining play behaviors.
-     * The audio player will pre-load or play when the route is active.
-     * The player manages them according to their settings.
+     * This element declares background music audio to load for a page or `<n-view>` / `<n-view-prompt>` route.
+     * `<n-audio-action-music-load>` instructs the `<n-audio>` player to load, queue, or play music files
+     * while defining playback and discard behaviors.
+     * The audio player preloads or plays the track when rendered or activated,
+     * managing its lifecycle according to the configured settings.
      * @system audio
      * @system actions
      */
     interface NAudioActionMusicLoad {
         /**
-          * If set, disables auto-rendering of this instance. To fetch the contents change to false or remove attribute.
+          * When `true`, defers sending the load action on render. Change to `false` or call `sendAction()` to load the track.
           * @default false
          */
         "deferLoad": boolean;
         /**
-          * The discard strategy the player should use for this file.
+          * The discard strategy the audio player should use for this track when routes change (`route`, `next`, or `none`).
           * @default 'route'
          */
         "discard": 'route' | 'next' | 'none';
         /**
-          * Get the underlying actionEvent instance.
+          * Get the underlying action event instance.
          */
         "getAction": () => Promise<EventAction<AudioInfo | AudioRequest | any>>;
         /**
-          * Set this to true to have the audio file loop.
+          * Set to `true` to loop the music track continuously.
           * @default false
          */
         "loop": boolean;
         /**
-          * This is the loading strategy that determines what it should do after the file is retrieved.
+          * The loading strategy that determines what the audio player should do after retrieving the file (`queue`, `play`, or `load`).
           * @default 'queue'
          */
         "mode": 'queue' | 'play' | 'load';
         /**
-          * Send this action to the the action messaging system.
+          * Send this action to the action messaging system.
+          * @param data Optional key-value data merged into the action payload before sending.
          */
         "sendAction": (data?: Record<string, any>) => Promise<void>;
         /**
-          * The path to the audio-file.
+          * The URL or path to the music audio file.
           * @required
          */
         "src": string;
         /**
-          * The identifier for this music track
+          * The unique identifier for this music track.
          */
         "trackId": string;
     }
     /**
-     * This element represents an action to be fired. This
-     * specialized action encapsulates required parameters
-     * needed for audio-based actions, for sound.
+     * This element represents a specialized audio action for controlling sound effects
+     * and voice-over tracks. Place it inside an `<n-action-activator>` element.
      * @system audio
      * @system actions
      */
     interface NAudioActionSound {
         /**
-          * The command to execute.
+          * The sound command to execute (`start`, `pause`, `resume`, `mute`, `volume`, or `seek`).
          */
         "command": | 'start'
     | 'pause'
@@ -355,106 +362,111 @@ export namespace Components {
     | 'volume'
     | 'seek';
         /**
-          * Get the underlying actionEvent instance. Used by the n-action-activator element.
+          * Get the underlying action event instance. Used by `<n-action-activator>`.
          */
         "getAction": () => Promise<EventAction<any> | null>;
         /**
-          * Send this action to the the action messaging system.
+          * Send this action to the action messaging system.
+          * @param data Optional key-value data merged into the action payload before sending.
          */
         "sendAction": (data?: Record<string, any>) => Promise<void>;
         /**
-          * Readonly topic
+          * Readonly action topic (`audio`).
           * @default 'audio'
          */
         "topic": "audio";
         /**
-          * The track to target.
+          * The identifier of the sound track to target (used with `start` and `seek`).
          */
         "trackId"?: string;
         /**
-          * The value payload for the command.
+          * The value payload for the command (for example, `true`/`false` for `mute`, a level from `0` to `1` for `volume`, or seconds for `seek`).
          */
         "value"?: string | boolean | number;
         /**
-          * A predicate to evaluate prior to sending the action.
+          * A predicate expression to evaluate prior to sending the action.
          */
         "when"?: string;
     }
     /**
-     * This element declares audio used within this \<n-view-prompt\> route.
-     * The \<n-audio-action-sound-load\> instructs the player to load audio files
-     * while defining play behaviors.
-     * The audio player will pre-load or play when the route is active.
-     * The player manages them according to their settings.
+     * This element declares sound effect or voice-over audio to load for a page or `<n-view>` / `<n-view-prompt>` route.
+     * `<n-audio-action-sound-load>` instructs the `<n-audio>` player to load or play sound files
+     * while defining playback and discard behaviors.
+     * The audio player preloads or plays the track when rendered or activated,
+     * managing its lifecycle according to the configured settings.
      * @system audio
      * @system actions
      */
     interface NAudioActionSoundLoad {
         /**
-          * If set, disables auto-rendering of this instance. To fetch the contents change to false or remove attribute.
+          * When `true`, defers sending the load action on render. Change to `false` or call `sendAction()` to load the track.
           * @default false
          */
         "deferLoad": boolean;
         /**
-          * The discard strategy the player should use for this file.
+          * The discard strategy the audio player should use for this track when routes change (`route`, `next`, or `none`).
           * @default 'route'
          */
         "discard": 'route' | 'next' | 'none';
         /**
-          * Get the underlying actionEvent instance.
+          * Get the underlying action event instance.
          */
         "getAction": () => Promise<EventAction<AudioInfo | AudioRequest | any>>;
         /**
-          * This is the loading strategy that determines what it should do after the file is retrieved.
+          * The loading strategy that determines what the audio player should do after retrieving the file (`load`, `play`, or `queue`).
           * @default 'load'
          */
         "mode": 'queue' | 'play' | 'load';
         /**
-          * Send this action to the the action messaging system.
+          * Send this action to the action messaging system.
+          * @param data Optional key-value data merged into the action payload before sending.
          */
         "sendAction": (data?: Record<string, any>) => Promise<void>;
         /**
-          * The path to the audio-file.
+          * The URL or path to the sound audio file.
          */
         "src": string;
         /**
-          * The identifier for this music track
+          * The unique identifier for this sound track.
          */
         "trackId": string;
     }
     /**
-     * This element exposes a checkbox to enable or disable global audio for background sounds and video.
+     * This element renders a checkbox to enable/disable or mute/unmute global audio
+     * for background sounds and video, persisting the preference via a data provider.
      * @system audio
      */
     interface NAudioSwitch {
         /**
-          * The data provider to store the audio state in.
+          * The name of the data provider used to persist the audio setting.
           * @default 'storage'
          */
         "dataProvider": string;
         /**
-          * Any classes to add to the input-element directly.
+          * CSS class name(s) to apply directly to the rendered checkbox `<input>` element.
          */
         "inputClass"?: string;
         /**
-          * The id field to add to the input-element directly.
+          * The `id` attribute to apply directly to the rendered checkbox `<input>` element.
          */
         "inputId"?: string;
         /**
-          * Which state property this switch controls.
+          * Which audio state property this switch controls (`enabled` or `muted`).
           * @default 'enabled'
          */
         "setting": 'muted' | 'enabled';
     }
     /**
-     * This component should surround the inner-content of a remote HTML file that can be prioritized during SPA navigation.
+     * Surrounds the primary inner content of a remote HTML document so it can be
+     * prioritized and extracted during SPA navigation with `<n-view>`, `<n-view-prompt>`,
+     * or `<n-content-include>`.
      * @system content
      */
     interface NContent {
     }
     /**
      * This element fetches remote HTML and renders it safely and directly
-     * into the page when and where you tell it too, as soon as it renders.
+     * into the page when and where you tell it to, as soon as it renders.
      * @system content
      * @extension data
      * @extension elements
@@ -470,12 +482,20 @@ export namespace Components {
          */
         "json"?: string;
         /**
+          * Custom script URL for `jsonata` when using the `json` filter. Overrides `jsonata-version` and `<n-data jsonata-src>`. Useful for self-hosting or custom CDN/bundle paths.
+         */
+        "jsonataSrc"?: string;
+        /**
+          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `json` filter. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`.
+         */
+        "jsonataVersion"?: string;
+        /**
           * Cross Origin Mode
           * @default 'cors'
          */
         "mode": 'cors' | 'navigate' | 'no-cors' | 'same-origin';
         /**
-          * Before rendering HTML, replace any data-tokens with their resolved values. This also commands this element to re-render it's HTML for data-changes. This can affect performance.
+          * Before rendering HTML, replace any data-tokens with their resolved values. This also commands this element to re-render its HTML for data-changes. This can affect performance.
           * @default false
          */
         "resolveTokens": boolean;
@@ -506,6 +526,23 @@ export namespace Components {
          */
         "json"?: string;
         /**
+          * Custom script URL for `jsonata` when using the `json` filter. Overrides `jsonata-version` and `<n-data jsonata-src>`. Useful for self-hosting or custom CDN/bundle paths.
+         */
+        "jsonataSrc"?: string;
+        /**
+          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `json` filter. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`.
+         */
+        "jsonataVersion"?: string;
+        /**
+          * Custom script URL for `mermaid` when markdown contains fenced `mermaid` diagram blocks (overrides `mermaid-version`). Useful for self-hosting.
+         */
+        "mermaidSrc"?: string;
+        /**
+          * The version of `mermaid` to load at runtime from jsDelivr CDN when markdown contains fenced `mermaid` diagram blocks. Overridden by `mermaid-src`.
+          * @default '11.4.1'
+         */
+        "mermaidVersion": string;
+        /**
           * Cross Origin Mode
           * @default 'cors'
          */
@@ -516,7 +553,16 @@ export namespace Components {
          */
         "noCache": boolean;
         /**
-          * Before rendering HTML, replace any data-tokens with their resolved values. This also commands this element to re-render it's HTML for data-changes. This can affect performance.
+          * Custom script URL for `remarkable` (overrides `remarkable-version`). Useful for self-hosting or custom CDN/bundle paths.
+         */
+        "remarkableSrc"?: string;
+        /**
+          * The version of `remarkable` to load at runtime from jsDelivr CDN for rendering markdown. Overridden by `remarkable-src`.
+          * @default '2.0.1'
+         */
+        "remarkableVersion": string;
+        /**
+          * Before rendering HTML, replace any data-tokens with their resolved values. This also commands this element to re-render its HTML for data-changes. This can affect performance.
           * @default false
          */
         "resolveTokens": boolean;
@@ -530,46 +576,46 @@ export namespace Components {
         "when"?: string;
     }
     /**
-     * This element makes a single reference to script and css sources. It can
-     * be used by HTML fragment to ensure a reference is made, without worrying
-     * that it will create duplicate references.
+     * This element adds a single, deduplicated reference to external script and CSS
+     * resources. It can be placed inside HTML fragments or views to ensure a dependency
+     * is loaded once without creating duplicate `<script>` or `<link>` elements.
      * @system content
      */
     interface NContentReference {
         /**
-          * If set, disables auto-rendering of this instance. To fetch the contents change to false or remove attribute.
+          * If set, disables auto-loading of this instance. Set to `false` or remove the attribute to load the references.
           * @default false
          */
         "deferLoad": boolean;
         /**
-          * Force the 'load' event of the script or link element. This is meant for testing.
+          * Force the `load` event on the created script and/or link elements. Primarily intended for testing.
          */
         "forceLoad": () => Promise<void>;
         /**
-          * When inline the link/script tags are rendered in-place rather than added to the head.
+          * When true, the `<link>` and `<script>` tags are appended inside this element rather than `document.head`.
           * @default false
          */
         "inline": boolean;
         /**
-          * Import the script file as a module.
+          * Import the script file as an ES module (`type="module"`).
           * @default false
          */
         "module": boolean;
         /**
-          * Declare the script only for use when modules aren't supported
+          * Mark the script with `nomodule` so it only runs when ES modules are not supported.
           * @default false
          */
         "noModule": boolean;
         /**
-          * The script file to reference.
+          * The script URL to reference.
          */
         "scriptSrc"?: string;
         /**
-          * The css file to reference
+          * The CSS stylesheet URL to reference.
          */
         "styleSrc"?: string;
         /**
-          * Timeout (in milliseconds) to wait for the references to load.
+          * Timeout (in milliseconds) to wait for each reference to load before resolving as not loaded.
           * @default 1000
          */
         "timeout": number;
@@ -607,6 +653,14 @@ export namespace Components {
          */
         "itemsSrc"?: string;
         /**
+          * Custom script URL for `jsonata` when using the `filter` attribute. Overrides `jsonata-version` and `<n-data jsonata-src>`. Useful for self-hosting or custom CDN/bundle paths.
+         */
+        "jsonataSrc"?: string;
+        /**
+          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `filter` attribute. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`.
+         */
+        "jsonataVersion"?: string;
+        /**
           * Force render with data & route changes.
           * @default false
          */
@@ -617,9 +671,9 @@ export namespace Components {
         "when"?: string;
     }
     /**
-     * Use this element to add a little flair to any HTML.
-     * It creates an entrance animation using the configured
-     * attributes to add pop to any page.
+     * Adds an entrance animation to any wrapped HTML when it scrolls into view
+     * using an `IntersectionObserver` and the configured direction, timing, and
+     * distance attributes.
      * @system content
      */
     interface NContentReveal {
@@ -650,16 +704,15 @@ export namespace Components {
         "triggerDistance": string;
     }
     /**
-     * This element conditionally renders child elements based on the
-     * configured predicate applied to the when value predicate.
-     * To learn more about predicates, check out the
-     * expressions documentation.
+     * Conditionally displays child content based on the data predicate
+     * expression provided in the `when` attribute. When the expression
+     * evaluates to `false`, the host element receives the `hidden` attribute.
      * @system content
      * @extension data
      */
     interface NContentShow {
         /**
-          * The data expression to obtain a predicate for conditionally rendering the inner-contents of this element.
+          * The data predicate expression evaluated to conditionally show or hide the inner content of this element.
          */
         "when": string;
     }
@@ -692,6 +745,14 @@ export namespace Components {
          */
         "graphql": boolean;
         /**
+          * Custom script URL for `jsonata` when using the `filter` attribute. Overrides `jsonata-version` and `<n-data jsonata-src>`. Useful for self-hosting or custom CDN/bundle paths.
+         */
+        "jsonataSrc"?: string;
+        /**
+          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `filter` attribute. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`.
+         */
+        "jsonataVersion"?: string;
+        /**
           * Cross Origin Mode
           * @default 'cors'
          */
@@ -719,7 +780,7 @@ export namespace Components {
     /**
      * This element enables the Data Provider system. It hosts
      * the action-listener that registers providers.  Add this tag
-     * to that page to enable token-replacement.
+     * to the page to enable token-replacement.
      * @system data
      * @extension actions
      * @extension custom
@@ -731,76 +792,94 @@ export namespace Components {
          */
         "debug": boolean;
         /**
+          * Custom script URL for `expr-eval` (overrides `expr-eval-version`). Useful for self-hosting or custom CDN/bundle paths.
+         */
+        "exprEvalSrc"?: string;
+        /**
+          * The version of `expr-eval` to load at runtime from jsDelivr CDN for evaluating data expressions and predicates. Defaults to `'2.0.2'`. Overridden by `expr-eval-src`.
+         */
+        "exprEvalVersion"?: string;
+        /**
+          * Custom default script URL for `jsonata` (overrides `jsonata-version`). Useful for self-hosting or custom CDN/bundle paths. Can be overridden per component with `jsonata-src`.
+         */
+        "jsonataSrc"?: string;
+        /**
+          * The default version of `jsonata` to load at runtime from jsDelivr CDN for expression and content filtering across components. Defaults to `'2.3.0'`. Overridden by `jsonata-src` or component-level `jsonata-version` / `jsonata-src` attributes.
+         */
+        "jsonataVersion"?: string;
+        /**
           * The wait-time, in seconds to wait for un-registered data providers found in an expression. This is to accommodate a possible lag between evaluation before the first predicate and the registration process.
          */
         "providerTimeout"?: number;
     }
     /**
-     * This element enables the *Cookie Data Provider*,
-     * after requesting consent from the user. The consent
-     * message and the accept/reject button are customizable.
+     * This element enables the **Cookie Data Provider** after requesting
+     * consent from the user. The consent message and accept/reject controls
+     * are customizable via slots.
      * @system data
      * @extension actions
      * @extension provider
      */
     interface NDataCookie {
         /**
-          * Provider name to use in nent expressions.
+          * Provider name to use in NENT data expressions and action topics.
           * @default 'cookie'
          */
         "name": string;
         /**
-          * Immediately register the provider.
+          * Immediately register the cookie data provider and record consent.
          */
         "registerProvider": () => Promise<void>;
         /**
-          * When skipConsent is true, the accept-cookies banner will not be displayed before accessing cookie-data.
+          * When `skip-consent` is true, the consent banner is hidden and the cookie data provider is registered immediately.
           * @default false
          */
         "skipConsent": boolean;
     }
     /**
-     * This element enables the **Session Data Provider**.
-     * It leverages the short-lived browser storage.
+     * This element enables the **Session Data Provider**, backed by
+     * short-lived browser `sessionStorage`.
      * @system data
      * @extension actions
      * @extension provider
      */
     interface NDataSession {
         /**
-          * The key prefix to use in storage
+          * Optional key prefix prepended to keys stored in `sessionStorage`.
          */
         "keyPrefix"?: string;
         /**
-          * Provider name to use in nent expressions.
+          * Provider name to use in NENT data expressions and action topics.
           * @default 'session'
          */
         "name": string;
     }
     /**
-     * This element enables the **Storage Data Provider**, that
-     * leverages the browsers 'long-term' data storage.
+     * This element enables the **Storage Data Provider**, backed by
+     * persistent browser `localStorage`.
      * @system data
      * @extension actions
      * @extension provider
      */
     interface NDataStorage {
         /**
-          * The key prefix to use in storage
+          * Optional key prefix prepended to keys stored in `localStorage`.
          */
         "keyPrefix"?: string;
         /**
-          * Provider name to use in nent expressions.
+          * Provider name to use in NENT data expressions and action topics.
           * @default 'storage'
          */
         "name": string;
     }
     /**
-     * This element enables element manipulation through the n-actions element.
-     * Add it to the page to perform actions like 'add-css', toggle
-     * attributes or to execute functions on the DOM without code.
+     * This element enables declarative DOM manipulation through `<n-action topic="elements">`
+     * actions (such as `toggle-class`, `add-classes`, `remove-classes`, `set-attribute`,
+     * `remove-attribute`, and `call-method`), the `elements` data provider, and reactive
+     * element attributes (`n-show-when`, `n-hide-when`, `n-class-when`, `n-value-from`).
      * @system elements
      * @extension actions
+     * @extension provider
      */
     interface NElements {
         /**
@@ -810,40 +889,40 @@ export namespace Components {
         "debug": boolean;
     }
     /**
-     * This element encapsulates a timed presentation. This element uses
-     * a child n-presentation-timer or n-video element to create time-events
-     * then it delegates those events to time-based action-activators.
-     * If enabled, the n-attributes for time will also get processed. This
-     * element also has the ability to go to the next route using the active
-     * route's 'goNext' function.
+     * This element encapsulates a timed presentation. It binds to a child or document
+     * `<n-presentation-timer>` or `<n-video>` element to receive timing events, then
+     * delegates those events to time-based `<n-action-activator>` and `<n-presentation-action>` elements.
+     * When `<n-elements>` is enabled, timed HTML attributes (`n-in-time`, `n-out-time`,
+     * `n-in-class`, `n-out-class`, `n-time-to`, `n-percentage-to`) are also processed.
+     * It can optionally navigate to the next route (or a target route) when the timer ends.
      * @system presentation
      * @extension elements
      */
     interface NPresentation {
         /**
-          * Send analytics view-time percentages for this presentation using the event name
+          * Analytics event name used to report view-time percentages for this presentation.
          */
         "analyticsEvent"?: string;
         /**
-          * To debug timed elements, set this value to true.
+          * Enable debug logging for presentation timing, timed elements, and route sync events.
           * @default false
          */
         "debug": boolean;
         /**
-          * Go to the next view after the timer ends
+          * Navigate to the next route when the timer ends (`true`), or to a specific route path string.
           * @default false
          */
         "nextAfter": boolean | string;
         /**
-          * The element selector for the timer-element to bind for interval events. If left blank, it looks first an n-timer, then for the first n-video.  If none are found, it creates one manually and starts it immediately
+          * CSS selector for the timer element to bind for interval and end events. If omitted, searches for `<n-presentation-timer>` first, then `<n-video>`.
           * @default null
          */
         "timerElement": string | null;
     }
     /**
-     * This specialized action contains the time attribute,
-     * allowing it to be activated directly within the n-presentation
-     * element (no n-action-activator needed)
+     * This specialized action includes a `time` attribute, allowing it to be
+     * activated directly within an `<n-presentation>` element without needing
+     * an `<n-action-activator>` wrapper.
      * @system presentation
      * @system actions
      */
@@ -853,59 +932,59 @@ export namespace Components {
          */
         "command": string;
         /**
-          * Get the underlying actionEvent instance. Used by the n-action-activator element.
+          * Get the underlying action event instance.
          */
         "getAction": () => Promise<EventAction1<any> | null>;
         /**
-          * Send this action to the action messaging system.
+          * Send this action to the action messaging system (executes at most once).
+          * @param data Optional key-value data merged into the action payload before sending.
          */
         "sendAction": (data?: Record<string, any>) => Promise<void>;
         /**
-          * The time this should execute
+          * The elapsed time in seconds at which this action should execute, or `'end'` to execute when the presentation finishes.
          */
         "time"?: number | 'end';
         /**
-          * This is the topic this action-command is targeting.
+          * The topic this action command is targeting.
          */
         "topic": string;
         /**
-          * A predicate to evaluate prior to sending the action.
+          * A predicate expression to evaluate prior to sending the action.
          */
         "when"?: string;
     }
     /**
-     * This element creates a timer for the presentation
-     * element to use in place of a video, to time actions
-     * or manipulate HTML by time.
+     * This element creates an animation-frame timer for `<n-presentation>`
+     * to use in place of a video, enabling timed actions and timed HTML element updates.
      * @system presentation
      */
     interface NPresentationTimer {
         /**
-          * Begin the timer. This is called automatically by the presentation element.
+          * Begin the timer. Called automatically on load or when the parent route becomes active.
          */
         "begin": () => Promise<void>;
         /**
-          * To debug timed elements, set this value to true.
+          * Enable debug logging for timer ticks and lifecycle events.
           * @default false
          */
         "debug": boolean;
         /**
-          * If set, disables auto-starting the timer on render. This will be removed if in a view, when the view is activated or when the start method is called.
+          * When `true`, marks the timer to defer initial loading until activated or `begin()` is called.
           * @default false
          */
         "deferLoad": boolean;
         /**
-          * Display elapsed seconds
+          * When `true`, renders the elapsed time in seconds inside the element.
           * @default false
          */
         "display": boolean;
         /**
-          * Duration before the timer stops and raises the ended event (seconds). 0 = never
+          * Duration in seconds before the timer stops and raises the ended event. Set to `0` to run indefinitely.
           * @default 0
          */
         "duration": number;
         /**
-          * Interval in milliseconds to request between the getAnimationFrame. This affects the precision.
+          * Interval in milliseconds between animation frame updates, controlling timer precision.
           * @default 200
          */
         "interval": number;
@@ -914,91 +993,117 @@ export namespace Components {
          */
         "stop": () => Promise<void>;
         /**
-          * Normalized timer.
+          * Normalized `ITimer` instance exposed to `<n-presentation>`.
          */
         "timer": ITimer;
     }
     /**
-     * This element enables the UI services. These are typically
-     * web element plug-ins to manage things like Modals, Drawers,
-     * menus, etc. The basic provider is used to toggle dark-mode.
+     * This element wraps a native `<video>` or Video.js 10 (`<video-player>`)
+     * element so it can act as a presentation timing source for `<n-presentation>`
+     * and respond to video actions (`play`, `pause`, `resume`, and `mute`) on the
+     * `video` action topic.
+     * When a `<video-player>` child is present (or `videojs`, `videojs-version`, or
+     * `videojs-src` is configured), `<n-video>` automatically loads Video.js 10 at
+     * runtime from jsDelivr CDN (`@videojs/cdn`).
      * @system video
      * @extension actions
      */
     interface NVideo {
         /**
-          * To debug timed elements, set this value to true.
+          * Enable debug logging for video timer and action events.
           * @default false
          */
         "debug": boolean;
         /**
-          * Provide the element property name that holds the duration time in seconds. Default is duration
+          * The property name on the target media element that holds the total duration in seconds. Default is `duration`.
           * @default 'duration'
          */
         "durationProperty": string;
         /**
-          * Provider the end event name. Default is ended
+          * The DOM event name emitted when media playback ends. Default is `ended`.
           * @default 'ended'
          */
         "endEvent": string;
         /**
-          * Provide the ready event name. Default is ready
+          * The DOM event name emitted when the media element is ready for playback. For native `<video>` elements, use `loadedmetadata` or `canplay`. When wrapping a Video.js 10 `<video-player>`, `loadedmetadata` is also observed automatically. Default is `ready`.
           * @default 'ready'
          */
         "readyEvent": string;
         /**
-          * Provide the element selector for the media object that can provide time-updates and media-end events.
+          * CSS selector for the child media element that emits time-update, ready, and ended events.
           * @default 'video'
          */
         "targetElement": string;
         /**
-          * Provide the time-event name. Default is timeupdate
+          * The DOM event name emitted when playback time updates. Default is `timeupdate`.
           * @default 'timeupdate'
          */
         "timeEvent": string;
         /**
-          * Provide the element property name that holds the current time in seconds. Default is currentTime
+          * The property name on the target media element that holds the current playback time in seconds. Default is `currentTime`.
           * @default 'currentTime'
          */
         "timeProperty": string;
         /**
-          * Normalized timer.
+          * Normalized `ITimer` instance created once the target media element emits its ready event.
          */
         "timer": ITimer;
+        /**
+          * Load Video.js 10 (`@videojs/cdn`) at runtime from jsDelivr CDN. Enabled automatically when a `<video-player>` child or `videojs-version` / `videojs-src` attribute is present.
+          * @default false
+         */
+        "videojs": boolean;
+        /**
+          * The `@videojs/cdn` v10 bundle preset to load when using `videojs-version`: `'video'` (default skin), `'video-neutral'`, `'video-compat'`, `'video-scaffold'`, or `'video-player'` (unstyled player only).
+          * @default 'video'
+         */
+        "videojsSkin": | 'video'
+    | 'video-neutral'
+    | 'video-compat'
+    | 'video-scaffold'
+    | 'video-player';
+        /**
+          * Custom ES module script URL for Video.js 10 (overrides `videojs-version` and `videojs-skin`). Useful for self-hosting or custom CDN paths.
+         */
+        "videojsSrc"?: string;
+        /**
+          * The exact version of `@videojs/cdn` (Video.js 10) to load at runtime from jsDelivr CDN when Video.js is enabled. Defaults to `'10.10.0'`. Overridden by `videojs-src`.
+         */
+        "videojsVersion"?: string;
     }
     /**
-     * This element displays a checkbox to control the autoplay setting,
-     * used for video playback - as well as automatic navigation to the
-     * next page, when a video ends. Default: enabled
+     * This element renders a checkbox to control the video autoplay setting,
+     * used for video playback as well as automatic navigation to the next page
+     * when a video ends. Enabled by default.
      * @system video
      */
     interface NVideoSwitch {
         /**
-          * The data provider to store the audio-enabled state in.
+          * The name of the data provider used to persist the video autoplay state.
           * @default 'storage'
          */
         "dataProvider": string;
         /**
-          * Any classes to add to the input-element directly.
+          * CSS class name(s) to apply directly to the rendered checkbox `<input>` element.
          */
         "inputClass"?: string;
         /**
-          * The id field to add to the input-element directly.
+          * The `id` attribute to apply directly to the rendered checkbox `<input>` element.
          */
         "inputId"?: string;
     }
     /**
      * The View element holds a segment of content visible only when
-     * a URL path matches. It defines a route and its content.
-     * This provides the declarative mechanism
-     * for in-page content/component routing by URL.
+     * a URL path matches. It defines a route and its content,
+     * providing a declarative mechanism for in-page content and
+     * component routing by URL.
      * @system routing
      * @extension data
      * @extension elements
      */
     interface NView {
         /**
-          * Remote URL for this Route's content.
+          * Remote URL for this route's exact-match HTML content, injected into the `content` slot.
          */
         "contentSrc"?: string;
         /**
@@ -1016,7 +1121,7 @@ export namespace Components {
          */
         "getChildren": () => Promise<{ activators: HTMLNActionActivatorElement[]; views: HTMLNViewElement[]; dos: HTMLNViewPromptElement[]; }>;
         /**
-          * Cross Origin Mode if the content is pulled from a remote location
+          * Cross-origin fetch mode when loading remote HTML content.
           * @default 'cors'
          */
         "mode": 'cors' | 'navigate' | 'no-cors' | 'same-origin';
@@ -1041,7 +1146,7 @@ export namespace Components {
          */
         "pageRobots": 'all' | 'noindex' | 'nofollow' | 'none';
         /**
-          * The title for this view. This is prefixed before the app title configured in n-views
+          * The title for this view. Prefixed before the app title configured on `<n-app>` (or the document title).
           * @default ''
          */
         "pageTitle": string;
@@ -1050,7 +1155,7 @@ export namespace Components {
          */
         "path": string;
         /**
-          * Before rendering remote HTML, replace any data-tokens with their resolved values. This also commands this element to re-render it's HTML for data-changes. This can affect performance.  IMPORTANT: ONLY WORKS ON REMOTE HTML
+          * Before rendering remote HTML, replace any data tokens with their resolved values and re-render when data changes. This can affect performance.  IMPORTANT: ONLY WORKS ON REMOTE HTML
           * @default false
          */
         "resolveTokens": boolean;
@@ -1064,7 +1169,7 @@ export namespace Components {
          */
         "scrollTopOffset": number;
         /**
-          * Remote URL for this route's HTML. HTML from this URL will be not be assigned to any slot.  You can add slot='content' to any containers within this HTML if you have a mix of HTML for this exact-route and its children.
+          * Remote URL for this route's HTML. HTML from this URL will not be assigned to any named slot.  You can add `slot="content"` to containers within this HTML when mixing exact-route content and child routes.
          */
         "src"?: string;
         /**
@@ -1073,34 +1178,34 @@ export namespace Components {
         "transition"?: string;
     }
     /**
-     * Hide or show content based on the active route.
+     * Conditionally renders slotted content based on whether the active route matches.
      * @system routing
      */
     interface NViewDetect {
         /**
-          * Only active on the exact href match, and not on child routes
+          * Only match when the active route matches `route` exactly, excluding child routes.
           * @default false
          */
         "exact": boolean;
         /**
-          * The route that will toggle the active slot of this component
+          * The route path that activates the `active` slot when matched.
          */
         "route": string;
         /**
-          * Optional Regex value to route match on
+          * Optional regular expression pattern to match against the active route.
          */
         "routeMatch"?: Path;
         /**
-          * Only active on the exact href match using every aspect of the URL including parameters.
+          * Match strictly, including trailing slashes and case sensitivity.
           * @default true
          */
         "strict": boolean;
     }
     /**
-     * The element should be used in-place of an `a` tag to navigate without
-     * refreshing the page. This element supports an active-class that will
-     * be applied when the route in **href** matches the route of the app.
-     * This is helpful for displaying active routes in menus, bread-crumbs and tabs.
+     * Navigates between `<n-view>` routes without a full page reload, replacing
+     * standard `<a>` tags for client-side routing. Applies an active CSS class
+     * whenever the route specified in `path` matches the active application route.
+     * Helpful for highlighting active routes in menus, breadcrumbs, and tabs.
      * @system routing
      */
     interface NViewLink {
@@ -1115,7 +1220,7 @@ export namespace Components {
          */
         "debug": boolean;
         /**
-          * Only active on the exact href match, and not on child routes
+          * Only apply the active class on an exact path match, and not on child routes.
           * @default false
          */
         "exact": boolean;
@@ -1128,7 +1233,7 @@ export namespace Components {
          */
         "path": string;
         /**
-          * Only active on the exact href match using every aspect of the URL including parameters.
+          * Require a strict path match including trailing slashes and case sensitivity.
           * @default true
          */
         "strict": boolean;
@@ -1139,24 +1244,28 @@ export namespace Components {
         "validate": boolean;
     }
     /**
+     * Renders a navigation link to the previous view in the route hierarchy.
+     * Automatically displays the previous route's page title when neither
+     * `text` nor default slot content is provided.
      * @system routing
      */
     interface NViewLinkBack {
         /**
-          * The class to add to the anchor tag.
+          * CSS class name(s) applied to the inner anchor tag.
          */
         "linkClass"?: string;
         /**
-          * The link text
+          * Explicit link label text. Overrides the previous route's resolved page title.
          */
         "text"?: string;
     }
     /**
-     * Display a list of routes related to the current route.
-     * Modes:
-     * **siblings**: all routes at the same depth level (nav)
-     * **parents**: all parent routes. (breadcrumbs)
-     * **children**: all child routes within a hierarchy. (sub-menu)
+     * Displays a list of navigation links for routes related to the current route.
+     * Supported modes:
+     * - **siblings**: All routes at the same hierarchy level (navigation menus).
+     * - **parents**: All ancestor routes (breadcrumbs).
+     * - **children**: All direct child routes within the current hierarchy (sub-menus).
+     * - **tree**: Full hierarchical navigation tree of all registered routes and nested child routes.
      * @system routing
      */
     interface NViewLinkList {
@@ -1186,35 +1295,36 @@ export namespace Components {
          */
         "listClass"?: string;
         /**
-          * The display mode for which routes to display.
+          * The display mode for which routes to display: `'parents'` (breadcrumbs), `'siblings'`, `'children'`, or `'tree'` (full nested hierarchy).
           * @default 'parents'
          */
-        "mode": 'children' | 'parents' | 'siblings';
+        "mode": 'children' | 'parents' | 'siblings' | 'tree';
     }
     /**
-     * This element will automatically go to the next
-     * view in the view.
+     * Renders a navigation link to the next view in the route sequence,
+     * validating any form inputs in the current view before navigating.
+     * Automatically displays the next route's page title when neither
+     * `text` nor default slot content is provided.
      * @system routing
      */
     interface NViewLinkNext {
         /**
-          * The class to add to the anchor tag.
+          * CSS class name(s) applied to the inner anchor tag.
          */
         "linkClass"?: string;
         /**
-          * The link text
+          * Explicit link label text. Overrides the next route's resolved page title.
          */
         "text"?: string;
     }
     /**
-     * This element should be placed at the end of the content,
-     * inside the n-views element. It shows up when no views
-     * above it resolve.
+     * Fallback view placed inside `<n-views>` that displays when no sibling
+     * `<n-view>` route matches the current URL.
      * @system routing
      */
     interface NViewNotFound {
         /**
-          * The title for this view. This is prefixed before the app title configured in n-views
+          * The title for this fallback view. Prefixed before the app title configured on `<n-app>` (or the document title).
           * @default 'Not Found'
          */
         "pageTitle": string;
@@ -1229,21 +1339,21 @@ export namespace Components {
         "transition"?: string;
     }
     /**
-     * This element represents a specialized child-route for a parent \<n-view\> element.
-     * It represents a sub-route that has required and workflow behaviors.
-     * They are used to create, wizards, input workflows, or step by step instructions or
-     * wherever you want guided or automatic navigation.
+     * Represents a specialized child route for a parent `<n-view>` element
+     * that adds required-step and conditional workflow behaviors.
+     * Use `<n-view-prompt>` to build wizards, onboarding flows, input prompts,
+     * or step-by-step instructions with guided or automatic navigation.
      * @system routing
      * @extension data
      * @extension elements
      */
     interface NViewPrompt {
         /**
-          * Remote URL for HTML content. Content from this URL will be assigned the 'content' slot.
+          * Remote URL for HTML content. Content fetched from this URL is injected into the `content` slot.
          */
         "contentSrc"?: string;
         /**
-          * To debug timed elements, set this value to true.
+          * Turn on debug logging for load, update, and render events.
           * @default false
          */
         "debug": boolean;
@@ -1253,12 +1363,12 @@ export namespace Components {
          */
         "exact": boolean;
         /**
-          * Cross Origin Mode if the content is pulled from a remote location
+          * Cross-origin fetch mode when loading remote HTML content.
           * @default 'cors'
          */
         "mode": 'cors' | 'navigate' | 'no-cors' | 'same-origin';
         /**
-          * Force render with data & route changes.
+          * Force remote content to be re-fetched on subsequent route changes.
           * @default false
          */
         "noCache": boolean;
@@ -1278,7 +1388,7 @@ export namespace Components {
          */
         "pageRobots": 'all' | 'noindex' | 'nofollow' | 'none';
         /**
-          * The title for this view. This is prefixed before the app title configured in n-views
+          * The title for this prompt view. Prefixed before the app title configured on `<n-app>` (or the document title).
           * @default ''
          */
         "pageTitle": string;
@@ -1287,7 +1397,7 @@ export namespace Components {
          */
         "path": string;
         /**
-          * Before rendering remote HTML, replace any data-tokens with their resolved values. This also commands this component to re-render it's HTML for data-changes. This can affect performance.  IMPORTANT: ONLY WORKS ON REMOTE HTML
+          * Before rendering remote HTML, replace any data tokens with their resolved values and re-render when data changes. This can affect performance.  IMPORTANT: ONLY WORKS ON REMOTE HTML
           * @default false
          */
         "resolveTokens": boolean;
@@ -1304,20 +1414,18 @@ export namespace Components {
          */
         "transition"?: string;
         /**
-          * The visit strategy for this do. once: persist the visit and never force it again always: do not persist, but don't don't show again in-session optional: do not force this view-do ever. It will be available by URL
+          * The visit strategy for this prompt: - `once`: persist the visit and do not force it again. - `always`: do not persist, and do not show again within the current session. - `optional`: never redirect automatically; remains accessible directly by URL.
           * @default 'once'
          */
         "visit": 'once' | 'always' | 'optional';
         /**
-          * If present, the expression must evaluate to true for this route to be sequenced by the parent view. The existence of this value overrides the visit strategy
+          * Optional data expression predicate that overrides `visit`. When it evaluates to true, the parent view sequences this prompt automatically.
          */
         "when"?: string;
     }
     /**
-     * The root element is the base container for the view-engine and its
-     * child elements. This element should contain root-level HTML that
-     * is global to every view along with \<n-view\>
-     * elements placed within any global-html.
+     * The root router container for the view engine and its child routes.
+     * Place global layout markup alongside `<n-view>` elements inside this container.
      * @system routing
      * @extension actions
      * @extension elements
@@ -1330,7 +1438,7 @@ export namespace Components {
          */
         "debug": boolean;
         /**
-          * Enable the not-found display. To customize it, use: slot="not-found"
+          * Enable the built-in not-found slot container. Provide fallback content using `slot="not-found"`.
           * @default false
          */
         "notFound": boolean;
@@ -1384,8 +1492,8 @@ export interface NVideoCustomEvent<T> extends CustomEvent<T> {
 }
 declare global {
     /**
-     * This element just holds data to express the actionEvent to fire. This element
-     * should always be the child of an n-action-activator.
+     * This element declares an action event to fire through the actions messaging system.
+     * It is typically placed as a child of an `<n-action-activator>` element.
      * @system actions
      */
     interface HTMLNActionElement extends Components.NAction, HTMLStencilElement {
@@ -1396,8 +1504,8 @@ declare global {
     };
     /**
      * This element defines how or when a group of actions are
-     * activated. The actions activated must be included between
-     * this elements tags.
+     * activated. The actions to activate must be included inside
+     * this element's tags.
      * @system actions
      */
     interface HTMLNActionActivatorElement extends Components.NActionActivator, HTMLStencilElement {
@@ -1460,8 +1568,8 @@ declare global {
         new (): HTMLNAppAnalyticsElement;
     };
     /**
-     * This element leverages the browser's web-share
-     * API to give the application a native-app feel.
+     * This element leverages the browser's Web Share API
+     * to share a title, text, and URL using native share targets.
      * @system app
      */
     interface HTMLNAppShareElement extends Components.NAppShare, HTMLStencilElement {
@@ -1471,8 +1579,9 @@ declare global {
         new (): HTMLNAppShareElement;
     };
     /**
-     * This element checks for the preferred light/dark theme preference of the
-     * user and sets the ui state: theme, accordingly.
+     * This element detects the user's preferred light or dark color scheme,
+     * toggles a dark-mode CSS class on the configured target element, and
+     * optionally renders a sun/moon SVG icon reflecting the active theme.
      * @system app
      */
     interface HTMLNAppThemeElement extends Components.NAppTheme, HTMLStencilElement {
@@ -1482,9 +1591,9 @@ declare global {
         new (): HTMLNAppThemeElement;
     };
     /**
-     * This element displays a checkbox to control the
-     * dark-theme setting applied to the ui.
-     * Default: user-preference
+     * This element renders a checkbox input that toggles the
+     * application's dark-theme state managed by `<n-app-theme>`.
+     * Default: follows the user's system preference.
      * @system app
      */
     interface HTMLNAppThemeSwitchElement extends Components.NAppThemeSwitch, HTMLStencilElement {
@@ -1508,9 +1617,8 @@ declare global {
         new (): HTMLNAudioElement;
     };
     /**
-     * This element represents an action to be fired. This
-     * specialized action encapsulates required parameters
-     * needed for audio-based actions, for music.
+     * This element represents a specialized audio action for controlling background
+     * music tracks. Place it inside an `<n-action-activator>` element.
      * @system audio
      * @system actions
      */
@@ -1521,11 +1629,11 @@ declare global {
         new (): HTMLNAudioActionMusicElement;
     };
     /**
-     * This element declares audio used within this \<n-view-prompt\> route.
-     * The \<n-audio-action-sound-load\> instructs the player to load audio files
-     * while defining play behaviors.
-     * The audio player will pre-load or play when the route is active.
-     * The player manages them according to their settings.
+     * This element declares background music audio to load for a page or `<n-view>` / `<n-view-prompt>` route.
+     * `<n-audio-action-music-load>` instructs the `<n-audio>` player to load, queue, or play music files
+     * while defining playback and discard behaviors.
+     * The audio player preloads or plays the track when rendered or activated,
+     * managing its lifecycle according to the configured settings.
      * @system audio
      * @system actions
      */
@@ -1536,9 +1644,8 @@ declare global {
         new (): HTMLNAudioActionMusicLoadElement;
     };
     /**
-     * This element represents an action to be fired. This
-     * specialized action encapsulates required parameters
-     * needed for audio-based actions, for sound.
+     * This element represents a specialized audio action for controlling sound effects
+     * and voice-over tracks. Place it inside an `<n-action-activator>` element.
      * @system audio
      * @system actions
      */
@@ -1549,11 +1656,11 @@ declare global {
         new (): HTMLNAudioActionSoundElement;
     };
     /**
-     * This element declares audio used within this \<n-view-prompt\> route.
-     * The \<n-audio-action-sound-load\> instructs the player to load audio files
-     * while defining play behaviors.
-     * The audio player will pre-load or play when the route is active.
-     * The player manages them according to their settings.
+     * This element declares sound effect or voice-over audio to load for a page or `<n-view>` / `<n-view-prompt>` route.
+     * `<n-audio-action-sound-load>` instructs the `<n-audio>` player to load or play sound files
+     * while defining playback and discard behaviors.
+     * The audio player preloads or plays the track when rendered or activated,
+     * managing its lifecycle according to the configured settings.
      * @system audio
      * @system actions
      */
@@ -1564,7 +1671,8 @@ declare global {
         new (): HTMLNAudioActionSoundLoadElement;
     };
     /**
-     * This element exposes a checkbox to enable or disable global audio for background sounds and video.
+     * This element renders a checkbox to enable/disable or mute/unmute global audio
+     * for background sounds and video, persisting the preference via a data provider.
      * @system audio
      */
     interface HTMLNAudioSwitchElement extends Components.NAudioSwitch, HTMLStencilElement {
@@ -1574,7 +1682,9 @@ declare global {
         new (): HTMLNAudioSwitchElement;
     };
     /**
-     * This component should surround the inner-content of a remote HTML file that can be prioritized during SPA navigation.
+     * Surrounds the primary inner content of a remote HTML document so it can be
+     * prioritized and extracted during SPA navigation with `<n-view>`, `<n-view-prompt>`,
+     * or `<n-content-include>`.
      * @system content
      */
     interface HTMLNContentElement extends Components.NContent, HTMLStencilElement {
@@ -1585,7 +1695,7 @@ declare global {
     };
     /**
      * This element fetches remote HTML and renders it safely and directly
-     * into the page when and where you tell it too, as soon as it renders.
+     * into the page when and where you tell it to, as soon as it renders.
      * @system content
      * @extension data
      * @extension elements
@@ -1613,9 +1723,9 @@ declare global {
         "referenced": ReferenceCompleteResults;
     }
     /**
-     * This element makes a single reference to script and css sources. It can
-     * be used by HTML fragment to ensure a reference is made, without worrying
-     * that it will create duplicate references.
+     * This element adds a single, deduplicated reference to external script and CSS
+     * resources. It can be placed inside HTML fragments or views to ensure a dependency
+     * is loaded once without creating duplicate `<script>` or `<link>` elements.
      * @system content
      */
     interface HTMLNContentReferenceElement extends Components.NContentReference, HTMLStencilElement {
@@ -1647,9 +1757,9 @@ declare global {
         new (): HTMLNContentRepeatElement;
     };
     /**
-     * Use this element to add a little flair to any HTML.
-     * It creates an entrance animation using the configured
-     * attributes to add pop to any page.
+     * Adds an entrance animation to any wrapped HTML when it scrolls into view
+     * using an `IntersectionObserver` and the configured direction, timing, and
+     * distance attributes.
      * @system content
      */
     interface HTMLNContentRevealElement extends Components.NContentReveal, HTMLStencilElement {
@@ -1659,10 +1769,9 @@ declare global {
         new (): HTMLNContentRevealElement;
     };
     /**
-     * This element conditionally renders child elements based on the
-     * configured predicate applied to the when value predicate.
-     * To learn more about predicates, check out the
-     * expressions documentation.
+     * Conditionally displays child content based on the data predicate
+     * expression provided in the `when` attribute. When the expression
+     * evaluates to `false`, the host element receives the `hidden` attribute.
      * @system content
      * @extension data
      */
@@ -1689,7 +1798,7 @@ declare global {
     /**
      * This element enables the Data Provider system. It hosts
      * the action-listener that registers providers.  Add this tag
-     * to that page to enable token-replacement.
+     * to the page to enable token-replacement.
      * @system data
      * @extension actions
      * @extension custom
@@ -1704,9 +1813,9 @@ declare global {
         "didConsent": CookieConsent;
     }
     /**
-     * This element enables the *Cookie Data Provider*,
-     * after requesting consent from the user. The consent
-     * message and the accept/reject button are customizable.
+     * This element enables the **Cookie Data Provider** after requesting
+     * consent from the user. The consent message and accept/reject controls
+     * are customizable via slots.
      * @system data
      * @extension actions
      * @extension provider
@@ -1726,8 +1835,8 @@ declare global {
         new (): HTMLNDataCookieElement;
     };
     /**
-     * This element enables the **Session Data Provider**.
-     * It leverages the short-lived browser storage.
+     * This element enables the **Session Data Provider**, backed by
+     * short-lived browser `sessionStorage`.
      * @system data
      * @extension actions
      * @extension provider
@@ -1739,8 +1848,8 @@ declare global {
         new (): HTMLNDataSessionElement;
     };
     /**
-     * This element enables the **Storage Data Provider**, that
-     * leverages the browsers 'long-term' data storage.
+     * This element enables the **Storage Data Provider**, backed by
+     * persistent browser `localStorage`.
      * @system data
      * @extension actions
      * @extension provider
@@ -1752,11 +1861,13 @@ declare global {
         new (): HTMLNDataStorageElement;
     };
     /**
-     * This element enables element manipulation through the n-actions element.
-     * Add it to the page to perform actions like 'add-css', toggle
-     * attributes or to execute functions on the DOM without code.
+     * This element enables declarative DOM manipulation through `<n-action topic="elements">`
+     * actions (such as `toggle-class`, `add-classes`, `remove-classes`, `set-attribute`,
+     * `remove-attribute`, and `call-method`), the `elements` data provider, and reactive
+     * element attributes (`n-show-when`, `n-hide-when`, `n-class-when`, `n-value-from`).
      * @system elements
      * @extension actions
+     * @extension provider
      */
     interface HTMLNElementsElement extends Components.NElements, HTMLStencilElement {
     }
@@ -1765,12 +1876,12 @@ declare global {
         new (): HTMLNElementsElement;
     };
     /**
-     * This element encapsulates a timed presentation. This element uses
-     * a child n-presentation-timer or n-video element to create time-events
-     * then it delegates those events to time-based action-activators.
-     * If enabled, the n-attributes for time will also get processed. This
-     * element also has the ability to go to the next route using the active
-     * route's 'goNext' function.
+     * This element encapsulates a timed presentation. It binds to a child or document
+     * `<n-presentation-timer>` or `<n-video>` element to receive timing events, then
+     * delegates those events to time-based `<n-action-activator>` and `<n-presentation-action>` elements.
+     * When `<n-elements>` is enabled, timed HTML attributes (`n-in-time`, `n-out-time`,
+     * `n-in-class`, `n-out-class`, `n-time-to`, `n-percentage-to`) are also processed.
+     * It can optionally navigate to the next route (or a target route) when the timer ends.
      * @system presentation
      * @extension elements
      */
@@ -1781,9 +1892,9 @@ declare global {
         new (): HTMLNPresentationElement;
     };
     /**
-     * This specialized action contains the time attribute,
-     * allowing it to be activated directly within the n-presentation
-     * element (no n-action-activator needed)
+     * This specialized action includes a `time` attribute, allowing it to be
+     * activated directly within an `<n-presentation>` element without needing
+     * an `<n-action-activator>` wrapper.
      * @system presentation
      * @system actions
      */
@@ -1797,9 +1908,8 @@ declare global {
         "ready": any;
     }
     /**
-     * This element creates a timer for the presentation
-     * element to use in place of a video, to time actions
-     * or manipulate HTML by time.
+     * This element creates an animation-frame timer for `<n-presentation>`
+     * to use in place of a video, enabling timed actions and timed HTML element updates.
      * @system presentation
      */
     interface HTMLNPresentationTimerElement extends Components.NPresentationTimer, HTMLStencilElement {
@@ -1820,9 +1930,13 @@ declare global {
         "ready": any;
     }
     /**
-     * This element enables the UI services. These are typically
-     * web element plug-ins to manage things like Modals, Drawers,
-     * menus, etc. The basic provider is used to toggle dark-mode.
+     * This element wraps a native `<video>` or Video.js 10 (`<video-player>`)
+     * element so it can act as a presentation timing source for `<n-presentation>`
+     * and respond to video actions (`play`, `pause`, `resume`, and `mute`) on the
+     * `video` action topic.
+     * When a `<video-player>` child is present (or `videojs`, `videojs-version`, or
+     * `videojs-src` is configured), `<n-video>` automatically loads Video.js 10 at
+     * runtime from jsDelivr CDN (`@videojs/cdn`).
      * @system video
      * @extension actions
      */
@@ -1841,9 +1955,9 @@ declare global {
         new (): HTMLNVideoElement;
     };
     /**
-     * This element displays a checkbox to control the autoplay setting,
-     * used for video playback - as well as automatic navigation to the
-     * next page, when a video ends. Default: enabled
+     * This element renders a checkbox to control the video autoplay setting,
+     * used for video playback as well as automatic navigation to the next page
+     * when a video ends. Enabled by default.
      * @system video
      */
     interface HTMLNVideoSwitchElement extends Components.NVideoSwitch, HTMLStencilElement {
@@ -1854,9 +1968,9 @@ declare global {
     };
     /**
      * The View element holds a segment of content visible only when
-     * a URL path matches. It defines a route and its content.
-     * This provides the declarative mechanism
-     * for in-page content/component routing by URL.
+     * a URL path matches. It defines a route and its content,
+     * providing a declarative mechanism for in-page content and
+     * component routing by URL.
      * @system routing
      * @extension data
      * @extension elements
@@ -1868,7 +1982,7 @@ declare global {
         new (): HTMLNViewElement;
     };
     /**
-     * Hide or show content based on the active route.
+     * Conditionally renders slotted content based on whether the active route matches.
      * @system routing
      */
     interface HTMLNViewDetectElement extends Components.NViewDetect, HTMLStencilElement {
@@ -1878,10 +1992,10 @@ declare global {
         new (): HTMLNViewDetectElement;
     };
     /**
-     * The element should be used in-place of an `a` tag to navigate without
-     * refreshing the page. This element supports an active-class that will
-     * be applied when the route in **href** matches the route of the app.
-     * This is helpful for displaying active routes in menus, bread-crumbs and tabs.
+     * Navigates between `<n-view>` routes without a full page reload, replacing
+     * standard `<a>` tags for client-side routing. Applies an active CSS class
+     * whenever the route specified in `path` matches the active application route.
+     * Helpful for highlighting active routes in menus, breadcrumbs, and tabs.
      * @system routing
      */
     interface HTMLNViewLinkElement extends Components.NViewLink, HTMLStencilElement {
@@ -1891,6 +2005,9 @@ declare global {
         new (): HTMLNViewLinkElement;
     };
     /**
+     * Renders a navigation link to the previous view in the route hierarchy.
+     * Automatically displays the previous route's page title when neither
+     * `text` nor default slot content is provided.
      * @system routing
      */
     interface HTMLNViewLinkBackElement extends Components.NViewLinkBack, HTMLStencilElement {
@@ -1900,11 +2017,12 @@ declare global {
         new (): HTMLNViewLinkBackElement;
     };
     /**
-     * Display a list of routes related to the current route.
-     * Modes:
-     * **siblings**: all routes at the same depth level (nav)
-     * **parents**: all parent routes. (breadcrumbs)
-     * **children**: all child routes within a hierarchy. (sub-menu)
+     * Displays a list of navigation links for routes related to the current route.
+     * Supported modes:
+     * - **siblings**: All routes at the same hierarchy level (navigation menus).
+     * - **parents**: All ancestor routes (breadcrumbs).
+     * - **children**: All direct child routes within the current hierarchy (sub-menus).
+     * - **tree**: Full hierarchical navigation tree of all registered routes and nested child routes.
      * @system routing
      */
     interface HTMLNViewLinkListElement extends Components.NViewLinkList, HTMLStencilElement {
@@ -1914,8 +2032,10 @@ declare global {
         new (): HTMLNViewLinkListElement;
     };
     /**
-     * This element will automatically go to the next
-     * view in the view.
+     * Renders a navigation link to the next view in the route sequence,
+     * validating any form inputs in the current view before navigating.
+     * Automatically displays the next route's page title when neither
+     * `text` nor default slot content is provided.
      * @system routing
      */
     interface HTMLNViewLinkNextElement extends Components.NViewLinkNext, HTMLStencilElement {
@@ -1925,9 +2045,8 @@ declare global {
         new (): HTMLNViewLinkNextElement;
     };
     /**
-     * This element should be placed at the end of the content,
-     * inside the n-views element. It shows up when no views
-     * above it resolve.
+     * Fallback view placed inside `<n-views>` that displays when no sibling
+     * `<n-view>` route matches the current URL.
      * @system routing
      */
     interface HTMLNViewNotFoundElement extends Components.NViewNotFound, HTMLStencilElement {
@@ -1937,10 +2056,10 @@ declare global {
         new (): HTMLNViewNotFoundElement;
     };
     /**
-     * This element represents a specialized child-route for a parent \<n-view\> element.
-     * It represents a sub-route that has required and workflow behaviors.
-     * They are used to create, wizards, input workflows, or step by step instructions or
-     * wherever you want guided or automatic navigation.
+     * Represents a specialized child route for a parent `<n-view>` element
+     * that adds required-step and conditional workflow behaviors.
+     * Use `<n-view-prompt>` to build wizards, onboarding flows, input prompts,
+     * or step-by-step instructions with guided or automatic navigation.
      * @system routing
      * @extension data
      * @extension elements
@@ -1952,10 +2071,8 @@ declare global {
         new (): HTMLNViewPromptElement;
     };
     /**
-     * The root element is the base container for the view-engine and its
-     * child elements. This element should contain root-level HTML that
-     * is global to every view along with \<n-view\>
-     * elements placed within any global-html.
+     * The root router container for the view engine and its child routes.
+     * Place global layout markup alongside `<n-view>` elements inside this container.
      * @system routing
      * @extension actions
      * @extension elements
@@ -2011,11 +2128,11 @@ declare global {
     }
 }
 declare namespace LocalJSX {
-    type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}` | `prop:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K | `prop:${K}`]?: never } | { [P in `prop:${K}`]: PropT } & { [P in K | `attr:${K}`]?: never };
+    type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K]?: never };
 
     /**
-     * This element just holds data to express the actionEvent to fire. This element
-     * should always be the child of an n-action-activator.
+     * This element declares an action event to fire through the actions messaging system.
+     * It is typically placed as a child of an `<n-action-activator>` element.
      * @system actions
      */
     interface NAction {
@@ -2024,18 +2141,18 @@ declare namespace LocalJSX {
          */
         "command": string;
         /**
-          * This is the topic this action-command is targeting.
+          * The topic this action command is targeting.
          */
         "topic": string;
         /**
-          * A predicate to evaluate prior to sending the action.
+          * A predicate expression to evaluate prior to sending the action.
          */
         "when"?: string;
     }
     /**
      * This element defines how or when a group of actions are
-     * activated. The actions activated must be included between
-     * this elements tags.
+     * activated. The actions to activate must be included inside
+     * this element's tags.
      * @system actions
      */
     interface NActionActivator {
@@ -2050,26 +2167,26 @@ declare namespace LocalJSX {
     | 'at-time-end'
     | 'on-exit';
         /**
-          * Turn on debug statements for load, update and render events.
+          * Turn on debug statements for load, update, and activation events.
           * @default false
          */
         "debug"?: boolean;
         /**
-          * Limit the activation to ONCE. This could be helpful if an action has side-effects if it is run multiple times.  Note: the activation state is stored in memory and does not persist across refreshes.
+          * Limit activation to once. Helpful when an action has side effects if executed multiple times.  Note: the activation state is stored in memory and does not persist across page refreshes.
           * @default false
          */
         "once"?: boolean;
         /**
-          * The element or elements to watch for events when using the OnElementEvent activation strategy. This element uses the HTML Element querySelectorAll function to find the element/s based on the query in this attribute.  If left blank, this element looks for child elements matching: 'a,button,input[type=button]'  For use with activate="on-element-event" and "at-time"
+          * The element or elements to watch for events when using the `on-element-event` activation strategy. Uses `document.querySelectorAll` to find elements matching this CSS selector.  If left blank, this element looks for child elements matching: `'a,button,input[type=button]'`  For use with `activate="on-element-event"`.
          */
         "targetElement"?: string;
         /**
-          * This is the name of the event/s to listen to on the target element separated by comma.
+          * The comma-separated list of DOM event names to listen for on the target element(s).
           * @default 'click,keydown'
          */
         "targetEvent"?: string;
         /**
-          * The time, in seconds at which the contained actions should be submitted.  For use with activate="at-time" Only!
+          * The time, in seconds, at which the contained actions should be submitted.  For use with `activate="at-time"` only.
          */
         "time"?: number;
     }
@@ -2085,28 +2202,28 @@ declare namespace LocalJSX {
      */
     interface NApp {
         /**
-          * This is the application default page description.
+          * The default page description for the application.
          */
         "appDescription"?: string;
         /**
-          * This is the application default page keywords.
+          * The default page keywords for the application.
          */
         "appKeywords"?: string;
         /**
-          * This is the application / site title. If the views have titles, this is added as a suffix.
+          * The application or site title. When child views define a page title, this value is appended as a suffix.
          */
         "appTitle"?: string;
         /**
-          * Turn on debugging to get helpful messages from the app, routing, data and action systems.
+          * Turn on debugging to log messages from the app, routing, data, and action systems.
           * @default false
          */
         "debug"?: boolean;
         /**
-          * These events are command-requests for action handlers to perform tasks. Any outside handlers should cancel the event.
+          * Emitted when command actions are dispatched on the NENT action bus. External handlers that process the action should cancel the event.
          */
         "onNent:actions"?: (event: NAppCustomEvent<any>) => void;
         /**
-          * Listen for events that occurred within the nent event system.
+          * Emitted when events occur within the NENT event bus.
          */
         "onNent:events"?: (event: NAppCustomEvent<any>) => void;
     }
@@ -2118,82 +2235,83 @@ declare namespace LocalJSX {
      */
     interface NAppAnalytics {
         /**
-          * Turn on debugging to get helpful messages from the app, routing, data and action systems.
+          * Turn on debugging to log analytics listener activity and received actions.
           * @default false
          */
         "debug"?: boolean;
         /**
-          * Raised analytics events.
+          * Emitted when an analytics `send-event` action is received.
          */
         "onCustom-event"?: (event: NAppAnalyticsCustomEvent<any>) => void;
         /**
-          * Page views.
+          * Emitted when the active route changes or a `send-page-view` action is received.
          */
         "onPage-view"?: (event: NAppAnalyticsCustomEvent<LocationSegments>) => void;
         /**
-          * View percentage views.
+          * Emitted when a `send-view-time` action is received with timing details.
          */
         "onView-time"?: (event: NAppAnalyticsCustomEvent<ViewTime>) => void;
     }
     /**
-     * This element leverages the browser's web-share
-     * API to give the application a native-app feel.
+     * This element leverages the browser's Web Share API
+     * to share a title, text, and URL using native share targets.
      * @system app
      */
     interface NAppShare {
         /**
-          * Headline for the share
+          * Title or headline for the shared content. Falls back to `document.title` when omitted.
          */
         "headline"?: string;
         /**
-          * The textual body of web share
+          * Descriptive text body for the shared content.
          */
         "text"?: string;
         /**
-          * The URL we are sharing
+          * The URL to share. Defaults to the page's canonical link or current location when omitted.
          */
         "url"?: string;
     }
     /**
-     * This element checks for the preferred light/dark theme preference of the
-     * user and sets the ui state: theme, accordingly.
+     * This element detects the user's preferred light or dark color scheme,
+     * toggles a dark-mode CSS class on the configured target element, and
+     * optionally renders a sun/moon SVG icon reflecting the active theme.
      * @system app
      */
     interface NAppTheme {
         /**
-          * Change the class name that is added to the target element when the theme is determined to be dark.
+          * CSS class name added to the target element when dark mode is active.
           * @default 'dark'
          */
         "darkClass"?: string;
         /**
-          * Display the user's system preference.
+          * Render a sun or moon SVG icon reflecting the current theme state.
           * @default false
          */
         "display"?: boolean;
         /**
-          * This element displays the current theme, unless in switch-mode, it will show the opposite.
+          * When `display` is enabled, invert the icon to show the theme that will be activated when switched.
           * @default false
          */
         "switch"?: boolean;
         /**
-          * Change the element that is decorated with the dark-mode class
+          * CSS selector (or `'body'`) for the element decorated with the dark-mode class.
           * @default 'body'
          */
         "targetElement"?: string;
     }
     /**
-     * This element displays a checkbox to control the
-     * dark-theme setting applied to the ui.
-     * Default: user-preference
+     * This element renders a checkbox input that toggles the
+     * application's dark-theme state managed by `<n-app-theme>`.
+     * Default: follows the user's system preference.
      * @system app
      */
     interface NAppThemeSwitch {
         /**
-          * The class to add to the inner input.
+          * CSS class name(s) applied to the inner checkbox input element.
          */
         "inputClass"?: string;
         /**
-          * The inner input ID
+          * The `id` attribute applied to the inner checkbox input element.
           * @default 'dark-mode'
          */
         "inputId"?: string;
@@ -2227,21 +2345,24 @@ declare namespace LocalJSX {
          */
         "display"?: boolean;
         /**
-          * The Howler.js Script Reference
+          * Custom script URL for Howler.js (overrides `howler-version`). Useful for self-hosting or custom CDN/bundle paths.
+         */
+        "howlerSrc"?: string;
+        /**
+          * The version of Howler.js to load at runtime from jsDelivr CDN. Overridden by `howler-src`.
           * @default '2.2.3'
          */
         "howlerVersion"?: string;
     }
     /**
-     * This element represents an action to be fired. This
-     * specialized action encapsulates required parameters
-     * needed for audio-based actions, for music.
+     * This element represents a specialized audio action for controlling background
+     * music tracks. Place it inside an `<n-action-activator>` element.
      * @system audio
      * @system actions
      */
     interface NAudioActionMusic {
         /**
-          * The command to execute.
+          * The music command to execute (`start`, `pause`, `resume`, `mute`, `volume`, or `seek`).
          */
         "command": | 'start'
     | 'pause'
@@ -2250,73 +2371,72 @@ declare namespace LocalJSX {
     | 'volume'
     | 'seek';
         /**
-          * Readonly topic
-          * @default AUDIO_TOPIC
+          * Readonly action topic (`audio`).
+          * @default 'audio'
          */
         "topic"?: "audio";
         /**
-          * The track to target.
+          * The identifier of the music track to target (used with `start` and `seek`).
          */
         "trackId"?: string;
         /**
-          * The value payload for the command.
+          * The value payload for the command (for example, `true`/`false` for `mute`, a level from `0` to `1` for `volume`, or seconds for `seek`).
          */
         "value"?: string | boolean | number;
         /**
-          * A predicate to evaluate prior to sending the action.
+          * A predicate expression to evaluate prior to sending the action.
          */
         "when"?: string;
     }
     /**
-     * This element declares audio used within this \<n-view-prompt\> route.
-     * The \<n-audio-action-sound-load\> instructs the player to load audio files
-     * while defining play behaviors.
-     * The audio player will pre-load or play when the route is active.
-     * The player manages them according to their settings.
+     * This element declares background music audio to load for a page or `<n-view>` / `<n-view-prompt>` route.
+     * `<n-audio-action-music-load>` instructs the `<n-audio>` player to load, queue, or play music files
+     * while defining playback and discard behaviors.
+     * The audio player preloads or plays the track when rendered or activated,
+     * managing its lifecycle according to the configured settings.
      * @system audio
      * @system actions
      */
     interface NAudioActionMusicLoad {
         /**
-          * If set, disables auto-rendering of this instance. To fetch the contents change to false or remove attribute.
+          * When `true`, defers sending the load action on render. Change to `false` or call `sendAction()` to load the track.
           * @default false
          */
         "deferLoad"?: boolean;
         /**
-          * The discard strategy the player should use for this file.
+          * The discard strategy the audio player should use for this track when routes change (`route`, `next`, or `none`).
           * @default 'route'
          */
         "discard"?: 'route' | 'next' | 'none';
         /**
-          * Set this to true to have the audio file loop.
+          * Set to `true` to loop the music track continuously.
           * @default false
          */
         "loop"?: boolean;
         /**
-          * This is the loading strategy that determines what it should do after the file is retrieved.
+          * The loading strategy that determines what the audio player should do after retrieving the file (`queue`, `play`, or `load`).
           * @default 'queue'
          */
         "mode"?: 'queue' | 'play' | 'load';
         /**
-          * The path to the audio-file.
+          * The URL or path to the music audio file.
           * @required
          */
         "src": string;
         /**
-          * The identifier for this music track
+          * The unique identifier for this music track.
          */
         "trackId": string;
     }
     /**
-     * This element represents an action to be fired. This
-     * specialized action encapsulates required parameters
-     * needed for audio-based actions, for sound.
+     * This element represents a specialized audio action for controlling sound effects
+     * and voice-over tracks. Place it inside an `<n-action-activator>` element.
      * @system audio
      * @system actions
      */
     interface NAudioActionSound {
         /**
-          * The command to execute.
+          * The sound command to execute (`start`, `pause`, `resume`, `mute`, `volume`, or `seek`).
          */
         "command": | 'start'
     | 'pause'
@@ -2325,90 +2445,93 @@ declare namespace LocalJSX {
     | 'volume'
     | 'seek';
         /**
-          * Readonly topic
+          * Readonly action topic (`audio`).
           * @default 'audio'
          */
         "topic"?: "audio";
         /**
-          * The track to target.
+          * The identifier of the sound track to target (used with `start` and `seek`).
          */
         "trackId"?: string;
         /**
-          * The value payload for the command.
+          * The value payload for the command (for example, `true`/`false` for `mute`, a level from `0` to `1` for `volume`, or seconds for `seek`).
          */
         "value"?: string | boolean | number;
         /**
-          * A predicate to evaluate prior to sending the action.
+          * A predicate expression to evaluate prior to sending the action.
          */
         "when"?: string;
     }
     /**
-     * This element declares audio used within this \<n-view-prompt\> route.
-     * The \<n-audio-action-sound-load\> instructs the player to load audio files
-     * while defining play behaviors.
-     * The audio player will pre-load or play when the route is active.
-     * The player manages them according to their settings.
+     * This element declares sound effect or voice-over audio to load for a page or `<n-view>` / `<n-view-prompt>` route.
+     * `<n-audio-action-sound-load>` instructs the `<n-audio>` player to load or play sound files
+     * while defining playback and discard behaviors.
+     * The audio player preloads or plays the track when rendered or activated,
+     * managing its lifecycle according to the configured settings.
      * @system audio
      * @system actions
      */
     interface NAudioActionSoundLoad {
         /**
-          * If set, disables auto-rendering of this instance. To fetch the contents change to false or remove attribute.
+          * When `true`, defers sending the load action on render. Change to `false` or call `sendAction()` to load the track.
           * @default false
          */
         "deferLoad"?: boolean;
         /**
-          * The discard strategy the player should use for this file.
+          * The discard strategy the audio player should use for this track when routes change (`route`, `next`, or `none`).
           * @default 'route'
          */
         "discard"?: 'route' | 'next' | 'none';
         /**
-          * This is the loading strategy that determines what it should do after the file is retrieved.
+          * The loading strategy that determines what the audio player should do after retrieving the file (`load`, `play`, or `queue`).
           * @default 'load'
          */
         "mode"?: 'queue' | 'play' | 'load';
         /**
-          * The path to the audio-file.
+          * The URL or path to the sound audio file.
          */
         "src": string;
         /**
-          * The identifier for this music track
+          * The unique identifier for this sound track.
          */
         "trackId": string;
     }
     /**
-     * This element exposes a checkbox to enable or disable global audio for background sounds and video.
+     * This element renders a checkbox to enable/disable or mute/unmute global audio
+     * for background sounds and video, persisting the preference via a data provider.
      * @system audio
      */
     interface NAudioSwitch {
         /**
-          * The data provider to store the audio state in.
+          * The name of the data provider used to persist the audio setting.
           * @default 'storage'
          */
         "dataProvider"?: string;
         /**
-          * Any classes to add to the input-element directly.
+          * CSS class name(s) to apply directly to the rendered checkbox `<input>` element.
          */
         "inputClass"?: string;
         /**
-          * The id field to add to the input-element directly.
+          * The `id` attribute to apply directly to the rendered checkbox `<input>` element.
          */
         "inputId"?: string;
         /**
-          * Which state property this switch controls.
+          * Which audio state property this switch controls (`enabled` or `muted`).
           * @default 'enabled'
          */
         "setting"?: 'muted' | 'enabled';
     }
     /**
-     * This component should surround the inner-content of a remote HTML file that can be prioritized during SPA navigation.
+     * Surrounds the primary inner content of a remote HTML document so it can be
+     * prioritized and extracted during SPA navigation with `<n-view>`, `<n-view-prompt>`,
+     * or `<n-content-include>`.
      * @system content
      */
     interface NContent {
     }
     /**
      * This element fetches remote HTML and renders it safely and directly
-     * into the page when and where you tell it too, as soon as it renders.
+     * into the page when and where you tell it to, as soon as it renders.
      * @system content
      * @extension data
      * @extension elements
@@ -2424,12 +2547,20 @@ declare namespace LocalJSX {
          */
         "json"?: string;
         /**
+          * Custom script URL for `jsonata` when using the `json` filter. Overrides `jsonata-version` and `<n-data jsonata-src>`. Useful for self-hosting or custom CDN/bundle paths.
+         */
+        "jsonataSrc"?: string;
+        /**
+          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `json` filter. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`.
+         */
+        "jsonataVersion"?: string;
+        /**
           * Cross Origin Mode
           * @default 'cors'
          */
         "mode"?: 'cors' | 'navigate' | 'no-cors' | 'same-origin';
         /**
-          * Before rendering HTML, replace any data-tokens with their resolved values. This also commands this element to re-render it's HTML for data-changes. This can affect performance.
+          * Before rendering HTML, replace any data-tokens with their resolved values. This also commands this element to re-render its HTML for data-changes. This can affect performance.
           * @default false
          */
         "resolveTokens"?: boolean;
@@ -2460,6 +2591,23 @@ declare namespace LocalJSX {
          */
         "json"?: string;
         /**
+          * Custom script URL for `jsonata` when using the `json` filter. Overrides `jsonata-version` and `<n-data jsonata-src>`. Useful for self-hosting or custom CDN/bundle paths.
+         */
+        "jsonataSrc"?: string;
+        /**
+          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `json` filter. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`.
+         */
+        "jsonataVersion"?: string;
+        /**
+          * Custom script URL for `mermaid` when markdown contains fenced `mermaid` diagram blocks (overrides `mermaid-version`). Useful for self-hosting.
+         */
+        "mermaidSrc"?: string;
+        /**
+          * The version of `mermaid` to load at runtime from jsDelivr CDN when markdown contains fenced `mermaid` diagram blocks. Overridden by `mermaid-src`.
+          * @default '11.4.1'
+         */
+        "mermaidVersion"?: string;
+        /**
           * Cross Origin Mode
           * @default 'cors'
          */
@@ -2470,7 +2618,16 @@ declare namespace LocalJSX {
          */
         "noCache"?: boolean;
         /**
-          * Before rendering HTML, replace any data-tokens with their resolved values. This also commands this element to re-render it's HTML for data-changes. This can affect performance.
+          * Custom script URL for `remarkable` (overrides `remarkable-version`). Useful for self-hosting or custom CDN/bundle paths.
+         */
+        "remarkableSrc"?: string;
+        /**
+          * The version of `remarkable` to load at runtime from jsDelivr CDN for rendering markdown. Overridden by `remarkable-src`.
+          * @default '2.0.1'
+         */
+        "remarkableVersion"?: string;
+        /**
+          * Before rendering HTML, replace any data-tokens with their resolved values. This also commands this element to re-render its HTML for data-changes. This can affect performance.
           * @default false
          */
         "resolveTokens"?: boolean;
@@ -2484,46 +2641,46 @@ declare namespace LocalJSX {
         "when"?: string;
     }
     /**
-     * This element makes a single reference to script and css sources. It can
-     * be used by HTML fragment to ensure a reference is made, without worrying
-     * that it will create duplicate references.
+     * This element adds a single, deduplicated reference to external script and CSS
+     * resources. It can be placed inside HTML fragments or views to ensure a dependency
+     * is loaded once without creating duplicate `<script>` or `<link>` elements.
      * @system content
      */
     interface NContentReference {
         /**
-          * If set, disables auto-rendering of this instance. To fetch the contents change to false or remove attribute.
+          * If set, disables auto-loading of this instance. Set to `false` or remove the attribute to load the references.
           * @default false
          */
         "deferLoad"?: boolean;
         /**
-          * When inline the link/script tags are rendered in-place rather than added to the head.
+          * When true, the `<link>` and `<script>` tags are appended inside this element rather than `document.head`.
           * @default false
          */
         "inline"?: boolean;
         /**
-          * Import the script file as a module.
+          * Import the script file as an ES module (`type="module"`).
           * @default false
          */
         "module"?: boolean;
         /**
-          * Declare the script only for use when modules aren't supported
+          * Mark the script with `nomodule` so it only runs when ES modules are not supported.
           * @default false
          */
         "noModule"?: boolean;
         /**
-          * This event is fired when the script and style elements are loaded or timed out. The value for each style and script will be true or false, for loaded or timedout, respectively.
+          * Fired when each configured stylesheet or script reference finishes loading or times out. The detail includes `{ type, loaded }` where `loaded` is `true` if loaded and `false` on timeout or when omitted.
          */
         "onReferenced"?: (event: NContentReferenceCustomEvent<ReferenceCompleteResults>) => void;
         /**
-          * The script file to reference.
+          * The script URL to reference.
          */
         "scriptSrc"?: string;
         /**
-          * The css file to reference
+          * The CSS stylesheet URL to reference.
          */
         "styleSrc"?: string;
         /**
-          * Timeout (in milliseconds) to wait for the references to load.
+          * Timeout (in milliseconds) to wait for each reference to load before resolving as not loaded.
           * @default 1000
          */
         "timeout"?: number;
@@ -2561,6 +2718,14 @@ declare namespace LocalJSX {
          */
         "itemsSrc"?: string;
         /**
+          * Custom script URL for `jsonata` when using the `filter` attribute. Overrides `jsonata-version` and `<n-data jsonata-src>`. Useful for self-hosting or custom CDN/bundle paths.
+         */
+        "jsonataSrc"?: string;
+        /**
+          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `filter` attribute. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`.
+         */
+        "jsonataVersion"?: string;
+        /**
           * Force render with data & route changes.
           * @default false
          */
@@ -2571,9 +2736,9 @@ declare namespace LocalJSX {
         "when"?: string;
     }
     /**
-     * Use this element to add a little flair to any HTML.
-     * It creates an entrance animation using the configured
-     * attributes to add pop to any page.
+     * Adds an entrance animation to any wrapped HTML when it scrolls into view
+     * using an `IntersectionObserver` and the configured direction, timing, and
+     * distance attributes.
      * @system content
      */
     interface NContentReveal {
@@ -2604,16 +2769,15 @@ declare namespace LocalJSX {
         "triggerDistance"?: string;
     }
     /**
-     * This element conditionally renders child elements based on the
-     * configured predicate applied to the when value predicate.
-     * To learn more about predicates, check out the
-     * expressions documentation.
+     * Conditionally displays child content based on the data predicate
+     * expression provided in the `when` attribute. When the expression
+     * evaluates to `false`, the host element receives the `hidden` attribute.
      * @system content
      * @extension data
      */
     interface NContentShow {
         /**
-          * The data expression to obtain a predicate for conditionally rendering the inner-contents of this element.
+          * The data predicate expression evaluated to conditionally show or hide the inner content of this element.
          */
         "when": string;
     }
@@ -2646,6 +2810,14 @@ declare namespace LocalJSX {
          */
         "graphql"?: boolean;
         /**
+          * Custom script URL for `jsonata` when using the `filter` attribute. Overrides `jsonata-version` and `<n-data jsonata-src>`. Useful for self-hosting or custom CDN/bundle paths.
+         */
+        "jsonataSrc"?: string;
+        /**
+          * The version of `jsonata` to load at runtime from jsDelivr CDN when using the `filter` attribute. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`.
+         */
+        "jsonataVersion"?: string;
+        /**
           * Cross Origin Mode
           * @default 'cors'
          */
@@ -2673,7 +2845,7 @@ declare namespace LocalJSX {
     /**
      * This element enables the Data Provider system. It hosts
      * the action-listener that registers providers.  Add this tag
-     * to that page to enable token-replacement.
+     * to the page to enable token-replacement.
      * @system data
      * @extension actions
      * @extension custom
@@ -2685,21 +2857,37 @@ declare namespace LocalJSX {
          */
         "debug"?: boolean;
         /**
+          * Custom script URL for `expr-eval` (overrides `expr-eval-version`). Useful for self-hosting or custom CDN/bundle paths.
+         */
+        "exprEvalSrc"?: string;
+        /**
+          * The version of `expr-eval` to load at runtime from jsDelivr CDN for evaluating data expressions and predicates. Defaults to `'2.0.2'`. Overridden by `expr-eval-src`.
+         */
+        "exprEvalVersion"?: string;
+        /**
+          * Custom default script URL for `jsonata` (overrides `jsonata-version`). Useful for self-hosting or custom CDN/bundle paths. Can be overridden per component with `jsonata-src`.
+         */
+        "jsonataSrc"?: string;
+        /**
+          * The default version of `jsonata` to load at runtime from jsDelivr CDN for expression and content filtering across components. Defaults to `'2.3.0'`. Overridden by `jsonata-src` or component-level `jsonata-version` / `jsonata-src` attributes.
+         */
+        "jsonataVersion"?: string;
+        /**
           * The wait-time, in seconds to wait for un-registered data providers found in an expression. This is to accommodate a possible lag between evaluation before the first predicate and the registration process.
          */
         "providerTimeout"?: number;
     }
     /**
-     * This element enables the *Cookie Data Provider*,
-     * after requesting consent from the user. The consent
-     * message and the accept/reject button are customizable.
+     * This element enables the **Cookie Data Provider** after requesting
+     * consent from the user. The consent message and accept/reject controls
+     * are customizable via slots.
      * @system data
      * @extension actions
      * @extension provider
      */
     interface NDataCookie {
         /**
-          * Provider name to use in nent expressions.
+          * Provider name to use in NENT data expressions and action topics.
           * @default 'cookie'
          */
         "name"?: string;
@@ -2708,53 +2896,55 @@ declare namespace LocalJSX {
          */
         "onDidConsent"?: (event: NDataCookieCustomEvent<CookieConsent>) => void;
         /**
-          * When skipConsent is true, the accept-cookies banner will not be displayed before accessing cookie-data.
+          * When `skip-consent` is true, the consent banner is hidden and the cookie data provider is registered immediately.
           * @default false
          */
         "skipConsent"?: boolean;
     }
     /**
-     * This element enables the **Session Data Provider**.
-     * It leverages the short-lived browser storage.
+     * This element enables the **Session Data Provider**, backed by
+     * short-lived browser `sessionStorage`.
      * @system data
      * @extension actions
      * @extension provider
      */
     interface NDataSession {
         /**
-          * The key prefix to use in storage
+          * Optional key prefix prepended to keys stored in `sessionStorage`.
          */
         "keyPrefix"?: string;
         /**
-          * Provider name to use in nent expressions.
+          * Provider name to use in NENT data expressions and action topics.
           * @default 'session'
          */
         "name"?: string;
     }
     /**
-     * This element enables the **Storage Data Provider**, that
-     * leverages the browsers 'long-term' data storage.
+     * This element enables the **Storage Data Provider**, backed by
+     * persistent browser `localStorage`.
      * @system data
      * @extension actions
      * @extension provider
      */
     interface NDataStorage {
         /**
-          * The key prefix to use in storage
+          * Optional key prefix prepended to keys stored in `localStorage`.
          */
         "keyPrefix"?: string;
         /**
-          * Provider name to use in nent expressions.
+          * Provider name to use in NENT data expressions and action topics.
           * @default 'storage'
          */
         "name"?: string;
     }
     /**
-     * This element enables element manipulation through the n-actions element.
-     * Add it to the page to perform actions like 'add-css', toggle
-     * attributes or to execute functions on the DOM without code.
+     * This element enables declarative DOM manipulation through `<n-action topic="elements">`
+     * actions (such as `toggle-class`, `add-classes`, `remove-classes`, `set-attribute`,
+     * `remove-attribute`, and `call-method`), the `elements` data provider, and reactive
+     * element attributes (`n-show-when`, `n-hide-when`, `n-class-when`, `n-value-from`).
      * @system elements
      * @extension actions
+     * @extension provider
      */
     interface NElements {
         /**
@@ -2764,40 +2954,40 @@ declare namespace LocalJSX {
         "debug"?: boolean;
     }
     /**
-     * This element encapsulates a timed presentation. This element uses
-     * a child n-presentation-timer or n-video element to create time-events
-     * then it delegates those events to time-based action-activators.
-     * If enabled, the n-attributes for time will also get processed. This
-     * element also has the ability to go to the next route using the active
-     * route's 'goNext' function.
+     * This element encapsulates a timed presentation. It binds to a child or document
+     * `<n-presentation-timer>` or `<n-video>` element to receive timing events, then
+     * delegates those events to time-based `<n-action-activator>` and `<n-presentation-action>` elements.
+     * When `<n-elements>` is enabled, timed HTML attributes (`n-in-time`, `n-out-time`,
+     * `n-in-class`, `n-out-class`, `n-time-to`, `n-percentage-to`) are also processed.
+     * It can optionally navigate to the next route (or a target route) when the timer ends.
      * @system presentation
      * @extension elements
      */
     interface NPresentation {
         /**
-          * Send analytics view-time percentages for this presentation using the event name
+          * Analytics event name used to report view-time percentages for this presentation.
          */
         "analyticsEvent"?: string;
         /**
-          * To debug timed elements, set this value to true.
+          * Enable debug logging for presentation timing, timed elements, and route sync events.
           * @default false
          */
         "debug"?: boolean;
         /**
-          * Go to the next view after the timer ends
+          * Navigate to the next route when the timer ends (`true`), or to a specific route path string.
           * @default false
          */
         "nextAfter"?: boolean | string;
         /**
-          * The element selector for the timer-element to bind for interval events. If left blank, it looks first an n-timer, then for the first n-video.  If none are found, it creates one manually and starts it immediately
+          * CSS selector for the timer element to bind for interval and end events. If omitted, searches for `<n-presentation-timer>` first, then `<n-video>`.
           * @default null
          */
         "timerElement"?: string | null;
     }
     /**
-     * This specialized action contains the time attribute,
-     * allowing it to be activated directly within the n-presentation
-     * element (no n-action-activator needed)
+     * This specialized action includes a `time` attribute, allowing it to be
+     * activated directly within an `<n-presentation>` element without needing
+     * an `<n-action-activator>` wrapper.
      * @system presentation
      * @system actions
      */
@@ -2807,144 +2997,169 @@ declare namespace LocalJSX {
          */
         "command": string;
         /**
-          * The time this should execute
+          * The elapsed time in seconds at which this action should execute, or `'end'` to execute when the presentation finishes.
          */
         "time"?: number | 'end';
         /**
-          * This is the topic this action-command is targeting.
+          * The topic this action command is targeting.
          */
         "topic": string;
         /**
-          * A predicate to evaluate prior to sending the action.
+          * A predicate expression to evaluate prior to sending the action.
          */
         "when"?: string;
     }
     /**
-     * This element creates a timer for the presentation
-     * element to use in place of a video, to time actions
-     * or manipulate HTML by time.
+     * This element creates an animation-frame timer for `<n-presentation>`
+     * to use in place of a video, enabling timed actions and timed HTML element updates.
      * @system presentation
      */
     interface NPresentationTimer {
         /**
-          * To debug timed elements, set this value to true.
+          * Enable debug logging for timer ticks and lifecycle events.
           * @default false
          */
         "debug"?: boolean;
         /**
-          * If set, disables auto-starting the timer on render. This will be removed if in a view, when the view is activated or when the start method is called.
+          * When `true`, marks the timer to defer initial loading until activated or `begin()` is called.
           * @default false
          */
         "deferLoad"?: boolean;
         /**
-          * Display elapsed seconds
+          * When `true`, renders the elapsed time in seconds inside the element.
           * @default false
          */
         "display"?: boolean;
         /**
-          * Duration before the timer stops and raises the ended event (seconds). 0 = never
+          * Duration in seconds before the timer stops and raises the ended event. Set to `0` to run indefinitely.
           * @default 0
          */
         "duration"?: number;
         /**
-          * Interval in milliseconds to request between the getAnimationFrame. This affects the precision.
+          * Interval in milliseconds between animation frame updates, controlling timer precision.
           * @default 200
          */
         "interval"?: number;
         /**
-          * Ready event letting the presentation layer know it can begin.
+          * Emitted once the timer is initialized, signaling `<n-presentation>` that it can begin.
          */
         "onReady"?: (event: NPresentationTimerCustomEvent<any>) => void;
         /**
-          * Normalized timer.
+          * Normalized `ITimer` instance exposed to `<n-presentation>`.
          */
         "timer": ITimer;
     }
     /**
-     * This element enables the UI services. These are typically
-     * web element plug-ins to manage things like Modals, Drawers,
-     * menus, etc. The basic provider is used to toggle dark-mode.
+     * This element wraps a native `<video>` or Video.js 10 (`<video-player>`)
+     * element so it can act as a presentation timing source for `<n-presentation>`
+     * and respond to video actions (`play`, `pause`, `resume`, and `mute`) on the
+     * `video` action topic.
+     * When a `<video-player>` child is present (or `videojs`, `videojs-version`, or
+     * `videojs-src` is configured), `<n-video>` automatically loads Video.js 10 at
+     * runtime from jsDelivr CDN (`@videojs/cdn`).
      * @system video
      * @extension actions
      */
     interface NVideo {
         /**
-          * To debug timed elements, set this value to true.
+          * Enable debug logging for video timer and action events.
           * @default false
          */
         "debug"?: boolean;
         /**
-          * Provide the element property name that holds the duration time in seconds. Default is duration
+          * The property name on the target media element that holds the total duration in seconds. Default is `duration`.
           * @default 'duration'
          */
         "durationProperty"?: string;
         /**
-          * Provider the end event name. Default is ended
+          * The DOM event name emitted when media playback ends. Default is `ended`.
           * @default 'ended'
          */
         "endEvent"?: string;
         /**
-          * Ready event letting the presentation layer know it can begin.
+          * Emitted when the target media element is ready and the timer is initialized, signaling `<n-presentation>` that it can begin listening.
          */
         "onReady"?: (event: NVideoCustomEvent<any>) => void;
         /**
-          * Provide the ready event name. Default is ready
+          * The DOM event name emitted when the media element is ready for playback. For native `<video>` elements, use `loadedmetadata` or `canplay`. When wrapping a Video.js 10 `<video-player>`, `loadedmetadata` is also observed automatically. Default is `ready`.
           * @default 'ready'
          */
         "readyEvent"?: string;
         /**
-          * Provide the element selector for the media object that can provide time-updates and media-end events.
+          * CSS selector for the child media element that emits time-update, ready, and ended events.
           * @default 'video'
          */
         "targetElement"?: string;
         /**
-          * Provide the time-event name. Default is timeupdate
+          * The DOM event name emitted when playback time updates. Default is `timeupdate`.
           * @default 'timeupdate'
          */
         "timeEvent"?: string;
         /**
-          * Provide the element property name that holds the current time in seconds. Default is currentTime
+          * The property name on the target media element that holds the current playback time in seconds. Default is `currentTime`.
           * @default 'currentTime'
          */
         "timeProperty"?: string;
         /**
-          * Normalized timer.
+          * Normalized `ITimer` instance created once the target media element emits its ready event.
          */
         "timer": ITimer;
+        /**
+          * Load Video.js 10 (`@videojs/cdn`) at runtime from jsDelivr CDN. Enabled automatically when a `<video-player>` child or `videojs-version` / `videojs-src` attribute is present.
+          * @default false
+         */
+        "videojs"?: boolean;
+        /**
+          * The `@videojs/cdn` v10 bundle preset to load when using `videojs-version`: `'video'` (default skin), `'video-neutral'`, `'video-compat'`, `'video-scaffold'`, or `'video-player'` (unstyled player only).
+          * @default 'video'
+         */
+        "videojsSkin"?: | 'video'
+    | 'video-neutral'
+    | 'video-compat'
+    | 'video-scaffold'
+    | 'video-player';
+        /**
+          * Custom ES module script URL for Video.js 10 (overrides `videojs-version` and `videojs-skin`). Useful for self-hosting or custom CDN paths.
+         */
+        "videojsSrc"?: string;
+        /**
+          * The exact version of `@videojs/cdn` (Video.js 10) to load at runtime from jsDelivr CDN when Video.js is enabled. Defaults to `'10.10.0'`. Overridden by `videojs-src`.
+         */
+        "videojsVersion"?: string;
     }
     /**
-     * This element displays a checkbox to control the autoplay setting,
-     * used for video playback - as well as automatic navigation to the
-     * next page, when a video ends. Default: enabled
+     * This element renders a checkbox to control the video autoplay setting,
+     * used for video playback as well as automatic navigation to the next page
+     * when a video ends. Enabled by default.
      * @system video
      */
     interface NVideoSwitch {
         /**
-          * The data provider to store the audio-enabled state in.
+          * The name of the data provider used to persist the video autoplay state.
           * @default 'storage'
          */
         "dataProvider"?: string;
         /**
-          * Any classes to add to the input-element directly.
+          * CSS class name(s) to apply directly to the rendered checkbox `<input>` element.
          */
         "inputClass"?: string;
         /**
-          * The id field to add to the input-element directly.
+          * The `id` attribute to apply directly to the rendered checkbox `<input>` element.
          */
         "inputId"?: string;
     }
     /**
      * The View element holds a segment of content visible only when
-     * a URL path matches. It defines a route and its content.
-     * This provides the declarative mechanism
-     * for in-page content/component routing by URL.
+     * a URL path matches. It defines a route and its content,
+     * providing a declarative mechanism for in-page content and
+     * component routing by URL.
      * @system routing
      * @extension data
      * @extension elements
      */
     interface NView {
         /**
-          * Remote URL for this Route's content.
+          * Remote URL for this route's exact-match HTML content, injected into the `content` slot.
          */
         "contentSrc"?: string;
         /**
@@ -2958,7 +3173,7 @@ declare namespace LocalJSX {
          */
         "exact"?: boolean;
         /**
-          * Cross Origin Mode if the content is pulled from a remote location
+          * Cross-origin fetch mode when loading remote HTML content.
           * @default 'cors'
          */
         "mode"?: 'cors' | 'navigate' | 'no-cors' | 'same-origin';
@@ -2983,7 +3198,7 @@ declare namespace LocalJSX {
          */
         "pageRobots"?: 'all' | 'noindex' | 'nofollow' | 'none';
         /**
-          * The title for this view. This is prefixed before the app title configured in n-views
+          * The title for this view. Prefixed before the app title configured on `<n-app>` (or the document title).
           * @default ''
          */
         "pageTitle"?: string;
@@ -2992,7 +3207,7 @@ declare namespace LocalJSX {
          */
         "path": string;
         /**
-          * Before rendering remote HTML, replace any data-tokens with their resolved values. This also commands this element to re-render it's HTML for data-changes. This can affect performance.  IMPORTANT: ONLY WORKS ON REMOTE HTML
+          * Before rendering remote HTML, replace any data tokens with their resolved values and re-render when data changes. This can affect performance.  IMPORTANT: ONLY WORKS ON REMOTE HTML
           * @default false
          */
         "resolveTokens"?: boolean;
@@ -3006,7 +3221,7 @@ declare namespace LocalJSX {
          */
         "scrollTopOffset"?: number;
         /**
-          * Remote URL for this route's HTML. HTML from this URL will be not be assigned to any slot.  You can add slot='content' to any containers within this HTML if you have a mix of HTML for this exact-route and its children.
+          * Remote URL for this route's HTML. HTML from this URL will not be assigned to any named slot.  You can add `slot="content"` to containers within this HTML when mixing exact-route content and child routes.
          */
         "src"?: string;
         /**
@@ -3015,34 +3230,34 @@ declare namespace LocalJSX {
         "transition"?: string;
     }
     /**
-     * Hide or show content based on the active route.
+     * Conditionally renders slotted content based on whether the active route matches.
      * @system routing
      */
     interface NViewDetect {
         /**
-          * Only active on the exact href match, and not on child routes
+          * Only match when the active route matches `route` exactly, excluding child routes.
           * @default false
          */
         "exact"?: boolean;
         /**
-          * The route that will toggle the active slot of this component
+          * The route path that activates the `active` slot when matched.
          */
         "route": string;
         /**
-          * Optional Regex value to route match on
+          * Optional regular expression pattern to match against the active route.
          */
         "routeMatch"?: Path;
         /**
-          * Only active on the exact href match using every aspect of the URL including parameters.
+          * Match strictly, including trailing slashes and case sensitivity.
           * @default true
          */
         "strict"?: boolean;
     }
     /**
-     * The element should be used in-place of an `a` tag to navigate without
-     * refreshing the page. This element supports an active-class that will
-     * be applied when the route in **href** matches the route of the app.
-     * This is helpful for displaying active routes in menus, bread-crumbs and tabs.
+     * Navigates between `<n-view>` routes without a full page reload, replacing
+     * standard `<a>` tags for client-side routing. Applies an active CSS class
+     * whenever the route specified in `path` matches the active application route.
+     * Helpful for highlighting active routes in menus, breadcrumbs, and tabs.
      * @system routing
      */
     interface NViewLink {
@@ -3057,7 +3272,7 @@ declare namespace LocalJSX {
          */
         "debug"?: boolean;
         /**
-          * Only active on the exact href match, and not on child routes
+          * Only apply the active class on an exact path match, and not on child routes.
           * @default false
          */
         "exact"?: boolean;
@@ -3070,7 +3285,7 @@ declare namespace LocalJSX {
          */
         "path": string;
         /**
-          * Only active on the exact href match using every aspect of the URL including parameters.
+          * Require a strict path match including trailing slashes and case sensitivity.
           * @default true
          */
         "strict"?: boolean;
@@ -3081,24 +3296,28 @@ declare namespace LocalJSX {
         "validate"?: boolean;
     }
     /**
+     * Renders a navigation link to the previous view in the route hierarchy.
+     * Automatically displays the previous route's page title when neither
+     * `text` nor default slot content is provided.
      * @system routing
      */
     interface NViewLinkBack {
         /**
-          * The class to add to the anchor tag.
+          * CSS class name(s) applied to the inner anchor tag.
          */
         "linkClass"?: string;
         /**
-          * The link text
+          * Explicit link label text. Overrides the previous route's resolved page title.
          */
         "text"?: string;
     }
     /**
-     * Display a list of routes related to the current route.
-     * Modes:
-     * **siblings**: all routes at the same depth level (nav)
-     * **parents**: all parent routes. (breadcrumbs)
-     * **children**: all child routes within a hierarchy. (sub-menu)
+     * Displays a list of navigation links for routes related to the current route.
+     * Supported modes:
+     * - **siblings**: All routes at the same hierarchy level (navigation menus).
+     * - **parents**: All ancestor routes (breadcrumbs).
+     * - **children**: All direct child routes within the current hierarchy (sub-menus).
+     * - **tree**: Full hierarchical navigation tree of all registered routes and nested child routes.
      * @system routing
      */
     interface NViewLinkList {
@@ -3128,35 +3347,36 @@ declare namespace LocalJSX {
          */
         "listClass"?: string;
         /**
-          * The display mode for which routes to display.
+          * The display mode for which routes to display: `'parents'` (breadcrumbs), `'siblings'`, `'children'`, or `'tree'` (full nested hierarchy).
           * @default 'parents'
          */
-        "mode"?: 'children' | 'parents' | 'siblings';
+        "mode"?: 'children' | 'parents' | 'siblings' | 'tree';
     }
     /**
-     * This element will automatically go to the next
-     * view in the view.
+     * Renders a navigation link to the next view in the route sequence,
+     * validating any form inputs in the current view before navigating.
+     * Automatically displays the next route's page title when neither
+     * `text` nor default slot content is provided.
      * @system routing
      */
     interface NViewLinkNext {
         /**
-          * The class to add to the anchor tag.
+          * CSS class name(s) applied to the inner anchor tag.
          */
         "linkClass"?: string;
         /**
-          * The link text
+          * Explicit link label text. Overrides the next route's resolved page title.
          */
         "text"?: string;
     }
     /**
-     * This element should be placed at the end of the content,
-     * inside the n-views element. It shows up when no views
-     * above it resolve.
+     * Fallback view placed inside `<n-views>` that displays when no sibling
+     * `<n-view>` route matches the current URL.
      * @system routing
      */
     interface NViewNotFound {
         /**
-          * The title for this view. This is prefixed before the app title configured in n-views
+          * The title for this fallback view. Prefixed before the app title configured on `<n-app>` (or the document title).
           * @default 'Not Found'
          */
         "pageTitle"?: string;
@@ -3171,21 +3391,21 @@ declare namespace LocalJSX {
         "transition"?: string;
     }
     /**
-     * This element represents a specialized child-route for a parent \<n-view\> element.
-     * It represents a sub-route that has required and workflow behaviors.
-     * They are used to create, wizards, input workflows, or step by step instructions or
-     * wherever you want guided or automatic navigation.
+     * Represents a specialized child route for a parent `<n-view>` element
+     * that adds required-step and conditional workflow behaviors.
+     * Use `<n-view-prompt>` to build wizards, onboarding flows, input prompts,
+     * or step-by-step instructions with guided or automatic navigation.
      * @system routing
      * @extension data
      * @extension elements
      */
     interface NViewPrompt {
         /**
-          * Remote URL for HTML content. Content from this URL will be assigned the 'content' slot.
+          * Remote URL for HTML content. Content fetched from this URL is injected into the `content` slot.
          */
         "contentSrc"?: string;
         /**
-          * To debug timed elements, set this value to true.
+          * Turn on debug logging for load, update, and render events.
           * @default false
          */
         "debug"?: boolean;
@@ -3195,12 +3415,12 @@ declare namespace LocalJSX {
          */
         "exact"?: boolean;
         /**
-          * Cross Origin Mode if the content is pulled from a remote location
+          * Cross-origin fetch mode when loading remote HTML content.
           * @default 'cors'
          */
         "mode"?: 'cors' | 'navigate' | 'no-cors' | 'same-origin';
         /**
-          * Force render with data & route changes.
+          * Force remote content to be re-fetched on subsequent route changes.
           * @default false
          */
         "noCache"?: boolean;
@@ -3220,7 +3440,7 @@ declare namespace LocalJSX {
          */
         "pageRobots"?: 'all' | 'noindex' | 'nofollow' | 'none';
         /**
-          * The title for this view. This is prefixed before the app title configured in n-views
+          * The title for this prompt view. Prefixed before the app title configured on `<n-app>` (or the document title).
           * @default ''
          */
         "pageTitle"?: string;
@@ -3229,7 +3449,7 @@ declare namespace LocalJSX {
          */
         "path": string;
         /**
-          * Before rendering remote HTML, replace any data-tokens with their resolved values. This also commands this component to re-render it's HTML for data-changes. This can affect performance.  IMPORTANT: ONLY WORKS ON REMOTE HTML
+          * Before rendering remote HTML, replace any data tokens with their resolved values and re-render when data changes. This can affect performance.  IMPORTANT: ONLY WORKS ON REMOTE HTML
           * @default false
          */
         "resolveTokens"?: boolean;
@@ -3246,20 +3466,18 @@ declare namespace LocalJSX {
          */
         "transition"?: string;
         /**
-          * The visit strategy for this do. once: persist the visit and never force it again always: do not persist, but don't don't show again in-session optional: do not force this view-do ever. It will be available by URL
+          * The visit strategy for this prompt: - `once`: persist the visit and do not force it again. - `always`: do not persist, and do not show again within the current session. - `optional`: never redirect automatically; remains accessible directly by URL.
           * @default 'once'
          */
         "visit"?: 'once' | 'always' | 'optional';
         /**
-          * If present, the expression must evaluate to true for this route to be sequenced by the parent view. The existence of this value overrides the visit strategy
+          * Optional data expression predicate that overrides `visit`. When it evaluates to true, the parent view sequences this prompt automatically.
          */
         "when"?: string;
     }
     /**
-     * The root element is the base container for the view-engine and its
-     * child elements. This element should contain root-level HTML that
-     * is global to every view along with \<n-view\>
-     * elements placed within any global-html.
+     * The root router container for the view engine and its child routes.
+     * Place global layout markup alongside `<n-view>` elements inside this container.
      * @system routing
      * @extension actions
      * @extension elements
@@ -3272,7 +3490,7 @@ declare namespace LocalJSX {
          */
         "debug"?: boolean;
         /**
-          * Enable the not-found display. To customize it, use: slot="not-found"
+          * Enable the built-in not-found slot container. Provide fallback content using `slot="not-found"`.
           * @default false
          */
         "notFound"?: boolean;
@@ -3344,6 +3562,7 @@ declare namespace LocalJSX {
     }
     interface NAudioAttributes {
         "howlerVersion": string;
+        "howlerSrc": string;
         "display": boolean;
         "debug": boolean;
         "dataProvider": boolean;
@@ -3400,6 +3619,8 @@ declare namespace LocalJSX {
         "deferLoad": boolean;
         "when": string;
         "json": string;
+        "jsonataVersion": string;
+        "jsonataSrc": string;
     }
     interface NContentMarkdownAttributes {
         "src": string;
@@ -3409,6 +3630,12 @@ declare namespace LocalJSX {
         "when": string;
         "noCache": boolean;
         "json": string;
+        "remarkableVersion": string;
+        "remarkableSrc": string;
+        "jsonataVersion": string;
+        "jsonataSrc": string;
+        "mermaidVersion": string;
+        "mermaidSrc": string;
     }
     interface NContentReferenceAttributes {
         "styleSrc": string;
@@ -3423,6 +3650,8 @@ declare namespace LocalJSX {
         "items": string;
         "itemsSrc": string;
         "filter": string;
+        "jsonataVersion": string;
+        "jsonataSrc": string;
         "deferLoad": boolean;
         "debug": boolean;
         "noCache": boolean;
@@ -3443,6 +3672,8 @@ declare namespace LocalJSX {
         "deferLoad": boolean;
         "src": string;
         "filter": string;
+        "jsonataVersion": string;
+        "jsonataSrc": string;
         "debug": boolean;
         "noCache": boolean;
         "when": string;
@@ -3452,6 +3683,10 @@ declare namespace LocalJSX {
     interface NDataAttributes {
         "debug": boolean;
         "providerTimeout": number;
+        "exprEvalVersion": string;
+        "exprEvalSrc": string;
+        "jsonataVersion": string;
+        "jsonataSrc": string;
     }
     interface NDataCookieAttributes {
         "skipConsent": boolean;
@@ -3494,6 +3729,14 @@ declare namespace LocalJSX {
         "timeProperty": string;
         "durationProperty": string;
         "endEvent": string;
+        "videojs": boolean;
+        "videojsVersion": string;
+        "videojsSrc": string;
+        "videojsSkin": | 'video'
+    | 'video-neutral'
+    | 'video-compat'
+    | 'video-scaffold'
+    | 'video-player';
         "debug": boolean;
     }
     interface NVideoSwitchAttributes {
@@ -3537,7 +3780,7 @@ declare namespace LocalJSX {
         "linkClass": string;
     }
     interface NViewLinkListAttributes {
-        "mode": 'children' | 'parents' | 'siblings';
+        "mode": 'children' | 'parents' | 'siblings' | 'tree';
         "activeClass": string;
         "linkClass": string;
         "listClass": string;
@@ -3628,15 +3871,15 @@ declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
             /**
-             * This element just holds data to express the actionEvent to fire. This element
-             * should always be the child of an n-action-activator.
+             * This element declares an action event to fire through the actions messaging system.
+             * It is typically placed as a child of an `<n-action-activator>` element.
              * @system actions
              */
             "n-action": LocalJSX.IntrinsicElements["n-action"] & JSXBase.HTMLAttributes<HTMLNActionElement>;
             /**
              * This element defines how or when a group of actions are
-             * activated. The actions activated must be included between
-             * this elements tags.
+             * activated. The actions to activate must be included inside
+             * this element's tags.
              * @system actions
              */
             "n-action-activator": LocalJSX.IntrinsicElements["n-action-activator"] & JSXBase.HTMLAttributes<HTMLNActionActivatorElement>;
@@ -3659,21 +3902,22 @@ declare module "@stencil/core" {
              */
             "n-app-analytics": LocalJSX.IntrinsicElements["n-app-analytics"] & JSXBase.HTMLAttributes<HTMLNAppAnalyticsElement>;
             /**
-             * This element leverages the browser's web-share
-             * API to give the application a native-app feel.
+             * This element leverages the browser's Web Share API
+             * to share a title, text, and URL using native share targets.
              * @system app
              */
             "n-app-share": LocalJSX.IntrinsicElements["n-app-share"] & JSXBase.HTMLAttributes<HTMLNAppShareElement>;
             /**
-             * This element checks for the preferred light/dark theme preference of the
-             * user and sets the ui state: theme, accordingly.
+             * This element detects the user's preferred light or dark color scheme,
+             * toggles a dark-mode CSS class on the configured target element, and
+             * optionally renders a sun/moon SVG icon reflecting the active theme.
              * @system app
              */
             "n-app-theme": LocalJSX.IntrinsicElements["n-app-theme"] & JSXBase.HTMLAttributes<HTMLNAppThemeElement>;
             /**
-             * This element displays a checkbox to control the
-             * dark-theme setting applied to the ui.
-             * Default: user-preference
+             * This element renders a checkbox input that toggles the
+             * application's dark-theme state managed by `<n-app-theme>`.
+             * Default: follows the user's system preference.
              * @system app
              */
             "n-app-theme-switch": LocalJSX.IntrinsicElements["n-app-theme-switch"] & JSXBase.HTMLAttributes<HTMLNAppThemeSwitchElement>;
@@ -3687,54 +3931,55 @@ declare module "@stencil/core" {
              */
             "n-audio": LocalJSX.IntrinsicElements["n-audio"] & JSXBase.HTMLAttributes<HTMLNAudioElement>;
             /**
-             * This element represents an action to be fired. This
-             * specialized action encapsulates required parameters
-             * needed for audio-based actions, for music.
+             * This element represents a specialized audio action for controlling background
+             * music tracks. Place it inside an `<n-action-activator>` element.
              * @system audio
              * @system actions
              */
             "n-audio-action-music": LocalJSX.IntrinsicElements["n-audio-action-music"] & JSXBase.HTMLAttributes<HTMLNAudioActionMusicElement>;
             /**
-             * This element declares audio used within this \<n-view-prompt\> route.
-             * The \<n-audio-action-sound-load\> instructs the player to load audio files
-             * while defining play behaviors.
-             * The audio player will pre-load or play when the route is active.
-             * The player manages them according to their settings.
+             * This element declares background music audio to load for a page or `<n-view>` / `<n-view-prompt>` route.
+             * `<n-audio-action-music-load>` instructs the `<n-audio>` player to load, queue, or play music files
+             * while defining playback and discard behaviors.
+             * The audio player preloads or plays the track when rendered or activated,
+             * managing its lifecycle according to the configured settings.
              * @system audio
              * @system actions
              */
             "n-audio-action-music-load": LocalJSX.IntrinsicElements["n-audio-action-music-load"] & JSXBase.HTMLAttributes<HTMLNAudioActionMusicLoadElement>;
             /**
-             * This element represents an action to be fired. This
-             * specialized action encapsulates required parameters
-             * needed for audio-based actions, for sound.
+             * This element represents a specialized audio action for controlling sound effects
+             * and voice-over tracks. Place it inside an `<n-action-activator>` element.
              * @system audio
              * @system actions
              */
             "n-audio-action-sound": LocalJSX.IntrinsicElements["n-audio-action-sound"] & JSXBase.HTMLAttributes<HTMLNAudioActionSoundElement>;
             /**
-             * This element declares audio used within this \<n-view-prompt\> route.
-             * The \<n-audio-action-sound-load\> instructs the player to load audio files
-             * while defining play behaviors.
-             * The audio player will pre-load or play when the route is active.
-             * The player manages them according to their settings.
+             * This element declares sound effect or voice-over audio to load for a page or `<n-view>` / `<n-view-prompt>` route.
+             * `<n-audio-action-sound-load>` instructs the `<n-audio>` player to load or play sound files
+             * while defining playback and discard behaviors.
+             * The audio player preloads or plays the track when rendered or activated,
+             * managing its lifecycle according to the configured settings.
              * @system audio
              * @system actions
              */
             "n-audio-action-sound-load": LocalJSX.IntrinsicElements["n-audio-action-sound-load"] & JSXBase.HTMLAttributes<HTMLNAudioActionSoundLoadElement>;
             /**
-             * This element exposes a checkbox to enable or disable global audio for background sounds and video.
+             * This element renders a checkbox to enable/disable or mute/unmute global audio
+             * for background sounds and video, persisting the preference via a data provider.
              * @system audio
              */
             "n-audio-switch": LocalJSX.IntrinsicElements["n-audio-switch"] & JSXBase.HTMLAttributes<HTMLNAudioSwitchElement>;
             /**
-             * This component should surround the inner-content of a remote HTML file that can be prioritized during SPA navigation.
+             * Surrounds the primary inner content of a remote HTML document so it can be
+             * prioritized and extracted during SPA navigation with `<n-view>`, `<n-view-prompt>`,
+             * or `<n-content-include>`.
              * @system content
              */
             "n-content": LocalJSX.IntrinsicElements["n-content"] & JSXBase.HTMLAttributes<HTMLNContentElement>;
             /**
              * This element fetches remote HTML and renders it safely and directly
-             * into the page when and where you tell it too, as soon as it renders.
+             * into the page when and where you tell it to, as soon as it renders.
              * @system content
              * @extension data
              * @extension elements
@@ -3749,9 +3994,9 @@ declare module "@stencil/core" {
              */
             "n-content-markdown": LocalJSX.IntrinsicElements["n-content-markdown"] & JSXBase.HTMLAttributes<HTMLNContentMarkdownElement>;
             /**
-             * This element makes a single reference to script and css sources. It can
-             * be used by HTML fragment to ensure a reference is made, without worrying
-             * that it will create duplicate references.
+             * This element adds a single, deduplicated reference to external script and CSS
+             * resources. It can be placed inside HTML fragments or views to ensure a dependency
+             * is loaded once without creating duplicate `<script>` or `<link>` elements.
              * @system content
              */
             "n-content-reference": LocalJSX.IntrinsicElements["n-content-reference"] & JSXBase.HTMLAttributes<HTMLNContentReferenceElement>;
@@ -3765,17 +4010,16 @@ declare module "@stencil/core" {
              */
             "n-content-repeat": LocalJSX.IntrinsicElements["n-content-repeat"] & JSXBase.HTMLAttributes<HTMLNContentRepeatElement>;
             /**
-             * Use this element to add a little flair to any HTML.
-             * It creates an entrance animation using the configured
-             * attributes to add pop to any page.
+             * Adds an entrance animation to any wrapped HTML when it scrolls into view
+             * using an `IntersectionObserver` and the configured direction, timing, and
+             * distance attributes.
              * @system content
              */
             "n-content-reveal": LocalJSX.IntrinsicElements["n-content-reveal"] & JSXBase.HTMLAttributes<HTMLNContentRevealElement>;
             /**
-             * This element conditionally renders child elements based on the
-             * configured predicate applied to the when value predicate.
-             * To learn more about predicates, check out the
-             * expressions documentation.
+             * Conditionally displays child content based on the data predicate
+             * expression provided in the `when` attribute. When the expression
+             * evaluates to `false`, the host element receives the `hidden` attribute.
              * @system content
              * @extension data
              */
@@ -3792,150 +4036,158 @@ declare module "@stencil/core" {
             /**
              * This element enables the Data Provider system. It hosts
              * the action-listener that registers providers.  Add this tag
-             * to that page to enable token-replacement.
+             * to the page to enable token-replacement.
              * @system data
              * @extension actions
              * @extension custom
              */
             "n-data": LocalJSX.IntrinsicElements["n-data"] & JSXBase.HTMLAttributes<HTMLNDataElement>;
             /**
-             * This element enables the *Cookie Data Provider*,
-             * after requesting consent from the user. The consent
-             * message and the accept/reject button are customizable.
+             * This element enables the **Cookie Data Provider** after requesting
+             * consent from the user. The consent message and accept/reject controls
+             * are customizable via slots.
              * @system data
              * @extension actions
              * @extension provider
              */
             "n-data-cookie": LocalJSX.IntrinsicElements["n-data-cookie"] & JSXBase.HTMLAttributes<HTMLNDataCookieElement>;
             /**
-             * This element enables the **Session Data Provider**.
-             * It leverages the short-lived browser storage.
+             * This element enables the **Session Data Provider**, backed by
+             * short-lived browser `sessionStorage`.
              * @system data
              * @extension actions
              * @extension provider
              */
             "n-data-session": LocalJSX.IntrinsicElements["n-data-session"] & JSXBase.HTMLAttributes<HTMLNDataSessionElement>;
             /**
-             * This element enables the **Storage Data Provider**, that
-             * leverages the browsers 'long-term' data storage.
+             * This element enables the **Storage Data Provider**, backed by
+             * persistent browser `localStorage`.
              * @system data
              * @extension actions
              * @extension provider
              */
             "n-data-storage": LocalJSX.IntrinsicElements["n-data-storage"] & JSXBase.HTMLAttributes<HTMLNDataStorageElement>;
             /**
-             * This element enables element manipulation through the n-actions element.
-             * Add it to the page to perform actions like 'add-css', toggle
-             * attributes or to execute functions on the DOM without code.
+             * This element enables declarative DOM manipulation through `<n-action topic="elements">`
+             * actions (such as `toggle-class`, `add-classes`, `remove-classes`, `set-attribute`,
+             * `remove-attribute`, and `call-method`), the `elements` data provider, and reactive
+             * element attributes (`n-show-when`, `n-hide-when`, `n-class-when`, `n-value-from`).
              * @system elements
              * @extension actions
+             * @extension provider
              */
             "n-elements": LocalJSX.IntrinsicElements["n-elements"] & JSXBase.HTMLAttributes<HTMLNElementsElement>;
             /**
-             * This element encapsulates a timed presentation. This element uses
-             * a child n-presentation-timer or n-video element to create time-events
-             * then it delegates those events to time-based action-activators.
-             * If enabled, the n-attributes for time will also get processed. This
-             * element also has the ability to go to the next route using the active
-             * route's 'goNext' function.
+             * This element encapsulates a timed presentation. It binds to a child or document
+             * `<n-presentation-timer>` or `<n-video>` element to receive timing events, then
+             * delegates those events to time-based `<n-action-activator>` and `<n-presentation-action>` elements.
+             * When `<n-elements>` is enabled, timed HTML attributes (`n-in-time`, `n-out-time`,
+             * `n-in-class`, `n-out-class`, `n-time-to`, `n-percentage-to`) are also processed.
+             * It can optionally navigate to the next route (or a target route) when the timer ends.
              * @system presentation
              * @extension elements
              */
             "n-presentation": LocalJSX.IntrinsicElements["n-presentation"] & JSXBase.HTMLAttributes<HTMLNPresentationElement>;
             /**
-             * This specialized action contains the time attribute,
-             * allowing it to be activated directly within the n-presentation
-             * element (no n-action-activator needed)
+             * This specialized action includes a `time` attribute, allowing it to be
+             * activated directly within an `<n-presentation>` element without needing
+             * an `<n-action-activator>` wrapper.
              * @system presentation
              * @system actions
              */
             "n-presentation-action": LocalJSX.IntrinsicElements["n-presentation-action"] & JSXBase.HTMLAttributes<HTMLNPresentationActionElement>;
             /**
-             * This element creates a timer for the presentation
-             * element to use in place of a video, to time actions
-             * or manipulate HTML by time.
+             * This element creates an animation-frame timer for `<n-presentation>`
+             * to use in place of a video, enabling timed actions and timed HTML element updates.
              * @system presentation
              */
             "n-presentation-timer": LocalJSX.IntrinsicElements["n-presentation-timer"] & JSXBase.HTMLAttributes<HTMLNPresentationTimerElement>;
             /**
-             * This element enables the UI services. These are typically
-             * web element plug-ins to manage things like Modals, Drawers,
-             * menus, etc. The basic provider is used to toggle dark-mode.
+             * This element wraps a native `<video>` or Video.js 10 (`<video-player>`)
+             * element so it can act as a presentation timing source for `<n-presentation>`
+             * and respond to video actions (`play`, `pause`, `resume`, and `mute`) on the
+             * `video` action topic.
+             * When a `<video-player>` child is present (or `videojs`, `videojs-version`, or
+             * `videojs-src` is configured), `<n-video>` automatically loads Video.js 10 at
+             * runtime from jsDelivr CDN (`@videojs/cdn`).
              * @system video
              * @extension actions
              */
             "n-video": LocalJSX.IntrinsicElements["n-video"] & JSXBase.HTMLAttributes<HTMLNVideoElement>;
             /**
-             * This element displays a checkbox to control the autoplay setting,
-             * used for video playback - as well as automatic navigation to the
-             * next page, when a video ends. Default: enabled
+             * This element renders a checkbox to control the video autoplay setting,
+             * used for video playback as well as automatic navigation to the next page
+             * when a video ends. Enabled by default.
              * @system video
              */
             "n-video-switch": LocalJSX.IntrinsicElements["n-video-switch"] & JSXBase.HTMLAttributes<HTMLNVideoSwitchElement>;
             /**
              * The View element holds a segment of content visible only when
-             * a URL path matches. It defines a route and its content.
-             * This provides the declarative mechanism
-             * for in-page content/component routing by URL.
+             * a URL path matches. It defines a route and its content,
+             * providing a declarative mechanism for in-page content and
+             * component routing by URL.
              * @system routing
              * @extension data
              * @extension elements
              */
             "n-view": LocalJSX.IntrinsicElements["n-view"] & JSXBase.HTMLAttributes<HTMLNViewElement>;
             /**
-             * Hide or show content based on the active route.
+             * Conditionally renders slotted content based on whether the active route matches.
              * @system routing
              */
             "n-view-detect": LocalJSX.IntrinsicElements["n-view-detect"] & JSXBase.HTMLAttributes<HTMLNViewDetectElement>;
             /**
-             * The element should be used in-place of an `a` tag to navigate without
-             * refreshing the page. This element supports an active-class that will
-             * be applied when the route in **href** matches the route of the app.
-             * This is helpful for displaying active routes in menus, bread-crumbs and tabs.
+             * Navigates between `<n-view>` routes without a full page reload, replacing
+             * standard `<a>` tags for client-side routing. Applies an active CSS class
+             * whenever the route specified in `path` matches the active application route.
+             * Helpful for highlighting active routes in menus, breadcrumbs, and tabs.
              * @system routing
              */
             "n-view-link": LocalJSX.IntrinsicElements["n-view-link"] & JSXBase.HTMLAttributes<HTMLNViewLinkElement>;
             /**
+             * Renders a navigation link to the previous view in the route hierarchy.
+             * Automatically displays the previous route's page title when neither
+             * `text` nor default slot content is provided.
              * @system routing
              */
             "n-view-link-back": LocalJSX.IntrinsicElements["n-view-link-back"] & JSXBase.HTMLAttributes<HTMLNViewLinkBackElement>;
             /**
-             * Display a list of routes related to the current route.
-             * Modes:
-             * **siblings**: all routes at the same depth level (nav)
-             * **parents**: all parent routes. (breadcrumbs)
-             * **children**: all child routes within a hierarchy. (sub-menu)
+             * Displays a list of navigation links for routes related to the current route.
+             * Supported modes:
+             * - **siblings**: All routes at the same hierarchy level (navigation menus).
+             * - **parents**: All ancestor routes (breadcrumbs).
+             * - **children**: All direct child routes within the current hierarchy (sub-menus).
+             * - **tree**: Full hierarchical navigation tree of all registered routes and nested child routes.
              * @system routing
              */
             "n-view-link-list": LocalJSX.IntrinsicElements["n-view-link-list"] & JSXBase.HTMLAttributes<HTMLNViewLinkListElement>;
             /**
-             * This element will automatically go to the next
-             * view in the view.
+             * Renders a navigation link to the next view in the route sequence,
+             * validating any form inputs in the current view before navigating.
+             * Automatically displays the next route's page title when neither
+             * `text` nor default slot content is provided.
              * @system routing
              */
             "n-view-link-next": LocalJSX.IntrinsicElements["n-view-link-next"] & JSXBase.HTMLAttributes<HTMLNViewLinkNextElement>;
             /**
-             * This element should be placed at the end of the content,
-             * inside the n-views element. It shows up when no views
-             * above it resolve.
+             * Fallback view placed inside `<n-views>` that displays when no sibling
+             * `<n-view>` route matches the current URL.
              * @system routing
              */
             "n-view-not-found": LocalJSX.IntrinsicElements["n-view-not-found"] & JSXBase.HTMLAttributes<HTMLNViewNotFoundElement>;
             /**
-             * This element represents a specialized child-route for a parent \<n-view\> element.
-             * It represents a sub-route that has required and workflow behaviors.
-             * They are used to create, wizards, input workflows, or step by step instructions or
-             * wherever you want guided or automatic navigation.
+             * Represents a specialized child route for a parent `<n-view>` element
+             * that adds required-step and conditional workflow behaviors.
+             * Use `<n-view-prompt>` to build wizards, onboarding flows, input prompts,
+             * or step-by-step instructions with guided or automatic navigation.
              * @system routing
              * @extension data
              * @extension elements
              */
             "n-view-prompt": LocalJSX.IntrinsicElements["n-view-prompt"] & JSXBase.HTMLAttributes<HTMLNViewPromptElement>;
             /**
-             * The root element is the base container for the view-engine and its
-             * child elements. This element should contain root-level HTML that
-             * is global to every view along with \<n-view\>
-             * elements placed within any global-html.
+             * The root router container for the view engine and its child routes.
+             * Place global layout markup alongside `<n-view>` elements inside this container.
              * @system routing
              * @extension actions
              * @extension elements
