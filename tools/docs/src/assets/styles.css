@@ -1276,7 +1276,8 @@ n-app-theme.left {
   margin-right: 0.5rem;
 }
 
-n-app-theme-switch input {
+header n-app-theme-switch input,
+n-app-theme-switch.nav-link input {
   display: none;
 }
 
