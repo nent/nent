@@ -134,6 +134,7 @@ export class ContentTemplate {
   }
 
   async componentWillRender() {
+    this.dataSubscription.renderStarted()
     let shouldRender = !this.deferLoad
     if (shouldRender && this.when && commonState.dataEnabled) {
       const { evaluatePredicate } = await import(
@@ -243,6 +244,10 @@ export class ContentTemplate {
       this.contentElement,
     )
     return null
+  }
+
+  componentDidRender() {
+    this.dataSubscription.renderFinished()
   }
 
   disconnectedCallback() {

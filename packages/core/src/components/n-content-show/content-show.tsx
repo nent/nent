@@ -52,12 +52,17 @@ export class ContentShow {
   }
 
   async componentWillRender() {
+    this.dataSubscription.renderStarted()
     if (commonState.dataEnabled) {
       const { evaluatePredicate } = await import(
         '../../services/data/expressions'
       )
       this.show = await evaluatePredicate(this.when)
     }
+  }
+
+  componentDidRender() {
+    this.dataSubscription.renderFinished()
   }
 
   disconnectedCallback() {

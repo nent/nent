@@ -106,6 +106,10 @@ export class ContentInclude {
   }
 
   async componentWillRender() {
+    // Content from before data was enabled ignored the predicate
+    if (this.dataSubscription?.renderStarted())
+      this.contentElement = null
+
     let shouldRender = !this.deferLoad
     if (commonState.dataEnabled && this.when) {
       const { evaluatePredicate } = await import(
@@ -168,6 +172,10 @@ export class ContentInclude {
       this.contentElement,
     )
     return <Host hidden={this.contentElement == null}></Host>
+  }
+
+  componentDidRender() {
+    this.dataSubscription?.renderFinished()
   }
 
   disconnectedCallback() {

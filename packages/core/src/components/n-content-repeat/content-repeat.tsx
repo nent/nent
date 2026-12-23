@@ -137,7 +137,11 @@ export class ContentDataRepeat {
   }
 
   async componentWillRender() {
+    const isStale = this.dataSubscription.renderStarted()
     if (!this.innerTemplate) return
+
+    // Content from before data was enabled has unresolved tokens
+    if (isStale) this.dynamicContent = null
 
     if (this.dynamicContent && !this.noCache) {
       if (commonState.elementsEnabled) {
@@ -305,6 +309,10 @@ export class ContentDataRepeat {
         <slot></slot>
       </Host>
     )
+  }
+
+  componentDidRender() {
+    this.dataSubscription.renderFinished()
   }
 
   disconnectedCallback() {

@@ -1,0 +1,115 @@
+jest.mock('@stencil/core', () => ({
+  ...jest.requireActual('@stencil/core'),
+  forceUpdate: jest.fn(),
+}))
+
+import { forceUpdate } from '@stencil/core'
+import { EventEmitter } from './emitter'
+import { commonState, commonStateDispose } from './state'
+import { CommonStateSubscriber } from './state-subscriber'
+
+describe('CommonStateSubscriber', () => {
+  const component = {}
+  const update = forceUpdate as jest.Mock
+  let events: EventEmitter
+
+  const subscribe = (
+    setting: 'dataEnabled' | 'routingEnabled' = 'dataEnabled',
+  ) =>
+    new CommonStateSubscriber(component, setting, 'changed', events)
+
+  beforeEach(() => {
+    events = new EventEmitter()
+    update.mockClear()
+  })
+
+  afterEach(() => {
+    commonStateDispose()
+  })
+
+  it('only updates for events when already enabled', () => {
+    commonState.dataEnabled = true
+    const subject = subscribe()
+    subject.renderStarted()
+    subject.renderFinished()
+    expect(update).not.toHaveBeenCalled()
+
+    events.emit('changed')
+    expect(update).toHaveBeenCalledTimes(1)
+    subject.destroy()
+  })
+
+  it('updates once when data is enabled while idle', () => {
+    const subject = subscribe()
+    commonState.dataEnabled = true
+    expect(update).toHaveBeenCalledTimes(1)
+    expect(update).toHaveBeenCalledWith(component)
+
+    // the requested render
+    expect(subject.renderStarted()).toBe(true)
+    subject.renderFinished()
+    expect(update).toHaveBeenCalledTimes(1)
+    expect(subject.renderStarted()).toBe(false)
+    subject.destroy()
+  })
+
+  it('repeats the update once when data is enabled during a render', () => {
+    const subject = subscribe()
+    subject.renderStarted()
+    commonState.dataEnabled = true
+    update.mockClear() // Stencil ignores this one
+
+    subject.renderFinished()
+    expect(update).toHaveBeenCalledTimes(1)
+
+    subject.renderStarted()
+    subject.renderFinished()
+    expect(update).toHaveBeenCalledTimes(1)
+    subject.destroy()
+  })
+
+  it('waits for the first event when routing is enabled', () => {
+    const subject = subscribe('routingEnabled')
+    commonState.routingEnabled = true
+    subject.renderFinished()
+    expect(update).not.toHaveBeenCalled()
+
+    events.emit('changed')
+    expect(update).toHaveBeenCalledTimes(1)
+    subject.destroy()
+  })
+
+  it('stops listening to events when disabled', () => {
+    const subject = subscribe()
+    commonState.dataEnabled = true
+    update.mockClear()
+    events.emit('changed')
+    expect(update).toHaveBeenCalledTimes(1)
+
+    commonState.dataEnabled = false
+    update.mockClear()
+
+    events.emit('changed')
+    subject.renderFinished()
+    expect(update).not.toHaveBeenCalled()
+    subject.destroy()
+  })
+
+  it('does nothing after it is destroyed', () => {
+    const before = subscribe()
+    before.destroy()
+    commonState.dataEnabled = true
+    expect(update).not.toHaveBeenCalled()
+    commonState.dataEnabled = false
+
+    const during = subscribe()
+    during.renderStarted()
+    commonState.dataEnabled = true
+    during.destroy()
+    update.mockClear()
+    during.renderFinished()
+    events.emit('changed')
+    expect(update).not.toHaveBeenCalled()
+    expect(events.events['changed']).toHaveLength(0)
+  })
+})
