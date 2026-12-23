@@ -261,31 +261,69 @@ describe('elements-actions:', () => {
     expect(fakeWindow.document.body.innerHTML).toBe('<h1>Hello</h1>')
   })
 
-  it('interface listener: CallElementFun', async () => {
-    const fakeWindow = new MockWindow(
-      `<html>
-      <body>
-      <h1>Hello</h1>
-      <button />
-      </body>
-      </html>`,
-    )
+  describe('call-method', () => {
+    const callMethod = (html: string, data: any) => {
+      const { window } = new MockWindow(
+        `<html><body>${html}</body></html>`,
+      )
+      const subject = new ElementsActionListener()
+      subject.initialize(window as any, actionBus, eventBus)
+      const element = window.document.body.firstElementChild as any
+      return {
+        element,
+        run: () => {
+          actionBus.emit(ELEMENTS_TOPIC, {
+            topic: ELEMENTS_TOPIC,
+            command: ELEMENTS_COMMANDS.callMethod,
+            data,
+          })
+          subject.destroy()
+        },
+      }
+    }
 
-    const interfaceListener = new ElementsActionListener()
-    interfaceListener.initialize(
-      fakeWindow.window as any,
-      actionBus,
-      eventBus,
-    )
-
-    actionBus.emit(ELEMENTS_TOPIC, {
-      topic: ELEMENTS_TOPIC,
-      command: ELEMENTS_COMMANDS.callMethod,
-      data: {
+    it('calls a native method on the element', () => {
+      const { element, run } = callMethod('<button></button>', {
         selector: 'button',
         method: 'click',
-        data: null,
-      },
+      })
+      const clicked = jest.fn()
+      element.addEventListener('click', clicked)
+
+      run()
+
+      expect(clicked).toHaveBeenCalledTimes(1)
+    })
+
+    it('binds the element and passes the data', () => {
+      const { element, run } = callMethod('<div></div>', {
+        selector: 'div',
+        method: 'custom',
+        data: { value: 1 },
+      })
+      element.custom = jest.fn().mockReturnThis()
+
+      run()
+
+      expect(element.custom).toHaveBeenCalledWith({ value: 1 })
+      expect(element.custom.mock.results[0].value).toBe(element)
+    })
+
+    it('ignores members that are not methods', async () => {
+      const { element } = callMethod('<div id="a"></div>', {})
+      const subject = new ElementsActionListener()
+      subject.initialize(
+        element.ownerDocument.defaultView,
+        actionBus,
+        eventBus,
+      )
+
+      expect(() => {
+        subject.callMethod({ selector: 'div', method: 'id' })
+        subject.callMethod({ selector: 'div', method: 'missing' })
+        subject.callMethod({ selector: 'p', method: 'click' })
+      }).not.toThrow()
+      subject.destroy()
     })
   })
 })

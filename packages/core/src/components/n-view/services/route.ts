@@ -74,7 +74,6 @@ export class Route implements IRoute {
         this.previousMatch = this.match
         if (!locationsAreEqual(this.router.location, location)) {
           await this.activateActions(ActionActivationStrategy.OnExit)
-          this.completed = false
         }
       },
     )
@@ -84,6 +83,7 @@ export class Route implements IRoute {
         commonState.debug,
         `route: ${this.path} changed -> ${location.pathname}`,
       )
+      const wasMatched = this.match != null
       this.match = router.matchPath(
         {
           path: this.path,
@@ -93,6 +93,8 @@ export class Route implements IRoute {
         this,
         sendEvent,
       )
+      // Only these routes render again and call loadCompleted
+      if (this.match || wasMatched) this.completed = false
       matchSetter(this.match)
       this.adjustClasses()
     }
@@ -173,7 +175,8 @@ export class Route implements IRoute {
    * If the route matches, then capture the inner links and resolve the HTML
    */
   public async loadCompleted() {
-    if (this.match) {
+    const { match } = this
+    if (match) {
       this.captureInnerLinksAndResolveHtml()
 
       // If this is an independent route and it matches then routes have updated.
@@ -189,6 +192,9 @@ export class Route implements IRoute {
         await this.adjustPageTags()
       }
     }
+
+    // The location changed while loading, the next render completes it
+    if (match !== this.match) return
 
     this.completed = true
     this.router.routeCompleted()
