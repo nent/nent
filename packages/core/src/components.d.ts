@@ -792,11 +792,11 @@ export namespace Components {
          */
         "debug": boolean;
         /**
-          * Custom script URL for `expr-eval` (overrides `expr-eval-version`). Useful for self-hosting or custom CDN/bundle paths.
+          * Custom script URL for `expr-eval-fork` (overrides `expr-eval-version`). Useful for self-hosting or custom CDN/bundle paths.
          */
         "exprEvalSrc"?: string;
         /**
-          * The version of `expr-eval` to load at runtime from jsDelivr CDN for evaluating data expressions and predicates. Defaults to `'2.0.2'`. Overridden by `expr-eval-src`.
+          * The version of `expr-eval-fork` to load at runtime from jsDelivr CDN for evaluating data expressions and predicates. Defaults to `'3.0.3'`. Overridden by `expr-eval-src`.
          */
         "exprEvalVersion"?: string;
         /**
@@ -2857,11 +2857,11 @@ declare namespace LocalJSX {
          */
         "debug"?: boolean;
         /**
-          * Custom script URL for `expr-eval` (overrides `expr-eval-version`). Useful for self-hosting or custom CDN/bundle paths.
+          * Custom script URL for `expr-eval-fork` (overrides `expr-eval-version`). Useful for self-hosting or custom CDN/bundle paths.
          */
         "exprEvalSrc"?: string;
         /**
-          * The version of `expr-eval` to load at runtime from jsDelivr CDN for evaluating data expressions and predicates. Defaults to `'2.0.2'`. Overridden by `expr-eval-src`.
+          * The version of `expr-eval-fork` to load at runtime from jsDelivr CDN for evaluating data expressions and predicates. Defaults to `'3.0.3'`. Overridden by `expr-eval-src`.
          */
         "exprEvalVersion"?: string;
         /**

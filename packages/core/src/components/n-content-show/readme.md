@@ -6,7 +6,7 @@
 
 - **Requires `<n-data>`**: `<n-content-show>` evaluates `when` through the data expression service and listens for `data-changed` and `route-changed` events. Make sure [`<n-data>`](/components/n-data) (and any referenced providers such as [`<n-data-session>`](/components/n-data-session) or [`<n-data-storage>`](/components/n-data-storage)) is mounted on the page.
 - **Toggles the `hidden` attribute**: When `when` evaluates to `false`, `<n-content-show>` sets the standard HTML `hidden` attribute on itself rather than destroying child DOM nodes—preserving state inside forms or nested elements.
-- **Predicate syntax**: Supports simple truthy token checks (`when="{{storage:name}}"`), leading negation (`when="!{{session:dismissed}}"`), and [expr-eval](https://github.com/silentmatt/expr-eval) expressions (`>`, `<`, `==`, `in`, `and`, `or`).
+- **Predicate syntax**: Supports simple truthy token checks (`when="{{storage:name}}"`), leading negation (`when="!{{session:dismissed}}"`), and [expr-eval-fork](https://github.com/jorenbroekema/expr-eval) expressions (`>`, `<`, `==`, `in`, `and`, `or`).
 - **Displaying dynamic values**: `<n-content-show>` controls visibility only and does not interpolate tokens in its inner HTML. Nest [`<n-content-template>`](/components/n-content-template) inside `<n-content-show>` when you also want to render dynamic token text.
 
 ## Related

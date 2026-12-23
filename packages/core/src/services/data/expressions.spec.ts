@@ -59,6 +59,17 @@ describe('evaluateExpression', () => {
     expect(value).toBe(1986)
   })
 
+  it.each([
+    ['__proto__ == 1', {}],
+    ['constructor == 1', {}],
+    ['item.__proto__ == 1', { item: {} }],
+    ['run(1) == 1', { run: (x: number) => x }],
+  ])('rejects unsafe expression %j', async (expression, context) => {
+    await expect(
+      evaluateWorker.evalExpression(expression, context as any),
+    ).rejects.toThrow()
+  })
+
   it('evaluates array in expression', async () => {
     await session.set('items', `['foo','boo']`)
     await session.set('item', 'foo')
@@ -79,7 +90,7 @@ describe('evaluateExpression', () => {
     expect(value).toBe(`'default'`)
   })
 
-  it('passes default expr-eval CDN URL to worker', async () => {
+  it('passes default expr-eval-fork CDN URL to worker', async () => {
     const spy = jest.spyOn(evaluateWorker, 'evalExpression')
     try {
       const value = await evaluateExpression('1 + 1')
@@ -87,7 +98,7 @@ describe('evaluateExpression', () => {
       expect(spy).toHaveBeenCalledWith(
         '1 + 1',
         expect.any(Object),
-        `https://cdn.jsdelivr.net/npm/expr-eval@${DEFAULT_EXPR_EVAL_VERSION}/dist/bundle.min.js`,
+        `https://cdn.jsdelivr.net/npm/expr-eval-fork@${DEFAULT_EXPR_EVAL_VERSION}/dist/bundle.min.js`,
       )
     } finally {
       spy.mockRestore()
@@ -103,7 +114,7 @@ describe('evaluateExpression', () => {
       expect(spy).toHaveBeenCalledWith(
         '2 + 3',
         expect.any(Object),
-        'https://cdn.jsdelivr.net/npm/expr-eval@2.0.3/dist/bundle.min.js',
+        'https://cdn.jsdelivr.net/npm/expr-eval-fork@2.0.3/dist/bundle.min.js',
       )
     } finally {
       spy.mockRestore()

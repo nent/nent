@@ -1,4 +1,4 @@
-export const DEFAULT_EXPR_EVAL_VERSION = '2.0.2'
+export const DEFAULT_EXPR_EVAL_VERSION = '3.0.3'
 export const DEFAULT_JSONATA_VERSION = '2.3.3'
 export const DEFAULT_REMARKABLE_VERSION = '2.0.1'
 export const DEFAULT_HOWLER_VERSION = '2.2.4'
@@ -37,7 +37,7 @@ export function getExprEvalSrc(
   version: string = DEFAULT_EXPR_EVAL_VERSION,
 ): string {
   return resolveCdnScriptSrc(
-    'expr-eval',
+    'expr-eval-fork',
     version,
     'dist/bundle.min.js',
     src,

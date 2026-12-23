@@ -1,12 +1,12 @@
 /* istanbul ignore file */
-import { Parser } from 'expr-eval'
+import { Parser } from 'expr-eval-fork'
 import type { ExpressionContext } from '../interfaces'
 
 const expressionEvaluator = new Parser()
 
 /**
- * This base expression parsing is performed by the library: expr-eval
- * Documentation: https://github.com/silentmatt/expr-eval
+ * This base expression parsing is performed by the library: expr-eval-fork
+ * Documentation: https://github.com/jorenbroekema/expr-eval
  *
  * @export evaluate
  * @param {string} expression A js-based expression for value comparisons or calculations
