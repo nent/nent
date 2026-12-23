@@ -766,4 +766,47 @@ describe('n-content-markdown', () => {
       renderSpy.mockRestore()
     }
   })
+
+  it('resolves tokens when data is enabled late, without a data event', async () => {
+    commonState.dataEnabled = false
+    await session.set('name', 'Jane')
+    const page = await newSpecPage({
+      components: [ContentMarkdown],
+      html: `<n-content-markdown resolve-tokens>
+        <script>
+          # Hello {{session:name}}
+        </script>
+       </n-content-markdown>`,
+    })
+    await page.waitForChanges()
+
+    commonState.dataEnabled = true
+    await page.waitForChanges()
+
+    expect(
+      page.root!.querySelector('.rendered-content')!.textContent,
+    ).toContain('Hello Jane')
+    page.root?.remove()
+  })
+
+  it('evaluates its predicate when data is enabled late, without a data event', async () => {
+    commonState.dataEnabled = false
+    await session.set('show', 'true')
+    const page = await newSpecPage({
+      components: [ContentMarkdown],
+      html: `<n-content-markdown when="{{session:show}} == 'true'">
+        <script>
+          # Hello
+        </script>
+       </n-content-markdown>`,
+    })
+    await page.waitForChanges()
+    expect(page.root).toHaveAttribute('hidden')
+
+    commonState.dataEnabled = true
+    await page.waitForChanges()
+
+    expect(page.root).not.toHaveAttribute('hidden')
+    page.root?.remove()
+  })
 })

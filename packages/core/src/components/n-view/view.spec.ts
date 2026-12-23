@@ -1,13 +1,18 @@
 jest.mock('../../services/common/logging')
 jest.mock('../../services/data/evaluate.worker')
 
-import { newSpecPage } from '@stencil/core/testing'
+import { newSpecPage, SpecPage } from '@stencil/core/testing'
 import { actionBus, eventBus } from '../../services/actions'
 import {
   commonState,
   commonStateDispose,
 } from '../../services/common'
+import {
+  addDataProvider,
+  removeDataProvider,
+} from '../../services/data/factory'
 import { DATA_EVENTS } from '../../services/data/interfaces'
+import { InMemoryProvider } from '../../services/data/providers/memory'
 import { ActionActivator } from '../n-action-activator/action-activator'
 import { Action } from '../n-action/action'
 import { routingState } from '../n-views/services/state'
@@ -338,6 +343,93 @@ describe('n-view', () => {
       const { page, view } = await load('/parent/unknown', true)
       expect(view.querySelector('n-view')).not.toBeNull()
       expect(view).not.toHaveClass('active')
+      page.root?.remove()
+    })
+  })
+
+  describe('when data is enabled late', () => {
+    // waitForChanges doesn't wait for the async work of an update
+    const settle = async (page: SpecPage) => {
+      for (let i = 0; i < 5; i++) {
+        await page.waitForChanges()
+        await new Promise(resolve => setTimeout(resolve, 2))
+      }
+    }
+
+    const load = async (attributes: string, html: string) => {
+      commonState.dataEnabled = false
+      const session = new InMemoryProvider()
+      addDataProvider('session', session)
+      await session.set('name', 'Jane')
+      const page = await newSpecPage({
+        components: [ViewRouter, View, ActionActivator, Action],
+        url: 'http://test/test',
+      })
+      page.win.fetch = jest.fn().mockImplementation(() =>
+        Promise.resolve({
+          status: 200,
+          text: () => Promise.resolve(html),
+        }),
+      )
+      await page.setContent(`
+      <n-views>
+        <n-view path="/test" resolve-tokens ${attributes}>
+          <n-action-activator activate="on-enter">
+            <n-action topic="test" command="enter"></n-action>
+          </n-action-activator>
+        </n-view>
+        <n-view path="/bye"></n-view>
+      </n-views>`)
+      await page.waitForChanges()
+      return { page, view: page.body.querySelector('n-view')! }
+    }
+
+    afterEach(() => {
+      removeDataProvider('session')
+    })
+
+    it.each(['src', 'content-src'])(
+      'resolves tokens in %s without entering again',
+      async attribute => {
+        const entered = jest.fn()
+        actionBus.on('test', entered)
+        const { page, view } = await load(
+          `${attribute}="fake.html"`,
+          '<h1>HI {{session:name}}!</h1><p defer-load></p>',
+        )
+        expect(view.textContent).toContain('HI {{session:name}}!')
+        expect(entered).toHaveBeenCalledTimes(1)
+
+        commonState.dataEnabled = true
+        await settle(page)
+
+        expect(view.textContent).toContain('HI Jane!')
+        expect(view.querySelectorAll('h1')).toHaveLength(1)
+        expect(view.querySelector('[defer-load]')).toBeNull()
+        expect(entered).toHaveBeenCalledTimes(1)
+
+        // Later navigation still enters
+        routingState.router!.goToRoute('/bye')
+        await settle(page)
+        routingState.router!.goToRoute('/test')
+        await settle(page)
+        expect(entered).toHaveBeenCalledTimes(2)
+        page.root?.remove()
+      },
+    )
+
+    it('keeps remote content without tokens', async () => {
+      const { page, view } = await load(
+        'src="fake.html"',
+        '<h1>HI!</h1>',
+      )
+      const heading = view.querySelector('h1')
+
+      commonState.dataEnabled = true
+      await settle(page)
+
+      expect(view.querySelector('h1')).toBe(heading)
+      expect(page.win.fetch).toHaveBeenCalledTimes(1)
       page.root?.remove()
     })
   })
