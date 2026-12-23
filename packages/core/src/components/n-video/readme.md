@@ -64,7 +64,7 @@ Wrap a native `<video>` (or compatible media player element) inside `<n-video>` 
 ```
 
 
-### Playback-actions
+### Playback Actions
 
 Control playback declaratively from anywhere on the page using `<n-action topic="video">` with the `play`, `pause`, `resume`, and `mute` commands.
 
@@ -105,7 +105,7 @@ Control playback declaratively from anywhere on the page using `<n-action topic=
 ```
 
 
-### Timed-actions-and-navigation
+### Timed Actions and Navigation
 
 Trigger actions at specific video timestamps with `<n-action-activator activate="at-time">` and handle completion with `activate="at-time-end"` or `<n-presentation next-after>` for interactive video lessons and guided product tours.
 
@@ -151,7 +151,7 @@ Trigger actions at specific video timestamps with `<n-action-activator activate=
 ```
 
 
-### With-videojs
+### With Video.js
 
 Wrap a [Video.js 10](https://videojs.org) `<video-player>` inside `<n-video>` to automatically load `@videojs/cdn` at runtime (only when used) and bind its native `<video>` timeline to `<n-presentation>`.
 

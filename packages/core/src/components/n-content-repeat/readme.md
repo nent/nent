@@ -67,7 +67,7 @@ Use `{{data:item}}` inside `<template>` when iterating over primitive strings or
 ```
 
 
-### Cdn-versions
+### CDN Versions
 
 When using the `filter` attribute to query or transform items with JSONata, `<n-content-repeat>` inherits `jsonata-version` (default `'2.3.3'`) and `jsonata-src` from [`<n-data>`](/components/n-data). Override either attribute per element to pin a CDN version or load a self-hosted build.
 
@@ -96,7 +96,7 @@ When using the `filter` attribute to query or transform items with JSONata, `<n-
 ```
 
 
-### Filtering-jsonata
+### Filtering JSONata
 
 Use the `filter` attribute with a [JSONata](https://try.jsonata.org) query to filter, sort, and reshape a JSON API response before rendering each item. Because `filter` also resolves [`<n-data>`](/components/n-data) tokens, you can drive live filtering from session or storage state when paired with `no-cache`.
 

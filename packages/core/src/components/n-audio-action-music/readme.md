@@ -74,7 +74,7 @@ Wrap `<n-audio-action-music>` inside `<n-action-activator target-event="click">`
 ```
 
 
-### Conditional-playback
+### Conditional Playback
 
 Pair the `when` attribute with `<n-data>` tokens to gate music playback behind user preferences, feature flags, or app state without writing JavaScript.
 
@@ -114,7 +114,7 @@ Pair the `when` attribute with `<n-data>` tokens to gate music playback behind u
 ```
 
 
-### Route-lifecycle
+### Route Lifecycle
 
 Use `activate="on-enter"` and `activate="on-exit"` inside `<n-view>` routes to start a preloaded background track when a user enters a section and pause or stop it cleanly when they leave.
 
@@ -155,7 +155,7 @@ Use `activate="on-enter"` and `activate="on-exit"` inside `<n-view>` routes to s
 ```
 
 
-### Volume-and-seek
+### Volume and Seek
 
 Use `command="volume"` with values from `0` to `1` to offer volume presets (such as ducking background music during dialogue), and `command="seek"` with a `track-id` and timestamp in seconds to jump within the active track.
 

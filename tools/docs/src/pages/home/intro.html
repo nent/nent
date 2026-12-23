@@ -22,17 +22,20 @@
       target-event="change,blur">
       <n-action topic="storage"
         command="set-data">
-        <label for="name">Nickname</label>
-        <input type="text"
-          name="name"
-          id="name"
-          required
-          class="form-control"
-          n-value-from="{{storage:name}}" />
       </n-action>
+      <label for="name">Nickname</label>
+      <input type="text"
+        name="name"
+        id="name"
+        required
+        class="form-control"
+        n-value-from="{{storage:name}}" />
     </n-action-activator>
   </div>
   <footer>
+    <a slot="start"
+      href="/home"
+      class="btn btn-secondary btn-lg">Skip</a>
     <n-view-link-next slot="end"
       id="next"
       link-class="btn btn-primary btn-lg"

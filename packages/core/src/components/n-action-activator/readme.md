@@ -35,7 +35,7 @@ this element's tags.
 
 ## Usage
 
-### On-element-event
+### On Element Event
 
 The default activation strategy is `on-element-event`. When `target-element` is omitted, `<n-action-activator>` attaches listeners to child `a`, `button`, and `input[type=button]` elements. Explicitly set `target-event="click"` on buttons so keys like `Tab` do not trigger the default `click,keydown` listener.
 
@@ -59,7 +59,7 @@ The default activation strategy is `on-element-event`. When `target-element` is 
 > ℹ️ Note: Any child `<input>`, `<select>`, or `<textarea>` values inside `<n-action-activator>` are validated and appended to the payload of every action it fires.
 
 
-### On-enter
+### On Enter
 
 Activation occurs when the parent route becomes active and its view is displayed.
 
@@ -80,7 +80,7 @@ Activation occurs when the parent route becomes active and its view is displayed
 > ℹ️ Note: The `on-enter` activation strategy only works when this element is a child of [`<n-view>`](/components/n-view) or [`<n-view-prompt>`](/components/n-view-prompt).
 
 
-### On-exit
+### On Exit
 
 Activation occurs when the parent route is deactivated as the user navigates to another route.
 
@@ -101,7 +101,7 @@ Activation occurs when the parent route is deactivated as the user navigates to 
 > ℹ️ Note: The `on-exit` activation strategy only works when this element is a child of [`<n-view>`](/components/n-view) or [`<n-view-prompt>`](/components/n-view-prompt).
 
 
-### On-render
+### On Render
 
 The `on-render` activation strategy fires as soon as the `<n-action-activator>` component finishes loading. This is useful for initialization actions, analytics events, or remote template fragments.
 
@@ -117,7 +117,7 @@ The `on-render` activation strategy fires as soon as the `<n-action-activator>` 
 ```
 
 
-### Presentation-at-time
+### Presentation at Time
 
 Activation occurs when the parent presentation reaches the elapsed time (in seconds) specified by the `time` attribute.
 
@@ -141,7 +141,7 @@ Activation occurs when the parent presentation reaches the elapsed time (in seco
 > ℹ️ Note: The `at-time` activation strategy only works when this element is a child of [`<n-presentation>`](/components/n-presentation).
 
 
-### Presentation-at-time-end
+### Presentation at Time End
 
 Activation occurs when the parent presentation timer or video finishes playback.
 
@@ -164,7 +164,7 @@ Activation occurs when the parent presentation timer or video finishes playback.
 > ℹ️ Note: The `at-time-end` activation strategy only works when this element is a child of [`<n-presentation>`](/components/n-presentation).
 
 
-### Ui-drawer-toggle
+### UI Drawer Toggle
 
 Build a pure-HTML slide-over navigation drawer without writing any JavaScript by pairing `<n-elements>` with decoupled `<n-action-activator target-element="..." target-event="click">` elements that chain multiple `<n-action topic="elements">` commands to toggle or close both the drawer and its backdrop simultaneously.
 

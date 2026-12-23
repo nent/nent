@@ -70,7 +70,7 @@ Add a single `<n-audio>` element near the root of your page to run the audio eng
 ```
 
 
-### Cdn-versions
+### CDN Versions
 
 Pin a specific runtime jsDelivr CDN version of Howler.js using `howler-version` (default `'2.2.4'`), or point to a self-hosted or custom CDN bundle with `howler-src` (which overrides `howler-version`) for offline apps or strict Content Security Policies.
 
@@ -85,7 +85,7 @@ Pin a specific runtime jsDelivr CDN version of Howler.js using `howler-version` 
 ```
 
 
-### Data-provider
+### Data Provider
 
 Enable `data-provider` alongside `<n-data>` to expose live audio state to templates through the `audio` provider (`hasAudio`, `isPlaying`, `currentMusic`, `loadedMusic`, `queuedMusic`, `currentSound`, and `loadedSounds`). When `<n-data>` is active, `<n-audio>` also syncs global mute and enable preferences with the `storage` provider (`audio-muted` and `audio-enabled`).
 
@@ -123,7 +123,7 @@ Enable `data-provider` alongside `<n-data>` to expose live audio state to templa
 ```
 
 
-### Display-status
+### Display Status
 
 Add `display` during development or in admin dashboards to inspect active, queued, and loaded track counts (`M`, `MQ`, `ML`, `S`, `SL`) and see whether audio is ready, playing, or disabled. Combine with `debug` for verbose console logging and customize the widget appearance using CSS custom properties.
 

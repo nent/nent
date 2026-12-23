@@ -61,7 +61,7 @@ Render checkboxes to toggle global audio on/off (`setting="enabled"`, the defaul
 ```
 
 
-### Custom-icon-toggle
+### Custom Icon Toggle
 
 Style `<n-audio-switch setting="muted">` as a custom speaker icon button by visually hiding the native checkbox with `input-class` and pairing `input-id` with a `<label>` that swaps icons based on `:checked` state.
 
@@ -110,7 +110,7 @@ Style `<n-audio-switch setting="muted">` as a custom speaker icon button by visu
 ```
 
 
-### Header-toolbar
+### Header Toolbar
 
 Place `<n-audio-switch>` in a persistent site header or toolbar alongside volume presets so visitors can mute or disable audio from any route while their preference stays synced across the app.
 
@@ -149,7 +149,7 @@ Place `<n-audio-switch>` in a persistent site header or toolbar alongside volume
 ```
 
 
-### Session-persistence
+### Session Persistence
 
 Point `data-provider` to `"session"` (backed by `<n-data-session>`) when you want a user's mute or audio-enable choice to persist only for the current browser tab instead of permanently in `localStorage`.
 

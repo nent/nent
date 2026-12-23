@@ -36,7 +36,7 @@ Wrap any button or label inside `<n-app-share>` with explicit `headline`, `text`
 ```
 
 
-### Dynamic-route-data
+### Dynamic Route Data
 
 Place `<n-app-share>` inside a token-resolving [`<n-view resolve-tokens>`](/components/n-view) to populate `headline`, `text`, and `url` from route parameters or data providers, or call the `share(data)` method programmatically to share dynamic items from a list.
 
@@ -69,7 +69,7 @@ Place `<n-app-share>` inside a token-resolving [`<n-view resolve-tokens>`](/comp
 ```
 
 
-### Icon-trigger
+### Icon Trigger
 
 Omit `headline` and `url` to automatically share the current page's `document.title` and canonical (or current) URL. Place an SVG icon inside the default slot for a compact header or article toolbar button.
 
@@ -103,7 +103,7 @@ Omit `headline` and `url` to automatically share the current page's `document.ti
 ```
 
 
-### Styling-and-fallback
+### Styling and Fallback
 
 Style `<n-app-share>` directly as an inline-flex host element, and progressively enhance unsupported desktop browsers by falling back to `navigator.clipboard.writeText()` (or hiding the button) when `navigator.share` is unavailable.
 

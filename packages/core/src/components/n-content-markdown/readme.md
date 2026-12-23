@@ -29,7 +29,7 @@ from an inline-template or from a remote source.
 
 ## Usage
 
-### Cdn-versions
+### CDN Versions
 
 Control which CDN version or self-hosted script URL provides Remarkable, JSONata, and Mermaid at runtime:
 
@@ -62,7 +62,7 @@ Control which CDN version or self-hosted script URL provides Remarkable, JSONata
 ```
 
 
-### Data-tokens
+### Data Tokens
 
 Add `resolve-tokens` when [`<n-data>`](/components/n-data) is active to interpolate data tokens directly inside inline or remote Markdown and automatically re-render when provider values change.
 
@@ -115,7 +115,7 @@ Embed Markdown directly inside an HTML page using a child `<script type="text/ma
 ```
 
 
-### Mermaid-diagrams
+### Mermaid Diagrams
 
 Fenced `mermaid` code blocks inside Markdown are automatically converted into themed SVG diagrams by lazy-loading [Mermaid](https://mermaid.js.org/) at runtime (only when a `mermaid` block is present). Diagrams also re-render automatically when `<n-app-theme>` toggles dark/light mode.
 
@@ -177,7 +177,7 @@ Remove `defer-load` from JavaScript to start fetching on demand:
 ```
 
 
-### Syntax-highlighting
+### Syntax Highlighting
 
 Pair `<n-content-markdown>` with [`<n-content-reference>`](/components/n-content-reference) to load [PrismJS](https://prismjs.com) CSS and JavaScript on demand. Whenever `window.Prism` is present, `<n-content-markdown>` automatically calls `Prism.highlightAllUnder()` on its rendered output.
 

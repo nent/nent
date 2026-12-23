@@ -236,6 +236,38 @@ n-app-theme-switch:focus-visible {
   border-radius: 6px;
 }
 
+/* SKIP LINK & ROUTE FOCUS ------ */
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1070;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  background-color: var(--primary-bg);
+  color: #ffffff;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  color: #ffffff;
+  transform: none;
+}
+
+/* Focused by script as the start of the page content, not as a control. */
+n-view[tabindex='-1']:focus,
+n-view-prompt[tabindex='-1']:focus,
+#page-content:focus {
+  outline: none;
+}
+
+n-view,
+n-view-prompt,
+#page-content {
+  scroll-margin-top: calc(var(--header-height) + 3.5rem);
+}
+
 /* HEADER & FROSTED CHROME ------ */
 
 header.site-header {

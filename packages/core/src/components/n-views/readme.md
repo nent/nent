@@ -111,7 +111,7 @@ Build a full application shell with a sticky header by setting `scroll-top-offse
 ```
 
 
-### Splash-redirect
+### Splash Redirect
 
 Use `start-path` and `start-delay` (in seconds) to show a brief splash view when visitors land on the root URL before automatically redirecting them to an entry route.
 
@@ -136,7 +136,7 @@ Use `start-path` and `start-delay` (in seconds) to show a brief splash view when
 ```
 
 
-### Subpath-hosting
+### Subpath Hosting
 
 When deploying an app under a subpath (such as `/docs` on a larger site), configure `root` on `<n-views>` so all child `<n-view>` routes and `<n-view-link>` destinations automatically resolve beneath that base path.
 

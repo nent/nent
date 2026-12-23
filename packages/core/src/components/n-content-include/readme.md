@@ -53,7 +53,7 @@ Use `<n-content-include>` to compose pages from shared HTML partials—such as a
 ```
 
 
-### Cdn-versions
+### CDN Versions
 
 When using the `json` attribute to extract an HTML string from a JSON API response via JSONata, `<n-content-include>` inherits `jsonata-version` (default `'2.3.3'`) and `jsonata-src` from [`<n-data>`](/components/n-data). Override either attribute per element to pin a CDN version or load a self-hosted copy.
 
@@ -74,7 +74,7 @@ When using the `json` attribute to extract an HTML string from a JSON API respon
 ```
 
 
-### Conditional-deferred
+### Conditional Deferred
 
 Delay fetching below-the-fold or route-specific fragments with `defer-load`, or gate rendering behind a [`<n-data>`](/components/n-data) predicate using `when`.
 
@@ -127,7 +127,7 @@ Remove `defer-load` from JavaScript to load an include on demand (for example, w
 ```
 
 
-### Dynamic-tokens
+### Dynamic Tokens
 
 Use data tokens inside `src` to load locale-, user-, or tier-specific partials dynamically, and add `resolve-tokens` to interpolate tokens inside the fetched HTML and re-render whenever session data changes.
 

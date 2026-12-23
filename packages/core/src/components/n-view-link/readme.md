@@ -28,7 +28,7 @@ Helpful for highlighting active routes in menus, breadcrumbs, and tabs.
 
 ## Usage
 
-### Drawer-close
+### Drawer Close
 
 Because `<n-view-link>` allows click events to bubble up while navigating, you can place navigation links inside an `<n-action-activator>` drawer so clicking any link both switches routes and closes the drawer—with zero custom JavaScript.
 
@@ -113,7 +113,7 @@ Use `<n-view-link>` in a navigation bar or tab strip to highlight the active sec
 ```
 
 
-### Styled-buttons
+### Styled Buttons
 
 Pass CSS utility or component classes to the rendered `<a>` via `link-class`, and nest icons, labels, or badges inside the default slot to build styled button and card links.
 

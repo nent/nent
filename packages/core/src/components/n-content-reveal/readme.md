@@ -42,7 +42,7 @@ Wrap any section or element in `<n-content-reveal>` with no attributes to get a 
 ```
 
 
-### Directional-slides
+### Directional Slides
 
 Combine `direction="left"`, `direction="right"`, `direction="up"`, and `direction="down"` with custom `animation-distance` and `duration` for split-column feature sections or opposing hero callouts.
 
@@ -78,7 +78,7 @@ Combine `direction="left"`, `direction="right"`, `direction="up"`, and `directio
 ```
 
 
-### Staggered-cards
+### Staggered Cards
 
 Create a staggered multi-card entrance across a grid by incrementing `delay` (in milliseconds) on each card while keeping `direction`, `duration`, and `animation-distance` consistent.
 
@@ -108,7 +108,7 @@ Create a staggered multi-card entrance across a grid by incrementing `delay` (in
 ```
 
 
-### Trigger-threshold
+### Trigger Threshold
 
 Adjust `trigger-distance` to control what percentage of the element must be visible in the viewport before the reveal starts. Use a low threshold for tall sections (so mobile screens can still trigger them) and a higher threshold for small callouts that should animate only when fully in view.
 

@@ -64,7 +64,7 @@ Use the `text` attribute to inject inline values from any registered [`<n-data>`
 > Note: HTML template interpolation is supported only inside a child `<template>` element.
 
 
-### Cdn-versions
+### CDN Versions
 
 When using `filter` to query or transform remote JSON with JSONata, `<n-content-template>` inherits `jsonata-version` (default `'2.3.3'`) and `jsonata-src` from [`<n-data>`](/components/n-data). Override either attribute per element to pin a CDN version or serve a self-hosted copy.
 
@@ -93,7 +93,7 @@ When using `filter` to query or transform remote JSON with JSONata, `<n-content-
 ```
 
 
-### Graphql
+### GraphQL
 
 Add the `graphql` attribute to `POST` a GraphQL query from a child `<script>` tag to the `src` endpoint. Use `filter` with a JSONata expression to extract or aggregate fields from the GraphQL JSON response (access scalar filter results via `{{data:item}}`).
 
@@ -146,7 +146,7 @@ Total: $39
 ```
 
 
-### Json
+### JSON
 
 Provide structured inline JSON data via a child `<script type="application/json">` tag and bind top-level or nested properties with `{{data:...}}` tokens—including optional fallback values using `?default`.
 
@@ -172,7 +172,7 @@ Provide structured inline JSON data via a child `<script type="application/json"
 ```
 
 
-### Remote-json
+### Remote JSON
 
 Fetch a JSON object from a REST endpoint with `src`, optionally reshape or aggregate the payload with a [JSONata](https://try.jsonata.org) `filter`, and gate fetching with `when` or `defer-load`.
 

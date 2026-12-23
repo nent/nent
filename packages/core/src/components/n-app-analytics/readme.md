@@ -112,7 +112,7 @@ Place `<n-app-analytics>` inside `<n-app>` to automatically track SPA route chan
 ```
 
 
-### Custom-backend
+### Custom Backend
 
 Connect `<n-app-analytics>` to a self-hosted or first-party analytics endpoint using `navigator.sendBeacon()` (with a `fetch(..., { keepalive: true })` fallback) so events deliver reliably even during page unload.
 
@@ -164,7 +164,7 @@ Connect `<n-app-analytics>` to a self-hosted or first-party analytics endpoint u
 ```
 
 
-### Custom-events
+### Custom Events
 
 Trigger custom analytics events declaratively without writing click handlers by pairing `<n-action-activator>` with `<n-action topic="analytics" command="send-event">`. All `data-*` attributes (or child `<script type="application/json">` fields) are delivered in the `custom-event` detail object.
 

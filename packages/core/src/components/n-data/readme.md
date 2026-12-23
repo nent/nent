@@ -23,7 +23,7 @@ to the page to enable token-replacement.
 
 ## Usage
 
-### Add-session
+### Add Session
 
 Nest `<n-data-session>` inside `<n-data>` to register the tab-scoped `session` provider backed by `sessionStorage`, then read tokens and dispatch `set-data` actions to update them.
 
@@ -45,7 +45,7 @@ Nest `<n-data-session>` inside `<n-data>` to register the tab-scoped `session` p
 ```
 
 
-### Add-storage
+### Add Storage
 
 Nest `<n-data-storage>` inside `<n-data>` to register the persistent `storage` provider backed by `localStorage` so user preferences survive browser restarts.
 
@@ -89,7 +89,7 @@ Add `<n-data>` with one or more built-in provider elements to enable `{{provider
 ```
 
 
-### Cdn-versions
+### CDN Versions
 
 Pin the runtime jsDelivr CDN versions for `expr-eval` (default `'2.0.2'`) and `jsonata` (default `'2.3.3'`), or point to self-hosted script URLs with `expr-eval-src` and `jsonata-src`.
 
@@ -114,7 +114,7 @@ The `jsonata-version` and `jsonata-src` settings on `<n-data>` also act as appli
 ```
 
 
-### Custom-provider
+### Custom Provider
 
 Register a custom JavaScript `IDataProvider` (implementing `get(key)` and an optional `changed` emitter) by dispatching a `nent:actions` `CustomEvent` with `topic: 'data'` and `command: 'register-provider'` (with `<n-app>` active), or by calling `addDataProvider()` from `@nent/core`. Use `provider-timeout` when your provider registers asynchronously.
 
