@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.10.11](https://github.com/nent/nent/compare/v0.10.10...v0.10.11) (2026-12-23)
+
+### Bug Fixes
+
+- **docs:** let new visitors read the home page straight away ([ed1a69f](https://github.com/nent/nent/commit/ed1a69f975f4d9e4ca1211492a152cd3d5d0d4cc))
+
+### Features
+
+- **docs:** add skip link and announce page changes ([9b070d0](https://github.com/nent/nent/commit/9b070d019492fa71ab03fde72b8e228661931ced))
+
 ## [0.10.10](https://github.com/nent/nent/compare/v0.10.9...v0.10.10) (2026-12-23)
 
 ### Bug Fixes
