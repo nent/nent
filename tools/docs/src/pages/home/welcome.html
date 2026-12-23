@@ -3,8 +3,10 @@
       n-show-when="{{storage:installed}}">back</span>
     <n-content-template text="{{storage:name?Friend}}"></n-content-template>!
   </h1>
-  <p>This page shows up each visit. This kind of route is helpful for
-    notifications, consent forms or announcements.</p>
+  <p>This page is an optional prompt, so it only opens when you ask for it. Set
+    <code>visit="always"</code> on a prompt to show it on each visit instead.
+    This kind of route is helpful for notifications, consent forms or
+    announcements.</p>
   <footer>
     <n-view-link-next slot="end"
       id="next"

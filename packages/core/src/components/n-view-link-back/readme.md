@@ -54,7 +54,7 @@ Omit `text` to display the previous sibling or parent route's `page-title` autom
 ```
 
 
-### Disabled Styling
+### Disabled-styling
 
 When the active route has no previous sibling or parent (for example, the first top-level route), `<n-view-link-back>` renders its inner anchor with `href=""`. Use a CSS attribute selector to visually disable or hide it cleanly.
 
@@ -95,7 +95,7 @@ When the active route has no previous sibling or parent (for example, the first 
 ```
 
 
-### Footer Pagination
+### Footer-pagination
 
 Pair `<n-view-link-back>` with `<n-view-link-next>` in a shared layout footer inside `<n-views>` to generate automatic Previous / Next pagination across all routes.
 
@@ -156,8 +156,8 @@ Use `text` to set an explicit label and `slot="start"` (or `slot="end"`) to incl
 
 | Property    | Attribute    | Description                                                                   | Type                  | Default     |
 | ----------- | ------------ | ----------------------------------------------------------------------------- | --------------------- | ----------- |
-| `linkClass` | `link-class` | CSS class name(s) applied to the inner anchor tag.                            | `string`, `undefined` | `undefined` |
-| `text`      | `text`       | Explicit link label text. Overrides the previous route's resolved page title. | `string`, `undefined` | `undefined` |
+| `linkClass` | `link-class` | CSS class name(s) applied to the inner anchor tag.                            | `string \| undefined` | `undefined` |
+| `text`      | `text`       | Explicit link label text. Overrides the previous route's resolved page title. | `string \| undefined` | `undefined` |
 
 
 ## Slots
@@ -184,4 +184,4 @@ graph TD;
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.11 - Copyright 2022 [all rights reserved]

@@ -61,7 +61,7 @@ Render checkboxes to toggle global audio on/off (`setting="enabled"`, the defaul
 ```
 
 
-### Custom Icon Toggle
+### Custom-icon-toggle
 
 Style `<n-audio-switch setting="muted">` as a custom speaker icon button by visually hiding the native checkbox with `input-class` and pairing `input-id` with a `<label>` that swaps icons based on `:checked` state.
 
@@ -110,7 +110,7 @@ Style `<n-audio-switch setting="muted">` as a custom speaker icon button by visu
 ```
 
 
-### Header Toolbar
+### Header-toolbar
 
 Place `<n-audio-switch>` in a persistent site header or toolbar alongside volume presets so visitors can mute or disable audio from any route while their preference stays synced across the app.
 
@@ -149,7 +149,7 @@ Place `<n-audio-switch>` in a persistent site header or toolbar alongside volume
 ```
 
 
-### Session Persistence
+### Session-persistence
 
 Point `data-provider` to `"session"` (backed by `<n-data-session>`) when you want a user's mute or audio-enable choice to persist only for the current browser tab instead of permanently in `localStorage`.
 
@@ -176,11 +176,11 @@ Point `data-provider` to `"session"` (backed by `<n-data-session>`) when you wan
 | Property       | Attribute       | Description                                                                      | Type                   | Default     |
 | -------------- | --------------- | -------------------------------------------------------------------------------- | ---------------------- | ----------- |
 | `dataProvider` | `data-provider` | The name of the data provider used to persist the audio setting.                 | `string`               | `'storage'` |
-| `inputClass`   | `input-class`   | CSS class name(s) to apply directly to the rendered checkbox `<input>` element.  | `string`, `undefined`  | `undefined` |
-| `inputId`      | `input-id`      | The `id` attribute to apply directly to the rendered checkbox `<input>` element. | `string`, `undefined`  | `undefined` |
-| `setting`      | `setting`       | Which audio state property this switch controls (`enabled` or `muted`).          | `"enabled"`, `"muted"` | `'enabled'` |
+| `inputClass`   | `input-class`   | CSS class name(s) to apply directly to the rendered checkbox `<input>` element.  | `string \| undefined`  | `undefined` |
+| `inputId`      | `input-id`      | The `id` attribute to apply directly to the rendered checkbox `<input>` element. | `string \| undefined`  | `undefined` |
+| `setting`      | `setting`       | Which audio state property this switch controls (`enabled` or `muted`).          | `"enabled" \| "muted"` | `'enabled'` |
 
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.11 - Copyright 2022 [all rights reserved]

@@ -43,7 +43,7 @@ Add `<n-app-theme-switch>` anywhere inside `<n-app>` to render a checkbox that t
 ```
 
 
-### Custom Switch
+### Custom-switch
 
 Style the checkbox rendered by `<n-app-theme-switch>` as an accessible pill toggle switch using `input-class`, paired with an external `<label>` linked via `input-id`.
 
@@ -101,7 +101,7 @@ Style the checkbox rendered by `<n-app-theme-switch>` as an accessible pill togg
 ```
 
 
-### Icon Button
+### Icon-button
 
 Hide the inner checkbox with CSS (`display: none`) and place sun/moon icons inside `<n-app-theme-switch>` to create a clean icon toggle button. Because `<n-app-theme>` toggles `.dark` on `<body>`, CSS rules automatically swap which icon is visible.
 
@@ -152,7 +152,7 @@ Hide the inner checkbox with CSS (`display: none`) and place sun/moon icons insi
 ```
 
 
-### Navbar Toolbar
+### Navbar-toolbar
 
 Combine `<n-app-theme-switch>` with `<n-app-theme display switch>` inside a site header or toolbar for a zero-dependency SVG icon toggle that automatically renders a moon in light mode and a sun in dark mode alongside `<n-app-share>` and navigation links.
 
@@ -221,10 +221,10 @@ Combine `<n-app-theme-switch>` with `<n-app-theme display switch>` inside a site
 
 | Property     | Attribute     | Description                                                     | Type                  | Default       |
 | ------------ | ------------- | --------------------------------------------------------------- | --------------------- | ------------- |
-| `inputClass` | `input-class` | CSS class name(s) applied to the inner checkbox input element.  | `string`, `undefined` | `undefined`   |
-| `inputId`    | `input-id`    | The `id` attribute applied to the inner checkbox input element. | `string`, `undefined` | `'dark-mode'` |
+| `inputClass` | `input-class` | CSS class name(s) applied to the inner checkbox input element.  | `string \| undefined` | `undefined`   |
+| `inputId`    | `input-id`    | The `id` attribute applied to the inner checkbox input element. | `string \| undefined` | `'dark-mode'` |
 
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.11 - Copyright 2022 [all rights reserved]

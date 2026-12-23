@@ -74,7 +74,7 @@ Wrap `<n-audio-action-music>` inside `<n-action-activator target-event="click">`
 ```
 
 
-### Conditional Playback
+### Conditional-playback
 
 Pair the `when` attribute with `<n-data>` tokens to gate music playback behind user preferences, feature flags, or app state without writing JavaScript.
 
@@ -114,7 +114,7 @@ Pair the `when` attribute with `<n-data>` tokens to gate music playback behind u
 ```
 
 
-### Route Lifecycle
+### Route-lifecycle
 
 Use `activate="on-enter"` and `activate="on-exit"` inside `<n-view>` routes to start a preloaded background track when a user enters a section and pause or stop it cleanly when they leave.
 
@@ -155,7 +155,7 @@ Use `activate="on-enter"` and `activate="on-exit"` inside `<n-view>` routes to s
 ```
 
 
-### Volume and Seek
+### Volume-and-seek
 
 Use `command="volume"` with values from `0` to `1` to offer volume presets (such as ducking background music during dialogue), and `command="seek"` with a `track-id` and timestamp in seconds to jump within the active track.
 
@@ -208,11 +208,11 @@ Use `command="volume"` with values from `0` to `1` to offer volume presets (such
 
 | Property               | Attribute  | Description                                                                                                                              | Type                                                             | Default     |
 | ---------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ----------- |
-| `command` _(required)_ | `command`  | The music command to execute (`start`, `pause`, `resume`, `mute`, `volume`, or `seek`).                                                  | `"mute"`, `"pause"`, `"resume"`, `"seek"`, `"start"`, `"volume"` | `undefined` |
+| `command` _(required)_ | `command`  | The music command to execute (`start`, `pause`, `resume`, `mute`, `volume`, or `seek`).                                                  | `"mute" \| "pause" \| "resume" \| "seek" \| "start" \| "volume"` | `undefined` |
 | `topic`                | `topic`    | Readonly action topic (`audio`).                                                                                                         | `"audio"`                                                        | `'audio'`   |
-| `trackId`              | `track-id` | The identifier of the music track to target (used with `start` and `seek`).                                                              | `string`, `undefined`                                            | `undefined` |
-| `value`                | `value`    | The value payload for the command (for example, `true`/`false` for `mute`, a level from `0` to `1` for `volume`, or seconds for `seek`). | `boolean`, `number`, `string`, `undefined`                       | `undefined` |
-| `when`                 | `when`     | A predicate expression to evaluate prior to sending the action.                                                                          | `string`, `undefined`                                            | `undefined` |
+| `trackId`              | `track-id` | The identifier of the music track to target (used with `start` and `seek`).                                                              | `string \| undefined`                                            | `undefined` |
+| `value`                | `value`    | The value payload for the command (for example, `true`/`false` for `mute`, a level from `0` to `1` for `volume`, or seconds for `seek`). | `boolean \| number \| string \| undefined`                       | `undefined` |
+| `when`                 | `when`     | A predicate expression to evaluate prior to sending the action.                                                                          | `string \| undefined`                                            | `undefined` |
 
 
 ## Methods
@@ -235,7 +235,7 @@ Send this action to the action messaging system.
 
 | Name   | Type                               | Description                                                            |
 | ------ | ---------------------------------- | ---------------------------------------------------------------------- |
-| `data` | `Record<string, any>`, `undefined` | Optional key-value data merged into the action payload before sending. |
+| `data` | `Record<string, any> \| undefined` | Optional key-value data merged into the action payload before sending. |
 
 #### Returns
 
@@ -246,4 +246,4 @@ Type: `Promise<void>`
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.11 - Copyright 2022 [all rights reserved]

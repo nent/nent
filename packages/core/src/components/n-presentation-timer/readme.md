@@ -21,7 +21,7 @@ to use in place of a video, enabling timed actions and timed HTML element update
 
 ## Usage
 
-### Auto Advancing Slide
+### Auto-advancing-slide
 
 Build a self-advancing splash screen or timed slide deck inside `<n-views>` by combining `<n-presentation-timer>` with `<n-presentation next-after>` or `<n-action-activator activate="at-time-end">`. The timer starts automatically when the route enters and stops if the user navigates away early.
 
@@ -78,7 +78,7 @@ Use `<n-presentation-timer>` inside `<n-presentation>` to drive timed elements (
 ```
 
 
-### Manual Controls
+### Manual-controls
 
 Call the `begin()` and `stop()` methods on `<n-presentation-timer>` from JavaScript to pause, stop, or restart a timed presentation on user interaction.
 
@@ -104,7 +104,7 @@ Call the `begin()` and `stop()` methods on `<n-presentation-timer>` from JavaScr
 ```
 
 
-### Progress Indicators
+### Progress-indicators
 
 With `<n-elements>` installed, bind live elapsed seconds and percentage progress from `<n-presentation-timer>` into standard HTML elements using `n-time-to` and `n-percentage-to` — either as text content or into an attribute such as `value` on `<progress>`.
 
@@ -170,4 +170,4 @@ Type: `Promise<void>`
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.11 - Copyright 2022 [all rights reserved]

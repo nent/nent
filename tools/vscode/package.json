@@ -80,6 +80,6 @@
     ]
   },
   "devDependencies": {
-    "vsce": "2.15.0"
+    "@vscode/vsce": "4.1.1"
   }
 }

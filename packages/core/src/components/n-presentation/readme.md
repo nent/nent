@@ -29,7 +29,7 @@ It can optionally navigate to the next route (or a target route) when the timer 
 
 ## Usage
 
-### Basic with Timer
+### Basic-with-timer
 
 Use `<n-presentation-timer>` when you want to stage animations, reveals, or actions along a timeline without a video. Add `next-after` inside a routed `<n-view>` to advance automatically when the timer completes.
 
@@ -53,7 +53,7 @@ Use `<n-presentation-timer>` when you want to stage animations, reveals, or acti
 ```
 
 
-### Basic with Video
+### Basic-with-video
 
 Drive timed presentation actions directly from a [Video.js 10](https://videojs.org) player by nesting `<n-video>` with `<video-player>` and `<video-skin>` inside `<n-presentation>`. Native `<video>` elements are also supported by setting `ready-event="canplay"` on `<n-video>`.
 
@@ -84,7 +84,7 @@ Drive timed presentation actions directly from a [Video.js 10](https://videojs.o
 > Note: When using `<n-video>`, the video's playback time acts as the timing source, so scrubbing, pausing, and seeking stay synchronized with timed actions and elements.
 
 
-### Video Timed Elements
+### Video-timed-elements
 
 With `<n-elements>` enabled, child elements inside `<n-presentation>` can declare `n-in-time`, `n-out-time`, `n-in-class`, and `n-out-class` attributes (in seconds) to synchronize captions, overlays, or slide cues with a Video.js 10 player.
 
@@ -122,7 +122,7 @@ With `<n-elements>` enabled, child elements inside `<n-presentation>` can declar
 > Note: Timed element attributes (`n-in-time`, `n-out-time`, `n-in-class`, `n-out-class`, `n-time-to`, `n-percentage-to`) require the [`<n-elements>`](/components/n-elements) extension.
 
 
-### With Action Activator
+### With-action-activator
 
 Use `<n-action-activator activate="at-time" time="...">` inside `<n-presentation>` when you need to group and fire multiple actions together at a specific timestamp (in seconds).
 
@@ -153,7 +153,7 @@ Use `<n-action-activator activate="at-time" time="...">` inside `<n-presentation
 ```
 
 
-### With Action Activator at Time
+### With-action-activator-at-time
 
 Use `<n-action-activator activate="at-time-end">` inside `<n-presentation>` to trigger one or more end-of-presentation actions when a Video.js 10 video or timer completes — such as revealing an end-card CTA and recording completion in storage.
 
@@ -201,12 +201,12 @@ Use `<n-action-activator activate="at-time-end">` inside `<n-presentation>` to t
 
 | Property         | Attribute         | Description                                                                                                                                        | Type                  | Default     |
 | ---------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ----------- |
-| `analyticsEvent` | `analytics-event` | Analytics event name used to report view-time percentages for this presentation.                                                                   | `string`, `undefined` | `undefined` |
+| `analyticsEvent` | `analytics-event` | Analytics event name used to report view-time percentages for this presentation.                                                                   | `string \| undefined` | `undefined` |
 | `debug`          | `debug`           | Enable debug logging for presentation timing, timed elements, and route sync events.                                                               | `boolean`             | `false`     |
-| `nextAfter`      | `next-after`      | Navigate to the next route when the timer ends (`true`), or to a specific route path string.                                                       | `boolean`, `string`   | `false`     |
-| `timerElement`   | `timer-element`   | CSS selector for the timer element to bind for interval and end events. If omitted, searches for `<n-presentation-timer>` first, then `<n-video>`. | `null`, `string`      | `null`      |
+| `nextAfter`      | `next-after`      | Navigate to the next route when the timer ends (`true`), or to a specific route path string.                                                       | `boolean \| string`   | `false`     |
+| `timerElement`   | `timer-element`   | CSS selector for the timer element to bind for interval and end events. If omitted, searches for `<n-presentation-timer>` first, then `<n-video>`. | `null \| string`      | `null`      |
 
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.11 - Copyright 2022 [all rights reserved]

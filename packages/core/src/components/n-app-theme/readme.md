@@ -22,7 +22,7 @@ optionally renders a sun/moon SVG icon reflecting the active theme.
 
 ## Usage
 
-### Actions and Switch
+### Actions-and-switch
 
 Pair `<n-app-theme>` with `<n-app-theme-switch>` for a quick toggle, or build explicit Light / Dark / System theme controls using `<n-action topic="app" command="set-dark-mode">`. Pass boolean `value` inside `<script type="application/json">` so `false` is parsed as a boolean rather than a string, and omit `value` to clear the saved override and return to the system preference.
 
@@ -94,7 +94,7 @@ Add `<n-app-theme>` near the top of `<n-app>` to automatically detect `prefers-c
 ```
 
 
-### Custom Class
+### Custom-class
 
 Use `target-element` and `dark-class` to apply a custom class name to `<html>` (handy for Tailwind CSS `darkMode: 'class'` or custom themes) or to a specific scoped container element instead of `<body>`.
 
@@ -131,7 +131,7 @@ Use `target-element` and `dark-class` to apply a custom class name to `<html>` (
 ```
 
 
-### Status Icon
+### Status-icon
 
 Set `display` on `<n-app-theme>` to render a reactive sun/moon SVG icon (`svg.themeIcon`) reflecting the active theme. Add `switch` to invert the icon so it shows the opposite mode (for example, showing a moon while in light mode to indicate switching to dark mode).
 
@@ -187,4 +187,4 @@ Set `display` on `<n-app-theme>` to render a reactive sun/moon SVG icon (`svg.th
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.11 - Copyright 2022 [all rights reserved]

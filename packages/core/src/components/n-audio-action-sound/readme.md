@@ -53,7 +53,7 @@ Trigger UI sound effects on element clicks by placing `<n-audio-action-sound>` i
 ```
 
 
-### Replay and Seek
+### Replay-and-seek
 
 Provide replay, pause, resume, seek, and stop controls for longer voice-over clips. Keep `discard="none"` on the loader when users should be able to replay the clip after it finishes.
 
@@ -96,7 +96,7 @@ Provide replay, pause, resume, seek, and stop controls for longer voice-over cli
 ```
 
 
-### Timed Presentation Cues
+### Timed-presentation-cues
 
 Preload sound cues upfront with `<n-audio-action-sound-load mode="load">` and fire them at exact timestamps inside `<n-presentation>` using `<n-action-activator activate="at-time" time="...">` so audio plays without buffering delay.
 
@@ -139,7 +139,7 @@ Preload sound cues upfront with `<n-audio-action-sound-load mode="load">` and fi
 ```
 
 
-### View Enter Narration
+### View-enter-narration
 
 Play a welcome chime or voice-over narration automatically when entering a route using `<n-action-activator activate="on-enter">` inside `<n-view>` or `<n-view-prompt>`. Add `when` to respect user preferences stored in `<n-data>`.
 
@@ -183,11 +183,11 @@ Play a welcome chime or voice-over narration automatically when entering a route
 
 | Property               | Attribute  | Description                                                                                                                              | Type                                                             | Default     |
 | ---------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ----------- |
-| `command` _(required)_ | `command`  | The sound command to execute (`start`, `pause`, `resume`, `mute`, `volume`, or `seek`).                                                  | `"mute"`, `"pause"`, `"resume"`, `"seek"`, `"start"`, `"volume"` | `undefined` |
+| `command` _(required)_ | `command`  | The sound command to execute (`start`, `pause`, `resume`, `mute`, `volume`, or `seek`).                                                  | `"mute" \| "pause" \| "resume" \| "seek" \| "start" \| "volume"` | `undefined` |
 | `topic`                | `topic`    | Readonly action topic (`audio`).                                                                                                         | `"audio"`                                                        | `'audio'`   |
-| `trackId`              | `track-id` | The identifier of the sound track to target (used with `start` and `seek`).                                                              | `string`, `undefined`                                            | `undefined` |
-| `value`                | `value`    | The value payload for the command (for example, `true`/`false` for `mute`, a level from `0` to `1` for `volume`, or seconds for `seek`). | `boolean`, `number`, `string`, `undefined`                       | `undefined` |
-| `when`                 | `when`     | A predicate expression to evaluate prior to sending the action.                                                                          | `string`, `undefined`                                            | `undefined` |
+| `trackId`              | `track-id` | The identifier of the sound track to target (used with `start` and `seek`).                                                              | `string \| undefined`                                            | `undefined` |
+| `value`                | `value`    | The value payload for the command (for example, `true`/`false` for `mute`, a level from `0` to `1` for `volume`, or seconds for `seek`). | `boolean \| number \| string \| undefined`                       | `undefined` |
+| `when`                 | `when`     | A predicate expression to evaluate prior to sending the action.                                                                          | `string \| undefined`                                            | `undefined` |
 
 
 ## Methods
@@ -210,7 +210,7 @@ Send this action to the action messaging system.
 
 | Name   | Type                               | Description                                                            |
 | ------ | ---------------------------------- | ---------------------------------------------------------------------- |
-| `data` | `Record<string, any>`, `undefined` | Optional key-value data merged into the action payload before sending. |
+| `data` | `Record<string, any> \| undefined` | Optional key-value data merged into the action payload before sending. |
 
 #### Returns
 
@@ -221,4 +221,4 @@ Type: `Promise<void>`
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.11 - Copyright 2022 [all rights reserved]

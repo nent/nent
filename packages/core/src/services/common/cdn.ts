@@ -1,9 +1,9 @@
 export const DEFAULT_EXPR_EVAL_VERSION = '2.0.2'
-export const DEFAULT_JSONATA_VERSION = '2.3.0'
+export const DEFAULT_JSONATA_VERSION = '2.3.3'
 export const DEFAULT_REMARKABLE_VERSION = '2.0.1'
-export const DEFAULT_HOWLER_VERSION = '2.2.3'
+export const DEFAULT_HOWLER_VERSION = '2.2.4'
 export const DEFAULT_VIDEOJS_VERSION = '10.10.0'
-export const DEFAULT_MERMAID_VERSION = '11.4.1'
+export const DEFAULT_MERMAID_VERSION = '11.17.2'
 
 const CDN_BASE_URL = 'https://cdn.jsdelivr.net/npm'
 const SAFE_VERSION_RE = /^[0-9A-Za-z._-]+$/

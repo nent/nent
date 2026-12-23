@@ -78,7 +78,7 @@ export class ContentInclude {
   /**
    * The version of `jsonata` to load at runtime from jsDelivr CDN
    * when using the `json` filter. Falls back to `<n-data jsonata-version>`
-   * or `'2.3.0'`. Overridden by `jsonata-src`.
+   * or `'2.3.3'`. Overridden by `jsonata-src`.
    */
   @Prop() jsonataVersion?: string
 

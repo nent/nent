@@ -52,7 +52,7 @@ Add `<n-data-cookie>` inside `<n-data>` to display a customizable cookie consent
 ```
 
 
-### Conditional Rendering
+### Conditional-rendering
 
 Combine `<n-data-cookie>` with `<n-content-show>` to reveal personalized widgets or preference controls only after the user has consented (`{{cookie:consent}} == true`), or to branch UI based on saved cookie values.
 
@@ -83,7 +83,7 @@ Combine `<n-data-cookie>` with `<n-content-show>` to reveal personalized widgets
 ```
 
 
-### Consent Event and API
+### Consent-event-and-api
 
 Listen for the `didConsent` event to initialize third-party scripts once cookies are accepted, or call `registerProvider()` programmatically when integrating with an external consent management platform (CMP).
 
@@ -119,7 +119,7 @@ Listen for the `didConsent` event to initialize third-party scripts once cookies
 ```
 
 
-### Skip Consent
+### Skip-consent
 
 Use `skip-consent` when cookies are strictly necessary or consent has already been gathered elsewhere, and optionally set `name` to register the provider under a custom expression namespace and action topic.
 
@@ -181,4 +181,4 @@ Type: `Promise<void>`
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.11 - Copyright 2022 [all rights reserved]

@@ -63,7 +63,7 @@ Preload a reusable UI sound effect once with `mode="load"` and `discard="none"` 
 ```
 
 
-### Deferred Loading
+### Deferred-loading
 
 Add `defer-load` to avoid fetching large voice-over files until a user explicitly requests them. Trigger the load declaratively inside `<n-action-activator>` or programmatically via `sendAction()`.
 
@@ -101,7 +101,7 @@ Add `defer-load` to avoid fetching large voice-over files until a user explicitl
 ```
 
 
-### Interactive Soundboard
+### Interactive-soundboard
 
 Preload multiple clips with distinct `track-id` values for interactive quizzes, flashcards, or soundboards. Starting any clip on the sound channel stops the previously playing clip automatically, while `discard="none"` keeps every clip reusable.
 
@@ -149,7 +149,7 @@ Preload multiple clips with distinct `track-id` values for interactive quizzes, 
 ```
 
 
-### Route Narration
+### Route-narration
 
 Scope voice-over narration to a specific `<n-view>` or `<n-view-prompt>` route using `mode="play"` and `discard="route"`. The narration plays automatically on first visit during the session and stops immediately if the user navigates away.
 
@@ -193,8 +193,8 @@ Scope voice-over narration to a specific `<n-view>` or `<n-view-prompt>` route u
 | Property               | Attribute    | Description                                                                                                                  | Type                          | Default     |
 | ---------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ----------- |
 | `deferLoad`            | `defer-load` | When `true`, defers sending the load action on render. Change to `false` or call `sendAction()` to load the track.           | `boolean`                     | `false`     |
-| `discard`              | `discard`    | The discard strategy the audio player should use for this track when routes change (`route`, `next`, or `none`).             | `"next"`, `"none"`, `"route"` | `'route'`   |
-| `mode`                 | `mode`       | The loading strategy that determines what the audio player should do after retrieving the file (`load`, `play`, or `queue`). | `"load"`, `"play"`, `"queue"` | `'load'`    |
+| `discard`              | `discard`    | The discard strategy the audio player should use for this track when routes change (`route`, `next`, or `none`).             | `"next" \| "none" \| "route"` | `'route'`   |
+| `mode`                 | `mode`       | The loading strategy that determines what the audio player should do after retrieving the file (`load`, `play`, or `queue`). | `"load" \| "play" \| "queue"` | `'load'`    |
 | `src` _(required)_     | `src`        | The URL or path to the sound audio file.                                                                                     | `string`                      | `undefined` |
 | `trackId` _(required)_ | `track-id`   | The unique identifier for this sound track.                                                                                  | `string`                      | `undefined` |
 
@@ -219,7 +219,7 @@ Send this action to the action messaging system.
 
 | Name   | Type                               | Description                                                            |
 | ------ | ---------------------------------- | ---------------------------------------------------------------------- |
-| `data` | `Record<string, any>`, `undefined` | Optional key-value data merged into the action payload before sending. |
+| `data` | `Record<string, any> \| undefined` | Optional key-value data merged into the action payload before sending. |
 
 #### Returns
 
@@ -230,4 +230,4 @@ Type: `Promise<void>`
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.11 - Copyright 2022 [all rights reserved]

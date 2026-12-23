@@ -75,7 +75,7 @@ Add `<n-elements>` to enable reactive element attributes (`n-show-when`, `n-hide
 ```
 
 
-### Drawer and Modal Toggles
+### Drawer-and-modal-toggles
 
 Build navigation drawers, slide-over panels, and modals declaratively using `toggle-class`, `add-classes`, and `remove-classes` without writing click handlers.
 
@@ -120,7 +120,7 @@ Build navigation drawers, slide-over panels, and modals declaratively using `tog
 ```
 
 
-### Elements Provider and Methods
+### Elements-provider-and-methods
 
 Read live DOM element values by ID using the `elements` data provider (`{{elements:elementId}}`), and dispatch `call-method` actions to invoke methods on target elements.
 
@@ -156,7 +156,7 @@ Read live DOM element values by ID using the `elements` data provider (`{{elemen
 ```
 
 
-### Reactive Data Attributes
+### Reactive-data-attributes
 
 Pair `<n-elements>` with `<n-data>` so standard HTML elements react automatically to data changes via `n-show-when`, `n-hide-when`, `n-class` + `n-class-when`, and `n-value-from`.
 
@@ -212,7 +212,7 @@ Pair `<n-elements>` with `<n-data>` so standard HTML elements react automaticall
 ```
 
 
-### Updating Attributes
+### Updating-attributes
 
 Use `set-attribute` and `remove-attribute` on the `elements` topic to manage ARIA states, `hidden`, `disabled`, or custom `data-*` attributes across interactive controls.
 
@@ -261,4 +261,4 @@ Use `set-attribute` and `remove-attribute` on the `elements` topic to manage ARI
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.11 - Copyright 2022 [all rights reserved]

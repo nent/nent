@@ -52,7 +52,7 @@ Use optional `name` and `key-prefix` attributes to alias the provider or namespa
 ```
 
 
-### Conditional UI
+### Conditional-ui
 
 Drive conditional UI with `<n-content-show>` and conditional workflow steps with `<n-view-prompt when="...">` from tab-scoped session data — such as requiring an access step or role selection once per browsing session.
 
@@ -81,7 +81,7 @@ Drive conditional UI with `<n-content-show>` and conditional workflow steps with
 ```
 
 
-### Form Capture
+### Form-capture
 
 Nest standard form inputs (`<input>`, `<select>`, `<textarea>`) inside `<n-action-activator>` alongside `<n-action topic="session" command="set-data">` to validate and save user input directly to `sessionStorage` using each control's `id` or `name` attribute.
 
@@ -118,7 +118,7 @@ Nest standard form inputs (`<input>`, `<select>`, `<textarea>`) inside `<n-actio
 ```
 
 
-### Nested JSON Data
+### Nested-json-data
 
 When a JSON string is stored in `sessionStorage`, NENT's token resolver automatically parses it so you can read nested object properties and array items with dot and bracket notation (`{{session:user.name}}`, `{{session:user.roles[0]}}`).
 
@@ -153,10 +153,10 @@ When a JSON string is stored in `sessionStorage`, NENT's token resolver automati
 
 | Property    | Attribute    | Description                                                       | Type                  | Default     |
 | ----------- | ------------ | ----------------------------------------------------------------- | --------------------- | ----------- |
-| `keyPrefix` | `key-prefix` | Optional key prefix prepended to keys stored in `sessionStorage`. | `string`, `undefined` | `undefined` |
+| `keyPrefix` | `key-prefix` | Optional key prefix prepended to keys stored in `sessionStorage`. | `string \| undefined` | `undefined` |
 | `name`      | `name`       | Provider name to use in NENT data expressions and action topics.  | `string`              | `'session'` |
 
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.11 - Copyright 2022 [all rights reserved]

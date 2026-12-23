@@ -42,7 +42,7 @@ Wrap any section or element in `<n-content-reveal>` with no attributes to get a 
 ```
 
 
-### Directional Slides
+### Directional-slides
 
 Combine `direction="left"`, `direction="right"`, `direction="up"`, and `direction="down"` with custom `animation-distance` and `duration` for split-column feature sections or opposing hero callouts.
 
@@ -78,7 +78,7 @@ Combine `direction="left"`, `direction="right"`, `direction="up"`, and `directio
 ```
 
 
-### Staggered Cards
+### Staggered-cards
 
 Create a staggered multi-card entrance across a grid by incrementing `delay` (in milliseconds) on each card while keeping `direction`, `duration`, and `animation-distance` consistent.
 
@@ -105,7 +105,7 @@ Create a staggered multi-card entrance across a grid by incrementing `delay` (in
 ```
 
 
-### Trigger Threshold
+### Trigger-threshold
 
 Adjust `trigger-distance` to control what percentage of the element must be visible in the viewport before the reveal starts. Use a low threshold for tall sections (so mobile screens can still trigger them) and a higher threshold for small callouts that should animate only when fully in view.
 
@@ -137,7 +137,7 @@ Adjust `trigger-distance` to control what percentage of the element must be visi
 | ------------------- | -------------------- | -------------------------------------------------------------------------------- | ------------------------------------- | ------- |
 | `animationDistance` | `animation-distance` | How far the element moves in the animation (% of element width/height)           | `string`                              | `'30%'` |
 | `delay`             | `delay`              | How long to delay the animation (ms)                                             | `number`                              | `0`     |
-| `direction`         | `direction`          | Direction the element moves when animating in                                    | `"down"`, `"left"`, `"right"`, `"up"` | `'up'`  |
+| `direction`         | `direction`          | Direction the element moves when animating in                                    | `"down" \| "left" \| "right" \| "up"` | `'up'`  |
 | `duration`          | `duration`           | How long the animation runs (ms)                                                 | `number`                              | `500`   |
 | `triggerDistance`   | `trigger-distance`   | How much of the element must be visible before it animates (% of element height) | `string`                              | `'33%'` |
 
@@ -151,4 +151,4 @@ Adjust `trigger-distance` to control what percentage of the element must be visi
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.11 - Copyright 2022 [all rights reserved]

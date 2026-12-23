@@ -63,7 +63,7 @@ Preload a looping background track in a view (`mode="load"`) so it buffers immed
 ```
 
 
-### Cross Route Soundtrack
+### Cross-route-soundtrack
 
 Control whether background music persists across navigation or stops when leaving a route using `discard`. Use `discard="none"` for a continuous soundtrack across views and `discard="route"` for music scoped to a single view.
 
@@ -103,7 +103,7 @@ Control whether background music persists across navigation or stops when leavin
 ```
 
 
-### Deferred Loading
+### Deferred-loading
 
 Use `defer-load` to prevent large music files from downloading on initial page render, then load and play them only when the user interacts with a control or reaches a specific state.
 
@@ -144,7 +144,7 @@ You can also trigger a deferred loader programmatically with `sendAction()` or b
 ```
 
 
-### Playlist Queue
+### Playlist-queue
 
 Define multiple tracks with unique `track-id` values to queue sequential non-looping tracks (`mode="queue"`) or preload selectable themes (`mode="load"`) that users can switch between interactively.
 
@@ -204,9 +204,9 @@ Define multiple tracks with unique `track-id` values to queue sequential non-loo
 | Property               | Attribute    | Description                                                                                                                  | Type                          | Default     |
 | ---------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ----------- |
 | `deferLoad`            | `defer-load` | When `true`, defers sending the load action on render. Change to `false` or call `sendAction()` to load the track.           | `boolean`                     | `false`     |
-| `discard`              | `discard`    | The discard strategy the audio player should use for this track when routes change (`route`, `next`, or `none`).             | `"next"`, `"none"`, `"route"` | `'route'`   |
+| `discard`              | `discard`    | The discard strategy the audio player should use for this track when routes change (`route`, `next`, or `none`).             | `"next" \| "none" \| "route"` | `'route'`   |
 | `loop`                 | `loop`       | Set to `true` to loop the music track continuously.                                                                          | `boolean`                     | `false`     |
-| `mode`                 | `mode`       | The loading strategy that determines what the audio player should do after retrieving the file (`queue`, `play`, or `load`). | `"load"`, `"play"`, `"queue"` | `'queue'`   |
+| `mode`                 | `mode`       | The loading strategy that determines what the audio player should do after retrieving the file (`queue`, `play`, or `load`). | `"load" \| "play" \| "queue"` | `'queue'`   |
 | `src` _(required)_     | `src`        | The URL or path to the music audio file.                                                                                     | `string`                      | `undefined` |
 | `trackId` _(required)_ | `track-id`   | The unique identifier for this music track.                                                                                  | `string`                      | `undefined` |
 
@@ -231,7 +231,7 @@ Send this action to the action messaging system.
 
 | Name   | Type                               | Description                                                            |
 | ------ | ---------------------------------- | ---------------------------------------------------------------------- |
-| `data` | `Record<string, any>`, `undefined` | Optional key-value data merged into the action payload before sending. |
+| `data` | `Record<string, any> \| undefined` | Optional key-value data merged into the action payload before sending. |
 
 #### Returns
 
@@ -242,4 +242,4 @@ Type: `Promise<void>`
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.11 - Copyright 2022 [all rights reserved]

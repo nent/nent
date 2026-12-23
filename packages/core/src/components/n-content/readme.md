@@ -85,7 +85,7 @@ Wrap the primary content of a standalone HTML page in `<n-content>` when loading
 ```
 
 
-### Content Include
+### Content-include
 
 Use `<n-content>` inside reusable HTML fragments or micro-pages fetched by [`<n-content-include>`](/components/n-content-include) to keep the primary markup clearly delineated without adding an extra CSS layout container.
 
@@ -117,7 +117,7 @@ Use `<n-content>` inside reusable HTML fragments or micro-pages fetched by [`<n-
 ```
 
 
-### View Prompt
+### View-prompt
 
 Pair `<n-content>` with [`<n-view-prompt>`](/components/n-view-prompt) when building multi-step onboarding or guided flows where each step is authored as its own HTML file and loaded via `content-src`.
 
@@ -162,4 +162,4 @@ Pair `<n-content>` with [`<n-view-prompt>`](/components/n-view-prompt) when buil
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.11 - Copyright 2022 [all rights reserved]

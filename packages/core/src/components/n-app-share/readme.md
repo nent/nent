@@ -36,7 +36,7 @@ Wrap any button or label inside `<n-app-share>` with explicit `headline`, `text`
 ```
 
 
-### Dynamic Route Data
+### Dynamic-route-data
 
 Place `<n-app-share>` inside a token-resolving [`<n-view resolve-tokens>`](/components/n-view) to populate `headline`, `text`, and `url` from route parameters or data providers, or call the `share(data)` method programmatically to share dynamic items from a list.
 
@@ -69,7 +69,7 @@ Place `<n-app-share>` inside a token-resolving [`<n-view resolve-tokens>`](/comp
 ```
 
 
-### Icon Trigger
+### Icon-trigger
 
 Omit `headline` and `url` to automatically share the current page's `document.title` and canonical (or current) URL. Place an SVG icon inside the default slot for a compact header or article toolbar button.
 
@@ -103,7 +103,7 @@ Omit `headline` and `url` to automatically share the current page's `document.ti
 ```
 
 
-### Styling and Fallback
+### Styling-and-fallback
 
 Style `<n-app-share>` directly as an inline-flex host element, and progressively enhance unsupported desktop browsers by falling back to `navigator.clipboard.writeText()` (or hiding the button) when `navigator.share` is unavailable.
 
@@ -163,9 +163,9 @@ Style `<n-app-share>` directly as an inline-flex host element, and progressively
 
 | Property   | Attribute  | Description                                                                               | Type                  | Default     |
 | ---------- | ---------- | ----------------------------------------------------------------------------------------- | --------------------- | ----------- |
-| `headline` | `headline` | Title or headline for the shared content. Falls back to `document.title` when omitted.    | `string`, `undefined` | `undefined` |
-| `text`     | `text`     | Descriptive text body for the shared content.                                             | `string`, `undefined` | `undefined` |
-| `url`      | `url`      | The URL to share. Defaults to the page's canonical link or current location when omitted. | `string`, `undefined` | `undefined` |
+| `headline` | `headline` | Title or headline for the shared content. Falls back to `document.title` when omitted.    | `string \| undefined` | `undefined` |
+| `text`     | `text`     | Descriptive text body for the shared content.                                             | `string \| undefined` | `undefined` |
+| `url`      | `url`      | The URL to share. Defaults to the page's canonical link or current location when omitted. | `string \| undefined` | `undefined` |
 
 
 ## Methods
@@ -178,7 +178,7 @@ Programmatically invoke the Web Share API with optional overrides.
 
 | Name   | Type                                                                                                           | Description                                                                           |
 | ------ | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `data` | `{ title?: string`, `undefined; text?: string`, `undefined; url?: string`, `undefined; }`, `null`, `undefined` | - Optional share payload overriding the element's headline, text, and url properties. |
+| `data` | `{ title?: string \| undefined; text?: string \| undefined; url?: string \| undefined; } \| null \| undefined` | - Optional share payload overriding the element's headline, text, and url properties. |
 
 #### Returns
 
@@ -196,4 +196,4 @@ Type: `Promise<void>`
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.11 - Copyright 2022 [all rights reserved]

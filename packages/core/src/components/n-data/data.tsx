@@ -54,7 +54,7 @@ export class Data {
   /**
    * The default version of `jsonata` to load at runtime from jsDelivr CDN
    * for expression and content filtering across components.
-   * Defaults to `'2.3.0'`. Overridden by `jsonata-src` or component-level
+   * Defaults to `'2.3.3'`. Overridden by `jsonata-src` or component-level
    * `jsonata-version` / `jsonata-src` attributes.
    */
   @Prop() jsonataVersion?: string

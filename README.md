@@ -157,18 +157,18 @@ Heavy optional libraries (`expr-eval`, `jsonata`, `remarkable`, `mermaid`, `howl
 <!-- Configure expr-eval and app-wide jsonata defaults -->
 <n-data
   expr-eval-version="2.0.2"
-  jsonata-version="2.3.0"
+  jsonata-version="2.3.3"
 ></n-data>
 
 <!-- Configure Remarkable and Mermaid (or override jsonata per element) -->
 <n-content-markdown
   remarkable-version="2.0.1"
-  mermaid-version="11.4.1"
+  mermaid-version="11.17.2"
   src="/content/post.md"
 ></n-content-markdown>
 
 <!-- Configure Howler.js -->
-<n-audio howler-version="2.2.3"></n-audio>
+<n-audio howler-version="2.2.4"></n-audio>
 
 <!-- Configure Video.js 10 -->
 <n-video videojs-version="10.10.0">

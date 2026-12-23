@@ -28,7 +28,7 @@ Helpful for highlighting active routes in menus, breadcrumbs, and tabs.
 
 ## Usage
 
-### Drawer Close
+### Drawer-close
 
 Because `<n-view-link>` allows click events to bubble up while navigating, you can place navigation links inside an `<n-action-activator>` drawer so clicking any link both switches routes and closes the drawer—with zero custom JavaScript.
 
@@ -113,7 +113,7 @@ Use `<n-view-link>` in a navigation bar or tab strip to highlight the active sec
 ```
 
 
-### Styled Buttons
+### Styled-buttons
 
 Pass CSS utility or component classes to the rendered `<a>` via `link-class`, and nest icons, labels, or badges inside the default slot to build styled button and card links.
 
@@ -175,7 +175,7 @@ Set `path` to an absolute route or a relative child path inside an `<n-view>`. A
 | `activeClass`       | `active-class` | The class to add when the matching route is active in the browser                                    | `string`              | `'active'`  |
 | `debug`             | `debug`        | Provide log messages for path matching.                                                              | `boolean`             | `false`     |
 | `exact`             | `exact`        | Only apply the active class on an exact path match, and not on child routes.                         | `boolean`             | `false`     |
-| `linkClass`         | `link-class`   | The class to add to the anchor tag.                                                                  | `string`, `undefined` | `undefined` |
+| `linkClass`         | `link-class`   | The class to add to the anchor tag.                                                                  | `string \| undefined` | `undefined` |
 | `path` _(required)_ | `path`         | The destination route for this link                                                                  | `string`              | `undefined` |
 | `strict`            | `strict`       | Require a strict path match including trailing slashes and case sensitivity.                         | `boolean`             | `true`      |
 | `validate`          | `validate`     | Validates any current-route inputs before navigating. Disables navigation if any inputs are invalid. | `boolean`             | `false`     |
@@ -207,4 +207,4 @@ graph TD;
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.11 - Copyright 2022 [all rights reserved]

@@ -27,108 +27,85 @@ const readmeDirs = [
 
 const badSeparatorRegEx = /\s*\\\|\s*/g
 
-const ACRONYMS = {
+// Words in usage file names that need specific casing in a heading.
+const properNames = {
   api: 'API',
   cdn: 'CDN',
   css: 'CSS',
   dom: 'DOM',
+  graphql: 'GraphQL',
   gtm: 'GTM',
   html: 'HTML',
-  id: 'ID',
-  ids: 'IDs',
-  js: 'JS',
   json: 'JSON',
   jsonata: 'JSONata',
-  npm: 'NPM',
-  pwa: 'PWA',
   seo: 'SEO',
-  spa: 'SPA',
-  ssg: 'SSG',
-  ssr: 'SSR',
-  svg: 'SVG',
   ui: 'UI',
   url: 'URL',
-  urls: 'URLs',
   videojs: 'Video.js',
 }
 
-const LOWER_WORDS = new Set([
-  'a',
-  'an',
-  'and',
-  'as',
-  'at',
-  'by',
-  'for',
-  'from',
-  'in',
-  'into',
-  'of',
-  'on',
-  'or',
-  'the',
-  'to',
-  'via',
-  'vs',
-  'with',
-])
+// Words that stay lowercase, unless they start or end the heading.
+const smallWords = new Set(
+  'a an and as at but by for from in nor of on or the to via vs with'.split( ' ' )
+)
 
-function formatUsageHeading(rawTitle) {
-  // Leave method signatures or already-formatted multi-word titles with punctuation alone
-  if (rawTitle.includes('`') || rawTitle.includes('(')) return rawTitle
-
-  const words = rawTitle
-    .trim()
-    .split(/[-_\s]+/)
-    .filter(Boolean)
-  if (!words.length) return rawTitle
-
+/** Turns a usage file name into a heading: "seo-and-transitions" => "SEO and Transitions" */
+function toTitle( name ) {
+  const words = name.split( /[-_\s]+/ ).filter( Boolean )
   return words
-    .map((word, index) => {
+    .map( ( word, index ) => {
       const lower = word.toLowerCase()
-      if (ACRONYMS[lower]) return ACRONYMS[lower]
-      if (index > 0 && LOWER_WORDS.has(lower)) return lower
-      return lower.charAt(0).toUpperCase() + lower.slice(1)
-    })
-    .join(' ')
+      if ( Object.hasOwn( properNames, lower ) ) return properNames[ lower ]
+      const isEdge = index === 0 || index === words.length - 1
+      if ( smallWords.has( lower ) && !isEdge ) return lower
+      return lower.charAt( 0 ).toUpperCase() + lower.slice( 1 )
+    } )
+    .join( ' ' )
 }
 
-function humanizeUsageHeadings(markdown) {
-  const lines = markdown.split('\n')
-  let inUsage = false
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i]
-    if (/^##\s+Usage\s*$/.test(line)) {
-      inUsage = true
-      continue
-    }
-    if (inUsage && /^##\s+/.test(line)) {
-      inUsage = false
-      continue
-    }
-    if (inUsage) {
-      const match = line.match(/^###\s+(.+?)\s*$/)
-      if (match) {
-        lines[i] = `### ${formatUsageHeading(match[1])}`
-      }
-    }
+/**
+ * Stencil titles each usage example with its capitalized file name. Replace those
+ * headings (and only those) in the generated part of a component's readme.
+ */
+function fixUsageHeadings( filePath, fileContents ) {
+  const usageDir = path.join( path.dirname( filePath ), 'usage' )
+  if ( path.basename( filePath ) !== 'readme.md' || !fs.existsSync( usageDir ) ) {
+    return fileContents
   }
 
-  return lines.join('\n')
+  const headings = new Map(
+    fs.readdirSync( usageDir )
+      .filter( file => file.endsWith( '.md' ) )
+      .map( file => {
+        const name = path.basename( file, '.md' )
+        const generated = name.charAt( 0 ).toUpperCase() + name.slice( 1 )
+        return [ `### ${ generated }`, `### ${ toTitle( name ) }` ]
+      } )
+  )
+
+  let isGenerated = false
+  let isCode = false
+  return fileContents
+    .split( '\n' )
+    .map( line => {
+      if ( line.includes( '<!-- Auto Generated Below -->' ) ) isGenerated = true
+      if ( line.startsWith( '```' ) ) isCode = !isCode
+      return ( isGenerated && !isCode && headings.get( line.trimEnd() ) ) || line
+    } )
+    .join( '\n' )
 }
 
 readmeDirs.forEach( dir => {
   if ( !fs.existsSync( dir ) ) return
   const readmeFiles = recFindByExt( dir, 'md' )
   readmeFiles.forEach( filePath => {
-    let fileContents = fs.readFileSync( filePath, 'utf8' )
-    let updated = fileContents.replace( badSeparatorRegEx, '`, `' )
-    if ( path.basename( filePath ).toLowerCase() === 'readme.md' ) {
-      updated = humanizeUsageHeadings( updated )
-    }
-    if ( updated !== fileContents ) {
-      fs.writeFileSync( filePath, updated )
+    const original = fs.readFileSync( filePath, 'utf8' )
+    const fileContents = fixUsageHeadings(
+      filePath,
+      original.replace( badSeparatorRegEx, '`, `' )
+    )
+    if ( fileContents !== original ) {
+      fs.writeFileSync( filePath, fileContents )
     }
   } )
 } )
