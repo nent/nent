@@ -101,7 +101,8 @@ export class View implements IView {
 
   /**
    * The path for this route should only be matched
-   * when it is exact.
+   * when it is exact or when one of its child routes
+   * is active.
    */
   @Prop() exact: boolean = false
 
@@ -273,8 +274,23 @@ export class View implements IView {
     }
   }
 
+  /**
+   * The styles for the content slot only reach direct children, but
+   * the remote HTML is in a container.
+   */
+  private toggleRemoteContentSlots() {
+    if (!this.srcElement) return
+    const display = this.match?.isExact ? '' : 'none'
+    Array.from(this.srcElement.children)
+      .filter(e => e.getAttribute('slot') === 'content')
+      .forEach(e => {
+        ;(e as HTMLElement).style.display = display
+      })
+  }
+
   render() {
     debugIf(this.debug, `n-view: ${this.path} render`)
+    this.toggleRemoteContentSlots()
     replaceHtmlInElement(
       this.el,
       `#${this.contentKey}`,
@@ -295,6 +311,7 @@ export class View implements IView {
       if (this.noCache) this.contentElement = null
     }
     await this.route?.loadCompleted()
+    if (this.srcElement) this.route?.sourceLoaded()
   }
 
   disconnectedCallback() {

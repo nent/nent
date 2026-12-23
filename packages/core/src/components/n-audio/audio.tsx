@@ -13,6 +13,10 @@ import {
   commonState,
   onCommonStateChange,
 } from '../../services/common/state'
+import {
+  ReferenceCompleteResults,
+  ReferenceType,
+} from '../../services/content/interfaces'
 import { getDataProvider } from '../../services/data/factory'
 import { IServiceProvider } from '../../services/data/interfaces'
 import { AudioActionListener } from './services/actions'
@@ -221,8 +225,13 @@ export class Audio {
       <Host hidden={!this.display}>
         <n-content-reference
           inline={true}
-          onReferenced={() => {
-            this.registerServices()
+          onReferenced={(
+            ev: CustomEvent<ReferenceCompleteResults>,
+          ) => {
+            // Tracks can't be created until Howler is available
+            const { type, loaded } = ev.detail
+            if (type === ReferenceType.script && loaded)
+              this.registerServices()
           }}
           script-src={getHowlerSrc(
             this.howlerSrc,

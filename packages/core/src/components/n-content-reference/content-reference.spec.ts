@@ -138,4 +138,22 @@ describe('n-content-reference', () => {
 
     expect(await hasReference('https://foo.css')).toBeTruthy()
   })
+
+  it('reports a script that loads after the timeout', async () => {
+    const page = await newSpecPage({
+      components: [ContentReference],
+    })
+    const results: boolean[] = []
+    page.body.addEventListener('referenced', (ev: any) => {
+      if (ev.detail.type === 'script') results.push(ev.detail.loaded)
+    })
+    await page.setContent(
+      `<n-content-reference script-src="https://late.js" inline timeout="20"></n-content-reference>`,
+    )
+    await new Promise(resolve => setTimeout(resolve, 60))
+    expect(results).toEqual([false])
+
+    await page.body.querySelector('n-content-reference')!.forceLoad()
+    expect(results).toEqual([false, true])
+  })
 })

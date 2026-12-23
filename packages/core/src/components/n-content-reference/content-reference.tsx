@@ -72,6 +72,7 @@ export class ContentReference {
    * Fired when each configured stylesheet or script reference finishes
    * loading or times out. The detail includes `{ type, loaded }` where
    * `loaded` is `true` if loaded and `false` on timeout or when omitted.
+   * A script that loads after its timeout fires this again with `true`.
    */
   @Event({
     eventName: 'referenced',
@@ -146,8 +147,11 @@ export class ContentReference {
         this.scriptElement.setAttribute('nomodule', '')
       }
 
+      let timedOut = false
       this.scriptElement.addEventListener('load', async () => {
         loaded = true
+        // Already reported as not loaded, so report that it is now
+        if (timedOut) this.registered(ReferenceType.script, true)
         return resolve(loaded)
       })
 
@@ -157,6 +161,7 @@ export class ContentReference {
           warn(
             `Script '${url}' did not load before the ${this.timeout} timeout.`,
           )
+          timedOut = true
           resolve(false)
         }
       }, this.timeout)

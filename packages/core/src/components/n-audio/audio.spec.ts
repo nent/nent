@@ -403,4 +403,27 @@ describe('n-audio', () => {
 
     page.root?.remove()
   })
+
+  it('waits for the script before starting the player', async () => {
+    const page = await newSpecPage({
+      components: [Audio, ContentReference],
+      html: `<n-audio></n-audio>`,
+    })
+    const subject = page.root as HTMLNAudioElement
+    const reference = subject.shadowRoot!.querySelector(
+      'n-content-reference',
+    )!
+    const send = (type: string, loaded: boolean) =>
+      reference.dispatchEvent(
+        new CustomEvent('referenced', { detail: { type, loaded } }),
+      )
+
+    send('styles', false)
+    send('script', false)
+    expect(subject.actions).toBeUndefined()
+
+    send('script', true)
+    expect(subject.actions).toBeDefined()
+    page.root!.remove()
+  })
 })
