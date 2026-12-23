@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.10.10](https://github.com/nent/nent/compare/v0.10.9...v0.10.10) (2026-12-23)
+
+### Bug Fixes
+
+- **deps:** update jsonata, howler and mermaid ([fbe6284](https://github.com/nent/nent/commit/fbe62844071f3bfa326cbf8151d77b912b6baaf3))
+- **docs:** serve index for deep paths ([e1267f7](https://github.com/nent/nent/commit/e1267f70abbd9197935359b1a97f615ecab2668e))
+
 ## [0.10.9](https://github.com/nent/nent/compare/v0.10.8...v0.10.9) (2026-12-22)
 
 ### Bug Fixes
