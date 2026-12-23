@@ -65,7 +65,7 @@
   "dependencies": {
     "@stencil/core": "^4.0.0",
     "@stencil/store": "2.2.5",
-    "expr-eval": "2.0.2",
+    "expr-eval-fork": "3.0.3",
     "jsonata": "2.3.3",
     "remarkable": "2.0.1",
     "remarkable-external-link": "^2.1.0"

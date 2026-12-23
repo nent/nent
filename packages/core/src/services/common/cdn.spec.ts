@@ -83,7 +83,7 @@ describe('cdn helpers', () => {
     ])('throws on invalid version %j', invalidVersion => {
       expect(() =>
         resolveCdnScriptSrc(
-          'expr-eval',
+          'expr-eval-fork',
           invalidVersion,
           'dist/bundle.min.js',
         ),
@@ -94,7 +94,7 @@ describe('cdn helpers', () => {
   describe('package convenience helpers', () => {
     it('returns default jsDelivr URLs', () => {
       expect(getExprEvalSrc()).toBe(
-        `https://cdn.jsdelivr.net/npm/expr-eval@${DEFAULT_EXPR_EVAL_VERSION}/dist/bundle.min.js`,
+        `https://cdn.jsdelivr.net/npm/expr-eval-fork@${DEFAULT_EXPR_EVAL_VERSION}/dist/bundle.min.js`,
       )
       expect(getJsonataSrc()).toBe(
         `https://cdn.jsdelivr.net/npm/jsonata@${DEFAULT_JSONATA_VERSION}/jsonata.min.js`,
@@ -115,7 +115,7 @@ describe('cdn helpers', () => {
 
     it('supports custom versions', () => {
       expect(getExprEvalSrc(undefined, '2.0.3')).toBe(
-        'https://cdn.jsdelivr.net/npm/expr-eval@2.0.3/dist/bundle.min.js',
+        'https://cdn.jsdelivr.net/npm/expr-eval-fork@2.0.3/dist/bundle.min.js',
       )
       expect(getJsonataSrc(undefined, '2.1.0')).toBe(
         'https://cdn.jsdelivr.net/npm/jsonata@2.1.0/jsonata.min.js',

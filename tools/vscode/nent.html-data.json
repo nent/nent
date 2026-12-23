@@ -1018,11 +1018,11 @@
         },
         {
           "name": "expr-eval-src",
-          "description": "Custom script URL for `expr-eval` (overrides `expr-eval-version`).\nUseful for self-hosting or custom CDN/bundle paths."
+          "description": "Custom script URL for `expr-eval-fork` (overrides `expr-eval-version`).\nUseful for self-hosting or custom CDN/bundle paths."
         },
         {
           "name": "expr-eval-version",
-          "description": "The version of `expr-eval` to load at runtime from jsDelivr CDN\nfor evaluating data expressions and predicates.\nDefaults to `'2.0.2'`. Overridden by `expr-eval-src`."
+          "description": "The version of `expr-eval-fork` to load at runtime from jsDelivr CDN\nfor evaluating data expressions and predicates.\nDefaults to `'3.0.3'`. Overridden by `expr-eval-src`."
         },
         {
           "name": "jsonata-src",

@@ -78,7 +78,7 @@ Optional data providers and expression engine:
 
 * Session, localStorage, and consent-gated Cookie providers (`<n-data-session>`, `<n-data-storage>`, `<n-data-cookie>`)
 * Token interpolation (`{{provider:key.prop?default}}`)
-* Conditional predicate & expression evaluation via `expr-eval`
+* Conditional predicate & expression evaluation via `expr-eval-fork`
 
 #### Elements: `<n-elements>`
 
@@ -151,12 +151,12 @@ yarn add @nent/core
 
 ### Runtime CDN Dependencies
 
-Heavy optional libraries (`expr-eval`, `jsonata`, `remarkable`, `mermaid`, `howler`, and Video.js 10 via `@videojs/cdn`) are **not bundled** into `@nent/core`—they are loaded at runtime from jsDelivr only when those features are used. You can pin specific versions or point to self-hosted bundles directly in HTML:
+Heavy optional libraries (`expr-eval-fork`, `jsonata`, `remarkable`, `mermaid`, `howler`, and Video.js 10 via `@videojs/cdn`) are **not bundled** into `@nent/core`—they are loaded at runtime from jsDelivr only when those features are used. You can pin specific versions or point to self-hosted bundles directly in HTML:
 
 ```html
-<!-- Configure expr-eval and app-wide jsonata defaults -->
+<!-- Configure expr-eval-fork and app-wide jsonata defaults -->
 <n-data
-  expr-eval-version="2.0.2"
+  expr-eval-version="3.0.3"
   jsonata-version="2.3.3"
 ></n-data>
 
@@ -223,7 +223,7 @@ Thank you to the Ionic team and their fabulous [**Stencil.js** SDK](https://sten
 
 Thank you also to the creators and contributors of the open-source libraries used at runtime by NENT's optional elements:
 
-* **expr-eval**: [declarative expression parser](https://github.com/silentmatt/expr-eval) used by `<n-data>`
+* **expr-eval-fork**: [declarative expression parser](https://github.com/jorenbroekema/expr-eval) used by `<n-data>`
 * **jsonata**: [declarative JSON query/filter/transformation](https://jsonata.org/) used by `<n-content-repeat>`, `<n-content-template>`, `<n-content-include>`, and `<n-content-markdown>`
 * **howler**: [audio playback library](https://github.com/goldfire/howler.js) used by `<n-audio>`
 * **remarkable**: [fast Markdown parser](https://github.com/jonschlinkert/remarkable) used by `<n-content-markdown>`

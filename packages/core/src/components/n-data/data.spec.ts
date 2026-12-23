@@ -101,7 +101,7 @@ describe('n-data', () => {
       html: `<n-data></n-data>`,
     })
 
-    expect(dataState.exprEvalVersion).toBe('2.0.2')
+    expect(dataState.exprEvalVersion).toBe('3.0.3')
     expect(dataState.exprEvalSrc).toBeUndefined()
     expect(dataState.jsonataVersion).toBe('2.3.3')
     expect(dataState.jsonataSrc).toBeUndefined()

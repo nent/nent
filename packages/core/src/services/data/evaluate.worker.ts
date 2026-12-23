@@ -3,7 +3,7 @@
 import type { ExpressionContext } from './interfaces'
 
 const DEFAULT_EXPR_EVAL_SRC =
-  'https://cdn.jsdelivr.net/npm/expr-eval@2.0.2/dist/bundle.min.js'
+  'https://cdn.jsdelivr.net/npm/expr-eval-fork@3.0.3/dist/bundle.min.js'
 
 let loadedSrc: string | null = null
 let expressionEvaluator: any = null
@@ -23,13 +23,13 @@ function getEvaluator(scriptSrc: string) {
 }
 
 /**
- * This base expression parsing is performed by the library: expr-eval
- * Documentation: https://github.com/silentmatt/expr-eval
+ * This base expression parsing is performed by the library: expr-eval-fork
+ * Documentation: https://github.com/jorenbroekema/expr-eval
  *
  * @export evalExpression
  * @param {string} expression A js-based expression for value comparisons or calculations
  * @param {object} context An object holding any variables for the expression.
- * @param {string} scriptSrc Optional CDN or self-hosted URL for expr-eval.
+ * @param {string} scriptSrc Optional CDN or self-hosted URL for expr-eval-fork.
  */
 export async function evalExpression(
   expression: string,
