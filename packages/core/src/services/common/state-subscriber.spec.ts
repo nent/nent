@@ -82,6 +82,10 @@ describe('CommonStateSubscriber', () => {
   it('stops listening to events when disabled', () => {
     const subject = subscribe()
     commonState.dataEnabled = true
+    update.mockClear()
+    events.emit('changed')
+    expect(update).toHaveBeenCalledTimes(1)
+
     commonState.dataEnabled = false
     update.mockClear()
 
