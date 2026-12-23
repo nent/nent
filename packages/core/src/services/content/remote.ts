@@ -118,6 +118,19 @@ export async function resolveRemoteContentElement(
 }
 
 /**
+ * It checks remote content that was fetched before data services were enabled
+ * @param {string} [src] - The URL the content was requested with
+ * @param {HTMLElement | null} [element] - The element created for the content
+ * @returns true if the content has to be resolved again
+ */
+export function hasUnresolvedTokens(
+  src?: string,
+  element?: HTMLElement | null,
+) {
+  return hasToken(src || '') || hasToken(element?.innerHTML || '')
+}
+
+/**
  * If data services are enabled and the src has a token, resolve the token, otherwise return the src
  * @param {string} src - The source of the image.
  * @returns A function that takes a string and returns a string.

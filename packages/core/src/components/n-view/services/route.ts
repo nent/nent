@@ -244,11 +244,7 @@ export class Route implements IRoute {
 
       // If this is an independent route and it matches then routes have updated.
       if (this.match?.isExact) {
-        this.routeElement
-          .querySelectorAll('[defer-load]')
-          .forEach((el: any) => {
-            el.removeAttribute('defer-load')
-          })
+        this.loadDeferred()
 
         await this.activateActions(ActionActivationStrategy.OnEnter)
 
@@ -261,6 +257,24 @@ export class Route implements IRoute {
 
     this.completed = true
     this.router.routeCompleted()
+  }
+
+  /**
+   * Prepares content that was replaced without a change in the route. The
+   * route isn't entered again, so actions aren't activated.
+   */
+  public refreshContent() {
+    if (!this.match) return
+    this.captureInnerLinksAndResolveHtml()
+    if (this.match.isExact) this.loadDeferred()
+  }
+
+  private loadDeferred() {
+    this.routeElement
+      .querySelectorAll('[defer-load]')
+      .forEach((el: any) => {
+        el.removeAttribute('defer-load')
+      })
   }
 
   /**

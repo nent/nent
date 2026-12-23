@@ -12,6 +12,7 @@ import { DATA_EVENTS } from '../../services/data/interfaces'
 import { InMemoryProvider } from '../../services/data/providers/memory'
 import { ROUTE_EVENTS } from '../n-views/services/interfaces'
 import { Data } from '../n-data/data'
+import { ViewRouter } from '../n-views/views'
 import { ContentShow } from './content-show'
 
 describe('n-content-show', () => {
@@ -142,5 +143,22 @@ describe('n-content-show', () => {
 
     expect(page.root).toHaveAttribute('hidden')
     page.root?.remove()
+  })
+
+  it('evaluates when data is enabled late on a page with routing', async () => {
+    commonState.dataEnabled = false
+    const page = await newSpecPage({
+      components: [ContentShow, ViewRouter],
+      html: `<n-views></n-views><n-content-show when="5 > 3"><p>Show Me</p></n-content-show>`,
+    })
+    await page.waitForChanges()
+
+    commonState.dataEnabled = true
+    await page.waitForChanges()
+
+    const subject = page.body.querySelector('n-content-show')!
+    expect(subject).not.toHaveAttribute('hidden')
+    subject.remove()
+    page.body.querySelector('n-views')?.remove()
   })
 })

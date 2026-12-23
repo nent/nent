@@ -1,20 +1,18 @@
 import {
   Component,
   Element,
-  forceUpdate,
   h,
   Host,
   Prop,
   State,
 } from '@stencil/core'
-import { eventBus } from '../../services/actions'
 import {
   commonState,
+  CommonStateSubscriber,
   DEFAULT_MERMAID_VERSION,
   getJsonataSrc,
   getMermaidSrc,
   getRemarkableSrc,
-  onCommonStateChange,
 } from '../../services/common'
 import { debugIf, error } from '../../services/common/logging'
 import { replaceHtmlInElement } from '../../services/content/elements'
@@ -53,8 +51,7 @@ import { renderMarkdown } from './services/remarkable.worker'
 })
 export class ContentMarkdown {
   private readonly contentClass = 'rendered-content'
-  private dataSubscription?: () => void
-  private stateSubscription?: () => void
+  private dataSubscription?: CommonStateSubscriber
   private themeSubscription?: () => void
   private renderCache: Record<string, HTMLElement> = {}
   @Element() el!: HTMLNContentMarkdownElement
@@ -160,35 +157,21 @@ export class ContentMarkdown {
     return this.el.querySelector('script')
   }
 
-  async componentWillLoad() {
+  componentWillLoad() {
     if (this.resolveTokens || this.when != undefined) {
-      if (commonState.dataEnabled) {
-        this.subscribeToDataEvents()
-      } else {
-        this.stateSubscription = onCommonStateChange(
-          'dataEnabled',
-          enabled => {
-            if (enabled) {
-              this.subscribeToDataEvents()
-              this.stateSubscription?.()
-              this.stateSubscription = undefined
-            }
-          },
-        )
-      }
+      this.dataSubscription = new CommonStateSubscriber(
+        this,
+        'dataEnabled',
+        DATA_EVENTS.DataChanged,
+      )
     }
   }
 
-  private subscribeToDataEvents() {
-    this.dataSubscription = eventBus.on(
-      DATA_EVENTS.DataChanged,
-      () => {
-        forceUpdate(this.el)
-      },
-    )
-  }
-
   async componentWillRender() {
+    // Content from before data was enabled has unresolved tokens
+    if (this.dataSubscription?.renderStarted())
+      this.contentElement = null
+
     let shouldRender = !this.deferLoad
     if (shouldRender && this.when)
       shouldRender = await evaluatePredicate(this.when)
@@ -300,6 +283,7 @@ export class ContentMarkdown {
   }
 
   componentDidRender() {
+    this.dataSubscription?.renderFinished()
     void this.renderMermaid()
   }
 
@@ -313,9 +297,7 @@ export class ContentMarkdown {
   }
 
   disconnectedCallback() {
-    this.stateSubscription?.()
-    this.stateSubscription = undefined
-    this.dataSubscription?.()
+    this.dataSubscription?.destroy()
     this.dataSubscription = undefined
     this.themeSubscription?.()
     this.themeSubscription = undefined

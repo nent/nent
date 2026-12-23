@@ -8,9 +8,11 @@ import {
 } from '@stencil/core'
 import { CommonStateSubscriber, slugify } from '../../services/common'
 import { debugIf, warn } from '../../services/common/logging'
-import { commonState } from '../../services/common/state'
 import { replaceHtmlInElement } from '../../services/content/elements'
-import { resolveRemoteContentElement } from '../../services/content/remote'
+import {
+  hasUnresolvedTokens,
+  resolveRemoteContentElement,
+} from '../../services/content/remote'
 import { DATA_EVENTS } from '../../services/data/interfaces'
 import { IView, VisitStrategy } from '../n-view/services/interfaces'
 import { Route } from '../n-view/services/route'
@@ -38,7 +40,9 @@ import { routingState } from '../n-views/services/state'
   shadow: true,
 })
 export class ViewPrompt implements IView {
-  private dataSubscription!: CommonStateSubscriber
+  private dataSubscription?: CommonStateSubscriber
+  private dataWasEnabled = false
+  private loadedMatch?: MatchResults | null
 
   @Element() el!: HTMLNViewPromptElement
   @State() match: MatchResults | null = null
@@ -142,6 +146,11 @@ export class ViewPrompt implements IView {
    */
   @Prop() debug = false
 
+  /** Only the content is updated, the route was already entered */
+  private get isRefresh() {
+    return this.dataWasEnabled && this.match === this.loadedMatch
+  }
+
   private get parentView() {
     return this.el.closest('n-view')
   }
@@ -175,7 +184,7 @@ export class ViewPrompt implements IView {
       },
     )
 
-    if (commonState.dataEnabled && this.resolveTokens) {
+    if (this.resolveTokens) {
       this.dataSubscription = new CommonStateSubscriber(
         this,
         'dataEnabled',
@@ -186,6 +195,13 @@ export class ViewPrompt implements IView {
 
   async componentWillRender() {
     debugIf(this.debug, `n-view-prompt: ${this.path} will render`)
+
+    // Content from before data was enabled can have unresolved tokens
+    if (this.dataSubscription?.renderStarted()) {
+      this.dataWasEnabled = true
+      if (hasUnresolvedTokens(this.contentSrc, this.contentElement))
+        this.contentElement = null
+    }
 
     if (this.match?.isExact) {
       debugIf(this.debug, `n-view-prompt: ${this.path} matched exact`)
@@ -198,7 +214,8 @@ export class ViewPrompt implements IView {
           this.resolveTokens,
           'content',
         )
-      await recordVisit(this.visit as VisitStrategy, this.path)
+      if (!this.isRefresh)
+        await recordVisit(this.visit as VisitStrategy, this.path)
     }
   }
 
@@ -222,6 +239,16 @@ export class ViewPrompt implements IView {
     if (!this.route?.match?.isExact) {
       this.contentElement?.remove()
       if (this.noCache) this.contentElement = null
+    }
+
+    const isRefresh = this.isRefresh
+    this.dataWasEnabled = false
+    this.loadedMatch = this.match
+    this.dataSubscription?.renderFinished()
+
+    if (isRefresh) {
+      this.route?.refreshContent()
+      return
     }
     await this.route?.loadCompleted()
   }
