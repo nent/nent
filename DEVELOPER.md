@@ -76,10 +76,10 @@ NENT intentionally **does not bundle** heavy optional libraries (`expr-eval`, `j
 | Library | Default Version | App / Component Attributes |
 | :--- | :--- | :--- |
 | `expr-eval` | `2.0.2` | `<n-data expr-eval-version="..." expr-eval-src="...">` |
-| `jsonata` | `2.3.0` | `<n-data jsonata-version="..." jsonata-src="...">` (overridable per element on `<n-content-markdown>`, `<n-content-repeat>`, `<n-content-include>`, `<n-content-template>`) |
+| `jsonata` | `2.3.3` | `<n-data jsonata-version="..." jsonata-src="...">` (overridable per element on `<n-content-markdown>`, `<n-content-repeat>`, `<n-content-include>`, `<n-content-template>`) |
 | `remarkable` | `2.0.1` | `<n-content-markdown remarkable-version="..." remarkable-src="...">` |
-| `mermaid` | `11.4.1` | `<n-content-markdown mermaid-version="..." mermaid-src="...">` |
-| `howler` | `2.2.3` | `<n-audio howler-version="..." howler-src="...">` |
+| `mermaid` | `11.17.2` | `<n-content-markdown mermaid-version="..." mermaid-src="...">` |
+| `howler` | `2.2.4` | `<n-audio howler-version="..." howler-src="...">` |
 | `@videojs/cdn` | `10.10.0` | `<n-video videojs-version="..." videojs-skin="..." videojs-src="...">` |
 
 - **Worker mocks in tests**: Jest runs in Node without browser Web Workers, so each `.worker.ts` has a sibling `__mocks__/*.worker.ts` backed by the npm package installed in `packages/core/package.json`. Keep worker signatures and default versions in sync with their mocks and `packages/core/package.json`.

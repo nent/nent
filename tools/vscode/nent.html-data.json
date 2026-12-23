@@ -250,7 +250,7 @@
       "name": "n-audio",
       "description": {
         "kind": "markdown",
-        "value": "Use this element only once per page to enable audio features.\nIt will add a CDN reference to Howler.js:\n<https://cdn.jsdelivr.net/npm/howler@2.2.3/dist/howler.core.min.js>"
+        "value": "Use this element only once per page to enable audio features.\nIt will add a CDN reference to Howler.js:\n<https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.core.min.js>"
       },
       "attributes": [
         {
@@ -621,7 +621,7 @@
         },
         {
           "name": "jsonata-version",
-          "description": "The version of `jsonata` to load at runtime from jsDelivr CDN\nwhen using the `json` filter. Falls back to `<n-data jsonata-version>`\nor `'2.3.0'`. Overridden by `jsonata-src`."
+          "description": "The version of `jsonata` to load at runtime from jsDelivr CDN\nwhen using the `json` filter. Falls back to `<n-data jsonata-version>`\nor `'2.3.3'`. Overridden by `jsonata-src`."
         },
         {
           "name": "mode",
@@ -686,7 +686,7 @@
         },
         {
           "name": "jsonata-version",
-          "description": "The version of `jsonata` to load at runtime from jsDelivr CDN\nwhen using the `json` filter. Falls back to `<n-data jsonata-version>`\nor `'2.3.0'`. Overridden by `jsonata-src`."
+          "description": "The version of `jsonata` to load at runtime from jsDelivr CDN\nwhen using the `json` filter. Falls back to `<n-data jsonata-version>`\nor `'2.3.3'`. Overridden by `jsonata-src`."
         },
         {
           "name": "mermaid-src",
@@ -830,7 +830,7 @@
         },
         {
           "name": "jsonata-version",
-          "description": "The version of `jsonata` to load at runtime from jsDelivr CDN\nwhen using the `filter` attribute. Falls back to `<n-data jsonata-version>`\nor `'2.3.0'`. Overridden by `jsonata-src`."
+          "description": "The version of `jsonata` to load at runtime from jsDelivr CDN\nwhen using the `filter` attribute. Falls back to `<n-data jsonata-version>`\nor `'2.3.3'`. Overridden by `jsonata-src`."
         },
         {
           "name": "no-cache",
@@ -957,7 +957,7 @@
         },
         {
           "name": "jsonata-version",
-          "description": "The version of `jsonata` to load at runtime from jsDelivr CDN\nwhen using the `filter` attribute. Falls back to `<n-data jsonata-version>`\nor `'2.3.0'`. Overridden by `jsonata-src`."
+          "description": "The version of `jsonata` to load at runtime from jsDelivr CDN\nwhen using the `filter` attribute. Falls back to `<n-data jsonata-version>`\nor `'2.3.3'`. Overridden by `jsonata-src`."
         },
         {
           "name": "mode",
@@ -1030,7 +1030,7 @@
         },
         {
           "name": "jsonata-version",
-          "description": "The default version of `jsonata` to load at runtime from jsDelivr CDN\nfor expression and content filtering across components.\nDefaults to `'2.3.0'`. Overridden by `jsonata-src` or component-level\n`jsonata-version` / `jsonata-src` attributes."
+          "description": "The default version of `jsonata` to load at runtime from jsDelivr CDN\nfor expression and content filtering across components.\nDefaults to `'2.3.3'`. Overridden by `jsonata-src` or component-level\n`jsonata-version` / `jsonata-src` attributes."
         },
         {
           "name": "provider-timeout",

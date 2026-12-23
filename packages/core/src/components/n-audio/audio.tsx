@@ -21,7 +21,7 @@ import { audioState, onAudioStateChange } from './services/state'
 /**
  * Use this element only once per page to enable audio features.
  * It will add a CDN reference to Howler.js:
- * <https://cdn.jsdelivr.net/npm/howler@2.2.3/dist/howler.core.min.js>
+ * <https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.core.min.js>
  *
  * @system audio
  * @extension actions
@@ -59,7 +59,7 @@ export class Audio {
    * The version of Howler.js to load at runtime from jsDelivr CDN.
    * Overridden by `howler-src`.
    */
-  @Prop() howlerVersion: string = '2.2.3'
+  @Prop() howlerVersion: string = '2.2.4'
 
   /**
    * Custom script URL for Howler.js (overrides `howler-version`).

@@ -15,7 +15,7 @@
     JSON data,
     <a href="/components/n-content-template"><b>&lt;n-content-template&gt;</b></a>
     lazy-loads JSONata at runtime. Set <code>jsonata-version</code> (default
-    <code>2.3.0</code>) or <code>jsonata-src</code> once on
+    <code>2.3.3</code>) or <code>jsonata-src</code> once on
     <a href="/data"><b>&lt;n-data&gt;</b></a> to apply app-wide, or override
     them on an individual element (<code>jsonata-src</code> takes precedence
     over <code>jsonata-version</code>):</p>
@@ -26,7 +26,7 @@
       <n-content-template
         src="/api/profile.json"
         filter="users[0]"
-        jsonata-version="2.3.0"
+        jsonata-version="2.3.3"
       >
         <template>
           <p>{{data:name}}</p>

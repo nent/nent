@@ -69,14 +69,14 @@ Use `{{data:item}}` inside `<template>` when iterating over primitive strings or
 
 ### Cdn-versions
 
-When using the `filter` attribute to query or transform items with JSONata, `<n-content-repeat>` inherits `jsonata-version` (default `'2.3.0'`) and `jsonata-src` from [`<n-data>`](/components/n-data). Override either attribute per element to pin a CDN version or load a self-hosted build.
+When using the `filter` attribute to query or transform items with JSONata, `<n-content-repeat>` inherits `jsonata-version` (default `'2.3.3'`) and `jsonata-src` from [`<n-data>`](/components/n-data). Override either attribute per element to pin a CDN version or load a self-hosted build.
 
 ```html
 <!-- Pin a specific JSONata CDN version for this element -->
 <n-content-repeat
   items-src="/data/orders.json"
   filter="[Account.Order.Product.SKU]"
-  jsonata-version="2.3.0"
+  jsonata-version="2.3.3"
 >
   <template>
     <div>{{data:item}}</div>
@@ -190,7 +190,7 @@ Embed an inline JSON array inside a child `<script type="application/json">` tag
 | `items`          | `items`           | The array-string or data expression to obtain a collection for rendering the template. {{session:cart.items}}                                                                        | `string`, `undefined` | `undefined` |
 | `itemsSrc`       | `items-src`       | The URL to remote JSON collection to use for the items.                                                                                                                              | `string`, `undefined` | `undefined` |
 | `jsonataSrc`     | `jsonata-src`     | Custom script URL for `jsonata` when using the `filter` attribute. Overrides `jsonata-version` and `<n-data jsonata-src>`. Useful for self-hosting or custom CDN/bundle paths.       | `string`, `undefined` | `undefined` |
-| `jsonataVersion` | `jsonata-version` | The version of `jsonata` to load at runtime from jsDelivr CDN when using the `filter` attribute. Falls back to `<n-data jsonata-version>` or `'2.3.0'`. Overridden by `jsonata-src`. | `string`, `undefined` | `undefined` |
+| `jsonataVersion` | `jsonata-version` | The version of `jsonata` to load at runtime from jsDelivr CDN when using the `filter` attribute. Falls back to `<n-data jsonata-version>` or `'2.3.3'`. Overridden by `jsonata-src`. | `string`, `undefined` | `undefined` |
 | `noCache`        | `no-cache`        | Force render with data & route changes.                                                                                                                                              | `boolean`             | `false`     |
 | `when`           | `when`            | A data-token predicate to advise this element when to render (useful if used in a dynamic route or if tokens are used in the 'src' attribute)                                        | `string`, `undefined` | `undefined` |
 
@@ -204,4 +204,4 @@ Embed an inline JSON array inside a child `<script type="application/json">` tag
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.9 - Copyright 2022 [all rights reserved]

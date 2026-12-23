@@ -29,7 +29,7 @@ Internally, `<n-audio>` manages two independent players—a **music player** for
 
 Use this element only once per page to enable audio features.
 It will add a CDN reference to Howler.js:
-<https://cdn.jsdelivr.net/npm/howler@2.2.3/dist/howler.core.min.js>
+<https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.core.min.js>
 
 ## Usage
 
@@ -72,7 +72,7 @@ Add a single `<n-audio>` element near the root of your page to run the audio eng
 
 ### Cdn-versions
 
-Pin a specific runtime jsDelivr CDN version of Howler.js using `howler-version` (default `'2.2.3'`), or point to a self-hosted or custom CDN bundle with `howler-src` (which overrides `howler-version`) for offline apps or strict Content Security Policies.
+Pin a specific runtime jsDelivr CDN version of Howler.js using `howler-version` (default `'2.2.4'`), or point to a self-hosted or custom CDN bundle with `howler-src` (which overrides `howler-version`) for offline apps or strict Content Security Policies.
 
 ```html
 <!-- Pin a specific Howler.js version from jsDelivr -->
@@ -154,7 +154,7 @@ Add `display` during development or in admin dashboards to inspect active, queue
 | `debug`         | `debug`          | Use debug for verbose logging. Useful for figuring things out.                                                    | `boolean`                          | `false`     |
 | `display`       | `display`        | The display mode enabled shows player state and stats. No track information or duration is to be displayed.       | `boolean`                          | `false`     |
 | `howlerSrc`     | `howler-src`     | Custom script URL for Howler.js (overrides `howler-version`). Useful for self-hosting or custom CDN/bundle paths. | `string`, `undefined`              | `undefined` |
-| `howlerVersion` | `howler-version` | The version of Howler.js to load at runtime from jsDelivr CDN. Overridden by `howler-src`.                        | `string`                           | `'2.2.3'`   |
+| `howlerVersion` | `howler-version` | The version of Howler.js to load at runtime from jsDelivr CDN. Overridden by `howler-src`.                        | `string`                           | `'2.2.4'`   |
 
 
 ## Dependencies
@@ -172,4 +172,4 @@ graph TD;
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.10.9 - Copyright 2022 [all rights reserved]

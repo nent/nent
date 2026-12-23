@@ -1,11 +1,11 @@
-When using `filter` to query or transform remote JSON with JSONata, `<n-content-template>` inherits `jsonata-version` (default `'2.3.0'`) and `jsonata-src` from [`<n-data>`](/components/n-data). Override either attribute per element to pin a CDN version or serve a self-hosted copy.
+When using `filter` to query or transform remote JSON with JSONata, `<n-content-template>` inherits `jsonata-version` (default `'2.3.3'`) and `jsonata-src` from [`<n-data>`](/components/n-data). Override either attribute per element to pin a CDN version or serve a self-hosted copy.
 
 ```html
 <!-- Pin a specific JSONata CDN version for this element -->
 <n-content-template
   src="/data/account.json"
   filter="Account.Order[0].Product[0].SKU"
-  jsonata-version="2.3.0"
+  jsonata-version="2.3.3"
 >
   <template>
     <b>{{data:item}}</b>
