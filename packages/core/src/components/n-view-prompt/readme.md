@@ -75,7 +75,7 @@ Gate access to a parent `<n-view>` until a required value exists in storage usin
 ```
 
 
-### Optional-step
+### Optional Step
 
 Set `visit="optional"` so a prompt never interrupts normal navigation to the parent view, while still allowing visitors to open it on demand via `<n-view-link>` and return seamlessly with `<n-view-link-next>`.
 
@@ -105,7 +105,7 @@ Set `visit="optional"` so a prompt never interrupts normal navigation to the par
 ```
 
 
-### Session-interstitial
+### Session Interstitial
 
 Use `visit="always"` with `<n-data-session>` to present an interstitial once per browser session (such as a legal disclosure, maintenance notice, or age confirmation) before showing the parent route.
 
@@ -143,7 +143,7 @@ Use `visit="always"` with `<n-data-session>` to present an interstitial once per
 ```
 
 
-### Validated-wizard
+### Validated Wizard
 
 Chain multiple `<n-view-prompt>` steps inside a single `<n-view>` to build a form-validated wizard. Because `<n-view-link-next>` automatically runs HTML constraint validation on descendant inputs, visitors cannot advance until `required` fields are valid.
 
@@ -206,22 +206,22 @@ Chain multiple `<n-view-prompt>` steps inside a single `<n-view>` to build a for
 
 | Property             | Attribute           | Description                                                                                                                                                                                                                                              | Type                                                 | Default     |
 | -------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------- |
-| `contentSrc`         | `content-src`       | Remote URL for HTML content. Content fetched from this URL is injected into the `content` slot.                                                                                                                                                          | `string \| undefined`                                | `undefined` |
+| `contentSrc`         | `content-src`       | Remote URL for HTML content. Content fetched from this URL is injected into the `content` slot.                                                                                                                                                          | `string`, `undefined`                                | `undefined` |
 | `debug`              | `debug`             | Turn on debug logging for load, update, and render events.                                                                                                                                                                                               | `boolean`                                            | `false`     |
 | `exact`              | `exact`             | The url for this route should only be matched when it is exact.                                                                                                                                                                                          | `boolean`                                            | `true`      |
-| `mode`               | `mode`              | Cross-origin fetch mode when loading remote HTML content.                                                                                                                                                                                                | `"cors" \| "navigate" \| "no-cors" \| "same-origin"` | `'cors'`    |
+| `mode`               | `mode`              | Cross-origin fetch mode when loading remote HTML content.                                                                                                                                                                                                | `"cors"`, `"navigate"`, `"no-cors"`, `"same-origin"` | `'cors'`    |
 | `noCache`            | `no-cache`          | Force remote content to be re-fetched on subsequent route changes.                                                                                                                                                                                       | `boolean`                                            | `false`     |
 | `pageDescription`    | `page-description`  | The page description for this view.                                                                                                                                                                                                                      | `string`                                             | `''`        |
 | `pageKeywords`       | `page-keywords`     | The keywords to add to the keywords meta-tag for this view.                                                                                                                                                                                              | `string`                                             | `''`        |
-| `pageRobots`         | `page-robots`       | The robots instruction for search indexing                                                                                                                                                                                                               | `"all" \| "nofollow" \| "noindex" \| "none"`         | `'none'`    |
+| `pageRobots`         | `page-robots`       | The robots instruction for search indexing                                                                                                                                                                                                               | `"all"`, `"nofollow"`, `"noindex"`, `"none"`         | `'none'`    |
 | `pageTitle`          | `page-title`        | The title for this prompt view. Prefixed before the app title configured on `<n-app>` (or the document title).                                                                                                                                           | `string`                                             | `''`        |
 | `path` _(required)_  | `path`              | The path for this prompt route, including the parent's routes, excluding the router's root.                                                                                                                                                              | `string`                                             | `undefined` |
 | `resolveTokens`      | `resolve-tokens`    | Before rendering remote HTML, replace any data tokens with their resolved values and re-render when data changes. This can affect performance.  IMPORTANT: ONLY WORKS ON REMOTE HTML                                                                     | `boolean`                                            | `false`     |
 | `route` _(required)_ | --                  | Route information                                                                                                                                                                                                                                        | `Route`                                              | `undefined` |
-| `scrollTopOffset`    | `scroll-top-offset` | Header height or offset for scroll-top on this view.                                                                                                                                                                                                     | `number \| undefined`                                | `undefined` |
-| `transition`         | `transition`        | Navigation transition between routes. This is a CSS animation class.                                                                                                                                                                                     | `string \| undefined`                                | `undefined` |
-| `visit`              | `visit`             | The visit strategy for this prompt: - `once`: persist the visit and do not force it again. - `always`: do not persist, and do not show again within the current session. - `optional`: never redirect automatically; remains accessible directly by URL. | `"always" \| "once" \| "optional"`                   | `'once'`    |
-| `when`               | `when`              | Optional data expression predicate that overrides `visit`. When it evaluates to true, the parent view sequences this prompt automatically.                                                                                                               | `string \| undefined`                                | `undefined` |
+| `scrollTopOffset`    | `scroll-top-offset` | Header height or offset for scroll-top on this view.                                                                                                                                                                                                     | `number`, `undefined`                                | `undefined` |
+| `transition`         | `transition`        | Navigation transition between routes. This is a CSS animation class.                                                                                                                                                                                     | `string`, `undefined`                                | `undefined` |
+| `visit`              | `visit`             | The visit strategy for this prompt: - `once`: persist the visit and do not force it again. - `always`: do not persist, and do not show again within the current session. - `optional`: never redirect automatically; remains accessible directly by URL. | `"always"`, `"once"`, `"optional"`                   | `'once'`    |
+| `when`               | `when`              | Optional data expression predicate that overrides `visit`. When it evaluates to true, the parent view sequences this prompt automatically.                                                                                                               | `string`, `undefined`                                | `undefined` |
 
 
 ## Slots

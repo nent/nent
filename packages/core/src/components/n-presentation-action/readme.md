@@ -57,7 +57,7 @@ Place `<n-presentation-action>` directly inside `<n-presentation>` to fire an ac
 ```
 
 
-### Chaining-timeline-events
+### Chaining Timeline Events
 
 Sequence multiple `<n-presentation-action>` elements inside a single `<n-presentation>` to coordinate UI classes, state persistence, and navigation across an automated splash or guided intro slide.
 
@@ -106,7 +106,7 @@ Sequence multiple `<n-presentation-action>` elements inside a single `<n-present
 ```
 
 
-### Conditional-when
+### Conditional When
 
 Combine `<n-presentation-action>` with a `when` predicate and `<n-data>` so timed actions only fire when application state matches — for example, automatically advancing to the next route only if the viewer has autoplay enabled.
 
@@ -144,7 +144,7 @@ Combine `<n-presentation-action>` with a `when` predicate and `<n-data>` so time
 ```
 
 
-### Video-checkpoint-and-payloads
+### Video Checkpoint and Payloads
 
 Pause a video at a mid-roll checkpoint to reveal an interactive quiz or CTA, and pass structured JSON payloads using a child `<script type="application/json">` tag.
 
@@ -204,9 +204,9 @@ Pause a video at a mid-roll checkpoint to reveal an interactive quiz or CTA, and
 | Property               | Attribute | Description                                                                                                            | Type                           | Default     |
 | ---------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ----------- |
 | `command` _(required)_ | `command` | The command to execute.                                                                                                | `string`                       | `undefined` |
-| `time`                 | `time`    | The elapsed time in seconds at which this action should execute, or `'end'` to execute when the presentation finishes. | `"end" \| number \| undefined` | `undefined` |
+| `time`                 | `time`    | The elapsed time in seconds at which this action should execute, or `'end'` to execute when the presentation finishes. | `"end"`, `number`, `undefined` | `undefined` |
 | `topic` _(required)_   | `topic`   | The topic this action command is targeting.                                                                            | `string`                       | `undefined` |
-| `when`                 | `when`    | A predicate expression to evaluate prior to sending the action.                                                        | `string \| undefined`          | `undefined` |
+| `when`                 | `when`    | A predicate expression to evaluate prior to sending the action.                                                        | `string`, `undefined`          | `undefined` |
 
 
 ## Methods
@@ -229,7 +229,7 @@ Send this action to the action messaging system (executes at most once).
 
 | Name   | Type                               | Description                                                            |
 | ------ | ---------------------------------- | ---------------------------------------------------------------------- |
-| `data` | `Record<string, any> \| undefined` | Optional key-value data merged into the action payload before sending. |
+| `data` | `Record<string, any>`, `undefined` | Optional key-value data merged into the action payload before sending. |
 
 #### Returns
 

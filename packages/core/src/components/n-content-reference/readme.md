@@ -104,7 +104,7 @@ Set `inline` when you want the generated `<link>` or `<script>` element appended
 ```
 
 
-### Lazy-loading
+### Lazy Loading
 
 Place `<n-content-reference defer-load>` inside [`<n-view>`](/components/n-view) routes to lazy-load heavy third-party libraries (such as charts, syntax highlighters, or icon fonts) only when a visitor navigates to the view that uses them—without bloating the global `<head>` upfront.
 
@@ -223,8 +223,8 @@ Load external stylesheets—such as icon fonts or feature-specific CSS—into `d
 | `inline`    | `inline`     | When true, the `<link>` and `<script>` tags are appended inside this element rather than `document.head`.      | `boolean`             | `false`     |
 | `module`    | `module`     | Import the script file as an ES module (`type="module"`).                                                      | `boolean`             | `false`     |
 | `noModule`  | `no-module`  | Mark the script with `nomodule` so it only runs when ES modules are not supported.                             | `boolean`             | `false`     |
-| `scriptSrc` | `script-src` | The script URL to reference.                                                                                   | `string \| undefined` | `undefined` |
-| `styleSrc`  | `style-src`  | The CSS stylesheet URL to reference.                                                                           | `string \| undefined` | `undefined` |
+| `scriptSrc` | `script-src` | The script URL to reference.                                                                                   | `string`, `undefined` | `undefined` |
+| `styleSrc`  | `style-src`  | The CSS stylesheet URL to reference.                                                                           | `string`, `undefined` | `undefined` |
 | `timeout`   | `timeout`    | Timeout (in milliseconds) to wait for each reference to load before resolving as not loaded.                   | `number`              | `1000`      |
 
 

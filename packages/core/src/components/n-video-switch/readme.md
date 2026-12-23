@@ -41,7 +41,7 @@ Add `<n-video-switch>` to any page or settings menu to let users toggle the vide
 ```
 
 
-### Custom-toggle-styling
+### Custom Toggle Styling
 
 Because `<n-video-switch>` renders a standard `<input type="checkbox">` in light DOM, you can style it as a pill toggle switch using `input-id`, `input-class`, and standard CSS without shadow DOM barriers.
 
@@ -95,7 +95,7 @@ Because `<n-video-switch>` renders a standard `<input type="checkbox">` in light
 ```
 
 
-### Session-persistence
+### Session Persistence
 
 Point `data-provider` to `session` (backed by `<n-data-session>`) when you only want the autoplay preference to persist for the current browser tab, and react to `{{session:autoplay}}` in conditional UI or timed actions.
 
@@ -122,7 +122,7 @@ Point `data-provider` to `session` (backed by `<n-data-session>`) when you only 
 ```
 
 
-### With-videojs
+### With Video.js
 
 Pair `<n-video-switch>` with an `<n-video>` wrapper around a [Video.js 10](https://videojs.org) `<video-player>` inside `<n-presentation>`. When `<video-player>` is present, `<n-video>` automatically loads `@videojs/cdn` at runtime (configurable via `videojs-version`, `videojs-skin`, or `videojs-src`).
 
@@ -172,8 +172,8 @@ Pair `<n-video-switch>` with an `<n-video>` wrapper around a [Video.js 10](https
 | Property       | Attribute       | Description                                                                      | Type                  | Default     |
 | -------------- | --------------- | -------------------------------------------------------------------------------- | --------------------- | ----------- |
 | `dataProvider` | `data-provider` | The name of the data provider used to persist the video autoplay state.          | `string`              | `'storage'` |
-| `inputClass`   | `input-class`   | CSS class name(s) to apply directly to the rendered checkbox `<input>` element.  | `string \| undefined` | `undefined` |
-| `inputId`      | `input-id`      | The `id` attribute to apply directly to the rendered checkbox `<input>` element. | `string \| undefined` | `undefined` |
+| `inputClass`   | `input-class`   | CSS class name(s) to apply directly to the rendered checkbox `<input>` element.  | `string`, `undefined` | `undefined` |
+| `inputId`      | `input-id`      | The `id` attribute to apply directly to the rendered checkbox `<input>` element. | `string`, `undefined` | `undefined` |
 
 
 ----------------------------------------------

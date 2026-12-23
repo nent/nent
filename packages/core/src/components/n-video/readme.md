@@ -64,7 +64,7 @@ Wrap a native `<video>` (or compatible media player element) inside `<n-video>` 
 ```
 
 
-### Playback-actions
+### Playback Actions
 
 Control playback declaratively from anywhere on the page using `<n-action topic="video">` with the `play`, `pause`, `resume`, and `mute` commands.
 
@@ -105,7 +105,7 @@ Control playback declaratively from anywhere on the page using `<n-action topic=
 ```
 
 
-### Timed-actions-and-navigation
+### Timed Actions and Navigation
 
 Trigger actions at specific video timestamps with `<n-action-activator activate="at-time">` and handle completion with `activate="at-time-end"` or `<n-presentation next-after>` for interactive video lessons and guided product tours.
 
@@ -151,7 +151,7 @@ Trigger actions at specific video timestamps with `<n-action-activator activate=
 ```
 
 
-### With-videojs
+### With Video.js
 
 Wrap a [Video.js 10](https://videojs.org) `<video-player>` inside `<n-video>` to automatically load `@videojs/cdn` at runtime (only when used) and bind its native `<video>` timeline to `<n-presentation>`.
 
@@ -207,9 +207,9 @@ You can also choose another `@videojs/cdn` preset with `videojs-skin` (`video`, 
 | `timeProperty`       | `time-property`     | The property name on the target media element that holds the current playback time in seconds. Default is `currentTime`.                                                                                                                                      | `string`                                                                             | `'currentTime'` |
 | `timer` _(required)_ | --                  | Normalized `ITimer` instance created once the target media element emits its ready event.                                                                                                                                                                     | `ITimer`                                                                             | `undefined`     |
 | `videojs`            | `videojs`           | Load Video.js 10 (`@videojs/cdn`) at runtime from jsDelivr CDN. Enabled automatically when a `<video-player>` child or `videojs-version` / `videojs-src` attribute is present.                                                                                | `boolean`                                                                            | `false`         |
-| `videojsSkin`        | `videojs-skin`      | The `@videojs/cdn` v10 bundle preset to load when using `videojs-version`: `'video'` (default skin), `'video-neutral'`, `'video-compat'`, `'video-scaffold'`, or `'video-player'` (unstyled player only).                                                     | `"video" \| "video-compat" \| "video-neutral" \| "video-player" \| "video-scaffold"` | `'video'`       |
-| `videojsSrc`         | `videojs-src`       | Custom ES module script URL for Video.js 10 (overrides `videojs-version` and `videojs-skin`). Useful for self-hosting or custom CDN paths.                                                                                                                    | `string \| undefined`                                                                | `undefined`     |
-| `videojsVersion`     | `videojs-version`   | The exact version of `@videojs/cdn` (Video.js 10) to load at runtime from jsDelivr CDN when Video.js is enabled. Defaults to `'10.10.0'`. Overridden by `videojs-src`.                                                                                        | `string \| undefined`                                                                | `undefined`     |
+| `videojsSkin`        | `videojs-skin`      | The `@videojs/cdn` v10 bundle preset to load when using `videojs-version`: `'video'` (default skin), `'video-neutral'`, `'video-compat'`, `'video-scaffold'`, or `'video-player'` (unstyled player only).                                                     | `"video"`, `"video-compat"`, `"video-neutral"`, `"video-player"`, `"video-scaffold"` | `'video'`       |
+| `videojsSrc`         | `videojs-src`       | Custom ES module script URL for Video.js 10 (overrides `videojs-version` and `videojs-skin`). Useful for self-hosting or custom CDN paths.                                                                                                                    | `string`, `undefined`                                                                | `undefined`     |
+| `videojsVersion`     | `videojs-version`   | The exact version of `@videojs/cdn` (Video.js 10) to load at runtime from jsDelivr CDN when Video.js is enabled. Defaults to `'10.10.0'`. Overridden by `videojs-src`.                                                                                        | `string`, `undefined`                                                                | `undefined`     |
 
 
 ## Events

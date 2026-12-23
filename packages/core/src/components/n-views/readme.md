@@ -111,7 +111,7 @@ Build a full application shell with a sticky header by setting `scroll-top-offse
 ```
 
 
-### Splash-redirect
+### Splash Redirect
 
 Use `start-path` and `start-delay` (in seconds) to show a brief splash view when visitors land on the root URL before automatically redirecting them to an entry route.
 
@@ -136,7 +136,7 @@ Use `start-path` and `start-delay` (in seconds) to show a brief splash view when
 ```
 
 
-### Subpath-hosting
+### Subpath Hosting
 
 When deploying an app under a subpath (such as `/docs` on a larger site), configure `root` on `<n-views>` so all child `<n-view>` routes and `<n-view-link>` destinations automatically resolve beneath that base path.
 
@@ -178,10 +178,10 @@ When deploying an app under a subpath (such as `/docs` on a larger site), config
 | `debug`           | `debug`             | Turn on debugging to get helpful messages from the app, routing, data and action systems.                                    | `boolean`             | `false`     |
 | `notFound`        | `not-found`         | Enable the built-in not-found slot container. Provide fallback content using `slot="not-found"`.                             | `boolean`             | `false`     |
 | `root`            | `root`              | This is the root path that the actual page is, if it isn't '/', then the router needs to know where to begin creating paths. | `string`              | `'/'`       |
-| `scrollTopOffset` | `scroll-top-offset` | Header height or offset for scroll-top on this and all views.                                                                | `number \| undefined` | `undefined` |
+| `scrollTopOffset` | `scroll-top-offset` | Header height or offset for scroll-top on this and all views.                                                                | `number`, `undefined` | `undefined` |
 | `startDelay`      | `start-delay`       | Delay redirecting to the start path by this value in seconds.                                                                | `number`              | `0`         |
-| `startPath`       | `start-path`        | This is the start path a user should land on when they first land on this app.                                               | `string \| undefined` | `undefined` |
-| `transition`      | `transition`        | Navigation transition between routes. This is a CSS animation class.                                                         | `string \| undefined` | `undefined` |
+| `startPath`       | `start-path`        | This is the start path a user should land on when they first land on this app.                                               | `string`, `undefined` | `undefined` |
+| `transition`      | `transition`        | Navigation transition between routes. This is a CSS animation class.                                                         | `string`, `undefined` | `undefined` |
 
 
 ## Slots

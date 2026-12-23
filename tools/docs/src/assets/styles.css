@@ -241,6 +241,56 @@ n-app-theme-switch:focus-visible {
   border-radius: 6px;
 }
 
+/* SKIP LINK & ROUTE FOCUS ------ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link,
+.skip-link:link,
+.skip-link:visited {
+  position: fixed;
+  top: 0.6rem;
+  left: 0.75rem;
+  z-index: 2000;
+  padding: 0.55rem 0.95rem;
+  border-radius: 8px;
+  background-color: var(--primary);
+  color: #ffffff !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-200%);
+  transition: transform 150ms ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+#page-content:focus {
+  outline: none;
+}
+
+n-view,
+n-view-prompt,
+#page-content {
+  scroll-margin-top: calc(var(--header-height) + 3.5rem);
+}
+
 /* HEADER & FROSTED CHROME ------ */
 
 header.site-header {

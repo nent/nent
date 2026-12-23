@@ -146,13 +146,6 @@
   </head>
 
   <body>
-    <a id="skip-link"
-      class="skip-link"
-      href="#page-content"
-      target="_self">Skip to content</a>
-    <div id="route-announcer"
-      class="visually-hidden"
-      role="status"></div>
     <n-app id="app"
       app-title="NENT"
       app-description="Functional elements to super-charge your HTML"
@@ -168,8 +161,8 @@
       </n-elements>
       <n-views transition="fade-in"
         not-found>
-        <a href="#main-content" class="skip-link">Skip to main content</a>
-        <div class="sr-only"
+        <a href="#page-content" class="skip-link">Skip to main content</a>
+        <div class="visually-hidden"
           role="status"
           aria-live="polite"
           aria-atomic="true"
@@ -455,8 +448,9 @@
           script-src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js">
         </n-content-reference>
 
-        <span id="page-content"
-          tabindex="-1"></span>
+        <div id="page-content"
+          tabindex="-1"
+          n-route-focus></div>
         <n-view path="/"
           transition="none"
           page-title="Landing"
@@ -1044,43 +1038,6 @@
       </n-app-analytics>
     </n-app>
     <script>
-      // Skip link, plus moving focus and announcing the page title on navigation.
-      {
-        const announcer = document.getElementById( 'route-announcer' )
-        let currentPath = null
-        let hasInteracted = false
-
-        const focusContent = () => {
-          const view = document.querySelector( 'n-view.exact, n-view-prompt.exact' )
-          view?.setAttribute( 'tabindex', '-1' )
-          const target = view || document.getElementById( 'page-content' )
-          target.focus( { preventScroll: true } )
-          return target
-        }
-
-        for ( const type of [ 'click', 'keydown', 'popstate' ] ) {
-          window.addEventListener( type, () => { hasInteracted = true }, { capture: true, once: true } )
-        }
-
-        // Once a route's content has loaded, the NENT router sets the page title and
-        // then the canonical link, so a canonical change means the new page is ready.
-        new MutationObserver( () => {
-          const isFirstPage = currentPath === null
-          const isSamePage = currentPath === location.pathname
-          currentPath = location.pathname
-          // Leave focus alone on first load, including when that page redirects.
-          if ( isFirstPage || isSamePage || !hasInteracted ) return
-          focusContent()
-          announcer.textContent = document.title
-        } ).observe( canonical, { attributeFilter: [ 'href' ] } )
-
-        // The router only scrolls for "#" links, so move the focus here.
-        document.getElementById( 'skip-link' ).addEventListener( 'click', ( event ) => {
-          event.preventDefault()
-          focusContent().scrollIntoView()
-        } )
-      }
-
       if ( navigator.serviceWorker ) {
         navigator.serviceWorker.getRegistrations().then( function ( registrations ) {
             for ( let registration of registrations ) {

@@ -75,7 +75,7 @@ Add `<n-elements>` to enable reactive element attributes (`n-show-when`, `n-hide
 ```
 
 
-### Drawer-and-modal-toggles
+### Drawer and Modal Toggles
 
 Build navigation drawers, slide-over panels, and modals declaratively using `toggle-class`, `add-classes`, and `remove-classes` without writing click handlers.
 
@@ -120,7 +120,7 @@ Build navigation drawers, slide-over panels, and modals declaratively using `tog
 ```
 
 
-### Elements-provider-and-methods
+### Elements Provider and Methods
 
 Read live DOM element values by ID using the `elements` data provider (`{{elements:elementId}}`), and dispatch `call-method` actions to invoke methods on target elements.
 
@@ -156,7 +156,7 @@ Read live DOM element values by ID using the `elements` data provider (`{{elemen
 ```
 
 
-### Reactive-data-attributes
+### Reactive Data Attributes
 
 Pair `<n-elements>` with `<n-data>` so standard HTML elements react automatically to data changes via `n-show-when`, `n-hide-when`, `n-class` + `n-class-when`, and `n-value-from`.
 
@@ -212,7 +212,7 @@ Pair `<n-elements>` with `<n-data>` so standard HTML elements react automaticall
 ```
 
 
-### Updating-attributes
+### Updating Attributes
 
 Use `set-attribute` and `remove-attribute` on the `elements` topic to manage ARIA states, `hidden`, `disabled`, or custom `data-*` attributes across interactive controls.
 

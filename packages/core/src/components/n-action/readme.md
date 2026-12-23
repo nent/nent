@@ -82,7 +82,7 @@ Add a `when` predicate expression to guard an action so it only dispatches when 
 ```
 
 
-### Input data
+### Input Data
 
 Supply action parameters from child `<input>`, `<select>`, or `<textarea>` elements inside `<n-action>`. Each control's `id` (or `name`) becomes a key in the payload, and native HTML5 validation (`required`, `type="email"`, `minlength`, etc.) runs automatically before the action dispatches.
 
@@ -144,7 +144,7 @@ Call `sendAction(data)` directly on an `<n-action>` element when you need to tri
 ```
 
 
-### Script data
+### Script Data
 
 Use a child `<script type="application/json">` element when an action requires typed values (booleans, numbers, arrays) or nested JSON payloads that cannot be expressed cleanly with string `data-*` attributes.
 
@@ -204,7 +204,7 @@ With `<n-data>` enabled, embed `{{provider:key}}` tokens inside `data-*` attribu
 | ---------------------- | --------- | --------------------------------------------------------------- | --------------------- | ----------- |
 | `command` _(required)_ | `command` | The command to execute.                                         | `string`              | `undefined` |
 | `topic` _(required)_   | `topic`   | The topic this action command is targeting.                     | `string`              | `undefined` |
-| `when`                 | `when`    | A predicate expression to evaluate prior to sending the action. | `string \| undefined` | `undefined` |
+| `when`                 | `when`    | A predicate expression to evaluate prior to sending the action. | `string`, `undefined` | `undefined` |
 
 
 ## Methods
@@ -227,7 +227,7 @@ Send this action to the action messaging system.
 
 | Name   | Type                               | Description                                                            |
 | ------ | ---------------------------------- | ---------------------------------------------------------------------- |
-| `data` | `Record<string, any> \| undefined` | Optional key-value data merged into the action payload before sending. |
+| `data` | `Record<string, any>`, `undefined` | Optional key-value data merged into the action payload before sending. |
 
 #### Returns
 

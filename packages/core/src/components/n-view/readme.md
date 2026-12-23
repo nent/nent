@@ -66,7 +66,7 @@ Define top-level and nested child routes with `<n-view>` inside `<n-views>`. Add
 ```
 
 
-### Dynamic-params
+### Dynamic Params
 
 Define parameterized routes with `:param` segments and enable `<n-data>` to interpolate `{{route:...}}` tokens in metadata and remote HTML. Combine `resolve-tokens` and `no-cache` so navigating between different parameter values (such as `/products/101` to `/products/202`) re-fetches and re-renders fresh content.
 
@@ -91,7 +91,7 @@ Define parameterized routes with `:param` segments and enable `<n-data>` to inte
 ```
 
 
-### Remote-content
+### Remote Content
 
 Split large applications across multiple HTML partials using `content-src` (lazy-loaded into `slot="content"` only on exact match) or `src` (lazy-loaded into the default slot, ideal when an external file also declares nested child `<n-view>` routes).
 
@@ -125,7 +125,7 @@ Split large applications across multiple HTML partials using `content-src` (lazy
 ```
 
 
-### Seo-and-transitions
+### SEO and Transitions
 
 Customize document `<title>` and SEO `<meta>` tags per route with `page-title`, `page-description`, `page-keywords`, and `page-robots`, and override the router's default CSS `transition` or `scroll-top-offset` on individual views.
 
@@ -163,7 +163,7 @@ Customize document `<title>` and SEO `<meta>` tags per route with `page-title`, 
 ```
 
 
-### Shared-layout
+### Shared Layout
 
 Keep shared section chrome (such as a sidebar or sub-navigation) in the default slot so it persists across child routes, while placing the parent's own landing page in `slot="content"` so it hides whenever a child route is active.
 
@@ -205,21 +205,21 @@ Keep shared section chrome (such as a sidebar or sub-navigation) in the default 
 
 | Property             | Attribute           | Description                                                                                                                                                                                                 | Type                                                 | Default     |
 | -------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------- |
-| `contentSrc`         | `content-src`       | Remote URL for this route's exact-match HTML content, injected into the `content` slot.                                                                                                                     | `string \| undefined`                                | `undefined` |
+| `contentSrc`         | `content-src`       | Remote URL for this route's exact-match HTML content, injected into the `content` slot.                                                                                                                     | `string`, `undefined`                                | `undefined` |
 | `debug`              | `debug`             | Turn on debug statements for load, update and render events.                                                                                                                                                | `boolean`                                            | `false`     |
 | `exact`              | `exact`             | The path for this route should only be matched when it is exact.                                                                                                                                            | `boolean`                                            | `false`     |
-| `mode`               | `mode`              | Cross-origin fetch mode when loading remote HTML content.                                                                                                                                                   | `"cors" \| "navigate" \| "no-cors" \| "same-origin"` | `'cors'`    |
+| `mode`               | `mode`              | Cross-origin fetch mode when loading remote HTML content.                                                                                                                                                   | `"cors"`, `"navigate"`, `"no-cors"`, `"same-origin"` | `'cors'`    |
 | `noCache`            | `no-cache`          | Force render with data & route changes.                                                                                                                                                                     | `boolean`                                            | `false`     |
 | `pageDescription`    | `page-description`  | The page description for this view.                                                                                                                                                                         | `string`                                             | `''`        |
 | `pageKeywords`       | `page-keywords`     | The keywords to add to the keywords meta-tag for this view.                                                                                                                                                 | `string`                                             | `''`        |
-| `pageRobots`         | `page-robots`       | The robots instruction for search indexing                                                                                                                                                                  | `"all" \| "nofollow" \| "noindex" \| "none"`         | `'all'`     |
+| `pageRobots`         | `page-robots`       | The robots instruction for search indexing                                                                                                                                                                  | `"all"`, `"nofollow"`, `"noindex"`, `"none"`         | `'all'`     |
 | `pageTitle`          | `page-title`        | The title for this view. Prefixed before the app title configured on `<n-app>` (or the document title).                                                                                                     | `string`                                             | `''`        |
 | `path` _(required)_  | `path`              | The path for this route, including the parent's routes, excluding the router's root.                                                                                                                        | `string`                                             | `undefined` |
 | `resolveTokens`      | `resolve-tokens`    | Before rendering remote HTML, replace any data tokens with their resolved values and re-render when data changes. This can affect performance.  IMPORTANT: ONLY WORKS ON REMOTE HTML                        | `boolean`                                            | `false`     |
 | `route` _(required)_ | --                  | Route information                                                                                                                                                                                           | `Route`                                              | `undefined` |
 | `scrollTopOffset`    | `scroll-top-offset` | Header height or offset for scroll-top on this view.                                                                                                                                                        | `number`                                             | `0`         |
-| `src`                | `src`               | Remote URL for this route's HTML. HTML from this URL will not be assigned to any named slot.  You can add `slot="content"` to containers within this HTML when mixing exact-route content and child routes. | `string \| undefined`                                | `undefined` |
-| `transition`         | `transition`        | Navigation transition between routes. This is a CSS animation class.                                                                                                                                        | `string \| undefined`                                | `undefined` |
+| `src`                | `src`               | Remote URL for this route's HTML. HTML from this URL will not be assigned to any named slot.  You can add `slot="content"` to containers within this HTML when mixing exact-route content and child routes. | `string`, `undefined`                                | `undefined` |
+| `transition`         | `transition`        | Navigation transition between routes. This is a CSS animation class.                                                                                                                                        | `string`, `undefined`                                | `undefined` |
 
 
 ## Methods

@@ -55,7 +55,7 @@ Place `<n-view-not-found>` inside `<n-views>` after your `<n-view>` routes to di
 ```
 
 
-### Recovery-navigation
+### Recovery Navigation
 
 Help visitors recover from broken links by combining `<n-view-link>`, a browser-history back button via `<n-action-activator>`, and a full site directory rendered with `<n-view-link-list mode="tree">`.
 
@@ -91,7 +91,7 @@ Help visitors recover from broken links by combining `<n-view-link>`, a browser-
 ```
 
 
-### Remote-content
+### Remote Content
 
 Keep your 404 markup in an external HTML partial by nesting `<n-content-include>` inside `<n-view-not-found>`. Combine with `<n-data>` and `resolve-tokens` if you want the remote partial to interpolate route or app tokens.
 
@@ -125,7 +125,7 @@ Keep your 404 markup in an external HTML partial by nesting `<n-content-include>
 | ----------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------- | ------------- |
 | `pageTitle`       | `page-title`        | The title for this fallback view. Prefixed before the app title configured on `<n-app>` (or the document title). | `string`              | `'Not Found'` |
 | `scrollTopOffset` | `scroll-top-offset` | Header height or offset for scroll-top on this view.                                                             | `number`              | `0`           |
-| `transition`      | `transition`        | Navigation transition between routes. This is a CSS animation class.                                             | `string \| undefined` | `undefined`   |
+| `transition`      | `transition`        | Navigation transition between routes. This is a CSS animation class.                                             | `string`, `undefined` | `undefined`   |
 
 
 ## Slots

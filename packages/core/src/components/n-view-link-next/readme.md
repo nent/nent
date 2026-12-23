@@ -54,7 +54,7 @@ Omit `text` to automatically display the next route's `page-title` as the link l
 ```
 
 
-### Footer-and-styling
+### Footer and Styling
 
 Place `<n-view-link-next>` in a shared footer inside `<n-views>` to track the active route automatically. Style the button with `link-class`, and target `a[href=""]` in CSS to disable or hide the control on the final top-level route where no next route exists.
 
@@ -99,7 +99,7 @@ Place `<n-view-link-next>` in a shared footer inside `<n-views>` to track the ac
 ```
 
 
-### Wizard-prompt
+### Wizard Prompt
 
 Inside an `<n-view-prompt>` wizard, `<n-view-link-next>` validates all inputs in the current prompt before returning control to the parent `<n-view>`, which then sequences into the next incomplete step.
 
@@ -164,8 +164,8 @@ Set `text` to override the auto-resolved route title with a fixed label, and use
 
 | Property    | Attribute    | Description                                                               | Type                  | Default     |
 | ----------- | ------------ | ------------------------------------------------------------------------- | --------------------- | ----------- |
-| `linkClass` | `link-class` | CSS class name(s) applied to the inner anchor tag.                        | `string \| undefined` | `undefined` |
-| `text`      | `text`       | Explicit link label text. Overrides the next route's resolved page title. | `string \| undefined` | `undefined` |
+| `linkClass` | `link-class` | CSS class name(s) applied to the inner anchor tag.                        | `string`, `undefined` | `undefined` |
+| `text`      | `text`       | Explicit link label text. Overrides the next route's resolved page title. | `string`, `undefined` | `undefined` |
 
 
 ## Slots

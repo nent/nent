@@ -62,7 +62,7 @@ Wrap your application with `<n-app>` to initialize core NENT services, default p
 ```
 
 
-### Custom-ui-provider
+### Custom UI Provider
 
 Register a custom app provider by dispatching a `nent:actions` event on `document.body` with `topic: 'app'` and `command: 'register-provider'`. Any kebab-case command sent to `topic="app"` (such as `open-modal` or `close-modal`) is automatically mapped to the matching camelCase method on your provider, making it easy to drive native `<dialog>` elements or third-party UI kits declaratively.
 
@@ -127,7 +127,7 @@ Register a custom app provider by dispatching a `nent:actions` event on `documen
 ```
 
 
-### Debug-and-metadata
+### Debug and Metadata
 
 Enable `debug` during development to log lifecycle, routing, data, and action messages to the browser console. Pair `app-title`, `app-description`, and `app-keywords` with `<meta>` tags in `<head>` and child `<n-view>` elements so page titles automatically suffix with ` | <app-title>` and meta tags fall back to the app defaults when a view does not override them.
 
@@ -166,7 +166,7 @@ Enable `debug` during development to log lifecycle, routing, data, and action me
 ```
 
 
-### Dom-event-bridging
+### DOM Event Bridging
 
 Listen for `nent:actions` and `nent:events` directly on `<n-app>` to observe internal NENT bus traffic from external JavaScript, and dispatch `nent:actions` on `document.body` to trigger built-in NENT commands (such as navigation or storage updates) from outside scripts or third-party widgets.
 
@@ -221,9 +221,9 @@ Listen for `nent:actions` and `nent:events` directly on `<n-app>` to observe int
 
 | Property         | Attribute         | Description                                                                                              | Type                  | Default     |
 | ---------------- | ----------------- | -------------------------------------------------------------------------------------------------------- | --------------------- | ----------- |
-| `appDescription` | `app-description` | The default page description for the application.                                                        | `string \| undefined` | `undefined` |
-| `appKeywords`    | `app-keywords`    | The default page keywords for the application.                                                           | `string \| undefined` | `undefined` |
-| `appTitle`       | `app-title`       | The application or site title. When child views define a page title, this value is appended as a suffix. | `string \| undefined` | `undefined` |
+| `appDescription` | `app-description` | The default page description for the application.                                                        | `string`, `undefined` | `undefined` |
+| `appKeywords`    | `app-keywords`    | The default page keywords for the application.                                                           | `string`, `undefined` | `undefined` |
+| `appTitle`       | `app-title`       | The application or site title. When child views define a page title, this value is appended as a suffix. | `string`, `undefined` | `undefined` |
 | `debug`          | `debug`           | Turn on debugging to log messages from the app, routing, data, and action systems.                       | `boolean`             | `false`     |
 
 

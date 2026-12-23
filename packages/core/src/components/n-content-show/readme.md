@@ -72,7 +72,7 @@ Use numeric comparisons, equality checks, and array membership (`in`) expression
 ```
 
 
-### Negated-predicate
+### Negated Predicate
 
 Prefix a predicate with `!` to display content only when a flag is unset, empty, or `false`—ideal for first-visit onboarding prompts, cookie notices, or dismissible announcement banners.
 
@@ -98,7 +98,7 @@ Prefix a predicate with `!` to display content only when a flag is unset, empty,
 ```
 
 
-### Toggle-with-actions
+### Toggle with Actions
 
 Pair `<n-content-show>` with [`<n-action-activator>`](/components/n-action-activator) and [`<n-action>`](/components/n-action) to build interactive tabs, disclosure panels, or mode toggles completely declaratively.
 
