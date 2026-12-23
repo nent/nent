@@ -809,6 +809,10 @@
       },
       "attributes": [
         {
+          "name": "cache-items",
+          "description": "Cache the parsed JSON payload from `items-src` in memory across re-renders\nwhen combined with `no-cache` (useful for live client-side filtering of a static JSON catalog)."
+        },
+        {
           "name": "debug",
           "description": "Turn on debug statements for load, update and render events."
         },

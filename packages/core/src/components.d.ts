@@ -635,6 +635,11 @@ export namespace Components {
      */
     interface NContentRepeat {
         /**
+          * Cache the parsed JSON payload from `items-src` in memory across re-renders when combined with `no-cache` (useful for live client-side filtering of a static JSON catalog).
+          * @default false
+         */
+        "cacheItems": boolean;
+        /**
           * Turn on debug statements for load, update and render events.
           * @default false
          */
@@ -2705,6 +2710,11 @@ declare namespace LocalJSX {
      */
     interface NContentRepeat {
         /**
+          * Cache the parsed JSON payload from `items-src` in memory across re-renders when combined with `no-cache` (useful for live client-side filtering of a static JSON catalog).
+          * @default false
+         */
+        "cacheItems"?: boolean;
+        /**
           * Turn on debug statements for load, update and render events.
           * @default false
          */
@@ -3666,6 +3676,7 @@ declare namespace LocalJSX {
         "deferLoad": boolean;
         "debug": boolean;
         "noCache": boolean;
+        "cacheItems": boolean;
         "when": string;
     }
     interface NContentRevealAttributes {

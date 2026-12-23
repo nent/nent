@@ -26,6 +26,7 @@
 <n-content-repeat class="components-index"
   items-src="/dist/components.json"
   no-cache
+  cache-items
   filter="components[$contains($lowercase(tag &amp; ' ' &amp; (docs ? docs : '')), $lowercase('{{session:componentSearch}}'))].{'tag': tag, 'docs': $replace($replace($replace($replace($replace(docs ? docs : '', '&amp;', '&amp;amp;'), '&lt;', '&amp;lt;'), '&gt;', '&amp;gt;'), /`([^`]+)`/, '&lt;code&gt;$1&lt;/code&gt;'), /\*\*([^*]+)\*\*/, '&lt;strong&gt;$1&lt;/strong&gt;')}">
   <template>
     <div class="component-item component-card">

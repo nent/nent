@@ -4,7 +4,6 @@ import {
   h,
   Host,
   Prop,
-  State,
 } from '@stencil/core'
 import {
   commonState,
@@ -21,6 +20,8 @@ import { dataState } from '../../services/data/state'
 import { hasToken, resolveTokens } from '../../services/data/tokens'
 import { ROUTE_EVENTS } from '../n-views/services/interfaces'
 import { routingState } from '../n-views/services/state'
+
+const inFlightJsonFetches = new Map<string, Promise<any[]>>()
 
 /**
  * This tag renders a template for each item in the configured array.
@@ -40,10 +41,11 @@ export class ContentDataRepeat {
   private dataSubscription!: CommonStateSubscriber
   private routeSubscription!: CommonStateSubscriber
   @Element() el!: HTMLNContentRepeatElement
-  @State() innerTemplate!: string
-  @State() resolvedTemplate!: string
-  @State() dynamicContent: HTMLElement | null = null
+  private innerTemplate!: string
+  private dynamicContent: HTMLElement | null = null
   private contentKey!: string
+  private cachedRemoteUrl?: string
+  private cachedRemoteItems?: any[]
 
   /**
    The array-string or data expression to obtain a collection for rendering the template.
@@ -93,6 +95,12 @@ export class ContentDataRepeat {
    * Force render with data & route changes.
    */
   @Prop() noCache: boolean = false
+
+  /**
+   * Cache the parsed JSON payload from `items-src` in memory across re-renders
+   * when combined with `no-cache` (useful for live client-side filtering of a static JSON catalog).
+   */
+  @Prop() cacheItems: boolean = false
 
   /**
    * A data-token predicate to advise this element when
@@ -180,23 +188,12 @@ export class ContentDataRepeat {
 
     // DebugIf(this.debug, `n-content-repeat: innerItems ${JSON.stringify(this.resolvedItems || [])}`);
     if (this.innerTemplate) {
-      let resolvedTemplate = ''
-
-      return await items.reduce(
-        (previousPromise: Promise<any>, item: any) =>
-          previousPromise.then(async () =>
-            resolveTokens(
-              this.innerTemplate.slice(),
-              false,
-              item,
-              true,
-            ).then(html => {
-              resolvedTemplate += html
-              return resolvedTemplate
-            }),
-          ),
-        Promise.resolve(),
+      if (!items.length) return null
+      const template = this.innerTemplate
+      const parts = await Promise.all(
+        items.map(item => resolveTokens(template, false, item, true)),
       )
+      return parts.join('')
     }
     return null
   }
@@ -253,28 +250,61 @@ export class ContentDataRepeat {
   }
 
   private async fetchJson() {
-    try {
-      debugIf(
-        this.debug,
-        `n-content-repeat: fetching items from ${this.itemsSrc}`,
-      )
-
-      const response = await window.fetch(this.itemsSrc!)
-      if (response.status === 200) {
-        const data = await response.json()
-        return valueToArray(data)
-      }
-      warnIf(
-        this.debug,
-        `n-content-repeat: Unable to parse response from ${this.itemsSrc}`,
-      )
-    } catch (err) {
-      warnIf(
-        this.debug,
-        `n-content-repeat: Unable to parse response from ${this.itemsSrc}: ${err}`,
-      )
+    const url = this.itemsSrc!
+    if (
+      this.cacheItems &&
+      this.cachedRemoteUrl === url &&
+      this.cachedRemoteItems !== undefined
+    ) {
+      return this.cachedRemoteItems
     }
-    return []
+
+    const existing = inFlightJsonFetches.get(url)
+    if (existing) {
+      const shared = await existing
+      if (this.cacheItems && shared.length > 0) {
+        this.cachedRemoteUrl = url
+        this.cachedRemoteItems = shared
+      }
+      return shared
+    }
+
+    const request = (async () => {
+      try {
+        debugIf(
+          this.debug,
+          `n-content-repeat: fetching items from ${url}`,
+        )
+
+        const response = await window.fetch(url)
+        if (response.status === 200) {
+          const data = await response.json()
+          return valueToArray(data)
+        }
+        warnIf(
+          this.debug,
+          `n-content-repeat: Unable to parse response from ${url}`,
+        )
+      } catch (err) {
+        warnIf(
+          this.debug,
+          `n-content-repeat: Unable to parse response from ${url}: ${err}`,
+        )
+      }
+      return []
+    })()
+
+    inFlightJsonFetches.set(url, request)
+    try {
+      const items = await request
+      if (this.cacheItems && items.length > 0) {
+        this.cachedRemoteUrl = url
+        this.cachedRemoteItems = items
+      }
+      return items
+    } finally {
+      inFlightJsonFetches.delete(url)
+    }
   }
 
   private async resolveItemsExpression() {

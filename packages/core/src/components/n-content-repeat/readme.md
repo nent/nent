@@ -143,10 +143,10 @@ Include a provider token inside `filter` and add `no-cache` so changing `session
 
 ### Remote
 
-Fetch a JSON array from an API or static file using `items-src`. Combine with `defer-load` inside [`<n-view>`](/components/n-view) routes so the request only runs when the view activates.
+Fetch a JSON array from an API or static file using `items-src`. Combine with `defer-load` inside [`<n-view>`](/components/n-view) routes so the request only runs when the view activates, and add `cache-items` when filtering or re-rendering static datasets across reactive data updates without re-fetching.
 
 ```html
-<n-content-repeat items-src="/data/team.json" defer-load>
+<n-content-repeat items-src="/data/team.json" defer-load cache-items>
   <template>
     <article class="member-card">
       <h3>{{data:name}}</h3>
@@ -184,6 +184,7 @@ Embed an inline JSON array inside a child `<script type="application/json">` tag
 
 | Property         | Attribute         | Description                                                                                                                                                                          | Type                  | Default     |
 | ---------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- | ----------- |
+| `cacheItems`     | `cache-items`     | Cache the parsed JSON payload from `items-src` in memory across re-renders when combined with `no-cache` (useful for live client-side filtering of a static JSON catalog).           | `boolean`             | `false`     |
 | `debug`          | `debug`           | Turn on debug statements for load, update and render events.                                                                                                                         | `boolean`             | `false`     |
 | `deferLoad`      | `defer-load`      | If set, disables auto-rendering of this instance. To fetch the contents change to false or remove attribute.                                                                         | `boolean`             | `false`     |
 | `filter`         | `filter`          | The JSONata query to filter the json items see <https://try.jsonata.org> for more info.                                                                                              | `string`, `undefined` | `undefined` |
