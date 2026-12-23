@@ -454,4 +454,51 @@ describe('n-content-template', () => {
       spy.mockRestore()
     }
   })
+
+  it('resolves tokens when data is enabled late, without a data event', async () => {
+    commonState.dataEnabled = false
+    commonState.routingEnabled = false
+    const page = await newSpecPage({
+      components: [ContentTemplate],
+      html: `<n-content-template text="{{session:foo}}"></n-content-template>`,
+    })
+    await session.set('foo', 'bar')
+
+    commonState.dataEnabled = true
+    await page.waitForChanges()
+
+    expect(page.root!.querySelector('.dynamic')!.textContent).toBe(
+      'bar',
+    )
+    page.root?.remove()
+  })
+
+  it('evaluates when data is enabled during a slow first render', async () => {
+    commonState.dataEnabled = false
+    commonState.routingEnabled = false
+    let respond!: (response: any) => void
+    const page = await newSpecPage({ components: [ContentTemplate] })
+    page.win.fetch = jest.fn().mockImplementation(
+      () => new Promise(resolve => (respond = resolve)),
+    )
+    const element = page.doc.createElement('n-content-template')
+    element.setAttribute('src', '/data.json')
+    element.setAttribute('text', 'Hi')
+    element.setAttribute('when', '3 > 5')
+    page.body.append(element)
+    const firstRender = page.waitForChanges()
+    for (let i = 0; i < 50 && !respond; i++)
+      await new Promise(resolve => setTimeout(resolve, 2))
+    // the predicate was skipped & the first render awaits its response
+    expect(page.win.fetch).toHaveBeenCalledTimes(1)
+
+    commonState.dataEnabled = true
+    respond({ status: 200, json: () => Promise.resolve({}) })
+    await firstRender
+    await page.waitForChanges()
+
+    expect(element.textContent).not.toContain('Hi')
+    expect(page.win.fetch).toHaveBeenCalledTimes(1)
+    element.remove()
+  })
 })

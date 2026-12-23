@@ -433,4 +433,27 @@ describe('n-content', () => {
       spy.mockRestore()
     }
   })
+
+  it('evaluates when data is enabled late, without a data event', async () => {
+    commonState.dataEnabled = false
+    commonState.routingEnabled = false
+    const page = await newSpecPage({ components: [ContentInclude] })
+    page.win.fetch = jest.fn().mockImplementation(() =>
+      Promise.resolve({
+        status: 200,
+        text: () => Promise.resolve('<b>Hi</b>'),
+      }),
+    )
+    await page.setContent(
+      `<n-content-include src="fake.html" when="3 > 5"></n-content-include>`,
+    )
+    await page.waitForChanges()
+    expect(page.root).not.toHaveAttribute('hidden')
+
+    commonState.dataEnabled = true
+    await page.waitForChanges()
+
+    expect(page.root).toHaveAttribute('hidden')
+    page.root?.remove()
+  })
 })
