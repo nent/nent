@@ -5,10 +5,10 @@ import {
   Host,
   Prop,
   State,
+  Watch,
 } from '@stencil/core'
 import { isValue, logIf } from '../../services/common'
 import { getChildInputValidity } from '../n-view-prompt/services/elements'
-import { MatchResults } from '../n-views/services/interfaces'
 import {
   onRoutingChange,
   routingState,
@@ -31,7 +31,7 @@ import {
 export class ViewLink {
   private routeSubscription!: () => void
   @Element() el!: HTMLNViewLinkElement
-  @State() match?: MatchResults | null
+  @State() isActive: boolean = false
 
   /**
    * The destination route for this link
@@ -82,22 +82,35 @@ export class ViewLink {
     )
   }
 
+  @Watch('path')
+  @Watch('exact')
+  @Watch('strict')
+  protected syncRouteMatch() {
+    const router = routingState.router
+    if (!router) return
+    const resolved = router.resolvePathname(
+      this.path,
+      this.parentUrl || '/',
+    )
+    if (resolved !== this.path) {
+      this.path = resolved
+    }
+    const matched = isValue(
+      router.matchPath({
+        path: resolved,
+        exact: this.exact,
+        strict: this.strict,
+      }),
+    )
+    if (matched !== this.isActive) {
+      this.isActive = matched
+    }
+  }
+
   componentWillLoad() {
+    this.syncRouteMatch()
     this.routeSubscription = onRoutingChange('location', () => {
-      if (routingState.router) {
-        this.path = routingState.router!.resolvePathname(
-          this.path,
-          this.parentUrl || '/',
-        )
-
-        const match = routingState.router!.matchPath({
-          path: this.path,
-          exact: this.exact,
-          strict: this.strict,
-        })
-
-        this.match = match ? ({ ...match } as MatchResults) : null
-      }
+      this.syncRouteMatch()
     })
   }
 
@@ -125,14 +138,18 @@ export class ViewLink {
     const { router } = routingState
     const path = router?.resolvePathname(this.path, this.parentUrl)
 
-    const match = router?.matchPath({
-      path: path,
-      exact: this.exact,
-      strict: this.strict,
-    })
+    const active = router
+      ? isValue(
+          router.matchPath({
+            path,
+            exact: this.exact,
+            strict: this.strict,
+          }),
+        )
+      : this.isActive
 
     const classes = {
-      [this.activeClass]: isValue(match),
+      [this.activeClass]: active,
       [this.linkClass || '']: true,
     }
 

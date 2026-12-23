@@ -25,9 +25,12 @@ const compilePath = (
   const cacheKey = `${options.end}${options.strict}`
   const cache =
     patternCache[cacheKey] || (patternCache[cacheKey] = {})
-  const cachePattern = JSON.stringify(
-    pattern instanceof RegExp ? pattern.source : pattern,
-  )
+  const cachePattern =
+    typeof pattern === 'string'
+      ? `s:${pattern}`
+      : pattern instanceof RegExp
+      ? `r:${pattern.source}:${pattern.flags}`
+      : JSON.stringify(pattern)
 
   if (cache[cachePattern]) {
     return cache[cachePattern]
@@ -66,28 +69,27 @@ export function matchPath(
     return null
   }
 
-  const [url, ...values] = match
+  const url = match[0]
   const isExact = pathname === url
 
   if (exact && !isExact) {
     return null
   }
 
+  const params: Record<string, string> = {}
+  for (let i = 0; i < keys.length; i++) {
+    params[keys[i].name] = match[i + 1]
+  }
+
   const result: MatchResults = {
     path, // The path pattern used to match
     url: path === '/' && url === '' ? '/' : url, // The matched portion of the URL
     isExact, // Whether or not we matched exactly
-    params: keys.reduce<Record<string, string>>(
-      (memo, key: Key, index) => {
-        memo[key.name] = values[index]
-        return memo
-      },
-      {},
-    ),
+    params,
   }
 
-  if (result.isExact) {
-    Object.assign(location.params, result.params)
+  if (isExact && keys.length > 0) {
+    Object.assign(location.params, params)
   }
 
   return result

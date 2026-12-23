@@ -230,7 +230,9 @@ export class Route implements IRoute {
       root || this.routeElement,
       this.path,
     )
-    resolveChildElementXAttributes(this.routeElement)
+    if (commonState.elementsEnabled) {
+      resolveChildElementXAttributes(this.routeElement)
+    }
   }
 
   /**
