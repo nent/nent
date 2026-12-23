@@ -34,6 +34,8 @@ import { routingState } from '../n-views/services/state'
  */
 @Component({
   tag: 'n-content-repeat',
+  styles:
+    ':where(n-content-repeat:not([hidden])) { display: contents; }',
   shadow: false,
 })
 export class ContentDataRepeat {
@@ -172,9 +174,8 @@ export class ContentDataRepeat {
     debugIf(this.debug, 'n-content-repeat: resolving html')
     let shouldRender = !this.deferLoad
     if (shouldRender && this.when && commonState.dataEnabled) {
-      const { evaluatePredicate } = await import(
-        '../../services/data/expressions'
-      )
+      const { evaluatePredicate } =
+        await import('../../services/data/expressions')
       shouldRender = await evaluatePredicate(this.when)
     }
 

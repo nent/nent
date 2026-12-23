@@ -25,6 +25,8 @@ import { routingState } from '../n-views/services/state'
  */
 @Component({
   tag: 'n-content-include',
+  styles:
+    ':where(n-content-include:not([hidden])) { display: contents; }',
   shadow: false,
 })
 export class ContentInclude {
@@ -112,9 +114,8 @@ export class ContentInclude {
 
     let shouldRender = !this.deferLoad
     if (commonState.dataEnabled && this.when) {
-      const { evaluatePredicate } = await import(
-        '../../services/data/expressions'
-      )
+      const { evaluatePredicate } =
+        await import('../../services/data/expressions')
       shouldRender = await evaluatePredicate(this.when)
     }
 
