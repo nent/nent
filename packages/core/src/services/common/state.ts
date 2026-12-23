@@ -1,6 +1,6 @@
 /* istanbul ignore file */
 
-import { createStore, ObservableMap } from '@stencil/store'
+import { createStore, ObservableMap } from './store'
 
 export class CommonStateModel {
   debug!: boolean

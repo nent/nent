@@ -57,19 +57,16 @@
     "prepublish": "yarn run build"
   },
   "devDependencies": {
+    "@stencil/core": "^4.0.0",
     "@types/howler": "2.2.13",
     "@types/remarkable": "^2.0.3",
     "check-peer-dependencies": "^5.0.0",
-    "rollup-plugin-visualizer": "^7.0.0"
-  },
-  "dependencies": {
-    "@stencil/core": "^4.0.0",
-    "@stencil/store": "2.2.5",
     "expr-eval": "2.0.2",
     "jsonata": "2.3.3",
     "remarkable": "2.0.1",
-    "remarkable-external-link": "^2.1.0"
+    "rollup-plugin-visualizer": "^7.0.0"
   },
+  "dependencies": {},
   "jest": {
     "preset": "@stencil/core/testing",
     "testPathIgnorePatterns": [
