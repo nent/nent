@@ -30,7 +30,8 @@ import { AppActionListener } from './services/actions'
  */
 @Component({
   tag: 'n-app',
-  styles: '[n-cloak] { display: inherit; }',
+  styles:
+    '[n-cloak] { display: inherit; } :where(n-app:not([hidden])) { display: contents; }',
   shadow: false,
 })
 export class App {
@@ -125,7 +126,7 @@ export class App {
   }
 
   render() {
-    return <Host style={{ display: 'block' }}></Host>
+    return <Host></Host>
   }
 
   componentDidLoad() {

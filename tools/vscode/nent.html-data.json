@@ -1394,7 +1394,7 @@
         },
         {
           "name": "exact",
-          "description": "The path for this route should only be matched\nwhen it is exact."
+          "description": "The path for this route should only be matched\nwhen it is exact or when one of its child routes\nis active."
         },
         {
           "name": "mode",

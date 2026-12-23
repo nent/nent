@@ -26,6 +26,7 @@ import { routingState } from './services/state'
  */
 @Component({
   tag: 'n-views',
+  styles: ':where(n-views:not([hidden])) { display: contents; }',
   shadow: false,
 })
 export class ViewRouter {
@@ -104,7 +105,7 @@ export class ViewRouter {
 
   render() {
     return (
-      <Host style={{ display: 'block' }}>
+      <Host>
         <slot></slot>
         {this.notFound ? (
           <div hidden={routingState.hasExactRoute}>

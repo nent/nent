@@ -11,6 +11,7 @@ When `<n-views>` mounts, it initializes a single `RouterService` instance backed
 - **Not-found handling**: Enable the `not-found` boolean attribute and provide a `slot="not-found"` container for lightweight 404 fallback content, or place [`<n-view-not-found>`](/components/n-view-not-found) inside `<n-views>` when you also need automatic 404 `page-title`, `robots="nofollow"`, and scroll-to-top handling.
 - **Initial redirect**: Set `start-path` (with optional `start-delay` in seconds) to redirect visitors who land on the root path to an initial route after an intro or splash state.
 - **Subpath hosting**: Set `root` (for example, `root="/docs"`) when hosting the app under a subdirectory so all child route paths and [`<n-view-link>`](/components/n-view-link) targets resolve relative to that base path.
+- **Layout neutral**: `<n-views>` uses `display: contents`, so its children take part in the surrounding flex or grid layout. To give it a size, background, or padding, set `display: block` in your CSS.
 
 ## Extensions & Related Elements
 

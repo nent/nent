@@ -32,7 +32,7 @@ describe('n-view-not-found', () => {
     })
 
     expect(page.root).toEqualHtml(`
-      <n-views style="display: block;">
+      <n-views>
         <n-view-not-found>
           <mock:shadow-root>
             <slot></slot>
@@ -79,7 +79,7 @@ describe('n-view-not-found', () => {
 
     await page.waitForChanges()
     expect(page.root).toEqualHtml(`
-      <n-views transition="slide" style="display:block;">
+      <n-views transition="slide">
         <n-view-not-found class="slide">
           <mock:shadow-root>
             <slot></slot>
@@ -107,7 +107,7 @@ describe('n-view-not-found', () => {
 
     await page.waitForChanges()
     expect(page.root).toEqualHtml(`
-      <n-views style="display: block;">
+      <n-views>
         <n-view class="active exact" path="/">
           <mock:shadow-root>
             <slot></slot>
@@ -143,7 +143,7 @@ describe('n-view-not-found', () => {
     await page.waitForChanges()
 
     expect(page.root).toEqualHtml(`
-      <n-views style="display: block;">
+      <n-views>
         <n-view path="/home">
           <mock:shadow-root>
             <slot></slot>
@@ -170,7 +170,7 @@ describe('n-view-not-found', () => {
     await page.waitForChanges()
 
     expect(page.root).toEqualHtml(`
-      <n-views style="display: block;">
+      <n-views>
         <n-view class="active exact" path="/home">
           <mock:shadow-root>
             <slot></slot>
@@ -191,7 +191,7 @@ describe('n-view-not-found', () => {
     await page.waitForChanges()
 
     expect(page.root).toEqualHtml(`
-      <n-views style="display: block;">
+      <n-views>
         <n-view path="/home">
           <mock:shadow-root>
             <slot></slot>

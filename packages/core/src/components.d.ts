@@ -1112,7 +1112,7 @@ export namespace Components {
          */
         "debug": boolean;
         /**
-          * The path for this route should only be matched when it is exact.
+          * The path for this route should only be matched when it is exact or when one of its child routes is active.
           * @default false
          */
         "exact": boolean;
@@ -2668,7 +2668,7 @@ declare namespace LocalJSX {
          */
         "noModule"?: boolean;
         /**
-          * Fired when each configured stylesheet or script reference finishes loading or times out. The detail includes `{ type, loaded }` where `loaded` is `true` if loaded and `false` on timeout or when omitted.
+          * Fired when each configured stylesheet or script reference finishes loading or times out. The detail includes `{ type, loaded }` where `loaded` is `true` if loaded and `false` on timeout or when omitted. A script that loads after its timeout fires this again with `true`.
          */
         "onReferenced"?: (event: NContentReferenceCustomEvent<ReferenceCompleteResults>) => void;
         /**
@@ -3168,7 +3168,7 @@ declare namespace LocalJSX {
          */
         "debug"?: boolean;
         /**
-          * The path for this route should only be matched when it is exact.
+          * The path for this route should only be matched when it is exact or when one of its child routes is active.
           * @default false
          */
         "exact"?: boolean;

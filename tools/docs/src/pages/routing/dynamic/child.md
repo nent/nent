@@ -13,7 +13,7 @@ The following is the HTML on this page.
   <template>
     <h2>Learn About '{{route:item}}'</h2>
     <p>{{storage:name}}, you picked a good one!</p>
-    <img style="width: 50%" src="https://source.unsplash.com/random/500x200?{{route:item}}" />
+    <img style="width: 50%" src="https://picsum.photos/seed/{{route:item}}/500/200" />
   </template>
 </n-content-template>
 ```

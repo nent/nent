@@ -35,7 +35,7 @@ describe('n-view', () => {
 
     await page.waitForChanges()
     expect(page.root).toEqualHtml(`
-      <n-views style="display: block;">
+      <n-views>
         <n-view class="active exact" path="/">
           <mock:shadow-root>
             <slot></slot>
@@ -73,7 +73,7 @@ describe('n-view', () => {
     await page.waitForChanges()
 
     expect(page.root).toEqualHtml(`
-    <n-views style="display: block;">
+    <n-views>
       <n-view class="active exact" src="fake.html" path="/test">
         <mock:shadow-root>
           <slot></slot>
@@ -113,7 +113,7 @@ describe('n-view', () => {
     await page.waitForChanges()
 
     expect(page.root).toEqualHtml(`
-    <n-views style="display: block;">
+    <n-views>
       <n-view class="active exact" content-src="fake.html" path="/test">
         <mock:shadow-root>
           <slot></slot>
@@ -157,7 +157,7 @@ describe('n-view', () => {
     await page.waitForChanges()
 
     expect(page.root).toEqualHtml(`
-    <n-views style="display: block;">
+    <n-views>
       <n-view class="active exact" content-src="fake.html" path="/test">
         <mock:shadow-root>
           <slot></slot>
@@ -186,7 +186,7 @@ describe('n-view', () => {
     await page.waitForChanges()
 
     expect(page.root).toEqualHtml(`
-    <n-views style="display: block;">
+    <n-views>
       <n-view content-src="fake.html" path="/test">
         <mock:shadow-root>
           <slot></slot>
@@ -265,5 +265,80 @@ describe('n-view', () => {
 
     views.forEach(e => e.remove())
     page.root?.remove()
+  })
+
+  describe('exact with child routes', () => {
+    const load = async (url: string, src = false) => {
+      const children = `
+        <div slot="content">Content</div>
+        <n-view path="child"></n-view>`
+      const page = await newSpecPage({
+        components: [ViewRouter, View],
+        url: `http://test${url}`,
+      })
+      page.win.fetch = jest.fn().mockImplementation(() =>
+        Promise.resolve({
+          status: 200,
+          text: () => Promise.resolve(children),
+        }),
+      )
+      await page.setContent(`
+        <n-views>
+          <n-view path="/parent" exact ${src ? 'src="fake.html"' : ''}>
+            ${src ? '' : children}
+          </n-view>
+          <n-view path="/other"></n-view>
+        </n-views>`)
+      await page.waitForChanges()
+      await page.waitForChanges()
+      const view = page.body.querySelector(
+        'n-view[path="/parent"]',
+      ) as HTMLNViewElement
+      return { page, view }
+    }
+
+    it('stays active for a child route', async () => {
+      const { page, view } = await load('/parent/child')
+      expect(view).toHaveClass('active')
+      expect(view).not.toHaveClass('exact')
+
+      routingState.router!.goToRoute('/other')
+      await page.waitForChanges()
+      expect(view).not.toHaveClass('active')
+
+      routingState.router!.goToRoute('/parent/child')
+      await page.waitForChanges()
+      expect(view).toHaveClass('active')
+      page.root?.remove()
+    })
+
+    it('is not active for unknown paths below it', async () => {
+      const { page, view } = await load('/parent/unknown')
+      expect(view).not.toHaveClass('active')
+      page.root?.remove()
+    })
+
+    it('loads child routes from its remote html', async () => {
+      const { page, view } = await load('/parent/child', true)
+      expect(view).toHaveClass('active')
+      expect(view.querySelector('n-view')).toHaveClass('exact')
+
+      const content = view.querySelector(
+        '[slot="content"]',
+      ) as HTMLElement
+      expect(content.style.display).toBe('none')
+
+      routingState.router!.goToRoute('/parent')
+      await page.waitForChanges()
+      expect(content.style.display).not.toBe('none')
+      page.root?.remove()
+    })
+
+    it('is not active when its remote html has no match', async () => {
+      const { page, view } = await load('/parent/unknown', true)
+      expect(view.querySelector('n-view')).not.toBeNull()
+      expect(view).not.toHaveClass('active')
+      page.root?.remove()
+    })
   })
 })
