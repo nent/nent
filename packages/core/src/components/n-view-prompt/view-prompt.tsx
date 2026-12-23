@@ -41,7 +41,6 @@ import { routingState } from '../n-views/services/state'
 })
 export class ViewPrompt implements IView {
   private dataSubscription?: CommonStateSubscriber
-  private dataWasEnabled = false
   private loadedMatch?: MatchResults | null
 
   @Element() el!: HTMLNViewPromptElement
@@ -148,7 +147,7 @@ export class ViewPrompt implements IView {
 
   /** Only the content is updated, the route was already entered */
   private get isRefresh() {
-    return this.dataWasEnabled && this.match === this.loadedMatch
+    return this.match != null && this.match === this.loadedMatch
   }
 
   private get parentView() {
@@ -198,8 +197,13 @@ export class ViewPrompt implements IView {
 
     // Content from before data was enabled can have unresolved tokens
     if (this.dataSubscription?.renderStarted()) {
-      this.dataWasEnabled = true
-      if (hasUnresolvedTokens(this.contentSrc, this.contentElement))
+      if (
+        hasUnresolvedTokens(
+          this.contentSrc,
+          this.contentElement,
+          this.resolveTokens,
+        )
+      )
         this.contentElement = null
     }
 
@@ -215,7 +219,8 @@ export class ViewPrompt implements IView {
           'content',
         )
       if (!this.isRefresh)
-        await recordVisit(this.visit as VisitStrategy, this.path)
+        // Recording can wait for a data provider, the content shouldn't
+        void recordVisit(this.visit as VisitStrategy, this.path)
     }
   }
 
@@ -242,7 +247,6 @@ export class ViewPrompt implements IView {
     }
 
     const isRefresh = this.isRefresh
-    this.dataWasEnabled = false
     this.loadedMatch = this.match
     this.dataSubscription?.renderFinished()
 

@@ -1,3 +1,4 @@
+import { warn } from '../../../services/common/logging'
 import { Mutex } from '../../../services/common/mutex'
 import { getDataProvider } from '../../../services/data/factory'
 import { IServiceProvider } from '../../../services/data/interfaces'
@@ -18,6 +19,9 @@ function stringifyVisits(visits: string[]) {
 }
 
 const sessionMutex = new Mutex()
+
+// Visits are recorded in the background, but have to be known when asked for
+let recording: Promise<void> = Promise.resolve()
 
 /**
  * It gets the session visits from the session data provider, or the session fallback if the session
@@ -83,6 +87,7 @@ export async function setStoredVisits(visits: string[]) {
  * @returns A boolean value.
  */
 export async function hasVisited(url: string) {
+  await recording
   const sessionVisits = await getSessionVisits()
   const storageVisits = await getStoredVisits()
   const visits = [...sessionVisits, ...storageVisits]
@@ -90,20 +95,20 @@ export async function hasVisited(url: string) {
 }
 
 /**
- * "If the visit strategy is once, store the visit, otherwise mark the visit."
- *
- * The function is written in TypeScript, which is a superset of JavaScript. TypeScript is a typed
- * language, which means that it has a type system. The type system is used to catch errors at compile
- * time
+ * It stores the visit if the strategy is once, otherwise it only marks the visit for this session.
+ * Visits are recorded in order, and {hasVisited} waits for them.
  * @param {VisitStrategy} visit - VisitStrategy - this is the visit strategy that the user has chosen.
  * @param {string} url - The URL to visit
+ * @returns A promise that resolves when the visit is recorded
  */
-export async function recordVisit(visit: VisitStrategy, url: string) {
-  if (visit == VisitStrategy.once) {
-    await storeVisit(url)
-  } else {
-    await markVisit(url)
-  }
+export function recordVisit(visit: VisitStrategy, url: string) {
+  const record = visit == VisitStrategy.once ? storeVisit : markVisit
+  recording = recording
+    .then(() => record(url))
+    .catch(err => {
+      warn(`visits: unable to record ${url}: ${err}`)
+    })
+  return recording
 }
 
 /**
@@ -144,6 +149,7 @@ export async function storeVisit(url: string) {
  * It clears the session and stored visits
  */
 export async function clearVisits() {
+  await recording
   await setSessionVisits([])
   await setStoredVisits([])
 }

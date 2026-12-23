@@ -142,4 +142,35 @@ describe('CommonStateSubscriber', () => {
 
     expect(listener).not.toHaveBeenCalled()
   })
+
+  it('repeats an update for events during a render, once', () => {
+    commonState.dataEnabled = true
+    const subject = subscribe()
+    subject.renderStarted()
+    events.emit('changed')
+    events.emit('changed')
+    update.mockClear() // Stencil ignores these
+
+    subject.renderFinished()
+    expect(update).toHaveBeenCalledTimes(1)
+
+    // only enabling data makes earlier content outdated
+    expect(subject.renderStarted()).toBe(false)
+    subject.renderFinished()
+    expect(update).toHaveBeenCalledTimes(1)
+    subject.destroy()
+  })
+
+  it('only updates for the setting without an event', () => {
+    const subject = new CommonStateSubscriber(
+      component,
+      'dataEnabled',
+      undefined,
+      events,
+    )
+    commonState.dataEnabled = true
+    expect(update).toHaveBeenCalledTimes(1)
+    expect(Object.keys(events.events)).toHaveLength(0)
+    subject.destroy()
+  })
 })
