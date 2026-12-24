@@ -309,6 +309,49 @@ describe('elements-actions:', () => {
       expect(element.custom.mock.results[0].value).toBe(element)
     })
 
+    it('passes any additional arguments as one object', () => {
+      const { element, run } = callMethod('<div></div>', {
+        selector: 'div',
+        method: 'custom',
+        first: '1',
+        second: '2',
+      })
+      element.custom = jest.fn()
+
+      run()
+
+      expect(element.custom).toHaveBeenCalledWith({
+        first: '1',
+        second: '2',
+      })
+    })
+
+    it('prefers data over additional arguments', () => {
+      const { element, run } = callMethod('<div></div>', {
+        selector: 'div',
+        method: 'custom',
+        data: 'value',
+        extra: '1',
+      })
+      element.custom = jest.fn()
+
+      run()
+
+      expect(element.custom).toHaveBeenCalledWith('value')
+    })
+
+    it('calls the method without arguments when there are none', () => {
+      const { element, run } = callMethod('<div></div>', {
+        selector: 'div',
+        method: 'custom',
+      })
+      element.custom = jest.fn()
+
+      run()
+
+      expect(element.custom.mock.calls[0].length).toBe(0)
+    })
+
     it('ignores members that are not methods', async () => {
       const { element } = callMethod('<div id="a"></div>', {})
       const subject = new ElementsActionListener()

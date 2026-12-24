@@ -147,8 +147,7 @@
       </n-data>
       <n-elements>
       </n-elements>
-      <n-views transition="fade-in"
-        not-found>
+      <n-views transition="fade-in">
         <a href="#page-content" class="skip-link">Skip to main content</a>
         <div class="visually-hidden"
           role="status"
@@ -1008,6 +1007,13 @@
           page-description="What's new in NENT 1.0, what to check before you upgrade, and the changes in every earlier version."
           content-src="/pages/releases/default.html">
         </n-view>
+        <n-view-not-found page-title="Page Not Found">
+          <h1 class="mt-3 mb-3">Page not found</h1>
+          <p>There is no page at this address. It may have moved, or the link may be wrong.</p>
+          <p>
+            <n-view-link path="/home">Go to the home page</n-view-link>
+          </p>
+        </n-view-not-found>
 
       </n-views>
       <n-app-analytics id="analytics">
