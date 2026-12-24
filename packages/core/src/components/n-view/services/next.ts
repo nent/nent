@@ -27,6 +27,9 @@ export async function getViewPromptStateProperties(
     } else {
       visit = VisitStrategy.optional
     }
+  } else if (when) {
+    // The condition is evaluated once data is enabled
+    visit = VisitStrategy.optional
   }
   return { when, visit, visited, path }
 }

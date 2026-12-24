@@ -47,7 +47,6 @@ import { markVisit } from './services/visits'
 })
 export class View implements IView {
   private dataSubscription?: CommonStateSubscriber
-  private dataWasEnabled = false
   private loadedMatch?: MatchResults | null
 
   @Element() el!: HTMLNViewElement
@@ -172,7 +171,7 @@ export class View implements IView {
 
   /** Only the content is updated, the route was already entered */
   private get isRefresh() {
-    return this.dataWasEnabled && this.match === this.loadedMatch
+    return this.match != null && this.match === this.loadedMatch
   }
 
   private get parent() {
@@ -215,13 +214,12 @@ export class View implements IView {
       },
     )
 
-    if (this.resolveTokens) {
-      this.dataSubscription = new CommonStateSubscriber(
-        this,
-        'dataEnabled',
-        DATA_EVENTS.DataChanged,
-      )
-    }
+    // Prompts can have conditions, so every view needs to know about data
+    this.dataSubscription = new CommonStateSubscriber(
+      this,
+      'dataEnabled',
+      this.resolveTokens ? DATA_EVENTS.DataChanged : undefined,
+    )
   }
 
   async componentWillRender() {
@@ -229,10 +227,21 @@ export class View implements IView {
 
     // Content from before data was enabled can have unresolved tokens
     if (this.dataSubscription?.renderStarted()) {
-      this.dataWasEnabled = true
-      if (hasUnresolvedTokens(this.src, this.srcElement))
+      if (
+        hasUnresolvedTokens(
+          this.src,
+          this.srcElement,
+          this.resolveTokens,
+        )
+      )
         this.srcElement = null
-      if (hasUnresolvedTokens(this.contentSrc, this.contentElement))
+      if (
+        hasUnresolvedTokens(
+          this.contentSrc,
+          this.contentElement,
+          this.resolveTokens,
+        )
+      )
         this.contentElement = null
     }
 
@@ -330,7 +339,6 @@ export class View implements IView {
     }
 
     const isRefresh = this.isRefresh
-    this.dataWasEnabled = false
     this.loadedMatch = this.match
     this.dataSubscription?.renderFinished()
 

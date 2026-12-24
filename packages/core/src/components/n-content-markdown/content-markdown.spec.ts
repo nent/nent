@@ -703,7 +703,10 @@ describe('n-content-markdown', () => {
       svg: '<svg class="mock-mermaid"><g></g></svg>',
     })
     const mermaidInitMock = jest.fn()
-    const renderSpy = jest.spyOn(mermaidService, 'renderMermaidDiagrams')
+    const renderSpy = jest.spyOn(
+      mermaidService,
+      'renderMermaidDiagrams',
+    )
 
     try {
       const page = await newSpecPage({
@@ -739,7 +742,9 @@ describe('n-content-markdown', () => {
 
       const mermaidDiv = page.root?.querySelector('.mermaid')
       expect(mermaidDiv).not.toBeNull()
-      expect(mermaidDiv?.querySelector('svg.mock-mermaid')).not.toBeNull()
+      expect(
+        mermaidDiv?.querySelector('svg.mock-mermaid'),
+      ).not.toBeNull()
 
       page.root?.remove()
     } finally {
@@ -749,7 +754,10 @@ describe('n-content-markdown', () => {
   })
 
   it('does not load mermaid when markdown has no mermaid blocks', async () => {
-    const renderSpy = jest.spyOn(mermaidService, 'renderMermaidDiagrams')
+    const renderSpy = jest.spyOn(
+      mermaidService,
+      'renderMermaidDiagrams',
+    )
     try {
       const page = await newSpecPage({
         components: [ContentMarkdown],
@@ -807,6 +815,9 @@ describe('n-content-markdown', () => {
     await page.waitForChanges()
 
     expect(page.root).not.toHaveAttribute('hidden')
+    page.root?.remove()
+  })
+
   it('renders live HTML previews above fenced html live blocks only when live-examples is enabled', async () => {
     const md = [
       '```html live',
@@ -899,7 +910,9 @@ describe('n-content-markdown', () => {
 
     const scripts = body?.querySelectorAll('script')
     expect(scripts?.length).toBe(1)
-    expect(scripts?.[0]?.getAttribute('type')).toBe('application/json')
+    expect(scripts?.[0]?.getAttribute('type')).toBe(
+      'application/json',
+    )
 
     const img = body?.querySelector('img')
     expect(img?.hasAttribute('onerror')).toBe(false)

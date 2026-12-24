@@ -433,4 +433,30 @@ describe('n-view', () => {
       page.root?.remove()
     })
   })
+
+  it('does not enter again when data changes', async () => {
+    const entered = jest.fn()
+    actionBus.on('test', entered)
+    const page = await newSpecPage({
+      components: [ViewRouter, View, ActionActivator, Action],
+      url: 'http://test/test',
+      html: `
+      <n-views>
+        <n-view path="/test" resolve-tokens>
+          <n-action-activator activate="on-enter">
+            <n-action topic="test" command="enter"></n-action>
+          </n-action-activator>
+        </n-view>
+      </n-views>`,
+    })
+    await page.waitForChanges()
+    expect(entered).toHaveBeenCalledTimes(1)
+
+    eventBus.emit(DATA_EVENTS.DataChanged, {})
+    await page.waitForChanges()
+    await page.waitForChanges()
+
+    expect(entered).toHaveBeenCalledTimes(1)
+    page.root?.remove()
+  })
 })

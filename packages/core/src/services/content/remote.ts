@@ -121,13 +121,16 @@ export async function resolveRemoteContentElement(
  * It checks remote content that was fetched before data services were enabled
  * @param {string} [src] - The URL the content was requested with
  * @param {HTMLElement | null} [element] - The element created for the content
+ * @param {boolean} [tokens] - whether or not tokens are replaced in the content
  * @returns true if the content has to be resolved again
  */
 export function hasUnresolvedTokens(
   src?: string,
   element?: HTMLElement | null,
+  tokens: boolean = false,
 ) {
-  return hasToken(src || '') || hasToken(element?.innerHTML || '')
+  if (!element) return false
+  return hasToken(src || '') || (tokens && hasToken(element.innerHTML))
 }
 
 /**

@@ -147,6 +147,7 @@ export class ContentDataRepeat {
   }
 
   async componentWillRender() {
+    this.routeSubscription.renderStarted()
     const isStale = this.dataSubscription.renderStarted()
     if (!this.innerTemplate) return
 
@@ -344,6 +345,7 @@ export class ContentDataRepeat {
 
   componentDidRender() {
     this.dataSubscription.renderFinished()
+    this.routeSubscription.renderFinished()
   }
 
   disconnectedCallback() {

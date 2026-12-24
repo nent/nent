@@ -9,7 +9,10 @@ import {
   commonStateDispose,
 } from '../../services/common'
 import { contentStateDispose } from '../../services/content'
-import { addDataProvider } from '../../services/data/factory'
+import {
+  addDataProvider,
+  removeDataProvider,
+} from '../../services/data/factory'
 import { InMemoryProvider } from '../../services/data/providers/memory'
 import * as visits from '../n-view/services/visits'
 import { View } from '../n-view/view'
@@ -487,6 +490,72 @@ describe('n-view-prompt', () => {
     recordVisit.mockRestore()
     expect(prompt.textContent).toContain('HI Jolene!')
     expect(prompt.querySelectorAll('h1')).toHaveLength(1)
+    prompt.remove()
+    page.body.querySelector('n-view')!.remove()
+    page.body.querySelector('n-views')!.remove()
+  })
+
+  describe('when data is enabled late', () => {
+    const load = async (name: string) => {
+      commonState.dataEnabled = false
+      addDataProvider('session', new InMemoryProvider())
+      if (name) await storage.set('name', name)
+      const page = await newSpecPage({
+        components: [ViewRouter, View, ViewPrompt],
+        url: 'http://test.com/home',
+        html: `
+        <n-views>
+          <n-view path="/home">
+            <n-view-prompt path="ask" when="!{{storage:name}}"></n-view-prompt>
+          </n-view>
+        </n-views>`,
+      })
+      await page.waitForChanges()
+      // the condition can't be evaluated yet
+      expect(routingState.router!.location?.pathname).toBe('/home')
+
+      commonState.dataEnabled = true
+      for (let i = 0; i < 5; i++) {
+        await page.waitForChanges()
+        await new Promise(resolve => setTimeout(resolve, 2))
+      }
+      const path = routingState.router!.location?.pathname
+      page.body.querySelector('n-view-prompt')!.remove()
+      page.body.querySelector('n-view')!.remove()
+      page.body.querySelector('n-views')!.remove()
+      removeDataProvider('session')
+      return path
+    }
+
+    it('goes to a prompt with a met condition', async () => {
+      expect(await load('')).toBe('/home/ask')
+    })
+
+    it('stays when the condition is not met', async () => {
+      expect(await load('Jolene')).toBe('/home')
+    })
+  })
+
+  it('renders before its visit is recorded', async () => {
+    // Without a storage provider, recording waits for one
+    removeDataProvider('storage')
+    const started = Date.now()
+    const page = await newSpecPage({
+      components: [ViewRouter, View, ViewPrompt],
+      url: 'http://test.com/test',
+      html: `
+      <n-views>
+        <n-view path="/">
+          <n-view-prompt path="/test"></n-view-prompt>
+        </n-view>
+      </n-views>`,
+    })
+    const prompt = page.body.querySelector('n-view-prompt')!
+    expect(prompt).not.toHaveAttribute('hidden')
+    expect(Date.now() - started).toBeLessThan(900)
+
+    // Anything that asks for visits still gets this one
+    expect(await visits.hasVisited('/test')).toBe(true)
     prompt.remove()
     page.body.querySelector('n-view')!.remove()
     page.body.querySelector('n-views')!.remove()
