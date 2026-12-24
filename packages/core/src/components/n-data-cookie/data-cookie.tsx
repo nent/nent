@@ -127,6 +127,14 @@ export class DataCookie {
     }
   }
 
+  private handleAcceptClick = async (ev: MouseEvent) => {
+    await this.handleConsentResponse(ev, true)
+  }
+
+  private handleRejectClick = async (ev: MouseEvent) => {
+    await this.handleConsentResponse(ev, false)
+  }
+
   disconnectedCallback() {
     removeDataProvider(this.name)
     this.actionSubscription?.call(this)
@@ -136,20 +144,10 @@ export class DataCookie {
     return (
       <Host hidden={this.hide}>
         <slot />
-        <a
-          id="accept"
-          onClick={async ev =>
-            await this.handleConsentResponse(ev, true)
-          }
-        >
+        <a id="accept" onClick={this.handleAcceptClick}>
           <slot name="accept">Accept</slot>
         </a>
-        <a
-          id="reject"
-          onClick={async ev =>
-            await this.handleConsentResponse(ev, false)
-          }
-        >
+        <a id="reject" onClick={this.handleRejectClick}>
           <slot name="reject">Reject</slot>
         </a>
       </Host>

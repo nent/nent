@@ -26,13 +26,17 @@ export class AppThemeSwitch {
    */
   @Prop() inputId?: string = 'dark-mode'
 
+  private handleHostClick = () => {
+    appState.darkMode = !appState.darkMode
+  }
+
+  private handleInputChange = () => {
+    appState.darkMode = this.checkbox.checked
+  }
+
   render() {
     return (
-      <Host
-        onClick={() => {
-          appState.darkMode = !appState.darkMode
-        }}
-      >
+      <Host onClick={this.handleHostClick}>
         <input
           type="checkbox"
           ref={el => {
@@ -40,9 +44,7 @@ export class AppThemeSwitch {
           }}
           class={this.inputClass}
           id={this.inputId}
-          onChange={() => {
-            appState.darkMode = this.checkbox.checked
-          }}
+          onChange={this.handleInputChange}
           checked={appState.darkMode || false}
         />
       </Host>

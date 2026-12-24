@@ -60,7 +60,7 @@ export class VideoSwitch {
     })
   }
 
-  private toggleAutoPlay() {
+  private toggleAutoPlay = () => {
     videoState.autoplay = this.checkbox?.checked || false
   }
 
@@ -78,7 +78,7 @@ export class VideoSwitch {
           ref={e => {
             this.checkbox = e
           }}
-          onChange={() => this.toggleAutoPlay()}
+          onChange={this.toggleAutoPlay}
           checked={this.autoPlay}
         ></input>
       </Host>

@@ -95,7 +95,7 @@ export class AudioSwitch {
           })
   }
 
-  private toggle() {
+  private toggle = () => {
     this.setValue(this.checkbox?.checked || false)
   }
 
@@ -113,7 +113,7 @@ export class AudioSwitch {
           ref={e => {
             this.checkbox = e
           }}
-          onChange={() => this.toggle()}
+          onChange={this.toggle}
           checked={this.getValue()}
         ></input>
       </Host>
