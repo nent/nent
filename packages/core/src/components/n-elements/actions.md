@@ -44,7 +44,7 @@ Arguments:
 ```html
 <n-action-activator activate="...">
   <n-action topic="elements" 
-    command="add-class" 
+    command="add-classes" 
     data-selector="#el" 
     data-classes="hidden red"></n-action>
 </n-action-activator>
@@ -62,7 +62,7 @@ Arguments:
 ```html
 <n-action-activator activate="...">
   <n-action topic="elements" 
-    command="remove-class" 
+    command="remove-classes" 
     data-selector="#el" 
     data-classes="hidden red"></n-action>
 </n-action-activator>
