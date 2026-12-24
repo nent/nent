@@ -16,6 +16,7 @@ on:
     branches: [main]
     paths:
       - 'packages/core/**'
+      - 'packages/create/**'
 
 permissions:
   contents: write
@@ -74,7 +75,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      id-token: write # npm trusted publishing
+      id-token: write # npm trusted publishing & Sigstore attestation signing
+      attestations: write # GitHub build provenance attestations
+      artifact-metadata: write # GitHub organization linked-artifacts storage records
     steps:
       - uses: actions/checkout@v7
         name: checkout
@@ -110,6 +113,8 @@ jobs:
       - name: build
         run: yarn build
       - run: git reset --hard
+      - name: snapshot-packages
+        run: node .github/scripts/publish-artifact-metadata.mjs snapshot
       - name: publish
         # On push, the version is determined from the conventional commits
         run: yarn lerna publish ${{ inputs.increment }} --yes
@@ -117,6 +122,19 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_PAT }}
           GITHUB_TOKEN: ${{ secrets.GH_PAT }}
           HUSKY: 0
+      - name: prepare-package-metadata
+        id: package-metadata
+        run: node .github/scripts/publish-artifact-metadata.mjs prepare
+      - name: attest-package-provenance
+        if: steps.package-metadata.outputs.has_tarballs == 'true'
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: ${{ steps.package-metadata.outputs.tarball_glob }}
+      - name: upload-package-metadata
+        if: steps.package-metadata.outputs.has_tarballs == 'true'
+        run: node .github/scripts/publish-artifact-metadata.mjs upload
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       #- name: publish vscode extension
       #  run: |
       #    yarn vscode install

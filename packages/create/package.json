@@ -3,6 +3,17 @@
   "description": "A boilerplate project for web-apps built with NENT.",
   "version": "0.11.0",
   "author": "Support <user@nent.dev>",
+  "homepage": "https://nent.dev",
+  "bugs": {
+    "url": "https://github.com/nent/nent/issues",
+    "email": "tech@nent.dev"
+  },
+  "keywords": [
+    "nent",
+    "web-components",
+    "framework-agnostic",
+    "initializer"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/nent/nent",
