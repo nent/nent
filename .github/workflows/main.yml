@@ -114,6 +114,8 @@ jobs:
         run: yarn build
       - run: git reset --hard
       - name: snapshot-packages
+        # The metadata steps are optional, they mustn't block npm or the docs
+        continue-on-error: true
         run: node .github/scripts/publish-artifact-metadata.mjs snapshot
       - name: publish
         # On push, the version is determined from the conventional commits
@@ -123,14 +125,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GH_PAT }}
           HUSKY: 0
       - name: prepare-package-metadata
+        continue-on-error: true
         id: package-metadata
         run: node .github/scripts/publish-artifact-metadata.mjs prepare
       - name: attest-package-provenance
+        continue-on-error: true
         if: steps.package-metadata.outputs.has_tarballs == 'true'
         uses: actions/attest-build-provenance@v4
         with:
           subject-path: ${{ steps.package-metadata.outputs.tarball_glob }}
       - name: upload-package-metadata
+        continue-on-error: true
         if: steps.package-metadata.outputs.has_tarballs == 'true'
         run: node .github/scripts/publish-artifact-metadata.mjs upload
         env:
