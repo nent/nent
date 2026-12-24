@@ -829,6 +829,7 @@ describe('n-content-markdown', () => {
       '  <iframe src="https://evil.example/frame"></iframe>',
       '  <img src="x" onerror="alert(1)" alt="avatar" />',
       '  <a id="unsafe-link" href="javascript:alert(1)">Bad Link</a>',
+      '  <a id="data-link" href="data:text/html,<script>alert(1)</script>">Data Link</a>',
       '  <a id="safe-link" href="/components">Good Link</a>',
       '  <n-content-template>',
       '    <script type="application/json">{"role":"Admin"}</script>',
@@ -866,6 +867,9 @@ describe('n-content-markdown', () => {
 
     const unsafeLink = body?.querySelector('#unsafe-link')
     expect(unsafeLink?.hasAttribute('href')).toBe(false)
+
+    const dataLink = body?.querySelector('#data-link')
+    expect(dataLink?.hasAttribute('href')).toBe(false)
 
     const safeLink = body?.querySelector('#safe-link')
     expect(safeLink?.getAttribute('href')).toBe('/components')

@@ -36,7 +36,7 @@ function isUnsafeUrl(value: string): boolean {
   return (
     normalized.startsWith('javascript:') ||
     normalized.startsWith('vbscript:') ||
-    normalized.startsWith('data:text/html')
+    normalized.startsWith('data:')
   )
 }
 
