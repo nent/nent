@@ -240,7 +240,7 @@ yarn workspace nent run publish
 | Workflow | Trigger | What It Does |
 | :--- | :--- | :--- |
 | `test.yml` | Pull requests | Runs `yarn lint`, `yarn build`, and `yarn test` on Node `22.x`. |
-| `main.yml` | Push to `main` touching `packages/core/**`, or manual `workflow_dispatch` (`patch`/`minor`/`major`/`from-package`) | 1. **Tests**: `yarn lint` + `yarn test` + Coveralls upload.<br>2. **Publish NPM**: `yarn build`, then `yarn lerna publish [increment] --yes` (publishes `packages/core` and `packages/create`, commits version bump & git tag).<br>3. **Publish Docs**: `yarn build` and deploys `./docs` to GitHub Pages. |
+| `main.yml` | Push to `main` touching `packages/core/**` or `packages/create/**`, or manual `workflow_dispatch` (`patch`/`minor`/`major`/`from-package`) | 1. **Tests**: `yarn lint` + `yarn test` + Coveralls upload.<br>2. **Publish NPM**: `yarn build`, `yarn lerna publish [increment] --yes`, SLSA build provenance attestation (`actions/attest-build-provenance@v4`), and GitHub Organization Linked Artifacts storage record upload (`POST /orgs/nent/artifacts/metadata/storage-record`).<br>3. **Publish Docs**: `yarn build` and deploys `./docs` to GitHub Pages. |
 | `docs.yml` | Manual `workflow_dispatch` | Rebuilds `./docs` and deploys to GitHub Pages without publishing npm packages. |
 | `announce.yml` | GitHub Release `published` | Posts release announcement. |
 | `codeql.yml` | Push / PR / schedule | GitHub CodeQL static security analysis. |
@@ -248,8 +248,9 @@ yarn workspace nent run publish
 
 ### Publishing & Canary Testing
 
-- **Standard release**: Merge to `main` (for changes under `packages/core/**`) to publish a version determined from the conventional commits: `fix` → patch, `feat` → minor, and `BREAKING CHANGE:` footers → minor until 1.0. Or trigger the **`main`** workflow manually in GitHub Actions and choose `patch`, `minor`, or `major`.
-- **Retrying a failed publish**: Lerna pushes the version commit and tag *before* publishing to npm. If the npm step fails, fix the cause, then run the **`main`** workflow manually with `from-package` to publish the existing version.
+- **Standard release**: Merge to `main` (for changes under `packages/core/**` or `packages/create/**`) to publish a version determined from the conventional commits: `fix` → patch, `feat` → minor, and `BREAKING CHANGE:` footers → minor until `1.0.0` (to graduate `0.x` to `1.0.0`, trigger the **`main`** workflow manually and choose `major`). Or trigger the **`main`** workflow manually in GitHub Actions and choose `patch`, `minor`, or `major`.
+- **Retrying a failed publish**: Lerna pushes the version commit and tag *before* publishing to npm. If the npm step fails, fix the cause, then run the **`main`** workflow manually with `from-package` to publish the existing version and upload its GitHub artifact metadata record.
+- **Artifact provenance & Linked Artifacts metadata**: After `lerna publish` succeeds, `.github/scripts/publish-artifact-metadata.mjs` fetches each newly published tarball from `registry.npmjs.org`, verifies its `sha512` integrity, computes its `sha256` digest, attests SLSA build provenance via `actions/attest-build-provenance@v4`, and registers the storage record with GitHub's Organization Artifact Metadata API (`POST /orgs/nent/artifacts/metadata/storage-record`).
 - **npm authentication**: The workflow supports [trusted publishing](https://docs.npmjs.com/trusted-publishers). On npmjs.com, add a GitHub Actions trusted publisher to both `@nent/core` and `@nent/create` with repository `nent/nent` and workflow `main.yml`. Without it, the `NPM_PUBLISH` token is used.
 - **Required secrets**: `NPM_PUBLISH` (npm publish token, unless using trusted publishing) and `GH_PAT` (GitHub token with push/tag permissions for Lerna).
 - **Release notes**: The docs page `/releases` shows the hand-written notes in `tools/docs/src/pages/releases/1.0.md`, followed by every version in the root `CHANGELOG.md`. The docs build generates that history, so new versions appear without extra work.
