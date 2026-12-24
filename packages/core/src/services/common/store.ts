@@ -40,10 +40,12 @@ export interface ObservableMap<T> {
 const removeFromArray = <Item>(array: Item[], item: Item) => {
   const index = array.indexOf(item)
   if (index >= 0) {
-    array[index] = array[array.length - 1]
-    array.length--
+    array.splice(index, 1)
   }
 }
+
+const isUnsafeKey = (key: PropertyKey): boolean =>
+  key === '__proto__' || key === 'constructor' || key === 'prototype'
 
 interface WeakRefLike<T extends object> {
   deref(): T | undefined
@@ -80,11 +82,26 @@ export function createStore<T extends object>(
     Object.entries(resolveDefault()),
   )
 
-  const handlers = {
-    dispose: [] as DisposeEventHandler[],
-    get: [] as GetEventHandler<T>[],
-    set: [] as SetEventHandler<T>[],
-    reset: [] as ResetEventHandler[],
+  const disposeListeners: DisposeEventHandler[] = []
+  const getListeners: GetEventHandler<T>[] = []
+  const setListeners: SetEventHandler<T>[] = []
+  const resetListeners: ResetEventHandler[] = []
+
+  const getListenerList = (
+    eventName: 'dispose' | 'get' | 'set' | 'reset',
+  ): Array<(...args: any[]) => void> | null => {
+    switch (eventName) {
+      case 'dispose':
+        return disposeListeners
+      case 'get':
+        return getListeners
+      case 'set':
+        return setListeners
+      case 'reset':
+        return resetListeners
+      default:
+        return null
+    }
   }
 
   const refsByElement = new WeakMap<object, WeakRefLike<object>>()
@@ -163,21 +180,21 @@ export function createStore<T extends object>(
 
   const get = <K extends keyof T>(propName: K): T[K] => {
     trackRenderAccess(propName)
-    const getHandlers = handlers.get
-    for (let i = 0; i < getHandlers.length; i++) {
-      getHandlers[i](propName)
+    for (let i = 0; i < getListeners.length; i++) {
+      getListeners[i](propName)
     }
     return backing.get(propName)
   }
 
   const set = <K extends keyof T>(propName: K, value: T[K]) => {
+    if (isUnsafeKey(propName)) return
     const oldValue = backing.get(propName)
     if (shouldUpdate(value, oldValue, propName)) {
       backing.set(propName, value)
       notifyRenderUpdate(propName)
-      const setHandlers = handlers.set.slice()
-      for (let i = 0; i < setHandlers.length; i++) {
-        setHandlers[i](propName, value, oldValue)
+      const listeners = setListeners.slice()
+      for (let i = 0; i < listeners.length; i++) {
+        listeners[i](propName, value, oldValue)
       }
     }
   }
@@ -187,9 +204,9 @@ export function createStore<T extends object>(
       Object.entries(resolveDefault()),
     )
     notifyRenderReset()
-    const resetHandlers = handlers.reset.slice()
-    for (let i = 0; i < resetHandlers.length; i++) {
-      resetHandlers[i]()
+    const listeners = resetListeners.slice()
+    for (let i = 0; i < listeners.length; i++) {
+      listeners[i]()
     }
   }
 
@@ -199,17 +216,22 @@ export function createStore<T extends object>(
       cleanupTimer = 0
     }
     elmsToUpdate.clear()
-    const disposeHandlers = handlers.dispose.slice()
-    for (let i = 0; i < disposeHandlers.length; i++) {
-      disposeHandlers[i]()
+    const listeners = disposeListeners.slice()
+    for (let i = 0; i < listeners.length; i++) {
+      listeners[i]()
     }
     reset()
   }
 
-  const on = ((eventName: keyof typeof handlers, callback: any) => {
-    handlers[eventName].push(callback)
+  const on = ((
+    eventName: 'dispose' | 'get' | 'set' | 'reset',
+    callback: (...args: any[]) => void,
+  ) => {
+    const list = getListenerList(eventName)
+    if (!list) return () => {}
+    list.push(callback)
     return () => {
-      removeFromArray(handlers[eventName] as any[], callback)
+      removeFromArray(list, callback)
     }
   }) as OnHandler<T>
 
@@ -218,8 +240,7 @@ export function createStore<T extends object>(
       if (key === propName) cb(newValue)
     })
     const unReset = on('reset', () => {
-      const snapshot = resolveDefault()
-      cb(snapshot[propName])
+      cb(backing.get(propName))
     })
     return () => {
       unSet()
@@ -230,9 +251,9 @@ export function createStore<T extends object>(
   const forceUpdate = (key: keyof T) => {
     const val = backing.get(key)
     notifyRenderUpdate(key)
-    const setHandlers = handlers.set.slice()
-    for (let i = 0; i < setHandlers.length; i++) {
-      setHandlers[i](key, val, val)
+    const listeners = setListeners.slice()
+    for (let i = 0; i < listeners.length; i++) {
+      listeners[i](key, val, val)
     }
   }
 

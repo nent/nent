@@ -43,4 +43,20 @@ describe('createStore', () => {
     expect(store.state.items).toEqual([])
     expect(seen).toEqual([1, 0])
   })
+
+  it('ignores prototype-polluting keys and unknown event names safely', () => {
+    const store = createStore({ count: 0 })
+
+    const noopUnsub = (store.on as any)('__proto__', () => {})
+    expect(typeof noopUnsub).toBe('function')
+    noopUnsub()
+
+    ;(store.set as any)('__proto__', { polluted: true })
+    ;(store.set as any)('constructor', { polluted: true })
+    ;(store.set as any)('prototype', { polluted: true })
+    ;(store.state as any).__proto__ = { polluted: true }
+
+    expect(({} as any).polluted).toBeUndefined()
+    expect((Object.prototype as any).polluted).toBeUndefined()
+  })
 })
