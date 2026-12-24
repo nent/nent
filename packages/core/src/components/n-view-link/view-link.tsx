@@ -119,6 +119,12 @@ export class ViewLink {
     })
   }
 
+  private resolvedPath?: string
+
+  private handleAnchorClick = (e: MouseEvent) => {
+    return this.handleClick(e, this.resolvedPath)
+  }
+
   private handleClick(e: MouseEvent, path?: string) {
     const router = routingState.router
     if (
@@ -142,6 +148,7 @@ export class ViewLink {
   render() {
     const { router } = routingState
     const path = router?.resolvePathname(this.path, this.parentUrl)
+    this.resolvedPath = path
 
     const active = router
       ? isValue(
@@ -174,9 +181,7 @@ export class ViewLink {
           {...anchorAttributes}
           n-attached-click
           class={classes}
-          onClick={(e: MouseEvent) => {
-            return this.handleClick(e, path)
-          }}
+          onClick={this.handleAnchorClick}
         >
           <slot></slot>
         </a>
