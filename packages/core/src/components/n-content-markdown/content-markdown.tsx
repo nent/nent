@@ -48,6 +48,8 @@ import { renderMarkdown } from './services/remarkable.worker'
  */
 @Component({
   tag: 'n-content-markdown',
+  styles:
+    ':where(n-content-markdown:not([hidden])) { display: contents; }',
   shadow: false,
 })
 export class ContentMarkdown {
@@ -153,8 +155,8 @@ export class ContentMarkdown {
     return this.src
       ? await resolveSrc(this.src)
       : this.childScript
-      ? 'script'
-      : null
+        ? 'script'
+        : null
   }
 
   private get canCache() {
@@ -290,8 +292,9 @@ export class ContentMarkdown {
   private async renderMermaid(force: boolean = false) {
     if (!this.contentElement) return
     const hasMermaid =
-      this.contentElement.querySelector('.mermaid[data-mermaid-source]') !=
-      null
+      this.contentElement.querySelector(
+        '.mermaid[data-mermaid-source]',
+      ) != null
     if (!hasMermaid) return
 
     if (!this.themeSubscription) {

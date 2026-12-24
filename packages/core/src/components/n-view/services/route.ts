@@ -35,6 +35,11 @@ export class Route implements IRoute {
   public previousMatch: MatchResults | null = null
   public childRoutes: Route[] = []
 
+  /* True until an exact view's remote HTML is loaded, because it can hold child routes */
+  private sourcePending = false
+  /* True if the match is only used to load that remote HTML */
+  private matchedForSource = false
+
   /**
    * It creates a new route, adds it to the router, and then sets up the event listeners for the route
    * @param {RouterService} router - RouterService
@@ -58,7 +63,7 @@ export class Route implements IRoute {
     public pageData: PageData = {},
     public transition: string | null = null,
     public scrollTopOffset: number = 0,
-    matchSetter: (m: MatchResults | null) => void = () => {},
+    private matchSetter: (m: MatchResults | null) => void = () => {},
     private routeDestroy?: (self: Route) => void,
   ) {
     this.router.routes.push(this)
@@ -74,37 +79,97 @@ export class Route implements IRoute {
         this.previousMatch = this.match
         if (!locationsAreEqual(this.router.location, location)) {
           await this.activateActions(ActionActivationStrategy.OnExit)
-          this.completed = false
         }
       },
     )
 
-    const evaluateRoute = (sendEvent: boolean = true) => {
-      logIf(
-        commonState.debug,
-        `route: ${this.path} changed -> ${location.pathname}`,
-      )
-      this.match = router.matchPath(
-        {
-          path: this.path,
-          exact: this.exact,
-          strict: true,
-        },
-        this,
-        sendEvent,
-      )
-      matchSetter(this.match)
-      this.adjustClasses()
-    }
+    // The root is a parent of every path, so it isn't loaded early
+    this.sourcePending =
+      this.exact &&
+      this.path !== '/' &&
+      routeElement.tagName === 'N-VIEW' &&
+      Boolean((routeElement as HTMLNViewElement).src)
 
     this.onChangedSubscription = router.eventBus.on(
       ROUTE_EVENTS.RouteChanged,
       () => {
-        evaluateRoute()
+        this.evaluate()
       },
     )
 
-    evaluateRoute()
+    this.evaluate()
+    if (this.match) this.parentRoute?.childMatched()
+  }
+
+  /**
+   * It matches the route to the current location and updates the element
+   */
+  private evaluate() {
+    logIf(
+      commonState.debug,
+      `route: ${this.path} changed -> ${this.router.location?.pathname}`,
+    )
+    const wasMatched = this.match != null
+    this.match = this.findMatch()
+    // Only these routes render again and call loadCompleted
+    if (this.match || wasMatched) this.completed = false
+    this.matchSetter(this.match)
+    this.adjustClasses()
+  }
+
+  /**
+   * An exact route only matches its own path, except when one of its child routes is active. The
+   * children are displayed inside of this element, so it needs to be active for them to be visible.
+   * @returns The match for the current location or null
+   */
+  private findMatch(): MatchResults | null {
+    const { path, exact } = this
+    this.matchedForSource = false
+
+    const match = this.router.matchPath(
+      { path, exact, strict: true },
+      this,
+    )
+    if (match || !exact) return match
+
+    const parentOptions = { path, exact: false, strict: true }
+    if (this.hasMatchingChild())
+      return this.router.matchPath(parentOptions, this)
+
+    if (this.sourcePending) {
+      const pending = this.router.matchPath(parentOptions)
+      this.matchedForSource = pending != null
+      return pending
+    }
+    return null
+  }
+
+  /**
+   * @returns true if the current location matches any route below this one
+   */
+  private hasMatchingChild(): boolean {
+    return this.childRoutes.some(
+      ({ path, exact }, index) =>
+        this.router.matchPath({ path, exact, strict: true }) !=
+          null || this.childRoutes[index].hasMatchingChild(),
+    )
+  }
+
+  /**
+   * Child routes are created after their parents, so parents need to match again
+   */
+  private childMatched() {
+    if (!this.match || this.matchedForSource) this.evaluate()
+    this.parentRoute?.childMatched()
+  }
+
+  /**
+   * Called when the remote HTML for this route is in the page
+   */
+  public sourceLoaded() {
+    if (!this.sourcePending) return
+    this.sourcePending = false
+    if (this.matchedForSource) this.evaluate()
   }
 
   /**
@@ -173,7 +238,8 @@ export class Route implements IRoute {
    * If the route matches, then capture the inner links and resolve the HTML
    */
   public async loadCompleted() {
-    if (this.match) {
+    const { match } = this
+    if (match) {
       this.captureInnerLinksAndResolveHtml()
 
       // If this is an independent route and it matches then routes have updated.
@@ -189,6 +255,9 @@ export class Route implements IRoute {
         await this.adjustPageTags()
       }
     }
+
+    // The location changed while loading, the next render completes it
+    if (match !== this.match) return
 
     this.completed = true
     this.router.routeCompleted()
@@ -213,7 +282,7 @@ export class Route implements IRoute {
    * class
    */
   private adjustClasses() {
-    const match = this.match != null
+    const match = this.match != null && !this.matchedForSource
     const exact = this.match?.isExact || false
 
     this.toggleClass('active', match)

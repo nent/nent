@@ -456,4 +456,39 @@ describe('n-content-repeat', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1)
     page.root?.remove()
   })
+
+  it('replaces cached content when data is enabled late', async () => {
+    commonState.dataEnabled = false
+    const page = await newSpecPage({
+      components: [ContentDataRepeat],
+      html: `<n-content-repeat items='["a","b"]'><template><p>{{data:item}}</p></template></n-content-repeat>`,
+    })
+    await page.waitForChanges()
+    expect(page.root!.querySelector('p')!.textContent).toBe(
+      '{{data:item}}',
+    )
+
+    commonState.dataEnabled = true
+    await page.waitForChanges()
+
+    const text = Array.from(page.root!.querySelectorAll('p')).map(
+      p => p.textContent,
+    )
+    expect(text).toEqual(['a', 'b'])
+    page.root?.remove()
+  })
+
+  it('removes content when data is enabled late and the predicate is false', async () => {
+    commonState.dataEnabled = false
+    const page = await newSpecPage({
+      components: [ContentDataRepeat],
+      html: `<n-content-repeat when="3 > 5" items='["a"]'><template><p>{{data:item}}</p></template></n-content-repeat>`,
+    })
+
+    commonState.dataEnabled = true
+    await page.waitForChanges()
+
+    expect(page.root!.querySelector('p')).toBeNull()
+    page.root?.remove()
+  })
 })

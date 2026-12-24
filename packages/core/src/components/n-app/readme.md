@@ -11,6 +11,7 @@ While many NENT elements can operate standalone, placing `<n-app>` at the root e
 - **App Topic & Custom Providers**: `<n-app>` registers the `app` action topic (`set-dark-mode`, `log`, `warn`, `dir`, `register-provider`). Registering a custom provider lets declarative `<n-action topic="app" command="open-modal">` elements invoke camelCase methods (`openModal`) on your own UI kit or helper object. See [App Actions](/components/n-app/actions) and [Custom Providers](/components/n-app/custom).
 - **Preventing Flash of Unstyled Content (`[n-cloak]`)**: Add `[n-cloak] { display: none; }` in `<head>` and mark elements with `n-cloak`; `<n-app>` injects `[n-cloak] { display: inherit; }` once hydrated.
 - **Debug Mode**: Add the `debug` attribute to enable verbose console logging across the app, routing, data, and action systems.
+- **Layout Neutral**: `<n-app>` uses `display: contents`, so it has no box of its own and its children take part in the surrounding flex or grid layout. To give it a size, background, or padding, set `display: block` in your CSS.
 
 **Related:** [`<n-views>`](/components/n-views) · [`<n-app-theme>`](/components/n-app-theme) · [`<n-app-analytics>`](/components/n-app-analytics) · [`<n-elements>`](/components/n-elements) · [Actions Guide](/actions)
 
@@ -237,4 +238,4 @@ Listen for `nent:actions` and `nent:events` directly on `<n-app>` to observe int
 
 ----------------------------------------------
 
-NENT v0.10.11 - Copyright 2022 [all rights reserved]
+NENT v0.11.0 - Copyright 2022 [all rights reserved]

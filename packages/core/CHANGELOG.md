@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.11.0](https://github.com/nent/nent/compare/v0.10.12...v0.11.0) (2026-12-23)
+
+### Bug Fixes
+
+- **core:** resolve open audio, routing and link issues ([4ae4ecc](https://github.com/nent/nent/commit/4ae4ecc9b9460107ad0df3c9da50481bf24c3d41))
+
+### Features
+
+- **core:** use display contents for layout-neutral elements ([88eb93e](https://github.com/nent/nent/commit/88eb93e70789d764ff4b6ab04fcc8427c24b4577))
+
+### BREAKING CHANGES
+
+- **core:** n-app and n-views need display: block in page styles to
+  have a size, background or padding.
+
+## [0.10.12](https://github.com/nent/nent/compare/v0.10.11...v0.10.12) (2026-12-23)
+
+### Bug Fixes
+
+- **🐛:** evaluate content when data is enabled late ([1fe86b5](https://github.com/nent/nent/commit/1fe86b52eaeecd0ae816f3de7d6c6f26d3f3e9a5))
+- **core:** run the elements call-method action ([972f79f](https://github.com/nent/nent/commit/972f79fdc82a4c5de30ff747ff0ba0e531d93115))
+- **core:** send route-change-finish once per navigation ([a824260](https://github.com/nent/nent/commit/a824260a210adcb803ac2753fab209ac4dda14b5))
+- **deps:** replace expr-eval with expr-eval-fork ([86959db](https://github.com/nent/nent/commit/86959db8421c21cf5c58377eca40a03ff5c11f27))
+
 ## [0.10.11](https://github.com/nent/nent/compare/v0.10.10...v0.10.11) (2026-12-23)
 
 **Note:** Version bump only for package @nent/core

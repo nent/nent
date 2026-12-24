@@ -30,6 +30,7 @@ import {
 })
 export class ViewLink {
   private routeSubscription!: () => void
+  private tabIndex: string | null = null
   @Element() el!: HTMLNViewLinkElement
   @State() isActive: boolean = false
 
@@ -108,17 +109,21 @@ export class ViewLink {
   }
 
   componentWillLoad() {
+    // The anchor is what receives focus, avoid a second tab-stop
+    this.tabIndex = this.el.getAttribute('tabindex')
+    this.el.removeAttribute('tabindex')
+
     this.syncRouteMatch()
     this.routeSubscription = onRoutingChange('location', () => {
       this.syncRouteMatch()
     })
   }
 
-  private handleClick(e: MouseEvent | KeyboardEvent, path?: string) {
+  private handleClick(e: MouseEvent, path?: string) {
     const router = routingState.router
     if (
       router == null ||
-      router.isModifiedEvent(e as MouseEvent) ||
+      router.isModifiedEvent(e) ||
       path == undefined
     ) {
       return true
@@ -159,6 +164,7 @@ export class ViewLink {
       title: this.el.title,
       role: this.el.getAttribute('aria-role'),
       id: this.el.id,
+      tabindex: this.tabIndex,
     }
 
     return (
@@ -167,12 +173,8 @@ export class ViewLink {
           href={path}
           {...anchorAttributes}
           n-attached-click
-          n-attached-key-press
           class={classes}
           onClick={(e: MouseEvent) => {
-            return this.handleClick(e, path)
-          }}
-          onKeyPress={(e: KeyboardEvent) => {
             return this.handleClick(e, path)
           }}
         >

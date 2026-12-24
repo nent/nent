@@ -59,7 +59,7 @@ describe('n-views', () => {
     await page.waitForChanges()
 
     expect(page.root).toEqualHtml(`
-      <n-views start-path='/home' style="display: block;">
+      <n-views start-path='/home'>
         <h1>
           Hello
         </h1>
@@ -91,7 +91,7 @@ describe('n-views', () => {
     await page.waitForChanges()
 
     expect(page.root).toEqualHtml(`
-      <n-views start-path='/home' root="/hello" style='display: block;'>
+      <n-views start-path='/home' root="/hello">
         <h1>
           Hello
         </h1>
@@ -118,7 +118,7 @@ describe('n-views', () => {
     await page.waitForChanges()
 
     expect(page.root).toEqualHtml(`
-      <n-views hash start-path='/home' root="/hello" style='display: block;'>
+      <n-views hash start-path='/home' root="/hello">
         <h1>
           Hello
         </h1>
@@ -147,7 +147,7 @@ describe('n-views', () => {
     await page.waitForChanges()
 
     expect(page.root).toEqualHtml(`
-      <n-views start-path='/home' root="/path/hello.html" style="display: block;">
+      <n-views start-path='/home' root="/path/hello.html">
         <h1>
           Hello
         </h1>

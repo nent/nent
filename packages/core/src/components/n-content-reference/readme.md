@@ -230,9 +230,9 @@ Load external stylesheets—such as icon fonts or feature-specific CSS—into `d
 
 ## Events
 
-| Event        | Description                                                                                                                                                                                                | Type                                                     |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `referenced` | Fired when each configured stylesheet or script reference finishes loading or times out. The detail includes `{ type, loaded }` where `loaded` is `true` if loaded and `false` on timeout or when omitted. | `CustomEvent<{ type: ReferenceType; loaded: boolean; }>` |
+| Event        | Description                                                                                                                                                                                                                                                                    | Type                                                     |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| `referenced` | Fired when each configured stylesheet or script reference finishes loading or times out. The detail includes `{ type, loaded }` where `loaded` is `true` if loaded and `false` on timeout or when omitted. A script that loads after its timeout fires this again with `true`. | `CustomEvent<{ type: ReferenceType; loaded: boolean; }>` |
 
 
 ## Methods
@@ -266,4 +266,4 @@ graph TD;
 
 ----------------------------------------------
 
-NENT v0.10.11 - Copyright 2022 [all rights reserved]
+NENT v0.11.0 - Copyright 2022 [all rights reserved]

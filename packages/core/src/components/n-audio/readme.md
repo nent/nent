@@ -12,6 +12,7 @@ Internally, `<n-audio>` manages two independent players—a **music player** for
   - **Sound** (`<n-audio-action-sound-load>` / `<n-audio-action-sound>`) plays one-shot sound effects and voice-overs without looping (`mode="load"` or `mode="play"`).
 - **Route-Aware Discarding**: `<n-audio>` subscribes to route-change events from `<n-views>`. Tracks marked `discard="route"` (the default) or `discard="next"` are unloaded automatically on navigation, while `discard="none"` keeps tracks alive across routes.
 - **Smooth Volume Easing**: Starting a track fades volume in over 500ms, and stopping fades out over 500ms before halting playback.
+- **Browser Autoplay Rules**: Browsers block audio until the visitor interacts with the page. Music set to play on load waits, then starts at the first click, tap, or key press. To wait for an explicit choice instead, use `mode="load"` and start the track from a button with [`<n-audio-action-music>`](/components/n-audio-action-music).
 - **State Persistence & Data Provider**: When [`<n-data>`](/components/n-data) is active, `<n-audio>` restores and persists `audio-enabled` and `audio-muted` in the `storage` provider. Add the `data-provider` attribute to also register the read-only `audio` provider (`{{audio:hasAudio}}`, `{{audio:isPlaying}}`, `{{audio:currentMusic}}`, `{{audio:loadedMusic}}`, `{{audio:queuedMusic}}`, `{{audio:currentSound}}`, `{{audio:loadedSounds}}`).
 - **Status Display & Styling**: By default `<n-audio>` is hidden. Adding `display` renders a compact status box showing playback state (`Audio Playing`, `Audio Ready`, `No Audio`, or `Audio Disabled` with an **Enable** button) and track counts (`M`, `MQ`, `ML`, `S`, `SL`). Style the shadow widget using CSS custom properties: `--display`, `--width`, `--color`, `--background-color`, `--border`, `--fill`, and `--icon-size`.
 
@@ -172,4 +173,4 @@ graph TD;
 
 ----------------------------------------------
 
-NENT v0.10.11 - Copyright 2022 [all rights reserved]
+NENT v0.11.0 - Copyright 2022 [all rights reserved]

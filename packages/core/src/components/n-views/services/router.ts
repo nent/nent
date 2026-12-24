@@ -48,6 +48,9 @@ export class RouterService {
   private visitData?: RoutingDataProvider
   private hasAnnouncedInitialRoute = false
   public startUrl: string | undefined
+  /* True until route-change-finish is sent for the current location */
+  private finishPending = true
+
   /**
    * It creates a new instance of the NavigationService class
    * @param {Window} win - Window - the window object
@@ -99,11 +102,19 @@ export class RouterService {
 
     this.removeHandler = this.history.listen(
       (location: LocationSegments) => {
+        // Going back reports the current location before it changes
+        const navigated =
+          this.location != null && this.location !== location
         this.location = location
         this.listener.notifyRouteChanged(location)
         this.routeData?.changed.emit(DATA_EVENTS.DataChanged, {
           changed: ['route'],
         })
+        if (navigated) {
+          this.finishPending = true
+          // When no route matches, there may be no render to wait for
+          this.writeTask(() => this.routeCompleted())
+        }
       },
     )
 
@@ -177,7 +188,7 @@ export class RouterService {
   /**
    * It initializes the router by setting the startUrl, replacing the current route with the startUrl
    * if the startUrl is at the root, capturing inner links, notifying the listener that the router has
-   * been initialized, and calling allRoutesComplete if all routes are complete
+   * been initialized, and calling routeCompleted in case all routes are already complete
    * @param {string} [startUrl] - The URL that the router should start at.
    */
   public initialize(startUrl?: string) {
@@ -189,31 +200,33 @@ export class RouterService {
     this.captureInnerLinks(this.win.document.body)
 
     this.listener.notifyRouterInitialized()
-    if (this.routes.every(r => r.completed)) {
-      this.allRoutesComplete()
-    }
+    this.routeCompleted()
   }
 
   /**
-   * If the route is not found, set the page title to "Not found" and the robots meta tag to "nofollow"
+   * If there are view elements that have not created their route yet, return true. Views inside remote
+   * content are added after the view that holds them has loaded.
+   * @returns A boolean value.
    */
-  private allRoutesComplete() {
-    //if (!this.hasExactRoute()) {
-    //  this.setPageTags({
-    //    title: 'Not found',
-    //    robots: 'nofollow',
-    //  })
-    //}
-    this.listener.notifyRouteFinalized(this.location)
+  private hasUnloadedViews() {
+    const views = this.win.document.querySelectorAll<
+      HTMLNViewElement | HTMLNViewPromptElement
+    >('n-views n-view, n-views n-view n-view-prompt')
+    return Array.from(views).some(view => !view.route)
   }
 
   /**
-   * If all routes are completed, then call the allRoutesComplete function
+   * If all routes are completed, then send route-change-finish, once for each navigation
    */
   public routeCompleted() {
-    if (this.routes.every(r => r.completed)) {
-      this.allRoutesComplete()
-    }
+    if (
+      !this.finishPending ||
+      !this.routes.every(r => r.completed) ||
+      this.hasUnloadedViews()
+    )
+      return
+    this.finishPending = false
+    this.listener.notifyRouteFinalized(this.location)
   }
 
   /**
@@ -567,6 +580,7 @@ export class RouterService {
    * It removes the event listener, destroys the history object, and destroys each route
    */
   public destroy() {
+    this.finishPending = false
     this.removeHandler()
     this.listener.destroy()
     this.history.destroy()
@@ -632,6 +646,8 @@ export class RouterService {
           parent.childRoutes = parent.childRoutes.filter(
             r => r != route,
           )
+        // The removed route may be the last one we were waiting for
+        this.routeCompleted()
       },
     )
 

@@ -27,6 +27,8 @@ import { routingState } from '../n-views/services/state'
  */
 @Component({
   tag: 'n-content-template',
+  styles:
+    ':where(n-content-template:not([hidden])) { display: contents; }',
   shadow: false,
 })
 export class ContentTemplate {
@@ -134,11 +136,11 @@ export class ContentTemplate {
   }
 
   async componentWillRender() {
+    this.dataSubscription.renderStarted()
     let shouldRender = !this.deferLoad
     if (shouldRender && this.when && commonState.dataEnabled) {
-      const { evaluatePredicate } = await import(
-        '../../services/data/expressions'
-      )
+      const { evaluatePredicate } =
+        await import('../../services/data/expressions')
       shouldRender = await evaluatePredicate(this.when)
     }
 
@@ -243,6 +245,10 @@ export class ContentTemplate {
       this.contentElement,
     )
     return null
+  }
+
+  componentDidRender() {
+    this.dataSubscription.renderFinished()
   }
 
   disconnectedCallback() {

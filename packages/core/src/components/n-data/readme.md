@@ -6,9 +6,9 @@
 
 - **Token Syntax**: Read values anywhere tokens are supported (such as [`<n-content-template>`](/components/n-content-template), [`<n-content-show>`](/components/n-content-show), [`<n-action>`](/components/n-action), or [`<n-elements>`](/components/n-elements) reactive attributes) using `{{provider:key}}`. Nested JSON properties and array indices are supported (`{{storage:user.name}}`, `{{session:items[0].title}}`), along with fallback defaults (`{{storage:theme?light}}`).
 - **HTML Escaping**: Values rendered into page content are escaped, so they display as text and can't inject markup. For trusted HTML only, use triple braces: `{{{storage:bio}}}`. Always quote attributes that contain tokens, and don't use untrusted values as a whole URL (`href="{{query:url}}"`), since escaping does not block `javascript:` links.
-- **Predicate Expressions**: Components with `when`, `n-show-when`, `n-hide-when`, and `n-class-when` resolve tokens first and evaluate boolean expressions using `expr-eval` (supporting comparisons such as `==`, `!=`, `>`, `<`, logical operators, and leading `!` negation like `!{{storage:onboarded}}`).
+- **Predicate Expressions**: Components with `when`, `n-show-when`, `n-hide-when`, and `n-class-when` resolve tokens first and evaluate boolean expressions using `expr-eval-fork` (supporting comparisons such as `==`, `!=`, `>`, `<`, logical operators, and leading `!` negation like `!{{storage:onboarded}}`).
 - **Provider Registry & Timeout**: Providers register under a lowercase name (for example `session`, `storage`, `cookie`, or a custom name). Use `provider-timeout` (in seconds) when custom JavaScript providers register asynchronously after initial render.
-- **Runtime CDN Configuration**: Pin or self-host the runtime `expr-eval` and `jsonata` libraries using `expr-eval-version`, `expr-eval-src`, `jsonata-version`, and `jsonata-src`. The `jsonata-version` and `jsonata-src` attributes on `<n-data>` serve as application-wide defaults inherited by [`<n-content-markdown>`](/components/n-content-markdown), [`<n-content-repeat>`](/components/n-content-repeat), [`<n-content-include>`](/components/n-content-include), and [`<n-content-template>`](/components/n-content-template).
+- **Runtime CDN Configuration**: Pin or self-host the runtime `expr-eval-fork` and `jsonata` libraries using `expr-eval-version`, `expr-eval-src`, `jsonata-version`, and `jsonata-src`. The `jsonata-version` and `jsonata-src` attributes on `<n-data>` serve as application-wide defaults inherited by [`<n-content-markdown>`](/components/n-content-markdown), [`<n-content-repeat>`](/components/n-content-repeat), [`<n-content-include>`](/components/n-content-include), and [`<n-content-template>`](/components/n-content-template).
 
 > See [`<n-data-session>`](/components/n-data-session), [`<n-data-storage>`](/components/n-data-storage), [`<n-data-cookie>`](/components/n-data-cookie), [`<n-elements>`](/components/n-elements), and the [Data guide](/data) for full documentation.
 
@@ -91,7 +91,7 @@ Add `<n-data>` with one or more built-in provider elements to enable `{{provider
 
 ### CDN Versions
 
-Pin the runtime jsDelivr CDN versions for `expr-eval` (default `'2.0.2'`) and `jsonata` (default `'2.3.3'`), or point to self-hosted script URLs with `expr-eval-src` and `jsonata-src`.
+Pin the runtime jsDelivr CDN versions for `expr-eval-fork` (default `'3.0.3'`) and `jsonata` (default `'2.3.3'`), or point to self-hosted script URLs with `expr-eval-src` and `jsonata-src`.
 
 The `jsonata-version` and `jsonata-src` settings on `<n-data>` also act as application-wide defaults inherited by `<n-content-markdown>`, `<n-content-repeat>`, `<n-content-include>`, and `<n-content-template>`.
 
@@ -99,7 +99,7 @@ The `jsonata-version` and `jsonata-src` settings on `<n-data>` also act as appli
 
 ```html
 <n-data
-  expr-eval-version="2.0.2"
+  expr-eval-version="3.0.3"
   jsonata-version="2.3.3"
 ></n-data>
 ```
@@ -167,8 +167,8 @@ Register a custom JavaScript `IDataProvider` (implementing `get(key)` and an opt
 | Property          | Attribute           | Description                                                                                                                                                                                                                                       | Type                  | Default     |
 | ----------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ----------- |
 | `debug`           | `debug`             | Turn on debugging to get helpful messages from the data action systems.                                                                                                                                                                           | `boolean`             | `false`     |
-| `exprEvalSrc`     | `expr-eval-src`     | Custom script URL for `expr-eval` (overrides `expr-eval-version`). Useful for self-hosting or custom CDN/bundle paths.                                                                                                                            | `string`, `undefined` | `undefined` |
-| `exprEvalVersion` | `expr-eval-version` | The version of `expr-eval` to load at runtime from jsDelivr CDN for evaluating data expressions and predicates. Defaults to `'2.0.2'`. Overridden by `expr-eval-src`.                                                                             | `string`, `undefined` | `undefined` |
+| `exprEvalSrc`     | `expr-eval-src`     | Custom script URL for `expr-eval-fork` (overrides `expr-eval-version`). Useful for self-hosting or custom CDN/bundle paths.                                                                                                                       | `string`, `undefined` | `undefined` |
+| `exprEvalVersion` | `expr-eval-version` | The version of `expr-eval-fork` to load at runtime from jsDelivr CDN for evaluating data expressions and predicates. Defaults to `'3.0.3'`. Overridden by `expr-eval-src`.                                                                        | `string`, `undefined` | `undefined` |
 | `jsonataSrc`      | `jsonata-src`       | Custom default script URL for `jsonata` (overrides `jsonata-version`). Useful for self-hosting or custom CDN/bundle paths. Can be overridden per component with `jsonata-src`.                                                                    | `string`, `undefined` | `undefined` |
 | `jsonataVersion`  | `jsonata-version`   | The default version of `jsonata` to load at runtime from jsDelivr CDN for expression and content filtering across components. Defaults to `'2.3.3'`. Overridden by `jsonata-src` or component-level `jsonata-version` / `jsonata-src` attributes. | `string`, `undefined` | `undefined` |
 | `providerTimeout` | `provider-timeout`  | The wait-time, in seconds to wait for un-registered data providers found in an expression. This is to accommodate a possible lag between evaluation before the first predicate and the registration process.                                      | `number`, `undefined` | `undefined` |
@@ -183,4 +183,4 @@ Register a custom JavaScript `IDataProvider` (implementing `get(key)` and an opt
 
 ----------------------------------------------
 
-NENT v0.10.11 - Copyright 2022 [all rights reserved]
+NENT v0.11.0 - Copyright 2022 [all rights reserved]

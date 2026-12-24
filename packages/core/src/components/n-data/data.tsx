@@ -39,14 +39,14 @@ export class Data {
   @Prop() providerTimeout?: number
 
   /**
-   * The version of `expr-eval` to load at runtime from jsDelivr CDN
+   * The version of `expr-eval-fork` to load at runtime from jsDelivr CDN
    * for evaluating data expressions and predicates.
-   * Defaults to `'2.0.2'`. Overridden by `expr-eval-src`.
+   * Defaults to `'3.0.3'`. Overridden by `expr-eval-src`.
    */
   @Prop() exprEvalVersion?: string
 
   /**
-   * Custom script URL for `expr-eval` (overrides `expr-eval-version`).
+   * Custom script URL for `expr-eval-fork` (overrides `expr-eval-version`).
    * Useful for self-hosting or custom CDN/bundle paths.
    */
   @Prop() exprEvalSrc?: string

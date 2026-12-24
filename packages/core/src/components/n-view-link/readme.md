@@ -8,6 +8,7 @@ The `<n-view-link>` element replaces standard `<a>` tags for client-side navigat
 - **Relative & root-aware paths**: Inside an `<n-view>` or [`<n-view-prompt>`](/components/n-view-prompt), relative `path` values resolve against the enclosing view's path, and absolute paths automatically respect the `root` configured on [`<n-views>`](/components/n-views).
 - **Click bubbling for ancestor `<n-action-activator>`**: `<n-view-link>` calls `preventDefault()` to avoid a browser reload while allowing the `click` event to bubble naturally up the DOM. Wrapping links inside an [`<n-action-activator>`](/components/n-action-activator) lets you pair navigation with side effects—such as automatically closing a slide-out navigation drawer via [`<n-elements>`](/components/n-elements)—without writing JavaScript.
 - **Browser-native UX**: Modified clicks (`Cmd`/`Ctrl`/`Shift`/`Alt`-click) bypass client-side interception so visitors can still open links in a new tab or window.
+- **Keyboard access**: The rendered `<a>` is focusable and follows the link on `Enter`. A `tabindex` set on `<n-view-link>` is moved to the anchor.
 - **Optional input validation**: Add `validate` to check all inputs in the active route before navigating, preventing navigation if any field fails native Constraint Validation.
 
 ## Related Elements
@@ -207,4 +208,4 @@ graph TD;
 
 ----------------------------------------------
 
-NENT v0.10.11 - Copyright 2022 [all rights reserved]
+NENT v0.11.0 - Copyright 2022 [all rights reserved]

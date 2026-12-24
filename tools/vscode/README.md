@@ -209,7 +209,7 @@ Thank you to the Ionic team and their fabulous [**Stencil.js** SDK](https://sten
 
 Also, thank you to the creators and contributors to all open-source efforts, but especially to the libraries we love and use in our plugin components:
 
-* **expr-eval**: [declarative expression parser](https://github.com/silentmatt/expr-eval) used in n-data
+* **expr-eval-fork**: [declarative expression parser](https://github.com/jorenbroekema/expr-eval) used in n-data
 * **jsonata**: [declarative data query/filter/transformation](https://jsonata.org/) used in n-content-repeat
 * **howler**:  [easy-to-use audio playback tools](https://github.com/goldfire/howler.js) used in n-audio
 * **remarkable**: [ridiculously fast markdown processing.](https://jonschlinkert.github.io/remarkable/demo/) used in n-content-markdown

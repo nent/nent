@@ -234,4 +234,4 @@ Chain multiple `<n-view-prompt>` steps inside a single `<n-view>` to build a for
 
 ----------------------------------------------
 
-NENT v0.10.11 - Copyright 2022 [all rights reserved]
+NENT v0.11.0 - Copyright 2022 [all rights reserved]

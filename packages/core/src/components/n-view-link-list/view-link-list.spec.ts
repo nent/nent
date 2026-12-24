@@ -39,12 +39,12 @@ describe('n-view-link-list', () => {
     await page.waitForChanges()
 
     expect(page.root).toEqualHtml(`
-    <n-views style="display: block;">
+    <n-views>
       <n-view-link-list>
         <ul>
           <li>
             <n-view-link active-class="active" link-class="">
-              <a class="active" href="/" n-attached-click=""  n-attached-key-press="">
+              <a class="active" href="/" n-attached-click="">
                 Home
               </a>
             </n-view-link>
@@ -86,7 +86,7 @@ describe('n-view-link-list', () => {
         <ul>
           <li>
             <n-view-link active-class="active" link-class="">
-              <a class="active" href="/" n-attached-click=""  n-attached-key-press="">
+              <a class="active" href="/" n-attached-click="">
                 Home
               </a>
             </n-view-link>
@@ -117,19 +117,19 @@ describe('n-view-link-list', () => {
     await page.waitForChanges()
 
     expect(page.root).toEqualHtml(`
-    <n-views style="display: block;">
+    <n-views>
       <n-view-link-list>
         <ul>
           <li>
             <n-view-link active-class="active" link-class="">
-              <a href="/home" n-attached-click="" n-attached-key-press="">
+              <a href="/home" n-attached-click="">
                 Home
               </a>
             </n-view-link>
           </li>
           <li>
             <n-view-link active-class="active" link-class="">
-              <a class="active" href="/home/page1" n-attached-click=""  n-attached-key-press="">
+              <a class="active" href="/home/page1" n-attached-click="">
                 Page 1
               </a>
             </n-view-link>
@@ -173,19 +173,19 @@ describe('n-view-link-list', () => {
     await page.waitForChanges()
 
     expect(page.root).toEqualHtml(`
-    <n-views style="display: block;">
+    <n-views>
       <n-view-link-list  mode="siblings">
         <ul>
           <li>
             <n-view-link active-class="active" link-class="">
-              <a class="active" href="/home" n-attached-click="" n-attached-key-press="">
+              <a class="active" href="/home" n-attached-click="">
                 Home
               </a>
             </n-view-link>
           </li>
           <li>
             <n-view-link active-class="active" link-class="">
-              <a href="/page1" n-attached-click=""  n-attached-key-press="">
+              <a href="/page1" n-attached-click="">
                 Page 1
               </a>
             </n-view-link>
@@ -228,19 +228,19 @@ describe('n-view-link-list', () => {
     await page.waitForChanges()
 
     expect(page.root).toEqualHtml(`
-    <n-views  start-path="/" style="display:block;">
+    <n-views  start-path="/">
       <n-view-link-list mode="children">
         <ul>
           <li>
             <n-view-link active-class="active" link-class="">
-              <a href="/page1" n-attached-click="" n-attached-key-press="">
+              <a href="/page1" n-attached-click="">
                 Page 1
               </a>
             </n-view-link>
           </li>
           <li>
             <n-view-link active-class="active" link-class="">
-              <a href="/page2" n-attached-click="" n-attached-key-press="">
+              <a href="/page2" n-attached-click="">
                 Page 2
               </a>
             </n-view-link>
@@ -302,14 +302,14 @@ describe('n-view-link-list', () => {
   //         <ul>
   //           <li>
   //             <n-view-link active-class="active" link-class="">
-  //               <a href="/page1" n-attached-click="" n-attached-key-press="">
+  //               <a href="/page1" n-attached-click="">
   //                 Page 1
   //               </a>
   //             </n-view-link>
   //           </li>
   //           <li>
   //             <n-view-link active-class="active" link-class="">
-  //               <a href="/page2" n-attached-click="" n-attached-key-press="">
+  //               <a href="/page2" n-attached-click="">
   //                 Page 2
   //               </a>
   //             </n-view-link>
@@ -354,19 +354,19 @@ describe('n-view-link-list', () => {
     await page.waitForChanges()
 
     expect(page.root).toEqualHtml(`
-    <n-views style="display: block;">
+    <n-views>
       <n-view-link-list>
         <ul>
           <li>
             <n-view-link active-class="active" link-class="">
-              <a href="/home" n-attached-click="" n-attached-key-press="">
+              <a href="/home" n-attached-click="">
                 Home
               </a>
             </n-view-link>
           </li>
           <li>
             <n-view-link active-class="active" link-class="">
-              <a class="active" href="/home/dogs" n-attached-click="" n-attached-key-press="">
+              <a class="active" href="/home/dogs" n-attached-click="">
                 dogs
               </a>
             </n-view-link>
@@ -411,26 +411,26 @@ describe('n-view-link-list', () => {
     await page.waitForChanges()
 
     expect(page.root).toEqualHtml(`
-    <n-views style="display: block;">
+    <n-views>
       <n-view-link-list>
         <ul>
           <li>
             <n-view-link active-class="active" link-class="">
-              <a href="/" n-attached-click="" n-attached-key-press="">
+              <a href="/" n-attached-click="">
                 Root
               </a>
             </n-view-link>
           </li>
           <li>
             <n-view-link active-class="active" link-class="">
-              <a href="/home" n-attached-click="" n-attached-key-press="">
+              <a href="/home" n-attached-click="">
                 Home
               </a>
             </n-view-link>
           </li>
           <li>
             <n-view-link active-class="active" link-class="">
-              <a class="active" href="/home/page1" n-attached-click="" n-attached-key-press="">
+              <a class="active" href="/home/page1" n-attached-click="">
                 Page 1
               </a>
             </n-view-link>
