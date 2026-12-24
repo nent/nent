@@ -151,4 +151,4 @@ Adjust `trigger-distance` to control what percentage of the element must be visi
 
 ----------------------------------------------
 
-NENT v0.11.0 - Copyright 2022 [all rights reserved]
+NENT v0.11.1 - Copyright 2022 [all rights reserved]

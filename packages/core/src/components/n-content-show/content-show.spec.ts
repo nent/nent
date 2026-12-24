@@ -7,11 +7,15 @@ import {
   commonState,
   commonStateDispose,
 } from '../../services/common/state'
-import { addDataProvider } from '../../services/data/factory'
+import {
+  addDataProvider,
+  removeDataProvider,
+} from '../../services/data/factory'
 import { DATA_EVENTS } from '../../services/data/interfaces'
 import { InMemoryProvider } from '../../services/data/providers/memory'
 import { ROUTE_EVENTS } from '../n-views/services/interfaces'
 import { Data } from '../n-data/data'
+import { ViewRouter } from '../n-views/views'
 import { ContentShow } from './content-show'
 
 describe('n-content-show', () => {
@@ -143,4 +147,60 @@ describe('n-content-show', () => {
     expect(page.root).toHaveAttribute('hidden')
     page.root?.remove()
   })
+
+  it('evaluates when data is enabled late on a page with routing', async () => {
+    commonState.dataEnabled = false
+    const page = await newSpecPage({
+      components: [ContentShow, ViewRouter],
+      html: `<n-views></n-views><n-content-show when="5 > 3"><p>Show Me</p></n-content-show>`,
+    })
+    await page.waitForChanges()
+
+    commonState.dataEnabled = true
+    await page.waitForChanges()
+
+    const subject = page.body.querySelector('n-content-show')!
+    expect(subject).not.toHaveAttribute('hidden')
+    subject.remove()
+    page.body.querySelector('n-views')?.remove()
+  })
+
+  it.each([DATA_EVENTS.DataChanged, ROUTE_EVENTS.RouteChanged])(
+    'evaluates again for %s during a render',
+    async event => {
+      // the provider answers slowly, with the value it had when asked
+      let value = 'false'
+      let release!: () => void
+      const get = jest.fn().mockImplementation(() => {
+        const current = value
+        return get.mock.calls.length > 1
+          ? Promise.resolve(current)
+          : new Promise(resolve => (release = () => resolve(current)))
+      })
+      addDataProvider('slow', { get } as any)
+      commonState.routingEnabled = true
+
+      const page = await newSpecPage({ components: [ContentShow] })
+      const subject = page.doc.createElement('n-content-show')
+      subject.setAttribute('when', "{{slow:show}} == 'true'")
+      page.body.append(subject)
+      const firstRender = page.waitForChanges()
+      for (let i = 0; i < 50 && !release; i++)
+        await new Promise(resolve => setTimeout(resolve, 2))
+
+      value = 'true'
+      eventBus.emit(event, {})
+      release()
+      await firstRender
+      for (let i = 0; i < 5; i++) {
+        await page.waitForChanges()
+        await new Promise(resolve => setTimeout(resolve, 2))
+      }
+
+      expect(subject).not.toHaveAttribute('hidden')
+      expect(get).toHaveBeenCalledTimes(2)
+      subject.remove()
+      removeDataProvider('slow')
+    },
+  )
 })

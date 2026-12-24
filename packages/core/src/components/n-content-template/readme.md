@@ -219,4 +219,4 @@ Fetch a JSON object from a REST endpoint with `src`, optionally reshape or aggre
 
 ----------------------------------------------
 
-NENT v0.11.0 - Copyright 2022 [all rights reserved]
+NENT v0.11.1 - Copyright 2022 [all rights reserved]

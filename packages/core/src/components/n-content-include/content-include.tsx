@@ -108,6 +108,7 @@ export class ContentInclude {
   }
 
   async componentWillRender() {
+    this.routeSubscription?.renderStarted()
     // Content from before data was enabled ignored the predicate
     if (this.dataSubscription?.renderStarted())
       this.contentElement = null
@@ -177,6 +178,7 @@ export class ContentInclude {
 
   componentDidRender() {
     this.dataSubscription?.renderFinished()
+    this.routeSubscription?.renderFinished()
   }
 
   disconnectedCallback() {

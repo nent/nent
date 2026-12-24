@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.11.1](https://github.com/nent/nent/compare/v0.11.0...v0.11.1) (2026-12-24)
+
+### Bug Fixes
+
+- **🐛:** handle updates during renders & refresh views without entering ([fa14fb7](https://github.com/nent/nent/commit/fa14fb7d6e05e4c81054513cb3f210ae6af8b129))
+- **🐛:** resolve view & markdown content when data is enabled late ([913c818](https://github.com/nent/nent/commit/913c818c8b83c4de13f280ce5db67f495629566c))
+
 # [0.11.0](https://github.com/nent/nent/compare/v0.10.12...v0.11.0) (2026-12-23)
 
 ### Bug Fixes

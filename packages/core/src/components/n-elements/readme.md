@@ -261,4 +261,4 @@ Use `set-attribute` and `remove-attribute` on the `elements` topic to manage ARI
 
 ----------------------------------------------
 
-NENT v0.11.0 - Copyright 2022 [all rights reserved]
+NENT v0.11.1 - Copyright 2022 [all rights reserved]

@@ -187,4 +187,4 @@ Set `display` on `<n-app-theme>` to render a reactive sun/moon SVG icon (`svg.th
 
 ----------------------------------------------
 
-NENT v0.11.0 - Copyright 2022 [all rights reserved]
+NENT v0.11.1 - Copyright 2022 [all rights reserved]
