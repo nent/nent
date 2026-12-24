@@ -1766,7 +1766,7 @@ n-view {
 
 n-view.active,
 n-view-prompt.active,
-n-view-not-found.active {
+n-view-not-found:not([hidden]) {
   display: flow-root;
   padding-bottom: 7.5rem;
 }
@@ -1800,9 +1800,7 @@ n-view-link.text-white a:any-link {
 }
 
 n-view-prompt.active + n-view,
-n-view-prompt.active + n-view-not-found,
-n-view.active + n-view,
-n-view.active + n-view-not-found {
+n-view.active + n-view {
   display: none;
 }
 
