@@ -14,15 +14,18 @@ emitted. If data is enabled after the component was created, the component is al
 point, because what it already rendered was not evaluated.
 
 Stencil ignores forceUpdate while a component is rendering, so components must call renderStarted at
-the start of componentWillRender and renderFinished in componentDidRender for the data subscription. */
+the start of componentWillRender and renderFinished in componentDidRender for each subscription.
+Without an event name, the component is only updated when data is enabled. */
 export class CommonStateSubscriber {
   private subscription?: () => void
   private stateSubscription?: () => void
   private stale = false
+  private rendering = false
+  private missed = false
   constructor(
     private component: any,
     commonSetting: keyof CommonStateModel,
-    private eventName: string,
+    private eventName?: string,
     private events: IEventEmitter = eventBus,
   ) {
     if (commonState[commonSetting]) {
@@ -34,12 +37,13 @@ export class CommonStateSubscriber {
           this.subscription?.call(this)
           this.subscription = undefined
           this.stale = false
+          this.missed = false
           if (enabled) {
             this.subscribeToEvents()
             // Nothing is evaluated from the routing flag itself
             if (commonSetting === 'dataEnabled') {
               this.stale = true
-              forceUpdate(this.component)
+              this.update()
             }
           }
         },
@@ -48,9 +52,15 @@ export class CommonStateSubscriber {
   }
 
   private subscribeToEvents() {
+    if (!this.eventName) return
     this.subscription = this.events.on(this.eventName, () => {
-      forceUpdate(this.component)
+      this.update()
     })
+  }
+
+  private update() {
+    if (this.rendering) this.missed = true
+    else forceUpdate(this.component)
   }
 
   /**
@@ -61,15 +71,20 @@ export class CommonStateSubscriber {
   public renderStarted() {
     const wasStale = this.stale
     this.stale = false
+    this.missed = false
+    this.rendering = true
     return wasStale
   }
 
   /**
-   * Call after a render. It requests another if data was enabled
+   * Call after a render. It requests another if an update was needed
    * while the component was rendering.
    */
   public renderFinished() {
-    if (this.stale) forceUpdate(this.component)
+    this.rendering = false
+    if (!this.missed) return
+    this.missed = false
+    forceUpdate(this.component)
   }
 
   /**
@@ -81,5 +96,6 @@ export class CommonStateSubscriber {
     this.subscription = undefined
     this.stateSubscription = undefined
     this.stale = false
+    this.missed = false
   }
 }
