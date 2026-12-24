@@ -28,7 +28,6 @@ describe('n-view-prompt', () => {
 
   beforeEach(async () => {
     commonState.dataEnabled = true
-    commonState.dataEnabled = true
     commonState.elementsEnabled = true
     storage = new InMemoryProvider()
     addDataProvider('storage', storage)

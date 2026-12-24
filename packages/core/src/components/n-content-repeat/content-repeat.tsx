@@ -211,7 +211,7 @@ export class ContentDataRepeat {
     } else if (this.childScript) {
       try {
         let text =
-          this.childScript.textContent?.replace('\n', '') || ''
+          this.childScript.innerHTML.replace('\n', '') || ''
         text =
           commonState.dataEnabled && hasToken(text)
             ? await resolveTokens(text, true)

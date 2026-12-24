@@ -396,8 +396,6 @@ describe('n-audio', () => {
 
     await page.waitForChanges()
 
-    subject = page.body.querySelector('#hasAudio')
-
     // TODO: figure out why this doesn't work
     //expect(subject?.innerHTML).toEqualHtml(`true`)
 

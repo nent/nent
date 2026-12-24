@@ -84,9 +84,7 @@ describe('player-sound', () => {
 
     player.playTrack('L3')
 
-    let active = player.active!
-
-    active = player.active!
+    const active = player.active!
 
     expect(active).not.toBeNull()
     expect(active.trackId).toBe('L3')

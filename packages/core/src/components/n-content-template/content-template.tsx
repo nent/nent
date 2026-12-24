@@ -192,7 +192,7 @@ export class ContentTemplate {
     }
     if (this.childScript !== null && !this.graphql) {
       try {
-        const json = JSON.parse(this.childScript.textContent || '')
+        const json = JSON.parse(this.childScript.innerHTML || '')
         data = Object.assign(data, json)
       } catch (error) {
         warn(
