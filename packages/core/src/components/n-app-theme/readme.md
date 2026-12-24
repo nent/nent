@@ -135,13 +135,14 @@ Use `target-element` and `dark-class` to apply a custom class name to `<html>` (
 
 Set `display` on `<n-app-theme>` to render a reactive sun/moon SVG icon (`svg.themeIcon`) reflecting the active theme. Add `switch` to invert the icon so it shows the opposite mode (for example, showing a moon while in light mode to indicate switching to dark mode).
 
-```html
+```html live
 <style>
   .theme-badge {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.35rem 0.75rem;
+    margin-right: 0.5rem;
     border-radius: 999px;
     border: 1px solid currentColor;
   }
@@ -186,4 +187,4 @@ Set `display` on `<n-app-theme>` to render a reactive sun/moon SVG icon (`svg.th
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.11.1 - Copyright 2022 [all rights reserved]

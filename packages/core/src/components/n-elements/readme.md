@@ -10,7 +10,7 @@ Dispatch commands to any element matching a CSS selector using [`<n-action topic
 - `add-classes` / `remove-classes` (`data-selector`, `data-classes`) — adds or removes one or more space-separated CSS classes.
 - `set-attribute` (`data-selector`, `data-attribute`, `data-value`) — sets an attribute (defaults to `""` when `data-value` is omitted).
 - `remove-attribute` (`data-selector`, `data-attribute`) — removes an attribute.
-- `call-method` (`data-selector`, `data-method`, optional `data-data`) — invokes a method on a matching element.
+- `call-method` (`data-selector`, `data-method`, optional `data-data` or any other `data-*` arguments, passed as one object) — invokes a method on a matching element.
 
 ### 2. Reactive Data Attributes (with `<n-data>`)
 When [`<n-data>`](/components/n-data) is also present, `<n-elements>` automatically re-evaluates these attributes on `document.body` whenever data changes:
@@ -261,4 +261,4 @@ Use `set-attribute` and `remove-attribute` on the `elements` topic to manage ARI
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.11.1 - Copyright 2022 [all rights reserved]

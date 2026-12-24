@@ -85,14 +85,14 @@ export class ElementsActionListener implements IEventActionListener {
     const { selector, className } = args
     if (!className) return
     const element = this.body.querySelector(selector) as HTMLElement
-    if (element && className) element.classList.toggle(className)
+    if (element) element.classList.toggle(className)
   }
 
   addClasses(args: any) {
     const { selector, classes } = args
     if (!classes) return
     const element = this.body.querySelector(selector) as HTMLElement
-    if (element && classes)
+    if (element)
       classes.split(' ').forEach((c: string) => {
         element.classList.add(c)
       })
@@ -111,23 +111,24 @@ export class ElementsActionListener implements IEventActionListener {
     const { selector, attribute, value } = args
     if (!attribute) return
     const element = this.body.querySelector(selector) as HTMLElement
-    if (element && attribute)
-      element.setAttribute(attribute, value || '')
+    if (element) element.setAttribute(attribute, value || '')
   }
 
   removeAttribute(args: any) {
     const { selector, attribute } = args
     if (!attribute) return
     const element = this.body.querySelector(selector) as HTMLElement
-    if (element && attribute) element?.removeAttribute(attribute)
+    if (element) element.removeAttribute(attribute)
   }
 
   callMethod(args: any) {
-    const { selector, method, data } = args
+    const { selector, method, data, ...rest } = args
     if (!method) return
     const element = this.body.querySelector(selector)
     if (element && typeof element[method] === 'function') {
-      element[method](data)
+      if (data !== undefined) element[method](data)
+      else if (Object.keys(rest).length) element[method](rest)
+      else element[method]()
     }
   }
 

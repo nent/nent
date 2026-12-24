@@ -81,9 +81,7 @@ export async function resolveTokens(
   }
 
   const itemProvider =
-    data != undefined && data != null
-      ? new DataItemProvider(data)
-      : null
+    data != null ? new DataItemProvider(data) : null
 
   // Replace each match
   const tokenRegEx = new RegExp(tokenPattern.source, 'g')

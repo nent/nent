@@ -5,10 +5,10 @@ import {
   Host,
   Prop,
   State,
+  Watch,
 } from '@stencil/core'
 import { isValue, logIf } from '../../services/common'
 import { getChildInputValidity } from '../n-view-prompt/services/elements'
-import { MatchResults } from '../n-views/services/interfaces'
 import {
   onRoutingChange,
   routingState,
@@ -32,7 +32,7 @@ export class ViewLink {
   private routeSubscription!: () => void
   private tabIndex: string | null = null
   @Element() el!: HTMLNViewLinkElement
-  @State() match?: MatchResults | null
+  @State() isActive: boolean = false
 
   /**
    * The destination route for this link
@@ -83,27 +83,46 @@ export class ViewLink {
     )
   }
 
+  @Watch('path')
+  @Watch('exact')
+  @Watch('strict')
+  protected syncRouteMatch() {
+    const router = routingState.router
+    if (!router) return
+    const resolved = router.resolvePathname(
+      this.path,
+      this.parentUrl || '/',
+    )
+    if (resolved !== this.path) {
+      this.path = resolved
+    }
+    const matched = isValue(
+      router.matchPath({
+        path: resolved,
+        exact: this.exact,
+        strict: this.strict,
+      }),
+    )
+    if (matched !== this.isActive) {
+      this.isActive = matched
+    }
+  }
+
   componentWillLoad() {
     // The anchor is what receives focus, avoid a second tab-stop
     this.tabIndex = this.el.getAttribute('tabindex')
     this.el.removeAttribute('tabindex')
 
+    this.syncRouteMatch()
     this.routeSubscription = onRoutingChange('location', () => {
-      if (routingState.router) {
-        this.path = routingState.router!.resolvePathname(
-          this.path,
-          this.parentUrl || '/',
-        )
-
-        const match = routingState.router!.matchPath({
-          path: this.path,
-          exact: this.exact,
-          strict: this.strict,
-        })
-
-        this.match = match ? ({ ...match } as MatchResults) : null
-      }
+      this.syncRouteMatch()
     })
+  }
+
+  private resolvedPath?: string
+
+  private handleAnchorClick = (e: MouseEvent) => {
+    return this.handleClick(e, this.resolvedPath)
   }
 
   private handleClick(e: MouseEvent, path?: string) {
@@ -129,15 +148,20 @@ export class ViewLink {
   render() {
     const { router } = routingState
     const path = router?.resolvePathname(this.path, this.parentUrl)
+    this.resolvedPath = path
 
-    const match = router?.matchPath({
-      path: path,
-      exact: this.exact,
-      strict: this.strict,
-    })
+    const active = router
+      ? isValue(
+          router.matchPath({
+            path,
+            exact: this.exact,
+            strict: this.strict,
+          }),
+        )
+      : this.isActive
 
     const classes = {
-      [this.activeClass]: isValue(match),
+      [this.activeClass]: active,
       [this.linkClass || '']: true,
     }
 
@@ -157,9 +181,7 @@ export class ViewLink {
           {...anchorAttributes}
           n-attached-click
           class={classes}
-          onClick={(e: MouseEvent) => {
-            return this.handleClick(e, path)
-          }}
+          onClick={this.handleAnchorClick}
         >
           <slot></slot>
         </a>

@@ -31,7 +31,6 @@ describe('n-content', () => {
     session = new InMemoryProvider()
     addDataProvider('session', session)
     commonState.dataEnabled = true
-    commonState.dataEnabled = true
     commonState.routingEnabled = true
     commonState.elementsEnabled = true
   })

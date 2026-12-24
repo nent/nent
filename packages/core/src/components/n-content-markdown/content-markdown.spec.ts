@@ -767,6 +767,121 @@ describe('n-content-markdown', () => {
     }
   })
 
+  it('renders live HTML previews above fenced html live blocks only when live-examples is enabled', async () => {
+    const md = [
+      '```html live',
+      '<div class="demo-chip">Hello Live</div>',
+      '```',
+      '',
+      '```html',
+      '<div class="static-only">Code Only</div>',
+      '```',
+    ].join('\n')
+
+    const offPage = await newSpecPage({
+      components: [ContentMarkdown],
+    })
+    offPage.win.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      text: () => Promise.resolve(md),
+    })
+    await offPage.setContent(
+      `<n-content-markdown src="demo.md"></n-content-markdown>`,
+    )
+    await offPage.waitForChanges()
+    expect(offPage.root?.querySelector('.live-example')).toBeNull()
+    offPage.root?.remove()
+
+    const onPage = await newSpecPage({
+      components: [ContentMarkdown],
+    })
+    onPage.win.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      text: () => Promise.resolve(md),
+    })
+    await onPage.setContent(
+      `<n-content-markdown live-examples src="demo.md"></n-content-markdown>`,
+    )
+    await onPage.waitForChanges()
+
+    const previews = onPage.root?.querySelectorAll('.live-example')
+    expect(previews?.length).toBe(1)
+    expect(
+      previews?.[0]?.querySelector('.live-example-body .demo-chip')
+        ?.textContent,
+    ).toBe('Hello Live')
+    const codeBlocks = onPage.root?.querySelectorAll('pre > code')
+    expect(codeBlocks?.length).toBe(2)
+    expect(codeBlocks?.[0]?.classList.contains('live')).toBe(false)
+    expect(codeBlocks?.[0]?.classList.contains('language-html')).toBe(
+      true,
+    )
+    onPage.root?.remove()
+  })
+
+  it('sanitizes executable scripts, inline event handlers, and unsafe URLs in live-examples while keeping data scripts', async () => {
+    const md = [
+      '```html live',
+      '<n-app>',
+      '  <n-data><n-data-session></n-data-session></n-data>',
+      '  <script>window.__xss = true</script>',
+      '  <script src="https://evil.example/payload.js"></script>',
+      '  <iframe src="https://evil.example/frame"></iframe>',
+      '  <img src="x" onerror="alert(1)" alt="avatar" />',
+      '  <a id="unsafe-link" href="javascript:alert(1)">Bad Link</a>',
+      '  <a id="data-link" href="data:text/html,<script>alert(1)</script>">Data Link</a>',
+      '  <a id="safe-link" href="/components">Good Link</a>',
+      '  <n-content-template>',
+      '    <script type="application/json">{"role":"Admin"}</script>',
+      '    <template><button onclick="alert(1)">{{data:role}}</button></template>',
+      '  </n-content-template>',
+      '</n-app>',
+      '```',
+    ].join('\n')
+
+    const page = await newSpecPage({
+      components: [ContentMarkdown],
+    })
+    page.win.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      text: () => Promise.resolve(md),
+    })
+    await page.setContent(
+      `<n-content-markdown live-examples src="xss.md"></n-content-markdown>`,
+    )
+    await page.waitForChanges()
+
+    const body = page.root?.querySelector('.live-example-body')
+    expect(body).not.toBeNull()
+    expect(body?.querySelector('n-app')).toBeNull()
+    expect(body?.querySelector('n-data')).toBeNull()
+    expect(body?.querySelector('iframe')).toBeNull()
+
+    const scripts = body?.querySelectorAll('script')
+    expect(scripts?.length).toBe(1)
+    expect(scripts?.[0]?.getAttribute('type')).toBe('application/json')
+
+    const img = body?.querySelector('img')
+    expect(img?.hasAttribute('onerror')).toBe(false)
+    expect(img?.getAttribute('alt')).toBe('avatar')
+
+    const unsafeLink = body?.querySelector('#unsafe-link')
+    expect(unsafeLink?.hasAttribute('href')).toBe(false)
+
+    const dataLink = body?.querySelector('#data-link')
+    expect(dataLink?.hasAttribute('href')).toBe(false)
+
+    const safeLink = body?.querySelector('#safe-link')
+    expect(safeLink?.getAttribute('href')).toBe('/components')
+
+    const innerTpl = body?.querySelector(
+      'n-content-template > template',
+    ) as HTMLTemplateElement | null
+    expect(innerTpl?.innerHTML).toBe('<button>{{data:role}}</button>')
+
+    page.root?.remove()
+  })
+
   it('resolves tokens when data is enabled late, without a data event', async () => {
     commonState.dataEnabled = false
     await session.set('name', 'Jane')

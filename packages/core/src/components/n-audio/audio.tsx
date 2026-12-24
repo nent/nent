@@ -89,7 +89,7 @@ export class Audio {
    */
   @Prop() dataProvider: boolean = false
 
-  private enableAudio() {
+  private enableAudio = () => {
     commonState.audioEnabled = true
   }
 
@@ -181,13 +181,7 @@ export class Audio {
       <Host hidden={!this.display}>
         <div>
           <p>Audio Disabled</p>
-          <button
-            onClick={() => {
-              this.enableAudio()
-            }}
-          >
-            Enable
-          </button>
+          <button onClick={this.enableAudio}>Enable</button>
         </div>
       </Host>
     )
@@ -216,6 +210,15 @@ export class Audio {
     )
   }
 
+  private handleReferenced = (
+    ev: CustomEvent<ReferenceCompleteResults>,
+  ) => {
+    // Tracks can't be created until Howler is available
+    const { type, loaded } = ev.detail
+    if (type === ReferenceType.script && loaded)
+      this.registerServices()
+  }
+
   render() {
     if (this.error) return this.Error()
 
@@ -225,14 +228,7 @@ export class Audio {
       <Host hidden={!this.display}>
         <n-content-reference
           inline={true}
-          onReferenced={(
-            ev: CustomEvent<ReferenceCompleteResults>,
-          ) => {
-            // Tracks can't be created until Howler is available
-            const { type, loaded } = ev.detail
-            if (type === ReferenceType.script && loaded)
-              this.registerServices()
-          }}
+          onReferenced={this.handleReferenced}
           script-src={getHowlerSrc(
             this.howlerSrc,
             this.howlerVersion,

@@ -68,7 +68,7 @@ export function resolvePathname(to: string, from = '') {
   }
 
   if (!mustEndAbs) {
-    for (; up--; up) {
+    for (; up--; ) {
       fromParts.unshift('..')
     }
   }

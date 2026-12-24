@@ -14,7 +14,7 @@
 
 NENT is a set of Web Components that enables designers and developers to add rich application functionality directly to static HTML. No framework, no build process, just declarative custom elements.
 
-> ⚠️ This project is still under development. Expect breaking changes until the 1.0 release.
+> **NENT 1.0 is stable.** Breaking changes only come with a new major version. Upgrading from an earlier version? Read the [release notes](https://nent.dev/releases) first.
 
 ## Why use NENT?
 
@@ -112,8 +112,6 @@ npm create @nent my-nent-app
 Or add NENT directly to any existing HTML file.
 
 ## Installation
-
-> ℹ️ Note: This is a pre-release project and is subject to breaking changes until 1.0. Thank you for trying it out!
 
 Add a single module script tag to your `<head>` and every `<n-*>` element is ready to use.
 
@@ -230,4 +228,4 @@ Thank you also to the creators and contributors of the open-source libraries use
 * **mermaid**: [diagram & flowchart renderer](https://mermaid.js.org/) lazy-loaded by `<n-content-markdown>` when `mermaid` blocks are present
 * **Video.js 10**: [Web Components video player](https://videojs.org/) (`@videojs/cdn`) supported by `<n-video>`
 
-[Changelog](./CHANGELOG.md)
+[Release notes](https://nent.dev/releases) | [Changelog](./CHANGELOG.md)

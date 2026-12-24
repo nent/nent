@@ -1,6 +1,6 @@
 /* istanbul ignore file */
 
-import { createStore, ObservableMap } from '@stencil/store'
+import { createStore, ObservableMap } from '../common/store'
 import {
   DEFAULT_EXPR_EVAL_VERSION,
   DEFAULT_JSONATA_VERSION,

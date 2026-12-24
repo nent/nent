@@ -37,10 +37,10 @@ Pass a JSON array string directly to the `items` attribute, or bind it to a [`<n
 
 Use `{{data:item}}` inside `<template>` when iterating over primitive strings or numbers:
 
-```html
+```html live
 <n-content-repeat items='["HTML", "CSS", "Web Components"]'>
   <template>
-    <span class="tag">{{data:item}}</span>
+    <span class="badge bg-primary me-1">{{data:item}}</span>
   </template>
 </n-content-repeat>
 ```
@@ -143,10 +143,10 @@ Include a provider token inside `filter` and add `no-cache` so changing `session
 
 ### Remote
 
-Fetch a JSON array from an API or static file using `items-src`. Combine with `defer-load` inside [`<n-view>`](/components/n-view) routes so the request only runs when the view activates.
+Fetch a JSON array from an API or static file using `items-src`. Combine with `defer-load` inside [`<n-view>`](/components/n-view) routes so the request only runs when the view activates, and add `cache-items` when filtering or re-rendering static datasets across reactive data updates without re-fetching.
 
 ```html
-<n-content-repeat items-src="/data/team.json" defer-load>
+<n-content-repeat items-src="/data/team.json" defer-load cache-items>
   <template>
     <article class="member-card">
       <h3>{{data:name}}</h3>
@@ -162,16 +162,16 @@ Fetch a JSON array from an API or static file using `items-src`. Combine with `d
 
 Embed an inline JSON array inside a child `<script type="application/json">` tag when you want structured, multi-field items directly in your HTML without an extra network request.
 
-```html
+```html live
 <n-content-repeat>
   <script type="application/json">
     [
-      { "color": "royalblue", "name": "Bob", "meta": { "team": "Core" } },
-      { "color": "crimson", "name": "Sally", "meta": { "team": "Design" } }
+      { "color": "#6d28d9", "name": "Bob", "meta": { "team": "Core" } },
+      { "color": "#0d9488", "name": "Sally", "meta": { "team": "Design" } }
     ]
   </script>
   <template>
-    <div class="badge" style="border-left: 4px solid {{data:color}};">
+    <div style="padding: 0.45rem 0.75rem; margin-bottom: 0.4rem; border-left: 4px solid {{data:color}};">
       <strong>{{data:name}}</strong> — {{data:meta.team}}
     </div>
   </template>
@@ -184,6 +184,7 @@ Embed an inline JSON array inside a child `<script type="application/json">` tag
 
 | Property         | Attribute         | Description                                                                                                                                                                          | Type                  | Default     |
 | ---------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- | ----------- |
+| `cacheItems`     | `cache-items`     | Cache the parsed JSON payload from `items-src` in memory across re-renders when combined with `no-cache` (useful for live client-side filtering of a static JSON catalog).           | `boolean`             | `false`     |
 | `debug`          | `debug`           | Turn on debug statements for load, update and render events.                                                                                                                         | `boolean`             | `false`     |
 | `deferLoad`      | `defer-load`      | If set, disables auto-rendering of this instance. To fetch the contents change to false or remove attribute.                                                                         | `boolean`             | `false`     |
 | `filter`         | `filter`          | The JSONata query to filter the json items see <https://try.jsonata.org> for more info.                                                                                              | `string`, `undefined` | `undefined` |
@@ -204,4 +205,4 @@ Embed an inline JSON array inside a child `<script type="application/json">` tag
 
 ----------------------------------------------
 
-NENT v0.10.9 - Copyright 2022 [all rights reserved]
+NENT v0.11.1 - Copyright 2022 [all rights reserved]

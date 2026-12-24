@@ -72,9 +72,13 @@ export class ContentShare {
     }
   }
 
+  private handleHostClick = async () => {
+    await this.share()
+  }
+
   render() {
     return (
-      <Host onClick={async () => await this.share()}>
+      <Host onClick={this.handleHostClick}>
         <slot></slot>
       </Host>
     )

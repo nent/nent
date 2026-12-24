@@ -10,17 +10,10 @@ import {
 import { sleep } from '../../services/common'
 import { Action } from '../n-action/action'
 import { PresentationTimer } from '../n-presentation-timer/presentation-timer'
-import { RequestAnimationFrameMockSession } from '../n-presentation/mocks/animationFrame'
 import { Presentation } from '../n-presentation/presentation'
 import { ActionActivator } from './action-activator'
 
 describe('n-action-activator', () => {
-  //let requestAnimationFrameMock: RequestAnimationFrameMockSession
-
-  beforeEach(() => {
-    //requestAnimationFrameMock = new RequestAnimationFrameMockSession()
-  })
-
   afterEach(() => {
     actionBus.removeAllListeners()
     eventBus.removeAllListeners()

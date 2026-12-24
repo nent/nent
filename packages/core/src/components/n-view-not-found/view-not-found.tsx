@@ -63,34 +63,35 @@ export class ViewNotFound {
     }
 
     this.transition = this.transition || router?.transition
+    router.setNotFoundTags = () => this.setPageTags(router)
 
     this.routeChangeStartSubscription = router.eventBus.on(
       ROUTE_EVENTS.RouteChanged,
-      async () => {
+      () => {
         forceUpdate(this)
-        await this.setPageTags(router)
       },
     )
 
     this.routeMatchedSubscription = router.eventBus.on(
       ROUTE_EVENTS.RouteMatchedExact,
-      async () => {
+      () => {
         forceUpdate(this)
-        await this.setPageTags(router)
       },
     )
 
     this.routeFinalizeSubscription = router.eventBus.on(
       ROUTE_EVENTS.RouteChangeFinish,
-      async () => {
-        await this.setPageTags(router)
+      () => {
         forceUpdate(this)
       },
     )
   }
 
   render() {
-    const hide = routingState.router?.hasExactRoute() || false
+    const { router } = routingState
+    // Until the navigation finishes, a view can still be added that matches
+    const hide =
+      router?.hasExactRoute() || router?.finishPending || false
     return (
       <Host hidden={hide} class={this.transition}>
         <slot></slot>
@@ -99,12 +100,15 @@ export class ViewNotFound {
   }
 
   async componentDidLoad() {
-    await this.setPageTags(routingState.router!)
+    const { router } = routingState
+    // The event was already sent if this element loaded late
+    if (router && !router.finishPending) await this.setPageTags(router)
   }
 
   disconnectedCallback() {
     this.routeChangeStartSubscription?.call(this)
     this.routeMatchedSubscription?.call(this)
     this.routeFinalizeSubscription?.call(this)
+    if (routingState.router) routingState.router.setNotFoundTags = undefined
   }
 }

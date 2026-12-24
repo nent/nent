@@ -416,6 +416,47 @@ describe('n-content-repeat', () => {
     }
   })
 
+  it('deduplicates concurrent in-flight items-src requests and respects cache-items across no-cache re-renders', async () => {
+    const page = await newSpecPage({
+      components: [ContentDataRepeat],
+    })
+
+    const fetchMock = jest.fn().mockImplementation(
+      () =>
+        new Promise(resolve =>
+          setTimeout(
+            () =>
+              resolve({
+                status: 200,
+                json: () => Promise.resolve(['alpha', 'beta']),
+              }),
+            10,
+          ),
+        ),
+    )
+    page.win.fetch = fetchMock
+
+    await page.setContent(`
+      <div>
+        <n-content-repeat items-src="catalog.json" no-cache cache-items>
+          <template><span>{{data:item}}</span></template>
+        </n-content-repeat>
+        <n-content-repeat items-src="catalog.json">
+          <template><b>{{data:item}}</b></template>
+        </n-content-repeat>
+      </div>
+    `)
+    await page.waitForChanges()
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+
+    eventBus.emit(DATA_EVENTS.DataChanged, {})
+    await page.waitForChanges()
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    page.root?.remove()
+  })
+
   it('replaces cached content when data is enabled late', async () => {
     commonState.dataEnabled = false
     const page = await newSpecPage({

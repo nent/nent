@@ -284,4 +284,45 @@ describe('router', () => {
     // TODO: I can't find a way to mock the history back...
     // expect(subject.history.location.pathname).toBe('/page1')
   })
+
+  it('announces subsequent route changes to [n-route-announcer] and focuses [n-route-focus]', async () => {
+    const page = await newSpecPage({
+      components: [],
+      html: `
+        <div>
+          <div n-route-announcer></div>
+          <div id="main-content" tabindex="-1" n-route-focus></div>
+        </div>
+      `,
+      url: 'http://localhost/',
+    })
+
+    const subject = new RouterService(
+      page.win,
+      writeTask,
+      eventBus,
+      actionBus,
+      '',
+      'NENT',
+      'Default desc',
+      '',
+      '',
+      0,
+    )
+
+    const announcer = page.doc.querySelector('[n-route-announcer]')!
+    const focusEl = page.doc.querySelector(
+      '[n-route-focus]',
+    ) as HTMLElement
+    focusEl.focus = jest.fn()
+
+    await subject.setPageTags({ title: 'Landing' })
+    expect(announcer.textContent).toBe('')
+    expect(focusEl.focus).not.toHaveBeenCalled()
+
+    await subject.setPageTags({ title: 'Routing' })
+    if (innerFunc) innerFunc(0)
+    expect(announcer.textContent).toBe('Routing | NENT')
+    expect(focusEl.focus).toHaveBeenCalledWith({ preventScroll: true })
+  })
 })

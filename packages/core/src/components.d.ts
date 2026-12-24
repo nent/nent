@@ -534,6 +534,11 @@ export namespace Components {
          */
         "jsonataVersion"?: string;
         /**
+          * When enabled, fenced `html live` code blocks render a live HTML preview container (`.live-example`) directly above their syntax-highlighted source code.
+          * @default false
+         */
+        "liveExamples": boolean;
+        /**
           * Custom script URL for `mermaid` when markdown contains fenced `mermaid` diagram blocks (overrides `mermaid-version`). Useful for self-hosting.
          */
         "mermaidSrc"?: string;
@@ -629,6 +634,11 @@ export namespace Components {
      * @extension elements
      */
     interface NContentRepeat {
+        /**
+          * Cache the parsed JSON payload from `items-src` in memory across re-renders when combined with `no-cache` (useful for live client-side filtering of a static JSON catalog).
+          * @default false
+         */
+        "cacheItems": boolean;
         /**
           * Turn on debug statements for load, update and render events.
           * @default false
@@ -2599,6 +2609,11 @@ declare namespace LocalJSX {
          */
         "jsonataVersion"?: string;
         /**
+          * When enabled, fenced `html live` code blocks render a live HTML preview container (`.live-example`) directly above their syntax-highlighted source code.
+          * @default false
+         */
+        "liveExamples"?: boolean;
+        /**
           * Custom script URL for `mermaid` when markdown contains fenced `mermaid` diagram blocks (overrides `mermaid-version`). Useful for self-hosting.
          */
         "mermaidSrc"?: string;
@@ -2694,6 +2709,11 @@ declare namespace LocalJSX {
      * @extension elements
      */
     interface NContentRepeat {
+        /**
+          * Cache the parsed JSON payload from `items-src` in memory across re-renders when combined with `no-cache` (useful for live client-side filtering of a static JSON catalog).
+          * @default false
+         */
+        "cacheItems"?: boolean;
         /**
           * Turn on debug statements for load, update and render events.
           * @default false
@@ -3636,6 +3656,7 @@ declare namespace LocalJSX {
         "jsonataSrc": string;
         "mermaidVersion": string;
         "mermaidSrc": string;
+        "liveExamples": boolean;
     }
     interface NContentReferenceAttributes {
         "styleSrc": string;
@@ -3655,6 +3676,7 @@ declare namespace LocalJSX {
         "deferLoad": boolean;
         "debug": boolean;
         "noCache": boolean;
+        "cacheItems": boolean;
         "when": string;
     }
     interface NContentRevealAttributes {
