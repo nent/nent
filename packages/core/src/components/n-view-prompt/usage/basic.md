@@ -1,22 +1,32 @@
-
-Much like its parent, [`n-view`](/components/n-view), basic routing information is required.
+Gate access to a parent `<n-view>` until a required value exists in storage using `when="!{{storage:name}}"`. Once the visitor submits their name, `<n-view-link-next>` returns to the parent route and reveals its `slot="content"`.
 
 ```html
-<n-view ...>
-  <n-view-prompt
-    path='<sub-path>'
-    page-title='<route title>'
-    visit='always|once|optional'
-    when='<expression predicate>'
-    src='<remote html with route sand children>'
-    content-src='<remote content html>'
-    transition='<animation-enter>'
-    scroll-top-offset=''
-  >
-    ...
-  </n-view-prompt>
-  ...
-</n-view>
-```
+<n-data>
+  <n-data-storage></n-data-storage>
+</n-data>
 
-> ℹ️ Note: The **when** attribute is a data expression that overrides the **visit** strategy. It is a predicate that produces a boolean result. **true: visit=always** false: visit=optional
+<n-views>
+  <n-view path="/workspace" page-title="Workspace">
+    <n-view-prompt
+      path="/workspace/welcome"
+      page-title="Welcome"
+      when="!{{storage:name}}"
+      transition="fade-in"
+    >
+      <h1>Welcome! Tell us your name</h1>
+      <n-action-activator activate="on-element-event">
+        <label for="name">Display Name</label>
+        <input id="name" name="name" type="text" required />
+
+        <n-action topic="storage" command="set-data"></n-action>
+        <n-view-link-next text="Enter Workspace" link-class="btn-primary"></n-view-link-next>
+      </n-action-activator>
+    </n-view-prompt>
+
+    <section slot="content">
+      <h1>Workspace</h1>
+      <n-content-template text="Welcome back, {{storage:name}}!"></n-content-template>
+    </section>
+  </n-view>
+</n-views>
+```

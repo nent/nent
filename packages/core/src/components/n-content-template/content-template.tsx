@@ -1,5 +1,8 @@
 import { Component, Element, Prop, State } from '@stencil/core'
-import { CommonStateSubscriber } from '../../services/common'
+import {
+  CommonStateSubscriber,
+  getJsonataSrc,
+} from '../../services/common'
 import { debugIf, warn } from '../../services/common/logging'
 import { commonState } from '../../services/common/state'
 import { fetchJson } from '../../services/content'
@@ -8,6 +11,7 @@ import { resolveChildElementXAttributes } from '../../services/data/elements'
 
 import { DATA_EVENTS } from '../../services/data/interfaces'
 import { filterData } from '../../services/data/jsonata.worker'
+import { dataState } from '../../services/data/state'
 import { resolveTokens } from '../../services/data/tokens'
 import { dedent } from '../n-content/services/utils'
 import { ROUTE_EVENTS } from '../n-views/services/interfaces'
@@ -23,6 +27,8 @@ import { routingState } from '../n-views/services/state'
  */
 @Component({
   tag: 'n-content-template',
+  styles:
+    ':where(n-content-template:not([hidden])) { display: contents; }',
   shadow: false,
 })
 export class ContentTemplate {
@@ -58,6 +64,20 @@ export class ContentTemplate {
    * see <https://try.jsonata.org> for more info.
    */
   @Prop() filter?: string
+
+  /**
+   * The version of `jsonata` to load at runtime from jsDelivr CDN
+   * when using the `filter` attribute. Falls back to `<n-data jsonata-version>`
+   * or `'2.3.3'`. Overridden by `jsonata-src`.
+   */
+  @Prop() jsonataVersion?: string
+
+  /**
+   * Custom script URL for `jsonata` when using the `filter` attribute.
+   * Overrides `jsonata-version` and `<n-data jsonata-src>`.
+   * Useful for self-hosting or custom CDN/bundle paths.
+   */
+  @Prop() jsonataSrc?: string
 
   /**
    * Turn on debug statements for load, update and render events.
@@ -116,11 +136,11 @@ export class ContentTemplate {
   }
 
   async componentWillRender() {
+    this.dataSubscription.renderStarted()
     let shouldRender = !this.deferLoad
     if (shouldRender && this.when && commonState.dataEnabled) {
-      const { evaluatePredicate } = await import(
-        '../../services/data/expressions'
-      )
+      const { evaluatePredicate } =
+        await import('../../services/data/expressions')
       shouldRender = await evaluatePredicate(this.when)
     }
 
@@ -151,9 +171,14 @@ export class ContentTemplate {
     let content: string | null = null
     const data = await this.resolveData()
     if (this.innerTemplate) {
-      content = await resolveTokens(this.innerTemplate, false, data)
+      content = await resolveTokens(
+        this.innerTemplate,
+        false,
+        data,
+        true,
+      )
     } else if (this.text) {
-      content = await resolveTokens(this.text, false, data)
+      content = await resolveTokens(this.text, false, data, true)
     }
     return content
   }
@@ -194,7 +219,14 @@ export class ContentTemplate {
             this.debug,
             `n-content-template: filtering: ${this.filter}`,
           )
-          data = await filterData(this.filter, data)
+          data = await filterData(
+            this.filter,
+            data,
+            getJsonataSrc(
+              this.jsonataSrc || dataState.jsonataSrc,
+              this.jsonataVersion || dataState.jsonataVersion,
+            ),
+          )
         }
       } catch (error) {
         warn(
@@ -213,6 +245,10 @@ export class ContentTemplate {
       this.contentElement,
     )
     return null
+  }
+
+  componentDidRender() {
+    this.dataSubscription.renderFinished()
   }
 
   disconnectedCallback() {

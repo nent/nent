@@ -1,5 +1,6 @@
 import {
   commonState,
+  escapeHtml,
   getPropertyValue,
   isJson,
   isNotValue,
@@ -9,16 +10,32 @@ import {
   requireValue,
   warn,
 } from '../common'
-import {
-  addDataProvider,
-  getDataProvider,
-  removeDataProvider,
-} from './factory'
+import { getDataProvider } from './factory'
 import { DataItemProvider } from './providers/item'
 
-const tokenRegEx =
-  /\{\{([\w-]*):(\w*)((?:\[\d+\]|\.)[\w.\-\]]+)?(?:\?([\w.-]*))?\}\}/g
+const tokenPattern =
+  /\{\{([\w-]*):(\w*)((?:\[\d+\]|\.)[\w.\-\]]+)?(?:\?([\w.-]*))?\}\}/
 const escapeStringsRegex = /['"]?([a-z/][\w-/?.]+)['"]?/gi
+
+// Matches the complete open tag, so its own attributes aren't seen as content
+const rawTextOpenRegex =
+  /<(script|style)\b(?:"[^"]*"|'[^']*'|[^'">])*>/gi
+
+/**
+ * Entities aren't decoded inside of script & style tags, so values placed there
+ * need different handling than those placed in regular markup.
+ * @param {string} html - The markup containing the token
+ * @param {number} index - The position of the token
+ * @returns true if the position is between the open and close tags
+ */
+function isInRawTextElement(html: string, index: number) {
+  const opened = [
+    ...html.slice(0, index).matchAll(rawTextOpenRegex),
+  ].pop()
+  if (!opened) return false
+  const close = `</${opened[1].toLowerCase()}`
+  return html.toLowerCase().indexOf(close, opened.index) > index
+}
 
 /**
  * If the value is a string, and it contains a token, return true, otherwise return false.
@@ -26,7 +43,7 @@ const escapeStringsRegex = /['"]?([a-z/][\w-/?.]+)['"]?/gi
  * @returns A boolean value.
  */
 export function hasToken(value: string) {
-  return (value?.match(tokenRegEx)?.length || 0) > 0
+  return value ? tokenPattern.test(value) : false
 }
 
 /**
@@ -36,12 +53,17 @@ export function hasToken(value: string) {
  *
  * @export resolveTokens
  * @param {string} textWithTokens
+ * @param {boolean} [forExpression] - Quote values for use in an expression
+ * @param {*} [data] - The item used to resolve `{{data:key}}` tokens
+ * @param {boolean} [forHtml] - Escape values, because the result is rendered as
+ * HTML. Triple-braces, `{{{provider:key}}}`, opt-out for trusted markup.
  * @return {*}  {(Promise<string|null>)}
  */
 export async function resolveTokens(
   textWithTokens: string,
   forExpression: boolean = false,
   data?: any,
+  forHtml: boolean = false,
 ): Promise<string> {
   requireValue(textWithTokens, 'valueExpression')
   if (!commonState.dataEnabled) {
@@ -49,31 +71,38 @@ export async function resolveTokens(
     return textWithTokens
   }
 
-  let result = textWithTokens.slice()
-  if (textWithTokens === null || textWithTokens === '') {
-    return result
+  if (textWithTokens === '') {
+    return textWithTokens
   }
 
   // If this expression doesn't match, leave it alone
   if (!hasToken(textWithTokens)) {
-    return result
+    return textWithTokens
   }
 
-  if (data != undefined && data != null) {
-    addDataProvider('data', new DataItemProvider(data))
-  }
+  const itemProvider =
+    data != undefined && data != null
+      ? new DataItemProvider(data)
+      : null
 
   // Replace each match
-  let match: string | RegExpExecArray | null
+  const tokenRegEx = new RegExp(tokenPattern.source, 'g')
+  let match: RegExpExecArray | null
+  let result = ''
+  let position = 0
 
   while ((match = tokenRegEx.exec(textWithTokens))) {
-    const expression = match[0]
+    let start = match.index
+    let end = start + match[0].length
     const providerKey = match[1]
     const dataKey = match[2]
     const propKey = match[3] || ''
     const defaultValue = match[4] || null
 
-    const provider = await getDataProvider(providerKey)
+    const provider =
+      providerKey.toLowerCase() === 'data' && itemProvider
+        ? itemProvider
+        : await getDataProvider(providerKey)
 
     if (provider == null && !forExpression) continue
 
@@ -87,8 +116,8 @@ export async function resolveTokens(
       value = isString(resolved)
         ? resolved
         : isObject(resolved)
-        ? JSON.stringify(resolved)
-        : `${resolved}`
+          ? JSON.stringify(resolved)
+          : `${resolved}`
     }
 
     let replacement = isObject(value)
@@ -100,12 +129,25 @@ export async function resolveTokens(
         replacement = replacement!.replace(escapeStringsRegex, `'$1'`)
     }
 
-    result = result.replace(expression, replacement)
+    if (forHtml) {
+      const isRaw =
+        textWithTokens[start - 1] === '{' && textWithTokens[end] === '}'
+      if (isRaw) {
+        start--
+        end++
+      } else if (isInRawTextElement(textWithTokens, start)) {
+        // Keeps JSON valid, but prevents closing the tag
+        replacement = replacement.replace(/</g, '\\u003c')
+      } else {
+        replacement = escapeHtml(replacement)
+      }
+    }
+
+    // Values are appended, never searched, so their content can't be
+    // mistaken for a token or a replacement pattern
+    result += textWithTokens.slice(position, start) + replacement
+    position = end
   }
 
-  if (data) {
-    removeDataProvider('data')
-  }
-
-  return result
+  return result + textWithTokens.slice(position)
 }

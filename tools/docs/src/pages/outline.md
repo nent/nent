@@ -178,7 +178,7 @@
     - [ ] How it works
     - [ ] Installation
       - [ ] Native Example 
-      - [ ] VimeJs Example
+      - [x] Video.js 10 Example
     - Extensions:
     - 🌠Action System 
       - [ ] Video Actions

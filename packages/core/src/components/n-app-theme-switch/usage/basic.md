@@ -1,1 +1,15 @@
-Add the `<n-app-theme-switch>` element to any page to allow the user to adjust the setting. You can style it using standard CSS and if necessary, add CSS styles directly to the input element using the **classes** attribute.
+Add `<n-app-theme-switch>` anywhere inside `<n-app>` to render a checkbox that toggles dark mode. Set `input-id` to associate an external `<label>` and `input-class` to apply styling from your CSS framework.
+
+```html live
+<n-app>
+  <n-app-theme></n-app-theme>
+
+  <div class="d-inline-flex align-items-center gap-2">
+    <n-app-theme-switch
+      input-id="demo-dark-mode-toggle"
+      input-class="form-check-input"
+    ></n-app-theme-switch>
+    <label for="demo-dark-mode-toggle">Dark Mode</label>
+  </div>
+</n-app>
+```

@@ -32,18 +32,28 @@ export class PresentationService {
   public timedNodes: TimedNode[] = []
   private intervalSubscription?: () => void
   private endSubscription?: () => void
+  private cachedActionActivators?: HTMLNActionActivatorElement[]
+  private cachedActions?: IActionElement[]
 
   private get actionActivators(): HTMLNActionActivatorElement[] {
-    return Array.from(this.el.querySelectorAll('n-action-activator'))
+    if (!this.cachedActionActivators) {
+      this.cachedActionActivators = Array.from(
+        this.el.querySelectorAll('n-action-activator'),
+      )
+    }
+    return this.cachedActionActivators
   }
 
   private get actions(): IActionElement[] {
-    return Array.from(
-      this.el.querySelectorAll('n-presentation-action'),
-    ).map(a => a as unknown as IActionElement)
+    if (!this.cachedActions) {
+      this.cachedActions = Array.from(
+        this.el.querySelectorAll('n-presentation-action'),
+      ).map(a => a as unknown as IActionElement)
+    }
+    return this.cachedActions
   }
 
-  private activatedActions: any = []
+  private activatedActions = new Set<HTMLNActionActivatorElement>()
 
   /**
    * > This function creates a new instance of the Presentation class
@@ -103,9 +113,9 @@ export class PresentationService {
       this.actionActivators,
       ActionActivationStrategy.AtTime,
       activator => {
-        if (this.activatedActions.includes(activator)) return false
+        if (this.activatedActions.has(activator)) return false
         if (activator.time && time.elapsedSeconds >= activator.time) {
-          this.activatedActions.push(activator)
+          this.activatedActions.add(activator)
           return true
         }
         return false
@@ -116,8 +126,8 @@ export class PresentationService {
     })
   }
 
-  private async handleEnded(time: TimeDetails) {
-    if (this.elements) {
+  private async handleEnded(time?: TimeDetails) {
+    if (this.elements && time) {
       resolveElementChildTimedNodesByTime(
         this.el,
         this.timedNodes,

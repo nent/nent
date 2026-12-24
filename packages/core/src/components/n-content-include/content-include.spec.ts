@@ -14,8 +14,12 @@ import {
   clearDataProviders,
 } from '../../services/data/factory'
 import { DATA_EVENTS } from '../../services/data/interfaces'
+import * as jsonataWorker from '../../services/data/jsonata.worker'
 import { InMemoryProvider } from '../../services/data/providers/memory'
-import { dataStateDispose } from '../../services/data/state'
+import {
+  dataState,
+  dataStateDispose,
+} from '../../services/data/state'
 import { ROUTE_EVENTS } from '../n-views/services/interfaces'
 import { ContentInclude } from './content-include'
 
@@ -364,6 +368,92 @@ describe('n-content', () => {
       </n-content-include>
     `)
 
+    page.root?.remove()
+  })
+
+  it('forwards jsonata-version, jsonata-src, and dataState fallback to filterData', async () => {
+    const spy = jest.spyOn(jsonataWorker, 'filterData')
+    try {
+      const fetchJson = () =>
+        Promise.resolve({
+          ok: true,
+          text: () =>
+            Promise.resolve(`{ "data": "<h1>HI FRIEND!</h1>" }`),
+        })
+
+      // dataState fallback
+      dataState.jsonataVersion = '2.4.0'
+      const page1 = await newSpecPage({
+        components: [ContentInclude],
+      })
+      page1.win.fetch = jest.fn().mockImplementation(fetchJson)
+      await page1.setContent(
+        `<n-content-include src="fake1.json" json="data"></n-content-include>`,
+      )
+      expect(spy).toHaveBeenCalledWith(
+        'data',
+        { data: '<h1>HI FRIEND!</h1>' },
+        'https://cdn.jsdelivr.net/npm/jsonata@2.4.0/jsonata.min.js',
+      )
+      page1.root?.remove()
+
+      // component jsonata-version overrides dataState.jsonataVersion
+      spy.mockClear()
+      const page2 = await newSpecPage({
+        components: [ContentInclude],
+      })
+      page2.win.fetch = jest.fn().mockImplementation(fetchJson)
+      await page2.setContent(
+        `<n-content-include src="fake2.json" json="data" jsonata-version="2.1.0"></n-content-include>`,
+      )
+      expect(spy).toHaveBeenCalledWith(
+        'data',
+        { data: '<h1>HI FRIEND!</h1>' },
+        'https://cdn.jsdelivr.net/npm/jsonata@2.1.0/jsonata.min.js',
+      )
+      page2.root?.remove()
+
+      // component jsonata-src overrides jsonata-version and dataState.jsonataSrc
+      spy.mockClear()
+      dataState.jsonataSrc = 'https://app.example.com/jsonata.min.js'
+      const page3 = await newSpecPage({
+        components: [ContentInclude],
+      })
+      page3.win.fetch = jest.fn().mockImplementation(fetchJson)
+      await page3.setContent(
+        `<n-content-include src="fake3.json" json="data" jsonata-version="2.1.0" jsonata-src="https://cdn.example.com/jsonata.min.js"></n-content-include>`,
+      )
+      expect(spy).toHaveBeenCalledWith(
+        'data',
+        { data: '<h1>HI FRIEND!</h1>' },
+        'https://cdn.example.com/jsonata.min.js',
+      )
+      page3.root?.remove()
+    } finally {
+      spy.mockRestore()
+    }
+  })
+
+  it('evaluates when data is enabled late, without a data event', async () => {
+    commonState.dataEnabled = false
+    commonState.routingEnabled = false
+    const page = await newSpecPage({ components: [ContentInclude] })
+    page.win.fetch = jest.fn().mockImplementation(() =>
+      Promise.resolve({
+        status: 200,
+        text: () => Promise.resolve('<b>Hi</b>'),
+      }),
+    )
+    await page.setContent(
+      `<n-content-include src="fake.html" when="3 > 5"></n-content-include>`,
+    )
+    await page.waitForChanges()
+    expect(page.root).not.toHaveAttribute('hidden')
+
+    commonState.dataEnabled = true
+    await page.waitForChanges()
+
+    expect(page.root).toHaveAttribute('hidden')
     page.root?.remove()
   })
 })

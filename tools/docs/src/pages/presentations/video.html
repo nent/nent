@@ -1,11 +1,6 @@
-<n-content-reference module
-  script-src="https://cdn.jsdelivr.net/npm/@vime/core@^5/dist/vime/vime.esm.js"
-  style-src="https://cdn.jsdelivr.net/npm/@vime/core@^5/themes/default.css">
-</n-content-reference>
 <div class="content">
   <h1>Present using Video Times</h1>
-  <p>Use the time information from a video element to perform
-    element-manipulation and declared actions.</p>
+  <p>Use the time information from a <a href="https://videojs.org" target="_blank" rel="noopener noreferrer">Video.js 10</a> player (or any native <code>&lt;video&gt;</code> element) to drive element manipulation and declared actions.</p>
   <n-presentation next-after
     analytics-event="pres-video">
     <h2>Video Timer:
@@ -13,21 +8,15 @@
       </span>
     </h2>
 
-    <n-video target-element="vm-player"
-      time-event="vmCurrentTimeChange"
-      end-event="vmPlaybackEnded"
-      ready-event="vmPlaybackReady"
-      time-property="currentTime"
-      duration-property="duration">
-
-      <vm-player no-controls>
-        <vm-video>
-          <source cross-origin="anonymous"
-            data-src="https://cdn.videvo.net/videvo_files/video/premium/video0290/small_watermarked/_LightShow86_preview.webm"
-            type="video/webm" />
-        </vm-video>
-        <vm-default-ui></vm-default-ui>
-      </vm-player>
+    <n-video videojs-version="10.10.0">
+      <video-player>
+        <video-skin>
+          <video
+            src="/assets/demo.webm"
+            playsinline>
+          </video>
+        </video-skin>
+      </video-player>
     </n-video>
 
     <div hidden
@@ -42,17 +31,49 @@
       class="fade-in"
       n-out-time="6">
       <h3>THEN...</h3>
-      <p>This content appears for the until 6 seconds has passed.</p>
+      <p>This content appears from 3 until 6 seconds have passed.</p>
     </div>
     <div hidden
       n-in-time="6"
       class="fade-in"
-      n-out-time="10">
+      n-out-time="12">
       <h3>Finally...</h3>
       <p>This content shows until the end.</p>
     </div>
   </n-presentation>
   <n-content-markdown src="/pages/presentations/video.md">
+  </n-content-markdown>
+  <h2>Configuring Video.js 10</h2>
+  <p>When <a href="/components/n-video"><b>&lt;n-video&gt;</b></a> wraps a
+    <code>&lt;video-player&gt;</code> element, it lazy-loads
+    <code>@videojs/cdn</code> at runtime only when used. Pin a specific release
+    with <code>videojs-version</code> (default <code>10.10.0</code>), choose a
+    preset with <code>videojs-skin</code> (<code>video</code>,
+    <code>video-neutral</code>, <code>video-compat</code>,
+    <code>video-scaffold</code>, or <code>video-player</code>), or supply a
+    self-hosted module URL with <code>videojs-src</code>:</p>
+  <n-content-markdown>
+    <script type="text/markdown">
+      ```html
+      <!-- Pin Video.js 10 version and skin preset -->
+      <n-video videojs-version="10.10.0" videojs-skin="video-neutral">
+        <video-player>
+          <video-neutral-skin>
+            <video src="/media/intro.mp4" playsinline></video>
+          </video-neutral-skin>
+        </video-player>
+      </n-video>
+
+      <!-- Or self-host the Video.js 10 module -->
+      <n-video videojs-src="/vendor/videojs/video.js">
+        <video-player>
+          <video-skin>
+            <video src="/media/intro.mp4" playsinline></video>
+          </video-skin>
+        </video-player>
+      </n-video>
+      ```
+    </script>
   </n-content-markdown>
   <footer>
     <n-view-link-back slot="start"

@@ -1,8 +1,13 @@
 {
   "name": "@nent/create",
   "description": "A boilerplate project for web-apps built with NENT.",
-  "version": "0.10.6",
+  "version": "0.11.0",
   "author": "Support <user@nent.dev>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nent/nent",
+    "directory": "packages/create"
+  },
   "type": "module",
   "bin": "src/cli.js",
   "engines": {

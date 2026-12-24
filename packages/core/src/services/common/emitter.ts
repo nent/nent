@@ -27,7 +27,9 @@ export class EventEmitter implements IEventEmitter {
     }
 
     this.events[event].push(listener)
-    this.recalcWildcardEvents()
+    if (event.endsWith('*')) {
+      this.recalcWildcardEvents()
+    }
     return () => {
       this.removeListener(event, listener)
     }
@@ -41,41 +43,46 @@ export class EventEmitter implements IEventEmitter {
     const idx: number = this.events[event].indexOf(listener)
     if (idx > -1) {
       this.events[event].splice(idx, 1)
+      if (event.endsWith('*')) {
+        this.recalcWildcardEvents()
+      }
     }
-
-    this.recalcWildcardEvents()
   }
 
   public removeAllListeners(): void {
     Object.keys(this.events).forEach((event: string) =>
       this.events[event].splice(0, this.events[event].length),
     )
-    this.recalcWildcardEvents()
+    this.wildcardEvents = []
   }
 
   public emit(event: string, ...args: any[]): void {
-    if (typeof this.events[event] === 'object') {
-      ;[...this.events[event]].forEach(listener => {
-        listener.apply(this, args)
-      })
+    const direct = this.events[event]
+    if (direct && direct.length > 0) {
+      const snapshot = direct.slice()
+      for (let i = 0; i < snapshot.length; i++) {
+        snapshot[i].apply(this, args)
+      }
     }
 
-    if (event !== '*') {
-      this.emit('*', event, ...args)
-      return
-    }
+    if (
+      this.wildcardEvents.length > 0 &&
+      event !== '*' &&
+      !event.endsWith('*')
+    ) {
+      if (this.events['*'] && this.events['*'].length > 0) {
+        this.emit('*', event, ...args)
+      }
 
-    for (const rawWcEvent of this.wildcardEvents) {
-      const wcEvent = rawWcEvent.slice(
-        0,
-        rawWcEvent.endsWith('.*') ? -2 : -1,
-      )
-      if (
-        !event.endsWith('*') &&
-        event !== wcEvent &&
-        event.startsWith(wcEvent)
-      ) {
-        this.emit(rawWcEvent, event, ...args)
+      for (let i = 0; i < this.wildcardEvents.length; i++) {
+        const rawWcEvent = this.wildcardEvents[i]
+        if (rawWcEvent === '*') {
+          continue
+        }
+        const prefix = rawWcEvent.slice(0, -1)
+        if (event.startsWith(prefix)) {
+          this.emit(rawWcEvent, event, ...args)
+        }
       }
     }
   }
@@ -84,7 +91,6 @@ export class EventEmitter implements IEventEmitter {
     const remove: () => void = this.on(event, (...args: any[]) => {
       remove()
       listener.apply(this, args)
-      this.recalcWildcardEvents()
     })
 
     return remove

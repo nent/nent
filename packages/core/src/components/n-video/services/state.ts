@@ -1,6 +1,9 @@
 /* istanbul ignore file */
 
-import { createStore } from '@stencil/store'
+import {
+  createStore,
+  ObservableMap,
+} from '../../../services/common/store'
 
 class StateModel {
   autoplay!: boolean
@@ -10,7 +13,8 @@ const store = createStore<StateModel>({
   autoplay: true,
 })
 
-const { state, onChange, reset, dispose } = store
+const { state, reset, dispose } = store
+const onChange: ObservableMap<StateModel>['onChange'] = store.onChange
 
 export {
   store as videoStore,

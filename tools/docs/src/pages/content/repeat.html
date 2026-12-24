@@ -6,15 +6,49 @@
 
   <h3>Result</h3>
   <ul>
-    <n-content-repeat items="{{session:visits}}">
-      <script>
-          ['one', 'two', 'three']
-        </script>
+    <n-content-repeat>
+      <script type="application/json">
+        ["one", "two", "three"]
+      </script>
       <template>
-          <li>{{data:item}}</li>
-        </template>
+        <li>{{data:item}}</li>
+      </template>
     </n-content-repeat>
   </ul>
+  <h2>Configuring JSONata</h2>
+  <p>When using the <code>filter</code> attribute to query JSON data,
+    <a href="/components/n-content-repeat"><b>&lt;n-content-repeat&gt;</b></a>
+    lazy-loads JSONata at runtime. Set <code>jsonata-version</code> (default
+    <code>2.3.3</code>) or <code>jsonata-src</code> once on
+    <a href="/data"><b>&lt;n-data&gt;</b></a> to apply app-wide, or override
+    them on an individual element (<code>jsonata-src</code> takes precedence
+    over <code>jsonata-version</code>):</p>
+  <n-content-markdown>
+    <script type="text/markdown">
+      ```html
+      <!-- Pin a CDN version or self-host JSONata for this repeater -->
+      <n-content-repeat
+        items-src="/api/items.json"
+        filter="items[active=true]"
+        jsonata-version="2.3.3"
+      >
+        <template>
+          <li>{{data:name}}</li>
+        </template>
+      </n-content-repeat>
+
+      <n-content-repeat
+        items-src="/api/items.json"
+        filter="items[active=true]"
+        jsonata-src="/vendor/jsonata/jsonata.min.js"
+      >
+        <template>
+          <li>{{data:name}}</li>
+        </template>
+      </n-content-repeat>
+      ```
+    </script>
+  </n-content-markdown>
   <footer>
     <n-view-link-back slot="start"
       link-class="btn btn-secondary">

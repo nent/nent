@@ -1,6 +1,6 @@
 /* istanbul ignore file */
 
-import { createStore } from '@stencil/store'
+import { createStore, ObservableMap } from './store'
 
 export class CommonStateModel {
   debug!: boolean
@@ -20,7 +20,9 @@ const store = createStore<CommonStateModel>({
   audioEnabled: true,
 })
 
-const { state, onChange, reset, dispose } = store
+const { state, reset, dispose } = store
+const onChange: ObservableMap<CommonStateModel>['onChange'] =
+  store.onChange
 
 export {
   store as commonStore,

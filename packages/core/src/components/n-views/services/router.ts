@@ -46,7 +46,11 @@ export class RouterService {
   private routeData?: RoutingDataProvider
   private queryData?: RoutingDataProvider
   private visitData?: RoutingDataProvider
+  private hasAnnouncedInitialRoute = false
   public startUrl: string | undefined
+  /* True until route-change-finish is sent for the current location */
+  private finishPending = true
+
   /**
    * It creates a new instance of the NavigationService class
    * @param {Window} win - Window - the window object
@@ -98,11 +102,19 @@ export class RouterService {
 
     this.removeHandler = this.history.listen(
       (location: LocationSegments) => {
+        // Going back reports the current location before it changes
+        const navigated =
+          this.location != null && this.location !== location
         this.location = location
         this.listener.notifyRouteChanged(location)
         this.routeData?.changed.emit(DATA_EVENTS.DataChanged, {
           changed: ['route'],
         })
+        if (navigated) {
+          this.finishPending = true
+          // When no route matches, there may be no render to wait for
+          this.writeTask(() => this.routeCompleted())
+        }
       },
     )
 
@@ -176,7 +188,7 @@ export class RouterService {
   /**
    * It initializes the router by setting the startUrl, replacing the current route with the startUrl
    * if the startUrl is at the root, capturing inner links, notifying the listener that the router has
-   * been initialized, and calling allRoutesComplete if all routes are complete
+   * been initialized, and calling routeCompleted in case all routes are already complete
    * @param {string} [startUrl] - The URL that the router should start at.
    */
   public initialize(startUrl?: string) {
@@ -188,31 +200,33 @@ export class RouterService {
     this.captureInnerLinks(this.win.document.body)
 
     this.listener.notifyRouterInitialized()
-    if (this.routes.every(r => r.completed)) {
-      this.allRoutesComplete()
-    }
+    this.routeCompleted()
   }
 
   /**
-   * If the route is not found, set the page title to "Not found" and the robots meta tag to "nofollow"
+   * If there are view elements that have not created their route yet, return true. Views inside remote
+   * content are added after the view that holds them has loaded.
+   * @returns A boolean value.
    */
-  private allRoutesComplete() {
-    //if (!this.hasExactRoute()) {
-    //  this.setPageTags({
-    //    title: 'Not found',
-    //    robots: 'nofollow',
-    //  })
-    //}
-    this.listener.notifyRouteFinalized(this.location)
+  private hasUnloadedViews() {
+    const views = this.win.document.querySelectorAll<
+      HTMLNViewElement | HTMLNViewPromptElement
+    >('n-views n-view, n-views n-view n-view-prompt')
+    return Array.from(views).some(view => !view.route)
   }
 
   /**
-   * If all routes are completed, then call the allRoutesComplete function
+   * If all routes are completed, then send route-change-finish, once for each navigation
    */
   public routeCompleted() {
-    if (this.routes.every(r => r.completed)) {
-      this.allRoutesComplete()
-    }
+    if (
+      !this.finishPending ||
+      !this.routes.every(r => r.completed) ||
+      this.hasUnloadedViews()
+    )
+      return
+    this.finishPending = false
+    this.listener.notifyRouteFinalized(this.location)
   }
 
   /**
@@ -386,9 +400,10 @@ export class RouterService {
   public async setPageTags(pageData: PageData) {
     const { title, description, keywords, robots } = pageData
     if (this.win.document) {
-      this.win.document.title = [title, this.appTitle]
+      const fullTitle = [title, this.appTitle]
         .filter(v => v)
         .join(' | ')
+      this.win.document.title = fullTitle
 
       const robotElement = this.win.document.querySelector(
         'meta[name=robots]',
@@ -408,7 +423,18 @@ export class RouterService {
       }
 
       this.win.document
-        .querySelectorAll('meta[name*=description]')
+        .querySelectorAll(
+          'meta[name*=title], meta[property="og:title"]',
+        )
+        .forEach((element: Element) => {
+          const metaTag = element as HTMLMetaElement
+          metaTag.content = fullTitle
+        })
+
+      this.win.document
+        .querySelectorAll(
+          'meta[name*=description], meta[property="og:description"]',
+        )
         .forEach((element: Element) => {
           const metaTag = element as HTMLMetaElement
           metaTag.content = description || this.appDescription || ''
@@ -420,6 +446,26 @@ export class RouterService {
           const metaTag = element as HTMLMetaElement
           metaTag.content = keywords || this.appKeywords || ''
         })
+
+      if (this.hasAnnouncedInitialRoute) {
+        this.win.document
+          .querySelectorAll('[n-route-announcer]')
+          .forEach((element: Element) => {
+            element.textContent = fullTitle
+          })
+
+        const focusTarget = this.win.document.querySelector(
+          '[n-route-focus]',
+        ) as HTMLElement | null
+        if (
+          focusTarget &&
+          !focusTarget.contains(this.win.document.activeElement)
+        ) {
+          focusTarget.focus?.({ preventScroll: true })
+        }
+      } else {
+        this.hasAnnouncedInitialRoute = true
+      }
 
       // If the only change to location is a hash change then do not scroll.
       if (this.history?.location?.hash) {
@@ -514,13 +560,17 @@ export class RouterService {
       : this.normalizeChildUrl(toPath, fromPath || '/')
     if (
       fromPath &&
-      route.startsWith(fromPath) &&
+      route?.startsWith(fromPath) &&
       route.includes('#')
     ) {
       const elId = toPath.substr(toPath.indexOf('#'))
-      this.win.document?.querySelector(elId)?.scrollIntoView({
+      const target = this.win.document?.querySelector(
+        elId,
+      ) as HTMLElement | null
+      target?.scrollIntoView({
         behavior: 'smooth',
       })
+      target?.focus?.({ preventScroll: true })
       return
     }
     this.goToRoute(route)
@@ -530,6 +580,7 @@ export class RouterService {
    * It removes the event listener, destroys the history object, and destroys each route
    */
   public destroy() {
+    this.finishPending = false
     this.removeHandler()
     this.listener.destroy()
     this.history.destroy()
@@ -590,7 +641,13 @@ export class RouterService {
       scrollTopOffset,
       matchSetter,
       () => {
-        this.routes = this.routes.filter(r => r == route)
+        this.routes = this.routes.filter(r => r != route)
+        if (parent)
+          parent.childRoutes = parent.childRoutes.filter(
+            r => r != route,
+          )
+        // The removed route may be the last one we were waiting for
+        this.routeCompleted()
       },
     )
 

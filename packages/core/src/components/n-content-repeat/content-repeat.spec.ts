@@ -11,8 +11,12 @@ import {
 import { contentStateDispose } from '../../services/content/state'
 import { addDataProvider } from '../../services/data/factory'
 import { DATA_EVENTS } from '../../services/data/interfaces'
+import * as jsonataWorker from '../../services/data/jsonata.worker'
 import { InMemoryProvider } from '../../services/data/providers/memory'
-import { dataStateDispose } from '../../services/data/state'
+import {
+  dataState,
+  dataStateDispose,
+} from '../../services/data/state'
 import { ROUTE_EVENTS } from '../n-views/services/interfaces'
 import { ContentDataRepeat } from './content-repeat'
 import remoteData from './test/data.json'
@@ -31,6 +35,18 @@ describe('n-content-repeat', () => {
     actionBus.removeAllListeners()
     eventBus.removeAllListeners()
     jest.resetAllMocks()
+  })
+
+  it('escapes item values', async () => {
+    const page = await newSpecPage({
+      components: [ContentDataRepeat],
+      html: `<n-content-repeat items='[{"name":"<b>x</b>"}]'><template><p>{{data:name}}</p></template></n-content-repeat>`,
+    })
+    await page.waitForChanges()
+    const paragraph = page.root!.querySelector('.data-content p')!
+    expect(paragraph.textContent).toBe('<b>x</b>')
+    expect(paragraph.querySelector('b')).toBeNull()
+    page.root?.remove()
   })
 
   it('renders', async () => {
@@ -311,6 +327,168 @@ describe('n-content-repeat', () => {
       </n-content-repeat>
     `)
 
+    page.root?.remove()
+  })
+
+  it('preserves resolved n-* attributes on repeated elements', async () => {
+    const page = await newSpecPage({
+      components: [ContentDataRepeat],
+      html: `<n-content-repeat items="[1,2]">
+              <template>
+                <div class="item">
+                  <b n-hide-when="{{data:item}} == 1" n-class="active" n-class-when="{{data:item}} == 2">{{data:item}}</b>
+                  <span n-show-when="{{data:item}} == 1">first</span>
+                </div>
+              </template>
+             </n-content-repeat>`,
+    })
+    await page.waitForChanges()
+
+    const bolds = page.root!.querySelectorAll('.data-content b')
+    const spans = page.root!.querySelectorAll('.data-content span')
+
+    expect(bolds.length).toBe(2)
+    expect(bolds[0].hasAttribute('hidden')).toBe(true)
+    expect(bolds[0].classList.contains('active')).toBe(false)
+    expect(bolds[1].hasAttribute('hidden')).toBe(false)
+    expect(bolds[1].classList.contains('active')).toBe(true)
+
+    expect(spans.length).toBe(2)
+    expect(spans[0].hasAttribute('hidden')).toBe(false)
+    expect(spans[1].hasAttribute('hidden')).toBe(true)
+
+    page.root?.remove()
+  })
+
+  it('forwards jsonata-version, jsonata-src, and dataState fallback to filterData', async () => {
+    const spy = jest.spyOn(jsonataWorker, 'filterData')
+    try {
+      // dataState fallback
+      dataState.jsonataVersion = '2.4.0'
+      const page1 = await newSpecPage({
+        components: [ContentDataRepeat],
+        html: `<n-content-repeat items="[1,2]" filter="$">
+          <template><b>{{data:item}}</b></template>
+        </n-content-repeat>`,
+      })
+      await page1.waitForChanges()
+      expect(spy).toHaveBeenCalledWith(
+        '$',
+        [1, 2],
+        'https://cdn.jsdelivr.net/npm/jsonata@2.4.0/jsonata.min.js',
+      )
+      page1.root?.remove()
+
+      // component jsonata-version overrides dataState.jsonataVersion
+      spy.mockClear()
+      const page2 = await newSpecPage({
+        components: [ContentDataRepeat],
+        html: `<n-content-repeat items="[1,2]" filter="$" jsonata-version="2.1.0">
+          <template><b>{{data:item}}</b></template>
+        </n-content-repeat>`,
+      })
+      await page2.waitForChanges()
+      expect(spy).toHaveBeenCalledWith(
+        '$',
+        [1, 2],
+        'https://cdn.jsdelivr.net/npm/jsonata@2.1.0/jsonata.min.js',
+      )
+      page2.root?.remove()
+
+      // component jsonata-src overrides jsonata-version and dataState.jsonataSrc
+      spy.mockClear()
+      dataState.jsonataSrc = 'https://app.example.com/jsonata.min.js'
+      const page3 = await newSpecPage({
+        components: [ContentDataRepeat],
+        html: `<n-content-repeat items="[1,2]" filter="$" jsonata-version="2.1.0" jsonata-src="https://cdn.example.com/jsonata.min.js">
+          <template><b>{{data:item}}</b></template>
+        </n-content-repeat>`,
+      })
+      await page3.waitForChanges()
+      expect(spy).toHaveBeenCalledWith(
+        '$',
+        [1, 2],
+        'https://cdn.example.com/jsonata.min.js',
+      )
+      page3.root?.remove()
+    } finally {
+      spy.mockRestore()
+    }
+  })
+
+  it('deduplicates concurrent in-flight items-src requests and respects cache-items across no-cache re-renders', async () => {
+    const page = await newSpecPage({
+      components: [ContentDataRepeat],
+    })
+
+    const fetchMock = jest.fn().mockImplementation(
+      () =>
+        new Promise(resolve =>
+          setTimeout(
+            () =>
+              resolve({
+                status: 200,
+                json: () => Promise.resolve(['alpha', 'beta']),
+              }),
+            10,
+          ),
+        ),
+    )
+    page.win.fetch = fetchMock
+
+    await page.setContent(`
+      <div>
+        <n-content-repeat items-src="catalog.json" no-cache cache-items>
+          <template><span>{{data:item}}</span></template>
+        </n-content-repeat>
+        <n-content-repeat items-src="catalog.json">
+          <template><b>{{data:item}}</b></template>
+        </n-content-repeat>
+      </div>
+    `)
+    await page.waitForChanges()
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+
+    eventBus.emit(DATA_EVENTS.DataChanged, {})
+    await page.waitForChanges()
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    page.root?.remove()
+  })
+
+  it('replaces cached content when data is enabled late', async () => {
+    commonState.dataEnabled = false
+    const page = await newSpecPage({
+      components: [ContentDataRepeat],
+      html: `<n-content-repeat items='["a","b"]'><template><p>{{data:item}}</p></template></n-content-repeat>`,
+    })
+    await page.waitForChanges()
+    expect(page.root!.querySelector('p')!.textContent).toBe(
+      '{{data:item}}',
+    )
+
+    commonState.dataEnabled = true
+    await page.waitForChanges()
+
+    const text = Array.from(page.root!.querySelectorAll('p')).map(
+      p => p.textContent,
+    )
+    expect(text).toEqual(['a', 'b'])
+    page.root?.remove()
+  })
+
+  it('removes content when data is enabled late and the predicate is false', async () => {
+    commonState.dataEnabled = false
+    const page = await newSpecPage({
+      components: [ContentDataRepeat],
+      html: `<n-content-repeat when="3 > 5" items='["a"]'><template><p>{{data:item}}</p></template></n-content-repeat>`,
+    })
+
+    commonState.dataEnabled = true
+    await page.waitForChanges()
+
+    expect(page.root!.querySelector('p')).toBeNull()
     page.root?.remove()
   })
 })

@@ -2,7 +2,8 @@ jest.mock('../common/logging')
 jest.mock('./evaluate.worker')
 
 import { commonState, commonStateDispose } from '../common/state'
-import { addDataProvider } from './factory'
+import { addDataProvider, getDataProviders } from './factory'
+import { IDataProvider } from './interfaces'
 import { InMemoryProvider } from './providers/memory'
 import { dataStateDispose } from './state'
 import { hasToken, resolveTokens } from './tokens'
@@ -98,6 +99,112 @@ describe('resolveTokens', () => {
     const value = await resolveTokens('{{bad:value}}')
     expect(value).toBe(`{{bad:value}}`)
   })
+
+  it('resolves local data tokens without mutating global providers', async () => {
+    const value = await resolveTokens(
+      '{{data:name}} ({{DATA:role}}) - {{data:item.city}}',
+      false,
+      { name: 'Ada', role: 'Engineer', city: 'London' },
+    )
+
+    expect(value).toBe('Ada (Engineer) - London')
+    expect(getDataProviders().data).toBeUndefined()
+  })
+
+  it('resolves concurrent calls with different data items independently', async () => {
+    const slowProvider: IDataProvider = {
+      get: (key: string) =>
+        new Promise(resolve => {
+          setTimeout(() => resolve(`slow-${key}`), 20)
+        }),
+      set: async () => {},
+    }
+    addDataProvider('slow', slowProvider)
+
+    const itemA = { name: 'Alice', team: 'Alpha' }
+    const itemB = { name: 'Bob', team: 'Beta' }
+
+    const [resultA, resultB] = await Promise.all([
+      resolveTokens(
+        '{{slow:one}} {{data:name}} {{slow:two}} {{data:team}}',
+        false,
+        itemA,
+      ),
+      resolveTokens(
+        '{{slow:three}} {{data:name}} {{slow:four}} {{data:team}}',
+        false,
+        itemB,
+      ),
+    ])
+
+    expect(resultA).toBe('slow-one Alice slow-two Alpha')
+    expect(resultB).toBe('slow-three Bob slow-four Beta')
+    expect(getDataProviders().data).toBeUndefined()
+  })
+
+  it('keeps replacement patterns in values intact', async () => {
+    await session.set('price', "$& $$5 $1 $` $'")
+    const value = await resolveTokens('[{{session:price}}]')
+    expect(value).toBe("[$& $$5 $1 $` $']")
+  })
+
+  it('does not resolve tokens found inside of values', async () => {
+    await session.set('a', '{{session:b}}')
+    await session.set('b', 'B')
+    const value = await resolveTokens('{{session:a}}|{{session:b}}')
+    expect(value).toBe('{{session:b}}|B')
+  })
+
+  describe('for html', () => {
+    const markup = `<img src=x onerror="alert('1')">`
+    const resolveHtml = (html: string) =>
+      resolveTokens(html, false, undefined, true)
+
+    beforeEach(async () => {
+      await session.set('html', markup)
+    })
+
+    it('leaves values as-is by default', async () => {
+      expect(await resolveTokens('{{session:html}}')).toBe(markup)
+    })
+
+    it('escapes values, but not the template', async () => {
+      expect(await resolveHtml('<p>{{session:html}}</p>')).toBe(
+        '<p>&lt;img src=x onerror=&quot;alert(&#39;1&#39;)&quot;&gt;</p>',
+      )
+    })
+
+    it('escapes unicode sequences', async () => {
+      await session.set('html', '\\u003cimg\\u003e')
+      expect(await resolveHtml('{{session:html}}')).toBe(
+        '&#92;u003cimg&#92;u003e',
+      )
+    })
+
+    it('renders triple-brace values as markup', async () => {
+      expect(await resolveHtml('<p>{{{session:html}}}</p>')).toBe(
+        `<p>${markup}</p>`,
+      )
+    })
+
+    it('keeps JSON valid in scripts without closing them', async () => {
+      await session.set('list', '["</script><b>"]')
+      const html = await resolveHtml(
+        '<script type="application/json">{{session:list}}</script>{{session:list}}',
+      )
+      expect(html).toBe(
+        '<script type="application/json">["\\u003c/script>\\u003cb>"]</script>' +
+          '[&quot;&lt;/script&gt;&lt;b&gt;&quot;]',
+      )
+    })
+
+    it('escapes values in the attributes of a script tag', async () => {
+      await session.set('src', '" onload="x')
+      expect(
+        await resolveHtml('<script src="{{session:src}}"></script>'),
+      ).toBe('<script src="&quot; onload=&quot;x"></script>')
+    })
+  })
 })
 
 describe('hasTokens', () => {
@@ -109,5 +216,12 @@ describe('hasTokens', () => {
   it('recognizes dot notated tokens', () => {
     const results = hasToken('{{session:some.word}}')
     expect(results).toBe(true)
+  })
+
+  it('is stateless across repeated calls', () => {
+    expect(hasToken('{{session:a}}')).toBe(true)
+    expect(hasToken('{{session:a}}')).toBe(true)
+    expect(hasToken('plain text')).toBe(false)
+    expect(hasToken('')).toBe(false)
   })
 })

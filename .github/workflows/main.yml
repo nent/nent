@@ -4,13 +4,14 @@ on:
     inputs:
       increment:
         default: 'patch'
-        description: publish version rev-type
+        description: publish version rev-type (from-package retries a failed publish)
         required: true
         type: choice
         options:
           - patch
           - minor
           - major
+          - from-package
   push:
     branches: [main]
     paths:
@@ -19,19 +20,24 @@ on:
 permissions:
   contents: write
 
+# Releases push a commit & tag, so they can't overlap
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   test:
     name: Tests
     runs-on: ubuntu-latest
     steps:
       - name: checkout
-        uses: actions/checkout@v4
-      - uses: actions/setup-node@v3
+        uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22.x
       - name: cache
         id: cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: node_modules
           key: nodeModules-${{ hashFiles('**/yarn.lock') }}-22.x
@@ -51,7 +57,7 @@ jobs:
         with:
           name: coverage-report
           path: ./packages/core/coverage/
-      - uses: coverallsapp/github-action@v2.3.4
+      - uses: coverallsapp/github-action@v2.3.8
         with:
           path-to-lcov: ./packages/core/coverage/lcov.info
           base-path: ./packages/core
@@ -66,16 +72,22 @@ jobs:
     name: Publish NPM
     needs: test
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write # npm trusted publishing
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         name: checkout
         with:
+          # Use the branch tip, not the triggering commit. The diagram workflow
+          # also commits to main, and lerna won't publish from behind.
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
       - name: setup-git
         run: |
           git config --global user.name '@logrythmik'
           git config --global user.email 'logrythmik@users.noreply.github.com'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         name: setup-node
         with:
           node-version: '22.x'
@@ -84,7 +96,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH }}
       - name: cached
         id: cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: node_modules
           key: nodeModules-${{ hashFiles('**/yarn.lock') }}
@@ -99,11 +111,12 @@ jobs:
         run: yarn build
       - run: git reset --hard
       - name: publish
-        run: lerna publish ${{ github.event.inputs.increment || 'patch' }} --yes --no-verify-access
+        # On push, the version is determined from the conventional commits
+        run: yarn lerna publish ${{ inputs.increment }} --yes
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
           GITHUB_TOKEN: ${{ secrets.GH_PAT }}
-          HUSKY_BYPASS: true
+          HUSKY: 0
       #- name: publish vscode extension
       #  run: |
       #    yarn vscode install
@@ -120,15 +133,18 @@ jobs:
       pages: write
       id-token: write
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         name: checkout
-      - uses: actions/setup-node@v4
+        with:
+          # Include the version commit from the publish job
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v7
         name: setup-node
         with:
           node-version: '22.x'
       - name: cached
         id: cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: node_modules
           key: nodeModules-${{ hashFiles('**/yarn.lock') }}
@@ -141,9 +157,9 @@ jobs:
           CI: true
       - name: build
         run: yarn build
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: ./docs
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deployment

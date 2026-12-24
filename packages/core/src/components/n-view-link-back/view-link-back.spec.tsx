@@ -60,7 +60,7 @@ describe('n-view-link-back', () => {
 
     await page.waitForChanges()
     expect(page.root).toEqualHtml(`
-      <n-views start-path="/second" style="display:block;">
+      <n-views start-path="/second">
         <n-view path="/first">
           <mock:shadow-root>
             <slot></slot>
@@ -74,7 +74,7 @@ describe('n-view-link-back', () => {
           </mock:shadow-root>
           <n-view-link-back text="Back">
             <n-view-link active-class="none" >
-              <a href="/first" n-attached-click="" n-attached-key-press="">
+              <a href="/first" n-attached-click="">
                 Back
               </a>
             </n-view-link>
@@ -112,7 +112,7 @@ describe('n-view-link-back', () => {
 
     await page.waitForChanges()
     expect(page.root).toEqualHtml(`
-      <n-views style="display:block;">
+      <n-views>
         <n-view path="/parent">
           <mock:shadow-root>
             <slot></slot>
@@ -158,7 +158,7 @@ describe('n-view-link-back', () => {
 
     await page.waitForChanges()
     expect(page.root).toEqualHtml(`
-      <n-views style="display:block;">
+      <n-views>
         <n-view class="active" path="/">
           <mock:shadow-root>
             <slot></slot>
@@ -171,7 +171,7 @@ describe('n-view-link-back', () => {
             </mock:shadow-root>
             <n-view-link-back>
               <n-view-link active-class="none">
-                <a class="none" href="/" n-attached-click="" n-attached-key-press="">
+                <a class="none" href="/" n-attached-click="">
                   <span></span>
                 </a>
               </n-view-link>
@@ -186,8 +186,7 @@ describe('n-view-link-back', () => {
     ) as HTMLAnchorElement
     expect(link).not.toBeUndefined()
 
-    var event = new KeyboardEvent('keypress', { keyCode: 37 })
-    link.dispatchEvent(event)
+    link.click()
 
     expect(routingState.router?.location.pathname).toBe('/')
 
@@ -213,7 +212,7 @@ describe('n-view-link-back', () => {
     await page.waitForChanges()
 
     expect(page.root).toEqualHtml(`
-      <n-views style="display:block;">
+      <n-views>
         <n-view class="active exact" path="/">
           <mock:shadow-root>
             <slot></slot>
@@ -245,7 +244,7 @@ describe('n-view-link-back', () => {
     await page.waitForChanges()
 
     expect(page.root).toEqualHtml(`
-      <n-views style="display:block;">
+      <n-views>
         <n-view  class="active" path="/">
           <mock:shadow-root>
             <slot></slot>

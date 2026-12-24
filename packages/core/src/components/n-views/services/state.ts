@@ -1,7 +1,10 @@
 /* istanbul ignore file */
 
-import { createStore } from '@stencil/store'
-import { LocationSegments } from './interfaces'
+import {
+  createStore,
+  ObservableMap,
+} from '../../../services/common/store'
+import { LocationSegments, ROUTE_EVENTS } from './interfaces'
 import { RouterService } from './router'
 
 export class RoutingStateModel {
@@ -18,16 +21,22 @@ const store = createStore<RoutingStateModel>({
   debug: false,
 })
 
-const { state, onChange, reset, dispose } = store
-let subscribed = false
+const { state, reset, dispose } = store
+const onChange: ObservableMap<RoutingStateModel>['onChange'] =
+  store.onChange
+
+const ROUTE_EVENT_SET = new Set<string>(Object.values(ROUTE_EVENTS))
+let routerEventUnsub: (() => void) | null = null
+
 onChange('router', router => {
-  if (router && subscribed == false) {
-    router.eventBus.on('*', () => {
-      state.hasExactRoute = false
+  routerEventUnsub?.()
+  routerEventUnsub = null
+  if (router) {
+    routerEventUnsub = router.eventBus.on('*', (eventName: string) => {
+      if (!ROUTE_EVENT_SET.has(eventName)) return
       state.location = router.location
       state.hasExactRoute = router.hasExactRoute()
     })
-    subscribed = true
   }
 })
 

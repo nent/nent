@@ -98,32 +98,38 @@ export function resolveElementChildTimedNodesByTime(
   // Resolve n-time-to
   const timeValueElements =
     rootElement.querySelectorAll('[n-time-to]')
-  timeValueElements?.forEach(el => {
-    const seconds = elapsedSeconds
-    const attributeName = el.getAttribute('n-time-to')
-    if (attributeName) {
-      el.setAttribute(attributeName, seconds.toString())
-    } else {
-      el.childNodes.forEach(cn => cn.remove())
-      el.append(document.createTextNode(seconds.toString()))
-    }
-  })
+  if (timeValueElements?.length) {
+    const secondsText = elapsedSeconds.toString()
+    timeValueElements.forEach(el => {
+      const attributeName = el.getAttribute('n-time-to')
+      if (attributeName) {
+        if (el.getAttribute(attributeName) !== secondsText) {
+          el.setAttribute(attributeName, secondsText)
+        }
+      } else if (el.textContent !== secondsText) {
+        el.textContent = secondsText
+      }
+    })
+  }
 
   // Resolve n-percentage-to
   const timePercentageValueElements = rootElement.querySelectorAll(
     '[n-percentage-to]',
   )
-  timePercentageValueElements?.forEach(element => {
-    const attributeName = element.getAttribute('n-percentage-to')
-    if (attributeName) {
-      element.setAttribute(attributeName, percentage.toFixed(2))
-    } else {
-      element.childNodes.forEach(cn => cn.remove())
-      element.append(
-        document.createTextNode(`${Math.round(percentage * 100)}%`),
-      )
-    }
-  })
+  if (timePercentageValueElements?.length) {
+    const fixedPct = percentage.toFixed(2)
+    const displayPct = `${Math.round(percentage * 100)}%`
+    timePercentageValueElements.forEach(element => {
+      const attributeName = element.getAttribute('n-percentage-to')
+      if (attributeName) {
+        if (element.getAttribute(attributeName) !== fixedPct) {
+          element.setAttribute(attributeName, fixedPct)
+        }
+      } else if (element.textContent !== displayPct) {
+        element.textContent = displayPct
+      }
+    })
+  }
 }
 
 /**
@@ -160,8 +166,7 @@ export function restoreElementChildTimedNodes(
     if (attributeName) {
       el.setAttribute(attributeName, '0')
     } else {
-      el.childNodes.forEach(cn => cn.remove())
-      el.append(document.createTextNode('0'))
+      el.textContent = '0'
     }
   })
 
@@ -174,8 +179,7 @@ export function restoreElementChildTimedNodes(
     if (attributeName) {
       el.setAttribute(attributeName, '0')
     } else {
-      el.childNodes.forEach(cn => cn.remove())
-      el.append(document.createTextNode('100%'))
+      el.textContent = '100%'
     }
   })
 }

@@ -14,9 +14,9 @@ import {
 } from '../../services/content'
 
 /**
- * This element makes a single reference to script and css sources. It can
- * be used by HTML fragment to ensure a reference is made, without worrying
- * that it will create duplicate references.
+ * This element adds a single, deduplicated reference to external script and CSS
+ * resources. It can be placed inside HTML fragments or views to ensure a dependency
+ * is loaded once without creating duplicate `<script>` or `<link>` elements.
  *
  * @system content
  */
@@ -30,50 +30,49 @@ export class ContentReference {
   private scriptElement?: HTMLScriptElement
 
   /**
-   * The css file to reference
+   * The CSS stylesheet URL to reference.
    */
   @Prop() styleSrc?: string
 
   /**
-   * The script file to reference.
+   * The script URL to reference.
    */
   @Prop() scriptSrc?: string
 
   /**
-   * Import the script file as a module.
+   * Import the script file as an ES module (`type="module"`).
    */
   @Prop() module: boolean = false
 
   /**
-   * Declare the script only for use when
-   * modules aren't supported
+   * Mark the script with `nomodule` so it only runs when ES modules
+   * are not supported.
    */
   @Prop() noModule: boolean = false
 
   /**
-   * When inline the link/script tags are rendered in-place
-   * rather than added to the head.
+   * When true, the `<link>` and `<script>` tags are appended inside
+   * this element rather than `document.head`.
    */
   @Prop() inline: boolean = false
 
   /**
-   * If set, disables auto-rendering of this instance.
-   * To fetch the contents change to false or remove
-   * attribute.
+   * If set, disables auto-loading of this instance.
+   * Set to `false` or remove the attribute to load the references.
    */
   @Prop({ mutable: true }) deferLoad = false
 
   /**
-   * Timeout (in milliseconds) to wait for the references
-   * to load.
+   * Timeout (in milliseconds) to wait for each reference
+   * to load before resolving as not loaded.
    */
   @Prop() timeout = 1000
 
   /**
-   * This event is fired when the script and style
-   * elements are loaded or timed out. The value for each
-   * style and script will be true or false, for loaded
-   * or timedout, respectively.
+   * Fired when each configured stylesheet or script reference finishes
+   * loading or times out. The detail includes `{ type, loaded }` where
+   * `loaded` is `true` if loaded and `false` on timeout or when omitted.
+   * A script that loads after its timeout fires this again with `true`.
    */
   @Event({
     eventName: 'referenced',
@@ -83,9 +82,8 @@ export class ContentReference {
   reference!: EventEmitter<ReferenceCompleteResults>
 
   /**
-   * Force the 'load' event of the script or link element.
-   * This is meant for testing.
-   *
+   * Force the `load` event on the created script and/or link elements.
+   * Primarily intended for testing.
    */
   @Method()
   async forceLoad() {
@@ -149,8 +147,11 @@ export class ContentReference {
         this.scriptElement.setAttribute('nomodule', '')
       }
 
+      let timedOut = false
       this.scriptElement.addEventListener('load', async () => {
         loaded = true
+        // Already reported as not loaded, so report that it is now
+        if (timedOut) this.registered(ReferenceType.script, true)
         return resolve(loaded)
       })
 
@@ -160,6 +161,7 @@ export class ContentReference {
           warn(
             `Script '${url}' did not load before the ${this.timeout} timeout.`,
           )
+          timedOut = true
           resolve(false)
         }
       }, this.timeout)

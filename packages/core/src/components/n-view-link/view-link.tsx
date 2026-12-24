@@ -5,22 +5,23 @@ import {
   Host,
   Prop,
   State,
+  Watch,
 } from '@stencil/core'
 import { isValue, logIf } from '../../services/common'
 import { getChildInputValidity } from '../n-view-prompt/services/elements'
-import { MatchResults } from '../n-views/services/interfaces'
 import {
   onRoutingChange,
   routingState,
 } from '../n-views/services/state'
 
 /**
- * The element should be used in-place of an `a` tag to navigate without
- * refreshing the page. This element supports an active-class that will
- * be applied when the route in **href** matches the route of the app.
+ * Navigates between `<n-view>` routes without a full page reload, replacing
+ * standard `<a>` tags for client-side routing. Applies an active CSS class
+ * whenever the route specified in `path` matches the active application route.
  *
- * This is helpful for displaying active routes in menus, bread-crumbs and tabs.
+ * Helpful for highlighting active routes in menus, breadcrumbs, and tabs.
  *
+ * @slot - Link text or child markup rendered inside the anchor element.
  * @system routing
  */
 @Component({
@@ -29,8 +30,9 @@ import {
 })
 export class ViewLink {
   private routeSubscription!: () => void
+  private tabIndex: string | null = null
   @Element() el!: HTMLNViewLinkElement
-  @State() match?: MatchResults | null
+  @State() isActive: boolean = false
 
   /**
    * The destination route for this link
@@ -49,15 +51,14 @@ export class ViewLink {
   @Prop() activeClass: string = 'active'
 
   /**
-   * Only active on the exact href match,
-   * and not on child routes
+   * Only apply the active class on an exact path match,
+   * and not on child routes.
    */
   @Prop() exact: boolean = false
 
   /**
-   * Only active on the exact href match
-   * using every aspect of the URL including
-   * parameters.
+   * Require a strict path match including trailing slashes
+   * and case sensitivity.
    */
   @Prop() strict: boolean = true
 
@@ -82,35 +83,51 @@ export class ViewLink {
     )
   }
 
+  @Watch('path')
+  @Watch('exact')
+  @Watch('strict')
+  protected syncRouteMatch() {
+    const router = routingState.router
+    if (!router) return
+    const resolved = router.resolvePathname(
+      this.path,
+      this.parentUrl || '/',
+    )
+    if (resolved !== this.path) {
+      this.path = resolved
+    }
+    const matched = isValue(
+      router.matchPath({
+        path: resolved,
+        exact: this.exact,
+        strict: this.strict,
+      }),
+    )
+    if (matched !== this.isActive) {
+      this.isActive = matched
+    }
+  }
+
   componentWillLoad() {
+    // The anchor is what receives focus, avoid a second tab-stop
+    this.tabIndex = this.el.getAttribute('tabindex')
+    this.el.removeAttribute('tabindex')
+
+    this.syncRouteMatch()
     this.routeSubscription = onRoutingChange('location', () => {
-      if (routingState.router) {
-        this.path = routingState.router!.resolvePathname(
-          this.path,
-          this.parentUrl || '/',
-        )
-
-        const match = routingState.router!.matchPath({
-          path: this.path,
-          exact: this.exact,
-          strict: this.strict,
-        })
-
-        this.match = match ? ({ ...match } as MatchResults) : null
-      }
+      this.syncRouteMatch()
     })
   }
 
-  private handleClick(e: MouseEvent | KeyboardEvent, path?: string) {
+  private handleClick(e: MouseEvent, path?: string) {
     const router = routingState.router
     if (
       router == null ||
-      router.isModifiedEvent(e as MouseEvent) ||
+      router.isModifiedEvent(e) ||
       path == undefined
     ) {
       return true
     } else {
-      e.stopImmediatePropagation()
       e.preventDefault()
       if (
         this.validate == false ||
@@ -126,14 +143,18 @@ export class ViewLink {
     const { router } = routingState
     const path = router?.resolvePathname(this.path, this.parentUrl)
 
-    const match = router?.matchPath({
-      path: path,
-      exact: this.exact,
-      strict: this.strict,
-    })
+    const active = router
+      ? isValue(
+          router.matchPath({
+            path,
+            exact: this.exact,
+            strict: this.strict,
+          }),
+        )
+      : this.isActive
 
     const classes = {
-      [this.activeClass]: isValue(match),
+      [this.activeClass]: active,
       [this.linkClass || '']: true,
     }
 
@@ -143,6 +164,7 @@ export class ViewLink {
       title: this.el.title,
       role: this.el.getAttribute('aria-role'),
       id: this.el.id,
+      tabindex: this.tabIndex,
     }
 
     return (
@@ -151,12 +173,8 @@ export class ViewLink {
           href={path}
           {...anchorAttributes}
           n-attached-click
-          n-attached-key-press
           class={classes}
           onClick={(e: MouseEvent) => {
-            return this.handleClick(e, path)
-          }}
-          onKeyPress={(e: KeyboardEvent) => {
             return this.handleClick(e, path)
           }}
         >

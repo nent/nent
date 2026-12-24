@@ -4,21 +4,24 @@ import {
   h,
   Host,
   Prop,
-  State,
 } from '@stencil/core'
 import {
   commonState,
   CommonStateSubscriber,
   debugIf,
+  getJsonataSrc,
   valueToArray,
   warnIf,
 } from '../../services/common'
 import { resolveChildElementXAttributes } from '../../services/data/elements'
 import { DATA_EVENTS } from '../../services/data/interfaces'
 import { filterData } from '../../services/data/jsonata.worker'
+import { dataState } from '../../services/data/state'
 import { hasToken, resolveTokens } from '../../services/data/tokens'
 import { ROUTE_EVENTS } from '../n-views/services/interfaces'
 import { routingState } from '../n-views/services/state'
+
+const inFlightJsonFetches = new Map<string, Promise<any[]>>()
 
 /**
  * This tag renders a template for each item in the configured array.
@@ -28,19 +31,23 @@ import { routingState } from '../n-views/services/state'
  * @system content
  * @extension data
  * @extension elements
+ * @slot - Child `<template>` element (and optional inline JSON `<script>` element) used to render each item.
  */
 @Component({
   tag: 'n-content-repeat',
+  styles:
+    ':where(n-content-repeat:not([hidden])) { display: contents; }',
   shadow: false,
 })
 export class ContentDataRepeat {
   private dataSubscription!: CommonStateSubscriber
   private routeSubscription!: CommonStateSubscriber
   @Element() el!: HTMLNContentRepeatElement
-  @State() innerTemplate!: string
-  @State() resolvedTemplate!: string
-  @State() dynamicContent: HTMLElement | null = null
+  private innerTemplate!: string
+  private dynamicContent: HTMLElement | null = null
   private contentKey!: string
+  private cachedRemoteUrl?: string
+  private cachedRemoteItems?: any[]
 
   /**
    The array-string or data expression to obtain a collection for rendering the template.
@@ -61,6 +68,20 @@ export class ContentDataRepeat {
   @Prop() filter?: string
 
   /**
+   * The version of `jsonata` to load at runtime from jsDelivr CDN
+   * when using the `filter` attribute. Falls back to `<n-data jsonata-version>`
+   * or `'2.3.3'`. Overridden by `jsonata-src`.
+   */
+  @Prop() jsonataVersion?: string
+
+  /**
+   * Custom script URL for `jsonata` when using the `filter` attribute.
+   * Overrides `jsonata-version` and `<n-data jsonata-src>`.
+   * Useful for self-hosting or custom CDN/bundle paths.
+   */
+  @Prop() jsonataSrc?: string
+
+  /**
    * If set, disables auto-rendering of this instance.
    * To fetch the contents change to false or remove
    * attribute.
@@ -76,6 +97,12 @@ export class ContentDataRepeat {
    * Force render with data & route changes.
    */
   @Prop() noCache: boolean = false
+
+  /**
+   * Cache the parsed JSON payload from `items-src` in memory across re-renders
+   * when combined with `no-cache` (useful for live client-side filtering of a static JSON catalog).
+   */
+  @Prop() cacheItems: boolean = false
 
   /**
    * A data-token predicate to advise this element when
@@ -120,7 +147,11 @@ export class ContentDataRepeat {
   }
 
   async componentWillRender() {
+    const isStale = this.dataSubscription.renderStarted()
     if (!this.innerTemplate) return
+
+    // Content from before data was enabled has unresolved tokens
+    if (isStale) this.dynamicContent = null
 
     if (this.dynamicContent && !this.noCache) {
       if (commonState.elementsEnabled) {
@@ -140,7 +171,6 @@ export class ContentDataRepeat {
       if (commonState.elementsEnabled) {
         resolveChildElementXAttributes(this.dynamicContent!)
       }
-      this.dynamicContent!.innerHTML = innerContent
       if (routingState?.router) {
         routingState.router?.captureInnerLinks(this.dynamicContent!)
       }
@@ -152,9 +182,8 @@ export class ContentDataRepeat {
     debugIf(this.debug, 'n-content-repeat: resolving html')
     let shouldRender = !this.deferLoad
     if (shouldRender && this.when && commonState.dataEnabled) {
-      const { evaluatePredicate } = await import(
-        '../../services/data/expressions'
-      )
+      const { evaluatePredicate } =
+        await import('../../services/data/expressions')
       shouldRender = await evaluatePredicate(this.when)
     }
 
@@ -164,22 +193,12 @@ export class ContentDataRepeat {
 
     // DebugIf(this.debug, `n-content-repeat: innerItems ${JSON.stringify(this.resolvedItems || [])}`);
     if (this.innerTemplate) {
-      let resolvedTemplate = ''
-
-      return await items.reduce(
-        (previousPromise: Promise<any>, item: any) =>
-          previousPromise.then(async () =>
-            resolveTokens(
-              this.innerTemplate.slice(),
-              false,
-              item,
-            ).then(html => {
-              resolvedTemplate += html
-              return resolvedTemplate
-            }),
-          ),
-        Promise.resolve(),
+      if (!items.length) return null
+      const template = this.innerTemplate
+      const parts = await Promise.all(
+        items.map(item => resolveTokens(template, false, item, true)),
       )
+      return parts.join('')
     }
     return null
   }
@@ -221,34 +240,76 @@ export class ContentDataRepeat {
         this.debug,
         `n-content-repeat: filtering: ${filterString}`,
       )
-      items = valueToArray(await filterData(filterString, items))
+      items = valueToArray(
+        await filterData(
+          filterString,
+          items,
+          getJsonataSrc(
+            this.jsonataSrc || dataState.jsonataSrc,
+            this.jsonataVersion || dataState.jsonataVersion,
+          ),
+        ),
+      )
     }
     return items
   }
 
   private async fetchJson() {
-    try {
-      debugIf(
-        this.debug,
-        `n-content-repeat: fetching items from ${this.itemsSrc}`,
-      )
-
-      const response = await window.fetch(this.itemsSrc!)
-      if (response.status === 200) {
-        const data = await response.json()
-        return valueToArray(data)
-      }
-      warnIf(
-        this.debug,
-        `n-content-repeat: Unable to parse response from ${this.itemsSrc}`,
-      )
-    } catch (err) {
-      warnIf(
-        this.debug,
-        `n-content-repeat: Unable to parse response from ${this.itemsSrc}: ${err}`,
-      )
+    const url = this.itemsSrc!
+    if (
+      this.cacheItems &&
+      this.cachedRemoteUrl === url &&
+      this.cachedRemoteItems !== undefined
+    ) {
+      return this.cachedRemoteItems
     }
-    return []
+
+    const existing = inFlightJsonFetches.get(url)
+    if (existing) {
+      const shared = await existing
+      if (this.cacheItems && shared.length > 0) {
+        this.cachedRemoteUrl = url
+        this.cachedRemoteItems = shared
+      }
+      return shared
+    }
+
+    const request = (async () => {
+      try {
+        debugIf(
+          this.debug,
+          `n-content-repeat: fetching items from ${url}`,
+        )
+
+        const response = await window.fetch(url)
+        if (response.status === 200) {
+          const data = await response.json()
+          return valueToArray(data)
+        }
+        warnIf(
+          this.debug,
+          `n-content-repeat: Unable to parse response from ${url}`,
+        )
+      } catch (err) {
+        warnIf(
+          this.debug,
+          `n-content-repeat: Unable to parse response from ${url}: ${err}`,
+        )
+      }
+      return []
+    })()
+
+    inFlightJsonFetches.set(url, request)
+    try {
+      const items = await request
+      if (this.cacheItems && items.length > 0) {
+        this.cachedRemoteUrl = url
+        this.cachedRemoteItems = items
+      }
+      return items
+    } finally {
+      inFlightJsonFetches.delete(url)
+    }
   }
 
   private async resolveItemsExpression() {
@@ -279,6 +340,10 @@ export class ContentDataRepeat {
         <slot></slot>
       </Host>
     )
+  }
+
+  componentDidRender() {
+    this.dataSubscription.renderFinished()
   }
 
   disconnectedCallback() {

@@ -1,5 +1,5 @@
 /* istanbul ignore file */
-/** Untestable at the moment */
+// Untestable at the moment
 import {
   Component,
   Element,
@@ -10,8 +10,10 @@ import {
 } from '@stencil/core'
 
 /**
- * This element leverages the browser's web-share
- * API to give the application a native-app feel.
+ * This element leverages the browser's Web Share API
+ * to share a title, text, and URL using native share targets.
+ *
+ * @slot - Trigger content (such as a button, icon, or label) that invokes sharing when clicked.
  * @system app
  */
 @Component({
@@ -22,17 +24,17 @@ import {
 export class ContentShare {
   @Element() el!: HTMLNAppShareElement
   /**
-   * Headline for the share
+   * Title or headline for the shared content. Falls back to `document.title` when omitted.
    */
   @Prop() headline?: string
 
   /**
-   * The textual body of web share
+   * Descriptive text body for the shared content.
    */
   @Prop() text?: string
 
   /**
-   * The URL we are sharing
+   * The URL to share. Defaults to the page's canonical link or current location when omitted.
    */
   @Prop({ mutable: true }) url?: string
 
@@ -50,8 +52,8 @@ export class ContentShare {
   }
 
   /**
-   * Manual share method for more complex scenarios
-   * @param data
+   * Programmatically invoke the Web Share API with optional overrides.
+   * @param data - Optional share payload overriding the element's headline, text, and url properties.
    */
   @Method()
   public async share(

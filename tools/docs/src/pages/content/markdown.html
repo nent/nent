@@ -65,6 +65,42 @@
       </script>
     </n-content-markdown>
   </div>
+  <h2>Runtime Dependencies</h2>
+  <p><a href="/components/n-content-markdown"><b>&lt;n-content-markdown&gt;</b></a>
+    lazy-loads Remarkable from jsDelivr only when used, and lazy-loads JSONata
+    only when the <code>json</code> attribute is used to extract Markdown from a
+    JSON response. You can pin versions or self-host either script:</p>
+  <ul>
+    <li><code>remarkable-version</code> (default <code>2.0.1</code>) &mdash;
+      jsDelivr version for <code>remarkable</code>
+      (<code>dist/remarkable.min.js</code>).</li>
+    <li><code>remarkable-src</code> &mdash; full custom script URL override for
+      <code>remarkable</code> (takes precedence over
+      <code>remarkable-version</code>).</li>
+    <li><code>jsonata-version</code> &amp; <code>jsonata-src</code> &mdash;
+      optional per-element overrides when using the <code>json</code> filter
+      (otherwise inherits from <a href="/data"><code>&lt;n-data&gt;</code></a>
+      or defaults to <code>2.3.3</code>).</li>
+  </ul>
+  <n-content-markdown>
+    <script type="text/markdown">
+      ```html
+      <!-- Pin a specific Remarkable version -->
+      <n-content-markdown
+        src="/content/post.md"
+        remarkable-version="2.0.1"
+      ></n-content-markdown>
+
+      <!-- Or self-host Remarkable and override JSONata for JSON responses -->
+      <n-content-markdown
+        src="/api/post.json"
+        json="body.markdown"
+        remarkable-src="/vendor/remarkable/remarkable.min.js"
+        jsonata-src="/vendor/jsonata/jsonata.min.js"
+      ></n-content-markdown>
+      ```
+    </script>
+  </n-content-markdown>
   <footer>
     <n-view-link-back slot="start"
       class="btn btn-secondary">

@@ -9,8 +9,12 @@ import {
 } from '../../services/common'
 import { addDataProvider } from '../../services/data/factory'
 import { DATA_EVENTS } from '../../services/data/interfaces'
+import * as jsonataWorker from '../../services/data/jsonata.worker'
 import { InMemoryProvider } from '../../services/data/providers/memory'
-import { dataStateDispose } from '../../services/data/state'
+import {
+  dataState,
+  dataStateDispose,
+} from '../../services/data/state'
 import { ROUTE_EVENTS } from '../n-views/services/interfaces'
 import { ContentTemplate } from './content-template'
 import remoteData from './test/data.json'
@@ -30,6 +34,22 @@ describe('n-content-template', () => {
     commonStateDispose()
     dataStateDispose()
     jest.resetAllMocks()
+  })
+
+  it('escapes values unless triple-braces are used', async () => {
+    await session.set('html', '<b title="x">hi</b>')
+    const page = await newSpecPage({
+      components: [ContentTemplate],
+      html: `<n-content-template><template><p title="{{session:html}}">{{session:html}}</p><i>{{{session:html}}}</i></template></n-content-template>`,
+    })
+    await page.waitForChanges()
+    const content = page.root!.querySelector('.dynamic')!
+    const paragraph = content.querySelector('p')!
+    expect(paragraph.textContent).toBe('<b title="x">hi</b>')
+    expect(paragraph.getAttribute('title')).toBe('<b title="x">hi</b>')
+    expect(paragraph.querySelector('b')).toBeNull()
+    expect(content.querySelector('i b')).not.toBeNull()
+    page.root?.remove()
   })
 
   it('renders, delayed enable', async () => {
@@ -365,5 +385,120 @@ describe('n-content-template', () => {
     expect(options.method).toBe('POST')
     expect(options.body).toBe('{"query":"query { value }\\n"}')
     page.root?.remove()
+  })
+
+  it('forwards jsonata-version, jsonata-src, and dataState fallback to filterData', async () => {
+    const spy = jest.spyOn(jsonataWorker, 'filterData')
+    try {
+      const fetchJson = () =>
+        Promise.resolve({
+          status: 200,
+          json: () => Promise.resolve(remoteData),
+        })
+
+      // dataState fallback
+      dataState.jsonataVersion = '2.4.0'
+      const page1 = await newSpecPage({
+        components: [ContentTemplate],
+      })
+      page1.win.fetch = jest.fn().mockImplementation(fetchJson)
+      await page1.setContent(`
+        <n-content-template src="data1.json" filter="Account.Order[0].Product[0].SKU">
+          <template><b>{{data:item}}</b></template>
+        </n-content-template>`)
+      await page1.waitForChanges()
+      expect(spy).toHaveBeenCalledWith(
+        'Account.Order[0].Product[0].SKU',
+        remoteData,
+        'https://cdn.jsdelivr.net/npm/jsonata@2.4.0/jsonata.min.js',
+      )
+      page1.root?.remove()
+
+      // component jsonata-version overrides dataState.jsonataVersion
+      spy.mockClear()
+      const page2 = await newSpecPage({
+        components: [ContentTemplate],
+      })
+      page2.win.fetch = jest.fn().mockImplementation(fetchJson)
+      await page2.setContent(`
+        <n-content-template src="data2.json" filter="Account.Order[0].Product[0].SKU" jsonata-version="2.1.0">
+          <template><b>{{data:item}}</b></template>
+        </n-content-template>`)
+      await page2.waitForChanges()
+      expect(spy).toHaveBeenCalledWith(
+        'Account.Order[0].Product[0].SKU',
+        remoteData,
+        'https://cdn.jsdelivr.net/npm/jsonata@2.1.0/jsonata.min.js',
+      )
+      page2.root?.remove()
+
+      // component jsonata-src overrides jsonata-version and dataState.jsonataSrc
+      spy.mockClear()
+      dataState.jsonataSrc = 'https://app.example.com/jsonata.min.js'
+      const page3 = await newSpecPage({
+        components: [ContentTemplate],
+      })
+      page3.win.fetch = jest.fn().mockImplementation(fetchJson)
+      await page3.setContent(`
+        <n-content-template src="data3.json" filter="Account.Order[0].Product[0].SKU" jsonata-version="2.1.0" jsonata-src="https://cdn.example.com/jsonata.min.js">
+          <template><b>{{data:item}}</b></template>
+        </n-content-template>`)
+      await page3.waitForChanges()
+      expect(spy).toHaveBeenCalledWith(
+        'Account.Order[0].Product[0].SKU',
+        remoteData,
+        'https://cdn.example.com/jsonata.min.js',
+      )
+      page3.root?.remove()
+    } finally {
+      spy.mockRestore()
+    }
+  })
+
+  it('resolves tokens when data is enabled late, without a data event', async () => {
+    commonState.dataEnabled = false
+    commonState.routingEnabled = false
+    const page = await newSpecPage({
+      components: [ContentTemplate],
+      html: `<n-content-template text="{{session:foo}}"></n-content-template>`,
+    })
+    await session.set('foo', 'bar')
+
+    commonState.dataEnabled = true
+    await page.waitForChanges()
+
+    expect(page.root!.querySelector('.dynamic')!.textContent).toBe(
+      'bar',
+    )
+    page.root?.remove()
+  })
+
+  it('evaluates when data is enabled during a slow first render', async () => {
+    commonState.dataEnabled = false
+    commonState.routingEnabled = false
+    let respond!: (response: any) => void
+    const page = await newSpecPage({ components: [ContentTemplate] })
+    page.win.fetch = jest.fn().mockImplementation(
+      () => new Promise(resolve => (respond = resolve)),
+    )
+    const element = page.doc.createElement('n-content-template')
+    element.setAttribute('src', '/data.json')
+    element.setAttribute('text', 'Hi')
+    element.setAttribute('when', '3 > 5')
+    page.body.append(element)
+    const firstRender = page.waitForChanges()
+    for (let i = 0; i < 50 && !respond; i++)
+      await new Promise(resolve => setTimeout(resolve, 2))
+    // the predicate was skipped & the first render awaits its response
+    expect(page.win.fetch).toHaveBeenCalledTimes(1)
+
+    commonState.dataEnabled = true
+    respond({ status: 200, json: () => Promise.resolve({}) })
+    await firstRender
+    await page.waitForChanges()
+
+    expect(element.textContent).not.toContain('Hi')
+    expect(page.win.fetch).toHaveBeenCalledTimes(1)
+    element.remove()
   })
 })

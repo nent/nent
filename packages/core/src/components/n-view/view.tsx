@@ -27,19 +27,14 @@ import { markVisit } from './services/visits'
 
 /**
  * The View element holds a segment of content visible only when
- * a URL path matches. It defines a route and its content.
- * This provides the declarative mechanism
- * for in-page content/component routing by URL.
+ * a URL path matches. It defines a route and its content,
+ * providing a declarative mechanism for in-page content and
+ * component routing by URL.
  *
- * @slot default - The default slot is rendered when this route is
- *                 activated, visible by default to all routes matching
- *                 the route URL (typically, child routes).
+ * @slot - Rendered when this route is active, including when child routes match.
+ * @slot content - Rendered only when this route matches exactly. Content in this slot is removed when navigating away.
  *
- * @slot content - The content route is rendered only when the route
- *                 matches EXACTLY. Note: This HTML is removed when the
- *                 route changes.
  * @system routing
- *
  * @extension data
  * @extension elements
  */
@@ -63,9 +58,8 @@ export class View implements IView {
   @Prop({ mutable: true }) route!: Route
 
   /**
-   * The title for this view. This is prefixed
-   * before the app title configured in n-views
-   *
+   * The title for this view. Prefixed before the app title
+   * configured on `<n-app>` (or the document title).
    */
   @Prop() pageTitle = ''
 
@@ -107,36 +101,35 @@ export class View implements IView {
 
   /**
    * The path for this route should only be matched
-   * when it is exact.
+   * when it is exact or when one of its child routes
+   * is active.
    */
   @Prop() exact: boolean = false
 
   /**
    * Remote URL for this route's HTML. HTML from this
-   * URL will be not be assigned to any slot.
+   * URL will not be assigned to any named slot.
    *
-   * You can add slot='content' to any containers
-   * within this HTML if you have a mix of HTML for
-   * this exact-route and its children.
+   * You can add `slot="content"` to containers within
+   * this HTML when mixing exact-route content and child routes.
    */
   @Prop() src?: string
 
   /**
-   * Remote URL for this Route's content.
+   * Remote URL for this route's exact-match HTML content,
+   * injected into the `content` slot.
    */
   @Prop() contentSrc?: string
 
   /**
-   * Cross Origin Mode if the content is pulled from
-   * a remote location
+   * Cross-origin fetch mode when loading remote HTML content.
    */
   @Prop() mode: 'cors' | 'navigate' | 'no-cors' | 'same-origin' =
     'cors'
 
   /**
-   * Before rendering remote HTML, replace any data-tokens with their
-   * resolved values. This also commands this element to
-   * re-render it's HTML for data-changes. This can affect
+   * Before rendering remote HTML, replace any data tokens with their
+   * resolved values and re-render when data changes. This can affect
    * performance.
    *
    * IMPORTANT: ONLY WORKS ON REMOTE HTML
@@ -281,8 +274,23 @@ export class View implements IView {
     }
   }
 
+  /**
+   * The styles for the content slot only reach direct children, but
+   * the remote HTML is in a container.
+   */
+  private toggleRemoteContentSlots() {
+    if (!this.srcElement) return
+    const display = this.match?.isExact ? '' : 'none'
+    Array.from(this.srcElement.children)
+      .filter(e => e.getAttribute('slot') === 'content')
+      .forEach(e => {
+        ;(e as HTMLElement).style.display = display
+      })
+  }
+
   render() {
     debugIf(this.debug, `n-view: ${this.path} render`)
+    this.toggleRemoteContentSlots()
     replaceHtmlInElement(
       this.el,
       `#${this.contentKey}`,
@@ -303,6 +311,7 @@ export class View implements IView {
       if (this.noCache) this.contentElement = null
     }
     await this.route?.loadCompleted()
+    if (this.srcElement) this.route?.sourceLoaded()
   }
 
   disconnectedCallback() {

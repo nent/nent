@@ -5,15 +5,15 @@
 <n-content-reference
   script-src="https://cdn.jsdelivr.net/gh/PrismJS/prism@1/plugins/autoloader/prism-autoloader.min.js">
 </n-content-reference>
-<div class="components d-block d-sm-flex">
-  <ul class="d-none d-sm-flex">
+<div class="components d-block d-md-flex">
+  <ul class="d-none d-md-block component-sidebar" aria-label="Component list">
     <n-content-repeat items-src="/dist/components.json"
       when="{{route:component}}"
       no-cache
       filter="components">
       <template>
         <li class="mb-1">
-          <n-view-link path="/components/{{data:tag}}" >
+          <n-view-link path="/components/{{data:tag}}">
             {{data:tag}}
           </n-view-link>
         </li>
@@ -22,17 +22,19 @@
   </ul>
   <n-view no-cache
     exact
-    class="flex-shrink"
+    class="component-detail"
     path="/components/:component"
     page-title="<{{route:component?Details}}>"
+    page-description="Properties, events, methods and usage examples for the NENT element {{route:component}}."
     content-src="/pages/components/component.html">
 
   </n-view>
   <n-view no-cache
     exact
-    class="flex-shrink"
+    class="component-detail"
     path="/components/:component/:extension"
-    page-title="{{route:extension}}">
+    page-title="{{route:extension}}"
+    page-description="How the NENT element {{route:component}} works with the {{route:extension}} extension.">
     <div class="content">
       <n-content-markdown when="{{route:extension}}"
         src="/pages/components/{{route:component}}/{{route:extension}}.md"

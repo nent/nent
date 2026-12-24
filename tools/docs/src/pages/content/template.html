@@ -10,6 +10,42 @@
     </template>
   </n-content-template>
 
+  <h2>Configuring JSONata</h2>
+  <p>When using the <code>filter</code> attribute with remote <code>src</code>
+    JSON data,
+    <a href="/components/n-content-template"><b>&lt;n-content-template&gt;</b></a>
+    lazy-loads JSONata at runtime. Set <code>jsonata-version</code> (default
+    <code>2.3.3</code>) or <code>jsonata-src</code> once on
+    <a href="/data"><b>&lt;n-data&gt;</b></a> to apply app-wide, or override
+    them on an individual element (<code>jsonata-src</code> takes precedence
+    over <code>jsonata-version</code>):</p>
+  <n-content-markdown>
+    <script type="text/markdown">
+      ```html
+      <!-- Pin a CDN version or self-host JSONata for this template -->
+      <n-content-template
+        src="/api/profile.json"
+        filter="users[0]"
+        jsonata-version="2.3.3"
+      >
+        <template>
+          <p>{{data:name}}</p>
+        </template>
+      </n-content-template>
+
+      <n-content-template
+        src="/api/profile.json"
+        filter="users[0]"
+        jsonata-src="/vendor/jsonata/jsonata.min.js"
+      >
+        <template>
+          <p>{{data:name}}</p>
+        </template>
+      </n-content-template>
+      ```
+    </script>
+  </n-content-markdown>
+
   <footer>
     <n-view-link-back slot="start"
       class="btn btn-secondary">
