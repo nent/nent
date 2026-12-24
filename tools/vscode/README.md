@@ -13,7 +13,7 @@
 
 NENT is a set of Web Components that enables designers to add functionality to static HTML. No code, no build process, just simple and powerful functionality.
 
-> ⚠️ This project is still under development. Expect breaking changes until the 1.0 release.
+> **NENT 1.0 is stable.** Breaking changes only come with a new major version. Upgrading from an earlier version? Read the [release notes](https://nent.dev/releases) first.
 
 ## Why use NENT?
 
@@ -121,8 +121,6 @@ npm create @nent my-nent-app
 ````
 
 ## Installation
-
-> ℹ️ Note: This is a pre-release project and is subject to breaking changes and incomplete features. Thank you for trying it out!
 
 Add a single script reference to the page head and the library is ready to go.
 
