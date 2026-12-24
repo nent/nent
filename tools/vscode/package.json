@@ -81,5 +81,8 @@
   },
   "devDependencies": {
     "@vscode/vsce": "4.1.1"
+  },
+  "resolutions": {
+    "minimatch": "^11.0.21"
   }
 }
