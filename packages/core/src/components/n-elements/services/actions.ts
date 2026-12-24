@@ -123,11 +123,13 @@ export class ElementsActionListener implements IEventActionListener {
   }
 
   callMethod(args: any) {
-    const { selector, method, data } = args
+    const { selector, method, data, ...rest } = args
     if (!method) return
     const element = this.body.querySelector(selector)
     if (element && typeof element[method] === 'function') {
-      element[method](data)
+      if (data !== undefined) element[method](data)
+      else if (Object.keys(rest).length) element[method](rest)
+      else element[method]()
     }
   }
 

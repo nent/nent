@@ -114,8 +114,10 @@ Arguments:
 
 * **selector** (required)
 * **method** (required)
+* **data**\
+  A value to pass to the method.
 * **(key:value)[]**\
-  Any additional arguments.
+  Any additional arguments. When **data** isn't set, they are passed to the method as one object.
 
 ```html
 <n-action-activator activate="...">
@@ -124,7 +126,7 @@ Arguments:
     command="call-method"
     data-selector="n-action"
     data-method="sendAction"
-    data-(args)=""
+    data-(key)="(value)"
   ></n-action>
 </n-action-activator>
 ```
