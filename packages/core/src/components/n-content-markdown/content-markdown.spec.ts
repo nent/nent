@@ -818,4 +818,63 @@ describe('n-content-markdown', () => {
     )
     onPage.root?.remove()
   })
+
+  it('sanitizes executable scripts, inline event handlers, and unsafe URLs in live-examples while keeping data scripts', async () => {
+    const md = [
+      '```html live',
+      '<n-app>',
+      '  <n-data><n-data-session></n-data-session></n-data>',
+      '  <script>window.__xss = true</script>',
+      '  <script src="https://evil.example/payload.js"></script>',
+      '  <iframe src="https://evil.example/frame"></iframe>',
+      '  <img src="x" onerror="alert(1)" alt="avatar" />',
+      '  <a id="unsafe-link" href="javascript:alert(1)">Bad Link</a>',
+      '  <a id="safe-link" href="/components">Good Link</a>',
+      '  <n-content-template>',
+      '    <script type="application/json">{"role":"Admin"}</script>',
+      '    <template><button onclick="alert(1)">{{data:role}}</button></template>',
+      '  </n-content-template>',
+      '</n-app>',
+      '```',
+    ].join('\n')
+
+    const page = await newSpecPage({
+      components: [ContentMarkdown],
+    })
+    page.win.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      text: () => Promise.resolve(md),
+    })
+    await page.setContent(
+      `<n-content-markdown live-examples src="xss.md"></n-content-markdown>`,
+    )
+    await page.waitForChanges()
+
+    const body = page.root?.querySelector('.live-example-body')
+    expect(body).not.toBeNull()
+    expect(body?.querySelector('n-app')).toBeNull()
+    expect(body?.querySelector('n-data')).toBeNull()
+    expect(body?.querySelector('iframe')).toBeNull()
+
+    const scripts = body?.querySelectorAll('script')
+    expect(scripts?.length).toBe(1)
+    expect(scripts?.[0]?.getAttribute('type')).toBe('application/json')
+
+    const img = body?.querySelector('img')
+    expect(img?.hasAttribute('onerror')).toBe(false)
+    expect(img?.getAttribute('alt')).toBe('avatar')
+
+    const unsafeLink = body?.querySelector('#unsafe-link')
+    expect(unsafeLink?.hasAttribute('href')).toBe(false)
+
+    const safeLink = body?.querySelector('#safe-link')
+    expect(safeLink?.getAttribute('href')).toBe('/components')
+
+    const innerTpl = body?.querySelector(
+      'n-content-template > template',
+    ) as HTMLTemplateElement | null
+    expect(innerTpl?.innerHTML).toBe('<button>{{data:role}}</button>')
+
+    page.root?.remove()
+  })
 })

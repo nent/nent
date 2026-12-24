@@ -216,11 +216,14 @@ export class ContentMarkdown {
     if (content == null) return null
 
     const div = document.createElement('div')
+    const remarkableSrc = getRemarkableSrc(
+      this.remarkableSrc,
+      this.remarkableVersion,
+    )
     div.innerHTML =
-      (await renderMarkdown(
-        content,
-        getRemarkableSrc(this.remarkableSrc, this.remarkableVersion),
-      )) || ''
+      (await (this.liveExamples
+        ? renderMarkdown(content, remarkableSrc, true)
+        : renderMarkdown(content, remarkableSrc))) || ''
     div.className = this.contentClass
     if (this.liveExamples) prepareLiveExamples(div)
     if (commonState.elementsEnabled)
