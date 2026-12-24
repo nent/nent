@@ -211,4 +211,75 @@ describe('n-view-not-found', () => {
     page.body.querySelector('n-view-not-found')!.remove()
     page.root!.remove()
   })
+
+  test('waits for views in remote content before it reports a missing page', async () => {
+    const page = await newSpecPage({
+      components: [ViewRouter, View, ViewNotFound],
+      url: 'http://test/remote/child',
+    })
+    let respond!: () => void
+    page.win.fetch = jest.fn().mockImplementation(
+      () =>
+        new Promise(resolve => {
+          respond = () =>
+            resolve({
+              status: 200,
+              text: async () =>
+                `<n-view path="/child" page-title="Child"></n-view>`,
+            })
+        }),
+    )
+    // n-views only finishes loading after the response
+    page.setContent(`
+      <n-views>
+        <n-view path="/remote" src="remote.html"></n-view>
+        <n-view-not-found page-title="Lost"></n-view-not-found>
+      </n-views>`)
+    await sleep(50)
+
+    const { router } = routingState
+    const setPageTags = jest.spyOn(router!, 'setPageTags')
+    const notFound = page.body.querySelector('n-view-not-found')!
+    expect(notFound.hasAttribute('hidden')).toBe(true)
+    expect(page.doc.title).not.toBe('Lost')
+
+    respond()
+    await sleep(50)
+    await page.waitForChanges()
+
+    expect(notFound.hasAttribute('hidden')).toBe(true)
+    expect(page.doc.title).toBe('Child')
+    expect(setPageTags).toHaveBeenCalledTimes(1)
+
+    page.root!.remove()
+  })
+
+  test('sets the page tags once for each missing page', async () => {
+    const page = await newSpecPage({
+      components: [ViewRouter, View, ViewNotFound],
+      html: `<n-views>
+        <n-view path="/home" page-title="Home"></n-view>
+        <n-view-not-found page-title="Lost"></n-view-not-found>
+       </n-views>`,
+      url: 'http://test/home',
+    })
+    await page.waitForChanges()
+    const router = routingState.router!
+    const setPageTags = jest.spyOn(router, 'setPageTags')
+    const notFound = page.body.querySelector('n-view-not-found')!
+
+    for (const path of ['/foo', '/bar']) {
+      setPageTags.mockClear()
+      router.goToRoute(path)
+      await page.waitForChanges()
+      await sleep(20)
+      await page.waitForChanges()
+
+      expect(setPageTags).toHaveBeenCalledTimes(1)
+      expect(page.doc.title).toBe('Lost')
+      expect(notFound.hasAttribute('hidden')).toBe(false)
+    }
+
+    page.root!.remove()
+  })
 })

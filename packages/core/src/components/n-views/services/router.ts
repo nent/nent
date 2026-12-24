@@ -49,7 +49,9 @@ export class RouterService {
   private hasAnnouncedInitialRoute = false
   public startUrl: string | undefined
   /* True until route-change-finish is sent for the current location */
-  private finishPending = true
+  public finishPending = true
+  /* Sets the page tags when no route matches, before route-change-finish is sent */
+  public setNotFoundTags?: () => void
 
   /**
    * It creates a new instance of the NavigationService class
@@ -226,6 +228,7 @@ export class RouterService {
     )
       return
     this.finishPending = false
+    if (!this.hasExactRoute()) this.setNotFoundTags?.()
     this.listener.notifyRouteFinalized(this.location)
   }
 
