@@ -252,6 +252,7 @@ yarn workspace nent run publish
 - **Retrying a failed publish**: Lerna pushes the version commit and tag *before* publishing to npm. If the npm step fails, fix the cause, then run the **`main`** workflow manually with `from-package` to publish the existing version.
 - **npm authentication**: The workflow supports [trusted publishing](https://docs.npmjs.com/trusted-publishers). On npmjs.com, add a GitHub Actions trusted publisher to both `@nent/core` and `@nent/create` with repository `nent/nent` and workflow `main.yml`. Without it, the `NPM_PUBLISH` token is used.
 - **Required secrets**: `NPM_PUBLISH` (npm publish token, unless using trusted publishing) and `GH_PAT` (GitHub token with push/tag permissions for Lerna).
+- **Release notes**: The docs page `/releases` shows the hand-written notes in `tools/docs/src/pages/releases/1.0.md`, followed by every version in the root `CHANGELOG.md`. The docs build generates that history, so new versions appear without extra work.
 - **Canary publish** (maintainer local test):
 
 ```bash

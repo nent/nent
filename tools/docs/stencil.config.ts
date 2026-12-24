@@ -2,6 +2,10 @@ import { Config } from '@stencil/core'
 import { postcss } from '@stencil/postcss'
 import { sass } from '@stencil/sass'
 import purgecss from '@fullhuman/postcss-purgecss'
+import { writeReleaseHistory } from './.build/release-history'
+
+// Every kind of docs build copies this page, so write it before they start
+writeReleaseHistory()
 
 const config: Config = {
   namespace: 'docs',
