@@ -54,6 +54,7 @@ export class ContentShow {
   }
 
   async componentWillRender() {
+    this.routeSubscription.renderStarted()
     this.dataSubscription.renderStarted()
     if (commonState.dataEnabled) {
       const { evaluatePredicate } =
@@ -64,6 +65,7 @@ export class ContentShow {
 
   componentDidRender() {
     this.dataSubscription.renderFinished()
+    this.routeSubscription.renderFinished()
   }
 
   disconnectedCallback() {

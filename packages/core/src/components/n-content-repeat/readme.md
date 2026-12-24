@@ -205,4 +205,4 @@ Embed an inline JSON array inside a child `<script type="application/json">` tag
 
 ----------------------------------------------
 
-NENT v0.11.0 - Copyright 2022 [all rights reserved]
+NENT v0.11.1 - Copyright 2022 [all rights reserved]

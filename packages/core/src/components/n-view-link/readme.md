@@ -208,4 +208,4 @@ graph TD;
 
 ----------------------------------------------
 
-NENT v0.11.0 - Copyright 2022 [all rights reserved]
+NENT v0.11.1 - Copyright 2022 [all rights reserved]

@@ -9,14 +9,16 @@ import {
 } from '@stencil/core'
 
 import {
-  commonState,
   CommonStateSubscriber,
   debugIf,
   slugify,
 } from '../../services/common'
 import { warn } from '../../services/common/logging'
 import { replaceHtmlInElement } from '../../services/content/elements'
-import { resolveRemoteContentElement } from '../../services/content/remote'
+import {
+  hasUnresolvedTokens,
+  resolveRemoteContentElement,
+} from '../../services/content/remote'
 import { DATA_EVENTS } from '../../services/data/interfaces'
 import { MatchResults } from '../n-views/services/interfaces'
 import { routingState } from '../n-views/services/state'
@@ -44,7 +46,8 @@ import { markVisit } from './services/visits'
   shadow: true,
 })
 export class View implements IView {
-  private dataSubscription!: CommonStateSubscriber
+  private dataSubscription?: CommonStateSubscriber
+  private loadedMatch?: MatchResults | null
 
   @Element() el!: HTMLNViewElement
   @State() match: MatchResults | null = null
@@ -166,6 +169,11 @@ export class View implements IView {
     }
   }
 
+  /** Only the content is updated, the route was already entered */
+  private get isRefresh() {
+    return this.match != null && this.match === this.loadedMatch
+  }
+
   private get parent() {
     return this.el.parentElement?.closest('n-view') || null
   }
@@ -206,17 +214,36 @@ export class View implements IView {
       },
     )
 
-    if (commonState.dataEnabled && this.resolveTokens) {
-      this.dataSubscription = new CommonStateSubscriber(
-        this,
-        'dataEnabled',
-        DATA_EVENTS.DataChanged,
-      )
-    }
+    // Prompts can have conditions, so every view needs to know about data
+    this.dataSubscription = new CommonStateSubscriber(
+      this,
+      'dataEnabled',
+      this.resolveTokens ? DATA_EVENTS.DataChanged : undefined,
+    )
   }
 
   async componentWillRender() {
     debugIf(this.debug, `n-view: ${this.path} will render`)
+
+    // Content from before data was enabled can have unresolved tokens
+    if (this.dataSubscription?.renderStarted()) {
+      if (
+        hasUnresolvedTokens(
+          this.src,
+          this.srcElement,
+          this.resolveTokens,
+        )
+      )
+        this.srcElement = null
+      if (
+        hasUnresolvedTokens(
+          this.contentSrc,
+          this.contentElement,
+          this.resolveTokens,
+        )
+      )
+        this.contentElement = null
+    }
 
     if (this.match) {
       debugIf(this.debug, `n-view: ${this.path} route is matched `)
@@ -309,6 +336,15 @@ export class View implements IView {
     if (!this.route?.match?.isExact) {
       this.contentElement?.remove()
       if (this.noCache) this.contentElement = null
+    }
+
+    const isRefresh = this.isRefresh
+    this.loadedMatch = this.match
+    this.dataSubscription?.renderFinished()
+
+    if (isRefresh) {
+      this.route?.refreshContent()
+      return
     }
     await this.route?.loadCompleted()
     if (this.srcElement) this.route?.sourceLoaded()

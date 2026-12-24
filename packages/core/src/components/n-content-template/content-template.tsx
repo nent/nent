@@ -136,6 +136,7 @@ export class ContentTemplate {
   }
 
   async componentWillRender() {
+    this.routeSubscription.renderStarted()
     this.dataSubscription.renderStarted()
     let shouldRender = !this.deferLoad
     if (shouldRender && this.when && commonState.dataEnabled) {
@@ -249,6 +250,7 @@ export class ContentTemplate {
 
   componentDidRender() {
     this.dataSubscription.renderFinished()
+    this.routeSubscription.renderFinished()
   }
 
   disconnectedCallback() {
