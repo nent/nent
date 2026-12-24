@@ -164,4 +164,4 @@ Save user profile fields and UI preferences across browser sessions by nesting f
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.11.0 - Copyright 2022 [all rights reserved]

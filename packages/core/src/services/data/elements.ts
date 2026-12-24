@@ -1,106 +1,96 @@
 /* istanbul ignore file */
 
-import { evaluatePredicate } from './expressions'
 import { hasToken, resolveTokens } from './tokens'
 
-/**
- * It resolves all the child elements of the given element that have an x-* attribute
- * @param {HTMLElement} element - The element to resolve the attributes for.
- */
-export function resolveChildElementXAttributes(element: HTMLElement) {
-  resolveChildXHideWhenAttributes(element)
-  resolveChildXShowWhenAttributes(element)
-  resolveChildXClassWhenAttributes(element)
-  resolveChildXValueFromAttributes(element)
+let evaluatePredicatePromise: Promise<
+  typeof import('./expressions')['evaluatePredicate']
+> | null = null
+
+function getEvaluatePredicate() {
+  if (!evaluatePredicatePromise) {
+    evaluatePredicatePromise = import('./expressions').then(
+      mod => mod.evaluatePredicate,
+    )
+  }
+  return evaluatePredicatePromise
 }
 
+const REACTIVE_ATTR_SELECTOR =
+  '[n-hide-when],[n-show-when],[n-class-when],[n-value-from]'
+
 /**
- * It finds all the elements with the `n-hide-when` attribute and resolves them
- * @param {Element} element - The element to resolve the attribute on.
+ * Resolves all descendant elements carrying reactive `n-*` data attributes in a single DOM pass.
+ * Lazily loads the expression evaluator only when predicate attributes are actually present.
  */
-export function resolveChildXHideWhenAttributes(element: Element) {
-  element.querySelectorAll('[n-hide-when]').forEach(async el => {
-    await resolveXHideWhenAttribute(el)
+export function resolveChildElementXAttributes(element: HTMLElement) {
+  const matches = element.querySelectorAll(REACTIVE_ATTR_SELECTOR)
+  if (!matches.length) return
+
+  matches.forEach(el => {
+    if (el.hasAttribute('n-hide-when')) {
+      void resolveXHideWhenAttribute(el)
+    }
+    if (el.hasAttribute('n-show-when')) {
+      void resolveXShowWhenAttribute(el)
+    }
+    if (el.hasAttribute('n-class-when')) {
+      void resolveXClassWhenAttribute(el)
+    }
+    if (el.hasAttribute('n-value-from')) {
+      void resolveXValueFromAttribute(el)
+    }
   })
 }
 
-/**
- * It evaluates the expression in the `n-hide-when` attribute and sets the `hidden` attribute on the
- * element if the expression evaluates to `true`
- * @param {Element} element - The element to resolve the attribute on.
- * @returns A function that takes an element as an argument.
- */
+export function resolveChildXHideWhenAttributes(element: Element) {
+  element.querySelectorAll('[n-hide-when]').forEach(el => {
+    void resolveXHideWhenAttribute(el)
+  })
+}
+
 export async function resolveXHideWhenAttribute(element: Element) {
   const expression = element.getAttribute('n-hide-when')
   if (!expression) return
+  const evaluatePredicate = await getEvaluatePredicate()
   const hide = await evaluatePredicate(expression)
   element.toggleAttribute('hidden', hide)
 }
 
-/**
- * It resolves the `n-show-when` attribute of all child elements of the given element
- * @param {Element} element - The element to resolve the n-show-when attribute on.
- */
 export function resolveChildXShowWhenAttributes(element: Element) {
-  element.querySelectorAll('[n-show-when]').forEach(async el => {
-    await resolveXShowWhenAttribute(el)
+  element.querySelectorAll('[n-show-when]').forEach(el => {
+    void resolveXShowWhenAttribute(el)
   })
 }
 
-/**
- * It evaluates the expression in the `n-show-when` attribute and sets the `hidden` attribute on the
- * element if the expression evaluates to `false`
- * @param {Element} element - The element that has the n-show-when attribute.
- * @returns A function that takes an element as an argument.
- */
 export async function resolveXShowWhenAttribute(element: Element) {
   const expression = element.getAttribute('n-show-when')
   if (!expression) return
+  const evaluatePredicate = await getEvaluatePredicate()
   const show = await evaluatePredicate(expression)
   element.toggleAttribute('hidden', !show)
 }
 
-/**
- * It resolves the `n-class-when` attribute on all child elements of the given element
- * @param {Element} element - The element to resolve the attribute on.
- */
 export function resolveChildXClassWhenAttributes(element: Element) {
-  element.querySelectorAll('[n-class-when]').forEach(async el => {
-    await resolveXClassWhenAttribute(el)
+  element.querySelectorAll('[n-class-when]').forEach(el => {
+    void resolveXClassWhenAttribute(el)
   })
 }
 
-/**
- * It evaluates the expression in the `n-class-when` attribute, and if the result is truthy, it adds
- * the class name in the `n-class` attribute to the element
- * @param {Element} element - The element that the attribute is on.
- * @returns A function that takes an element as an argument.
- */
 export async function resolveXClassWhenAttribute(element: Element) {
   const expression = element.getAttribute('n-class-when')
   const className = element.getAttribute('n-class')
   if (!expression || !className) return
+  const evaluatePredicate = await getEvaluatePredicate()
   const when = await evaluatePredicate(expression)
   element.classList.toggle(className, when)
 }
 
-/**
- * It finds all elements with the `n-value-from` attribute and calls the `resolveXValueFromAttribute`
- * function on each of them.
- * @param {Element} element - The element to resolve the attribute on.
- */
 export function resolveChildXValueFromAttributes(element: Element) {
-  element.querySelectorAll('[n-value-from]').forEach(async el => {
-    await resolveXValueFromAttribute(el)
+  element.querySelectorAll('[n-value-from]').forEach(el => {
+    void resolveXValueFromAttribute(el)
   })
 }
 
-/**
- * It takes an element, checks if it has an attribute called `n-value-from`, and if it does, it
- * resolves the tokens in the attribute's value and sets the element's `value` attribute to the
- * resolved value
- * @param {Element} element - The element that we're resolving the value for.
- */
 export async function resolveXValueFromAttribute(element: Element) {
   const expression = element.getAttribute('n-value-from')
   if (expression && hasToken(expression)) {

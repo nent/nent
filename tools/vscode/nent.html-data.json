@@ -689,6 +689,10 @@
           "description": "The version of `jsonata` to load at runtime from jsDelivr CDN\nwhen using the `json` filter. Falls back to `<n-data jsonata-version>`\nor `'2.3.3'`. Overridden by `jsonata-src`."
         },
         {
+          "name": "live-examples",
+          "description": "When enabled, fenced `html live` code blocks render a live HTML preview\ncontainer (`.live-example`) directly above their syntax-highlighted source code."
+        },
+        {
           "name": "mermaid-src",
           "description": "Custom script URL for `mermaid` when markdown contains fenced `mermaid`\ndiagram blocks (overrides `mermaid-version`). Useful for self-hosting."
         },
@@ -804,6 +808,10 @@
         "value": "This tag renders a template for each item in the configured array.\nThe item template uses value expressions to insert data from any\ndata provider as well as the item in the array."
       },
       "attributes": [
+        {
+          "name": "cache-items",
+          "description": "Cache the parsed JSON payload from `items-src` in memory across re-renders\nwhen combined with `no-cache` (useful for live client-side filtering of a static JSON catalog)."
+        },
         {
           "name": "debug",
           "description": "Turn on debug statements for load, update and render events."

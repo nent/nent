@@ -157,4 +157,4 @@ Use `route-match` with a regular expression to match multiple routes or path pat
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.11.0 - Copyright 2022 [all rights reserved]

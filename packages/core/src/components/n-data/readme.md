@@ -183,4 +183,4 @@ Register a custom JavaScript `IDataProvider` (implementing `get(key)` and an opt
 
 ----------------------------------------------
 
-NENT v0.10.9 - Copyright 2022 [all rights reserved]
+NENT v0.11.0 - Copyright 2022 [all rights reserved]

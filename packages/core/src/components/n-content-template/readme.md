@@ -50,12 +50,12 @@ Use the `text` attribute to inject inline values from any registered [`<n-data>`
 
 #### Child `<template>` with Host `data-*` Attributes
 
-```html
+```html live
 <n-content-template data-greeting="Welcome back" data-role="Editor">
   <template>
     <div class="profile-banner">
-      <h2>{{data:greeting}}, {{session:name?Friend}}</h2>
-      <span class="pill">{{data:role}}</span>
+      <strong>{{data:greeting}}, {{storage:name?Friend}}</strong>
+      <span class="badge bg-secondary ms-2">{{data:role}}</span>
     </div>
   </template>
 </n-content-template>
@@ -150,7 +150,7 @@ Total: $39
 
 Provide structured inline JSON data via a child `<script type="application/json">` tag and bind top-level or nested properties with `{{data:...}}` tokens—including optional fallback values using `?default`.
 
-```html
+```html live
 <n-content-template>
   <script type="application/json">
     {
@@ -163,9 +163,9 @@ Provide structured inline JSON data via a child `<script type="application/json"
   </script>
   <template>
     <article class="profile-card">
-      <h2>{{data:name}} ({{data:age}})</h2>
-      <p>Department: {{data:team.department}}</p>
-      <p>Title: {{data:team.title?Team Member}}</p>
+      <h4>{{data:name}} ({{data:age}})</h4>
+      <p class="mb-1">Department: {{data:team.department}}</p>
+      <p class="mb-0">Title: {{data:team.title?Team Member}}</p>
     </article>
   </template>
 </n-content-template>
@@ -219,4 +219,4 @@ Fetch a JSON object from a REST endpoint with `src`, optionally reshape or aggre
 
 ----------------------------------------------
 
-NENT v0.10.9 - Copyright 2022 [all rights reserved]
+NENT v0.11.0 - Copyright 2022 [all rights reserved]

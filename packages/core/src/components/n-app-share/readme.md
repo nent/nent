@@ -25,13 +25,13 @@ to share a title, text, and URL using native share targets.
 
 Wrap any button or label inside `<n-app-share>` with explicit `headline`, `text`, and `url` attributes to open the device's native share sheet when clicked.
 
-```html
+```html live
 <n-app-share
   headline="Check out NENT"
   text="Functional web components to super-charge your HTML."
   url="https://nent.dev"
 >
-  <button type="button">Share this page</button>
+  <button type="button" class="btn btn-sm btn-primary">Share this page</button>
 </n-app-share>
 ```
 
@@ -196,4 +196,4 @@ Type: `Promise<void>`
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.11.0 - Copyright 2022 [all rights reserved]

@@ -1,6 +1,9 @@
 /* istanbul ignore file */
 
-import { createStore, ObservableMap } from '@stencil/store'
+import {
+  createStore,
+  ObservableMap,
+} from '../../../services/common/store'
 
 class StateModel {
   storageProvider!: string

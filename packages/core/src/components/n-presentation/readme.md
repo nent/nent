@@ -209,4 +209,4 @@ Use `<n-action-activator activate="at-time-end">` inside `<n-presentation>` to t
 
 ----------------------------------------------
 
-NENT v0.10.8 - Copyright 2022 [all rights reserved]
+NENT v0.11.0 - Copyright 2022 [all rights reserved]
