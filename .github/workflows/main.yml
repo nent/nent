@@ -119,6 +119,8 @@ jobs:
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   # The packages are published in parallel, so one can fail without the other
+  # npm trusted publishing needs no token. Don't set registry-url in setup-node:
+  # it adds an .npmrc that expects one, and yarn fails without it.
   publish-core:
     name: Publish @nent/core
     needs: version
@@ -137,7 +139,6 @@ jobs:
         name: setup-node
         with:
           node-version: '22.x'
-          registry-url: 'https://registry.npmjs.org'
       - name: cached
         id: cache
         uses: actions/cache@v6
@@ -156,8 +157,6 @@ jobs:
       - name: publish
         id: publish
         run: bash .github/scripts/publish-package.sh packages/core
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH }}
 
   publish-create:
     name: Publish @nent/create
@@ -177,13 +176,10 @@ jobs:
         name: setup-node
         with:
           node-version: '22.x'
-          registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false
       - name: publish
         id: publish
         run: bash .github/scripts/publish-package.sh packages/create
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH }}
 
   # Optional, it can't fail the release. It waits for npm to show the packages.
   metadata:
