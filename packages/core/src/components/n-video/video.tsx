@@ -15,12 +15,26 @@ import {
   ITimer,
 } from '../n-presentation/services/interfaces'
 import { VideoActionListener } from './services/actions'
+import {
+  createEmbeddedPlayer,
+  EmbeddedPlayer,
+  findPlayerElement,
+  MediaPlayer,
+} from './services/embeds'
 import { VideoTimer } from './services/timer'
+
+const DEFAULT_TARGET = 'video'
+const DEFAULT_READY = 'ready'
+const READY_EVENTS = ['loadedmetadata', 'canplay']
+
 /**
- * This element wraps a native `<video>` or Video.js 10 (`<video-player>`)
- * element so it can act as a presentation timing source for `<n-presentation>`
- * and respond to video actions (`play`, `pause`, `resume`, and `mute`) on the
- * `video` action topic.
+ * This element wraps the video player of your choice, so it can act as a
+ * presentation timing source for `<n-presentation>` and respond to video
+ * actions (`play`, `pause`, `resume`, and `mute`) on the `video` action topic.
+ *
+ * The player can be a native `<video>`, a YouTube or Vimeo `<iframe>`, or any
+ * element with the media element API, such as `<youtube-video>`,
+ * `<vimeo-video>` or Video.js 10.
  *
  * When a `<video-player>` child is present (or `videojs`, `videojs-version`, or
  * `videojs-src` is configured), `<n-video>` automatically loads Video.js 10 at
@@ -40,10 +54,11 @@ export class NVideo implements IElementTimer {
   @Element() el!: HTMLNVideoElement
 
   /**
-   * CSS selector for the child media element that emits time-update,
-   * ready, and ended events.
+   * CSS selector for the child player that emits time-update, ready, and
+   * ended events. By default, the first `<video>`, YouTube or Vimeo
+   * `<iframe>`, or other player element is used.
    */
-  @Prop() targetElement: string = 'video'
+  @Prop() targetElement: string = DEFAULT_TARGET
 
   /**
    * The DOM event name emitted when playback time updates.
@@ -53,11 +68,9 @@ export class NVideo implements IElementTimer {
 
   /**
    * The DOM event name emitted when the media element is ready for playback.
-   * For native `<video>` elements, use `loadedmetadata` or `canplay`.
-   * When wrapping a Video.js 10 `<video-player>`, `loadedmetadata` is also
-   * observed automatically. Default is `ready`.
+   * Default is `ready`, which also observes `loadedmetadata` and `canplay`.
    */
-  @Prop() readyEvent: string = 'ready'
+  @Prop() readyEvent: string = DEFAULT_READY
 
   /**
    * The property name on the target media element that holds the current
@@ -128,11 +141,21 @@ export class NVideo implements IElementTimer {
   })
   ready!: EventEmitter
 
-  private get childVideo(): HTMLMediaElement | null {
-    return this.el.querySelector(this.targetElement)
+  private player: MediaPlayer | null = null
+
+  private findPlayer(): MediaPlayer | null {
+    const element =
+      this.targetElement === DEFAULT_TARGET
+        ? findPlayerElement(this.el)
+        : this.el.querySelector(this.targetElement)
+    if (!element) return null
+    return (
+      createEmbeddedPlayer(element) ||
+      (element as unknown as MediaPlayer)
+    )
   }
 
-  private initializeTimer(video: HTMLMediaElement) {
+  private initializeTimer(video: MediaPlayer) {
     if (this.timer) return
     debugIf(this.debug, `n-video: creating timer`)
     this.timer = new VideoTimer(
@@ -151,19 +174,18 @@ export class NVideo implements IElementTimer {
 
     this.useVideojs = Boolean(
       this.videojs ||
-        this.videojsVersion ||
-        this.videojsSrc ||
-        this.el.querySelector('video-player'),
+      this.videojsVersion ||
+      this.videojsSrc ||
+      this.el.querySelector('video-player'),
     )
 
-    const video = this.childVideo
+    const video = (this.player = this.findPlayer())
     if (video == null) {
-      warn(`n-video: no child video element was found`)
+      warn(`n-video: no child video player was found`)
     } else {
       const readyEvents = new Set<string>([this.readyEvent])
-      if (this.useVideojs && this.readyEvent === 'ready') {
-        readyEvents.add('loadedmetadata')
-        readyEvents.add('canplay')
+      if (this.readyEvent === DEFAULT_READY) {
+        READY_EVENTS.forEach(e => readyEvents.add(e))
       }
 
       readyEvents.forEach(eventName => {
@@ -192,14 +214,12 @@ export class NVideo implements IElementTimer {
   }
 
   componentDidLoad() {
-    const video = this.childVideo
+    const video = this.player
     if (
       video &&
       !this.timer &&
       video.readyState >= 1 &&
-      (this.useVideojs ||
-        this.readyEvent === 'loadedmetadata' ||
-        this.readyEvent === 'canplay')
+      [DEFAULT_READY, ...READY_EVENTS].includes(this.readyEvent)
     ) {
       this.initializeTimer(video)
     }
@@ -227,5 +247,6 @@ export class NVideo implements IElementTimer {
     this.readyDisposers = []
     this.listener?.destroy()
     this.timer?.destroy()
+    if (this.player instanceof EmbeddedPlayer) this.player.destroy()
   }
 }

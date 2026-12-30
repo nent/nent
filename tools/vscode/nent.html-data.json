@@ -1278,7 +1278,7 @@
       "name": "n-video",
       "description": {
         "kind": "markdown",
-        "value": "This element wraps a native `<video>` or Video.js 10 (`<video-player>`)\nelement so it can act as a presentation timing source for `<n-presentation>`\nand respond to video actions (`play`, `pause`, `resume`, and `mute`) on the\n`video` action topic.\n\nWhen a `<video-player>` child is present (or `videojs`, `videojs-version`, or\n`videojs-src` is configured), `<n-video>` automatically loads Video.js 10 at\nruntime from jsDelivr CDN (`@videojs/cdn`)."
+        "value": "This element wraps the video player of your choice, so it can act as a\npresentation timing source for `<n-presentation>` and respond to video\nactions (`play`, `pause`, `resume`, and `mute`) on the `video` action topic.\n\nThe player can be a native `<video>`, a YouTube or Vimeo `<iframe>`, or any\nelement with the media element API, such as `<youtube-video>`,\n`<vimeo-video>` or Video.js 10.\n\nWhen a `<video-player>` child is present (or `videojs`, `videojs-version`, or\n`videojs-src` is configured), `<n-video>` automatically loads Video.js 10 at\nruntime from jsDelivr CDN (`@videojs/cdn`)."
       },
       "attributes": [
         {
@@ -1295,11 +1295,11 @@
         },
         {
           "name": "ready-event",
-          "description": "The DOM event name emitted when the media element is ready for playback.\nFor native `<video>` elements, use `loadedmetadata` or `canplay`.\nWhen wrapping a Video.js 10 `<video-player>`, `loadedmetadata` is also\nobserved automatically. Default is `ready`."
+          "description": "The DOM event name emitted when the media element is ready for playback.\nDefault is `ready`, which also observes `loadedmetadata` and `canplay`."
         },
         {
           "name": "target-element",
-          "description": "CSS selector for the child media element that emits time-update,\nready, and ended events."
+          "description": "CSS selector for the child player that emits time-update, ready, and\nended events. By default, the first `<video>`, YouTube or Vimeo\n`<iframe>`, or other player element is used."
         },
         {
           "name": "time-event",

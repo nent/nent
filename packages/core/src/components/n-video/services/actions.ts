@@ -1,5 +1,6 @@
 import { EventAction } from '../../../services/actions/interfaces'
 import { debugIf, IEventEmitter } from '../../../services/common'
+import { MediaPlayer } from './embeds'
 import {
   VIDEO_COMMANDS,
   VIDEO_EVENTS,
@@ -11,7 +12,7 @@ import {
 export class VideoActionListener {
   private disposeHandle: () => void
   constructor(
-    private childVideo: HTMLMediaElement,
+    private childVideo: MediaPlayer,
     private eventBus: IEventEmitter,
     private actionBus: IEventEmitter,
     private debug: boolean,

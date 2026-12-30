@@ -16,10 +16,13 @@
 
 ## Overview
 
-This element wraps a native `<video>` or Video.js 10 (`<video-player>`)
-element so it can act as a presentation timing source for `<n-presentation>`
-and respond to video actions (`play`, `pause`, `resume`, and `mute`) on the
-`video` action topic.
+This element wraps the video player of your choice, so it can act as a
+presentation timing source for `<n-presentation>` and respond to video
+actions (`play`, `pause`, `resume`, and `mute`) on the `video` action topic.
+
+The player can be a native `<video>`, a YouTube or Vimeo `<iframe>`, or any
+element with the media element API, such as `<youtube-video>`,
+`<vimeo-video>` or Video.js 10.
 
 When a `<video-player>` child is present (or `videojs`, `videojs-version`, or
 `videojs-src` is configured), `<n-video>` automatically loads Video.js 10 at
@@ -29,13 +32,13 @@ runtime from jsDelivr CDN (`@videojs/cdn`).
 
 ### Basic
 
-Wrap a native `<video>` (or compatible media player element) inside `<n-video>` to drive `<n-presentation>` timed elements and control playback through the `video` action topic (`play`, `pause`, `resume`, `mute`).
+Wrap the video player of your choice inside `<n-video>` to drive `<n-presentation>` timed elements and control playback through the `video` action topic (`play`, `pause`, `resume`, `mute`).
 
 ```html
 <n-elements></n-elements>
 
 <n-presentation>
-  <n-video ready-event="canplay">
+  <n-video>
     <video controls crossorigin="anonymous">
       <source
         src="/media/lightshow.webm"
@@ -151,6 +154,40 @@ Trigger actions at specific video timestamps with `<n-action-activator activate=
 ```
 
 
+### With Other Players
+
+Any element that has the `play()` and `pause()` methods, the `currentTime`, `duration` and `muted` properties, and the `timeupdate`, `loadedmetadata` and `ended` events of a native `<video>` works inside `<n-video>`. For example, the [`<youtube-video>`](https://www.npmjs.com/package/youtube-video-element) element:
+
+```html
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/youtube-video-element@1/+esm"
+></script>
+
+<n-video>
+  <youtube-video
+    controls
+    src="https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+  ></youtube-video>
+</n-video>
+```
+
+If your player uses other names, set them. Use `target-element` when `<n-video>` contains more than one player:
+
+```html
+<n-video
+  target-element="my-player"
+  ready-event="player-ready"
+  time-event="progress"
+  time-property="position"
+  duration-property="length"
+  end-event="finished"
+>
+  <my-player></my-player>
+</n-video>
+```
+
+
 ### With Video.js
 
 Wrap a [Video.js 10](https://videojs.org) `<video-player>` inside `<n-video>` to automatically load `@videojs/cdn` at runtime (only when used) and bind its native `<video>` timeline to `<n-presentation>`.
@@ -193,23 +230,65 @@ You can also choose another `@videojs/cdn` preset with `videojs-skin` (`video`, 
 ```
 
 
+### With Youtube and Vimeo
+
+Place a YouTube or Vimeo embed inside `<n-video>`. Its time drives `<n-presentation>`, and the `video` actions control it, the same as any other player. No extra scripts are loaded.
+
+```html
+<n-elements></n-elements>
+<n-presentation>
+  <n-video>
+    <iframe
+      width="560"
+      height="315"
+      src="https://www.youtube.com/embed/aqz-KE-bpKQ"
+      title="Big Buck Bunny"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+  </n-video>
+
+  <div hidden n-in-time="3" n-out-time="6">
+    <p>This content appears from 3 to 6 seconds.</p>
+  </div>
+</n-presentation>
+```
+
+For Vimeo, use its embed URL:
+
+```html
+<n-video>
+  <iframe
+    width="560"
+    height="315"
+    src="https://player.vimeo.com/video/32001208"
+    title="Earth"
+    allow="autoplay; fullscreen; picture-in-picture"
+    allowfullscreen
+  ></iframe>
+</n-video>
+```
+
+Browsers can block a `play` action until the visitor interacts with the page or the player.
+
+
 
 ## Properties
 
-| Property             | Attribute           | Description                                                                                                                                                                                                                                                   | Type                                                                                 | Default         |
-| -------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | --------------- |
-| `debug`              | `debug`             | Enable debug logging for video timer and action events.                                                                                                                                                                                                       | `boolean`                                                                            | `false`         |
-| `durationProperty`   | `duration-property` | The property name on the target media element that holds the total duration in seconds. Default is `duration`.                                                                                                                                                | `string`                                                                             | `'duration'`    |
-| `endEvent`           | `end-event`         | The DOM event name emitted when media playback ends. Default is `ended`.                                                                                                                                                                                      | `string`                                                                             | `'ended'`       |
-| `readyEvent`         | `ready-event`       | The DOM event name emitted when the media element is ready for playback. For native `<video>` elements, use `loadedmetadata` or `canplay`. When wrapping a Video.js 10 `<video-player>`, `loadedmetadata` is also observed automatically. Default is `ready`. | `string`                                                                             | `'ready'`       |
-| `targetElement`      | `target-element`    | CSS selector for the child media element that emits time-update, ready, and ended events.                                                                                                                                                                     | `string`                                                                             | `'video'`       |
-| `timeEvent`          | `time-event`        | The DOM event name emitted when playback time updates. Default is `timeupdate`.                                                                                                                                                                               | `string`                                                                             | `'timeupdate'`  |
-| `timeProperty`       | `time-property`     | The property name on the target media element that holds the current playback time in seconds. Default is `currentTime`.                                                                                                                                      | `string`                                                                             | `'currentTime'` |
-| `timer` _(required)_ | --                  | Normalized `ITimer` instance created once the target media element emits its ready event.                                                                                                                                                                     | `ITimer`                                                                             | `undefined`     |
-| `videojs`            | `videojs`           | Load Video.js 10 (`@videojs/cdn`) at runtime from jsDelivr CDN. Enabled automatically when a `<video-player>` child or `videojs-version` / `videojs-src` attribute is present.                                                                                | `boolean`                                                                            | `false`         |
-| `videojsSkin`        | `videojs-skin`      | The `@videojs/cdn` v10 bundle preset to load when using `videojs-version`: `'video'` (default skin), `'video-neutral'`, `'video-compat'`, `'video-scaffold'`, or `'video-player'` (unstyled player only).                                                     | `"video"`, `"video-compat"`, `"video-neutral"`, `"video-player"`, `"video-scaffold"` | `'video'`       |
-| `videojsSrc`         | `videojs-src`       | Custom ES module script URL for Video.js 10 (overrides `videojs-version` and `videojs-skin`). Useful for self-hosting or custom CDN paths.                                                                                                                    | `string`, `undefined`                                                                | `undefined`     |
-| `videojsVersion`     | `videojs-version`   | The exact version of `@videojs/cdn` (Video.js 10) to load at runtime from jsDelivr CDN when Video.js is enabled. Defaults to `'10.10.0'`. Overridden by `videojs-src`.                                                                                        | `string`, `undefined`                                                                | `undefined`     |
+| Property             | Attribute           | Description                                                                                                                                                                                               | Type                                                                                 | Default         |
+| -------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | --------------- |
+| `debug`              | `debug`             | Enable debug logging for video timer and action events.                                                                                                                                                   | `boolean`                                                                            | `false`         |
+| `durationProperty`   | `duration-property` | The property name on the target media element that holds the total duration in seconds. Default is `duration`.                                                                                            | `string`                                                                             | `'duration'`    |
+| `endEvent`           | `end-event`         | The DOM event name emitted when media playback ends. Default is `ended`.                                                                                                                                  | `string`                                                                             | `'ended'`       |
+| `readyEvent`         | `ready-event`       | The DOM event name emitted when the media element is ready for playback. Default is `ready`, which also observes `loadedmetadata` and `canplay`.                                                          | `string`                                                                             | `'ready'`       |
+| `targetElement`      | `target-element`    | CSS selector for the child player that emits time-update, ready, and ended events. By default, the first `<video>`, YouTube or Vimeo `<iframe>`, or other player element is used.                         | `string`                                                                             | `'video'`       |
+| `timeEvent`          | `time-event`        | The DOM event name emitted when playback time updates. Default is `timeupdate`.                                                                                                                           | `string`                                                                             | `'timeupdate'`  |
+| `timeProperty`       | `time-property`     | The property name on the target media element that holds the current playback time in seconds. Default is `currentTime`.                                                                                  | `string`                                                                             | `'currentTime'` |
+| `timer` _(required)_ | --                  | Normalized `ITimer` instance created once the target media element emits its ready event.                                                                                                                 | `ITimer`                                                                             | `undefined`     |
+| `videojs`            | `videojs`           | Load Video.js 10 (`@videojs/cdn`) at runtime from jsDelivr CDN. Enabled automatically when a `<video-player>` child or `videojs-version` / `videojs-src` attribute is present.                            | `boolean`                                                                            | `false`         |
+| `videojsSkin`        | `videojs-skin`      | The `@videojs/cdn` v10 bundle preset to load when using `videojs-version`: `'video'` (default skin), `'video-neutral'`, `'video-compat'`, `'video-scaffold'`, or `'video-player'` (unstyled player only). | `"video"`, `"video-compat"`, `"video-neutral"`, `"video-player"`, `"video-scaffold"` | `'video'`       |
+| `videojsSrc`         | `videojs-src`       | Custom ES module script URL for Video.js 10 (overrides `videojs-version` and `videojs-skin`). Useful for self-hosting or custom CDN paths.                                                                | `string`, `undefined`                                                                | `undefined`     |
+| `videojsVersion`     | `videojs-version`   | The exact version of `@videojs/cdn` (Video.js 10) to load at runtime from jsDelivr CDN when Video.js is enabled. Defaults to `'10.10.0'`. Overridden by `videojs-src`.                                    | `string`, `undefined`                                                                | `undefined`     |
 
 
 ## Events
@@ -234,4 +313,4 @@ graph TD;
 
 ----------------------------------------------
 
-NENT v0.11.1 - Copyright 2022 [all rights reserved]
+NENT v1.0.0 - Copyright 2022 [all rights reserved]

@@ -23,6 +23,18 @@ describe('n-video', () => {
     page.root?.remove()
   })
 
+  it('starts the timer of a plain video, without configuration', async () => {
+    const page = await newSpecPage({
+      components: [NVideo],
+      html: `<n-video><video></video></n-video>`,
+    })
+    page.root
+      ?.querySelector('video')
+      ?.dispatchEvent(new CustomEvent('loadedmetadata'))
+    expect((page.root as HTMLNVideoElement).timer).toBeDefined()
+    page.root?.remove()
+  })
+
   it('auto-loads Video.js 10 from jsDelivr when wrapping <video-player>', async () => {
     const page = await newSpecPage({
       components: [NVideo],
