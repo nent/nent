@@ -1,6 +1,6 @@
 # Session Action Listener
 
-The Session Action Listener can write or delete cookie data.
+The Session Action Listener writes data to session storage.
 
 ## Topic: `session`
 
@@ -18,7 +18,7 @@ The Session Action Listener can write or delete cookie data.
 
 ### `set-data`
 
-This command sets the experience data
+This command sets data in session storage.
 
 Arguments:
 
@@ -35,21 +35,16 @@ Arguments:
 </n-action-activator>
 ```
 
-### `remove-data`
+### Clear a value
 
-This command sets the data in session.
-
-Arguments:
-
-- **(key:value)[]**\
-  All other key-values pairs will be passed to the data provider.
+There is no command to remove data. To clear a value, send `set-data` with an empty value. Expressions treat it as not set.
 
 ```html
 <n-action-activator activate="...">
   <n-action
     topic="session"
-    command="remove-data"
-    data-(key)="(value)"
+    command="set-data"
+    data-(key)=""
   ></n-action>
 </n-action-activator>
 ```

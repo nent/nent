@@ -7,9 +7,9 @@
     onchange="sessionStorage.setItem('favorite', this.value)"
     value-from="{{session:favorite}}" />
   <footer>
-    <a slot="start"
-      class="btn btn-secondary"
-      n-back> ⯇ Back </a>
+    <n-view-link-back slot="start"
+      link-class="btn btn-secondary"
+      text="⯇ Back"></n-view-link-back>
     <a slot="end"
       href=".."
       class="btn btn-secondary"> Next ⯈ </a>

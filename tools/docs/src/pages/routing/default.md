@@ -1,6 +1,5 @@
 ```html
 <n-views
-  app-title="My HTML App"
   start-path="/home">
   <header>
     <!-- visible to all pages -->

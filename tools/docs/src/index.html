@@ -811,7 +811,7 @@
               page-title="Custom Selection"
               page-description="A demo prompt that collects a favorite food to show how data-driven routes work."
               content-src="/pages/routing/dynamic/custom.html"
-              when="!{{storage:favorite}}">
+              visit="optional">
             </n-view-prompt>
             <n-view path="/routing/dynamic/item/:item"
               page-title="Data Route: {{route:item}}"
@@ -920,7 +920,6 @@
           <n-view path="/audio/controls"
             page-title="Controls"
             page-description="Control audio playback with the built-in player or with your own buttons and NENT actions."
-            resolve-tokens
             content-src="/pages/audio/controls.html">
           </n-view>
           <n-view path="/audio/music"
