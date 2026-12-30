@@ -40,6 +40,18 @@ async function fetchRegistryVersionWithRetry(name, version, attempts = 40, delay
   throw new Error(`Timed out waiting for ${name}@${version} metadata on ${REGISTRY_URL}`)
 }
 
+// The details of a new version can show up before its tarball does
+async function fetchTarballWithRetry(url, attempts = 20, delayMs = 15000) {
+  for (let i = 1; ; i++) {
+    const res = await fetch(url)
+    if (res.ok) return Buffer.from(await res.arrayBuffer())
+    if (res.status !== 404 || i >= attempts) {
+      throw new Error(`Failed to download tarball ${url}: HTTP ${res.status}`)
+    }
+    await new Promise(r => setTimeout(r, delayMs))
+  }
+}
+
 function setActionOutput(key, value) {
   const outputPath = process.env.GITHUB_OUTPUT
   if (outputPath) {
@@ -79,11 +91,7 @@ async function runPrepare(specs) {
     if (parsedUrl.origin !== REGISTRY_URL) {
       throw new Error(`Unexpected tarball origin for ${target.name}@${target.version}: ${parsedUrl.origin}`)
     }
-    const res = await fetch(parsedUrl.href)
-    if (!res.ok) {
-      throw new Error(`Failed to download tarball ${parsedUrl.href}: HTTP ${res.status}`)
-    }
-    const buf = Buffer.from(await res.arrayBuffer())
+    const buf = await fetchTarballWithRetry(parsedUrl.href)
 
     if (typeof meta.dist.integrity === 'string' && meta.dist.integrity.startsWith('sha512-')) {
       const actualSha512 = `sha512-${createHash('sha512').update(buf).digest('base64')}`
