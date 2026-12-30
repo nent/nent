@@ -136,7 +136,7 @@ Inside your Markdown file, tag standalone HTML examples with `html live`:
 
 Fenced `mermaid` code blocks inside Markdown are automatically converted into themed SVG diagrams by lazy-loading [Mermaid](https://mermaid.js.org/) at runtime (only when a `mermaid` block is present). Diagrams also re-render automatically when `<n-app-theme>` toggles dark/light mode.
 
-```html
+````html
 <n-content-markdown>
   <script type="text/markdown">
     ## Request Flow
@@ -149,7 +149,7 @@ Fenced `mermaid` code blocks inside Markdown are automatically converted into th
     ```
   </script>
 </n-content-markdown>
-```
+````
 
 
 ### Remote
@@ -198,7 +198,7 @@ Remove `defer-load` from JavaScript to start fetching on demand:
 
 Pair `<n-content-markdown>` with [`<n-content-reference>`](/components/n-content-reference) to load [PrismJS](https://prismjs.com) CSS and JavaScript on demand. Whenever `window.Prism` is present, `<n-content-markdown>` automatically calls `Prism.highlightAllUnder()` on its rendered output.
 
-```html
+````html
 <n-content-reference
   style-src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css"
   script-src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"
@@ -213,7 +213,7 @@ Pair `<n-content-markdown>` with [`<n-content-reference>`](/components/n-content
     ```
   </script>
 </n-content-markdown>
-```
+````
 
 
 
@@ -239,4 +239,4 @@ Pair `<n-content-markdown>` with [`<n-content-reference>`](/components/n-content
 
 ----------------------------------------------
 
-NENT v0.11.1 - Copyright 2022 [all rights reserved]
+NENT v1.0.0 - Copyright 2022 [all rights reserved]

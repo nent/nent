@@ -1,5 +1,5 @@
 ```html
-<n-presentation analytics>
+<n-presentation analytics-event="presentation">
   
   <h2>Element Timer:   
     <n-presentation-timer display duration="30"></n-presentation-timer>

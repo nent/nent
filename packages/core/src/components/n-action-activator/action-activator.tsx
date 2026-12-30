@@ -97,7 +97,8 @@ export class ActionActivator {
         isValid = false
       } else {
         values[el.id || el.name || index] =
-          el.value || (el.type == 'checkbox' ? el.checked : null)
+          el.value ||
+          (el.type == 'checkbox' ? el.checked : (el.value ?? null))
       }
     })
 
@@ -132,6 +133,8 @@ export class ActionActivator {
     return actions as IActionElement[]
   }
 
+  private loaded = false
+
   async componentDidLoad() {
     debugIf(this.debug, `n-action-activator: loading`)
     if (this.childActions.length === 0) {
@@ -139,51 +142,68 @@ export class ActionActivator {
       return
     }
 
+    this.loaded = true
+
     if (this.activate === ActionActivationStrategy.OnElementEvent) {
-      const elements = this.targetElement
-        ? this.el.ownerDocument.querySelectorAll(this.targetElement)
-        : this.el.querySelectorAll('a,button,input[type=button]')
-
-      if (!elements || elements.length == 0) {
-        warn(
-          `n-action-activator: no elements found for '${this.targetElement}'`,
-        )
-      } else {
-        debugIf(
-          this.debug,
-          `n-action-activator: elements found ${elements.length}`,
-        )
-
-        elements.forEach(element => {
-          debugIf(
-            this.debug,
-            `n-action-activator: element found ${element.nodeName}`,
-          )
-          const events = this.targetEvent
-            .split(',')
-            .filter(e => isValue(e))
-
-          events.forEach(event => {
-            debugIf(
-              this.debug,
-              `n-action-activator: element event ${event} registered on ${element.nodeName}`,
-            )
-            const listener = async () => {
-              debugIf(
-                this.debug,
-                `n-action-activator: received ${element.nodeName} ${this.targetEvent} event`,
-              )
-              await this.activateActions()
-            }
-            element.addEventListener(event, listener)
-            this.eventDisposers.push(() => {
-              element.removeEventListener(event, listener)
-            })
-          })
-        })
-      }
+      this.listenToElements()
     } else if (this.activate === ActionActivationStrategy.OnRender) {
       await this.activateActions()
+    }
+  }
+
+  connectedCallback() {
+    // Cached views are removed and added again, without loading again
+    if (
+      this.loaded &&
+      this.eventDisposers.length === 0 &&
+      this.activate === ActionActivationStrategy.OnElementEvent
+    ) {
+      this.listenToElements()
+    }
+  }
+
+  private listenToElements() {
+    const elements = this.targetElement
+      ? this.el.ownerDocument.querySelectorAll(this.targetElement)
+      : this.el.querySelectorAll('a,button,input[type=button]')
+
+    if (!elements || elements.length == 0) {
+      warn(
+        `n-action-activator: no elements found for '${this.targetElement}'`,
+      )
+    } else {
+      debugIf(
+        this.debug,
+        `n-action-activator: elements found ${elements.length}`,
+      )
+
+      elements.forEach(element => {
+        debugIf(
+          this.debug,
+          `n-action-activator: element found ${element.nodeName}`,
+        )
+        const events = this.targetEvent
+          .split(',')
+          .filter(e => isValue(e))
+
+        events.forEach(event => {
+          debugIf(
+            this.debug,
+            `n-action-activator: element event ${event} registered on ${element.nodeName}`,
+          )
+          const listener = async () => {
+            debugIf(
+              this.debug,
+              `n-action-activator: received ${element.nodeName} ${this.targetEvent} event`,
+            )
+            await this.activateActions()
+          }
+          element.addEventListener(event, listener)
+          this.eventDisposers.push(() => {
+            element.removeEventListener(event, listener)
+          })
+        })
+      })
     }
   }
 

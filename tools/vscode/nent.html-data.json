@@ -294,7 +294,7 @@
       "attributes": [
         {
           "name": "command",
-          "description": "The music command to execute (`start`, `pause`, `resume`, `mute`, `volume`, or `seek`).",
+          "description": "The music command to execute (`start`, `stop`, `pause`, `resume`, `mute`, `volume`, or `seek`).",
           "values": [
             {
               "name": "mute"
@@ -310,6 +310,9 @@
             },
             {
               "name": "start"
+            },
+            {
+              "name": "stop"
             },
             {
               "name": "volume"

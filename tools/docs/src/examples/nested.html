@@ -33,15 +33,14 @@
   </head>
 
   <body>
-    <n-views app-title="My HTML App"
-      start-path="/home"
+    <n-views start-path="/home"
       root="/examples/nested.html#/">
       <nav>
-        <n-view-link class="nav-link"
-          href="/home"
+        <n-view-link link-class="nav-link"
+          path="/home"
           active-class="active"> Home </n-view-link>
-        <n-view-link class="nav-link"
-          href="/about"
+        <n-view-link link-class="nav-link"
+          path="/about"
           active-class="active"> About </n-view-link>
       </nav>
       <n-view path="/home"

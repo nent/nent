@@ -261,9 +261,10 @@ export namespace Components {
      */
     interface NAudioActionMusic {
         /**
-          * The music command to execute (`start`, `pause`, `resume`, `mute`, `volume`, or `seek`).
+          * The music command to execute (`start`, `stop`, `pause`, `resume`, `mute`, `volume`, or `seek`).
          */
         "command": | 'start'
+    | 'stop'
     | 'pause'
     | 'resume'
     | 'mute'
@@ -2376,9 +2377,10 @@ declare namespace LocalJSX {
      */
     interface NAudioActionMusic {
         /**
-          * The music command to execute (`start`, `pause`, `resume`, `mute`, `volume`, or `seek`).
+          * The music command to execute (`start`, `stop`, `pause`, `resume`, `mute`, `volume`, or `seek`).
          */
         "command": | 'start'
+    | 'stop'
     | 'pause'
     | 'resume'
     | 'mute'
@@ -3596,6 +3598,7 @@ declare namespace LocalJSX {
     interface NAudioActionMusicAttributes {
         "topic": "audio";
         "command": | 'start'
+    | 'stop'
     | 'pause'
     | 'resume'
     | 'mute'

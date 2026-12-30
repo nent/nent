@@ -1,7 +1,7 @@
 <n-audio-action-music-load track-id="music"
   src="https://storage.googleapis.com/nent-static/docs/audio/music-2.mp3"
   discard="route"
-  mode="load">
+  mode="load" loop>
 </n-audio-action-music-load>
 <div class="content">
   <h1>Controls</h1>
@@ -15,7 +15,7 @@
     </a> elements. </p>
   <h3>Play</h3>
   <n-action-activator activate="on-element-event">
-    <n-audio-action-music command="play"
+    <n-audio-action-music command="start"
       track-id="music">
     </n-audio-action-music>
     <button type="button" n-hide-when="{{audio:isPlaying}}"
@@ -38,16 +38,16 @@
   </n-action-activator>
   <n-action-activator activate="on-element-event">
     <n-audio-action-music
-      command="resume" 
+      command="resume"
       track-id="music">
     </n-audio-action-music>
-    <button type="button"  n-hide-when="{{audio:isPlaying}}"∂
+    <button type="button" n-hide-when="{{audio:isPlaying}}"
       class="btn btn-info">
       <i class="ri-play-line"></i> Resume </button>
   </n-action-activator>
   <n-doc-source src="/pages/audio/controls.html"
     from="31"
-    to="46">
+    to="47">
   </n-doc-source>
   <h3>Seek</h3>
   <n-action-activator activate="on-element-event">
@@ -60,8 +60,8 @@
       <i class="ri-arrow-right-line"></i> Seek to 10 Seconds </button>
   </n-action-activator>
   <n-doc-source src="/pages/audio/controls.html"
-    from="52"
-    to="60">
+    from="53"
+    to="61">
   </n-doc-source>
   <h3>Stop</h3>
   <n-action-activator activate="on-element-event">
@@ -73,8 +73,8 @@
       <i class="ri-stop-line"></i> Stop </button>
   </n-action-activator>
   <n-doc-source src="/pages/audio/controls.html"
-    from="66"
-    to="73">
+    from="67"
+    to="74">
   </n-doc-source>
   <footer>
     <n-view-link-back slot="start"

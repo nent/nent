@@ -1,9 +1,11 @@
 <n-audio-action-music-load mode="load"
   track-id="music"
-  src="https://storage.googleapis.com/nent-static/docs/audio/music-1.mp3">
+  src="https://storage.googleapis.com/nent-static/docs/audio/music-1.mp3"
+  loop>
 </n-audio-action-music-load>
 <n-audio-action-sound-load track-id="cheer"
-  src="https://storage.googleapis.com/nent-static/docs/audio/crowd-cheer.wav">
+  src="https://storage.googleapis.com/nent-static/docs/audio/crowd-cheer.wav"
+  discard="none">
 </n-audio-action-sound-load>
 <div class="content">
   <h1>Music & Sound</h1>
@@ -27,17 +29,20 @@
         <n-audio-action-music-load
           mode="load"
           track-id="music"
-          src="/assets/sample-music-1.mp3">
+          src="/assets/sample-music-1.mp3"
+          loop>
         </n-audio-action-music-load>
         <n-audio-action-sound-load
           track-id="cheer"
-          src="/assets/crowd-cheer.wav">
+          src="/assets/crowd-cheer.wav"
+          discard="none">
         </n-audio-action-sound-load>
         ...
       </n-view-prompt>
       ```
       > For the music, we set the mode to **load** so it does not play
-      > right away.
+      > right away. For the sound, we set discard to **none** so it can be
+      > played again.
     </script>
   </n-content-markdown>
   <h3>Then: Activate</h3>
@@ -77,8 +82,8 @@
       </n-action-activator>
       ```
 
-      > We set the activator to **multiple** so it allows us to send
-      > the same action more than once. By default, this is not allowed.
+      > The buttons can be used more than once. Add the **once** attribute to
+      > the activator to only send its actions the first time.
     </script>
   </n-content-markdown>
   <footer>

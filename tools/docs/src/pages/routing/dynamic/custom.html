@@ -2,7 +2,8 @@
   <h1>Routing</h1>
   <h2>Data Routes</h2>
   <h3>Your Favorite Food</h3>
-  <p>Add a food here, to see how dynamic routes work using random data.</p>
+  <p>Add a food here, to see how dynamic routes work using random data.
+    Clear it to go back to the default.</p>
   <div class="form-group mb-3">
     <label for="name">Favorite Food</label>
     <n-action-activator target-element="#favorite"
@@ -12,7 +13,6 @@
       </n-action>
       <input id="favorite"
         type="text"
-        required
         class="form-control"
         n-value-from="{{storage:favorite}}" />
     </n-action-activator>

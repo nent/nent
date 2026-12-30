@@ -137,9 +137,11 @@ export class AudioTrack implements AudioInfo {
   }
 
   /**
-   * The resume function plays the sound
+   * The resume function plays the sound, unless it is playing. Playing it
+   * again would start a second copy, over the first.
    */
   public resume() {
+    if (this.sound.playing()) return
     this.sound.play()
   }
 

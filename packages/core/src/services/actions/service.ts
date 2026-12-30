@@ -47,7 +47,8 @@ export class ActionService {
         this.element.valid = false
       } else {
         data[el.id || el.name || index] =
-          el.value || (el.type == 'checkbox' ? el.checked : null)
+          el.value ||
+          (el.type == 'checkbox' ? el.checked : (el.value ?? null))
       }
     })
 
@@ -55,9 +56,8 @@ export class ActionService {
 
     if (commonState.dataEnabled) {
       if (this.element.when) {
-        const { evaluatePredicate } = await import(
-          '../data/expressions'
-        )
+        const { evaluatePredicate } =
+          await import('../data/expressions')
         let predicateResult = await evaluatePredicate(
           this.element.when,
         )
@@ -70,9 +70,8 @@ export class ActionService {
         }
       }
 
-      const { hasToken, resolveTokens } = await import(
-        '../data/tokens'
-      )
+      const { hasToken, resolveTokens } =
+        await import('../data/tokens')
 
       // resolve token values
       await Promise.all(
