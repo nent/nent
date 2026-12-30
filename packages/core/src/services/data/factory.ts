@@ -1,14 +1,10 @@
 import { eventBus } from '../actions'
-import {
-  debounce,
-  debugIf,
-  EventEmitter,
-  requireValue,
-} from '../common'
+import { debugIf, EventEmitter, requireValue } from '../common'
 import { DATA_EVENTS, IDataProvider } from './interfaces'
 import { dataState } from './state'
 
 const disposers: Record<string, () => void> = {}
+const CHANGE_INTERVAL = 100
 const NEW_PROVIDER_ADDED = 'new-provider-added'
 const emitter = new EventEmitter()
 
@@ -30,24 +26,41 @@ export function addDataProvider(
 
   const key = name.toLowerCase()
 
-  const debouncedChanges = debounce(
-    1000,
-    (...args: any[]) => {
-      eventBus.emit(DATA_EVENTS.DataChanged, {
-        provider: name,
-        data: args,
-      })
-    },
-    false,
-  )
+  // The first change is sent right away. Changes that follow it closely are
+  // combined, and the last one is always sent, so nothing shows an old value.
+  let timer: ReturnType<typeof setTimeout> | undefined
+  let pending: any[] | undefined
+  const sendChanges = (args: any[]) => {
+    if (timer) {
+      pending = args
+      return
+    }
+    timer = setTimeout(() => {
+      timer = undefined
+      if (pending) {
+        const latest = pending
+        pending = undefined
+        sendChanges(latest)
+      }
+    }, CHANGE_INTERVAL)
+    eventBus.emit(DATA_EVENTS.DataChanged, {
+      provider: name,
+      data: args,
+    })
+  }
 
   disposers[key]?.call(this)
 
   const dispose = provider.changed?.on('*', (...args: any[]) => {
-    debouncedChanges(args)
+    sendChanges(args)
   })
   if (dispose) {
-    disposers[key] = dispose
+    disposers[key] = () => {
+      clearTimeout(timer)
+      timer = undefined
+      pending = undefined
+      dispose()
+    }
   } else {
     delete disposers[key]
   }

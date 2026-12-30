@@ -138,7 +138,10 @@ export async function evaluatePredicate(
     )
   }
 
-  let result: any = toBoolean(workingExpression)
+  // Values are quoted when they are resolved, so false is 'false' here
+  let result: any =
+    !/^\s*(['"])false\1\s*$/i.test(workingExpression) &&
+    toBoolean(workingExpression)
   if (hasExpression(workingExpression)) {
     result = await evaluate(workingExpression, context)
   }

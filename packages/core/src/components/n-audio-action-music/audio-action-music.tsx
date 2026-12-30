@@ -57,10 +57,11 @@ export class AudioMusicAction implements IActionElement {
   @Prop() readonly topic = AUDIO_TOPIC
 
   /**
-   * The music command to execute (`start`, `pause`, `resume`, `mute`, `volume`, or `seek`).
+   * The music command to execute (`start`, `stop`, `pause`, `resume`, `mute`, `volume`, or `seek`).
    */
   @Prop() command!:
     | 'start'
+    | 'stop'
     | 'pause'
     | 'resume'
     | 'mute'

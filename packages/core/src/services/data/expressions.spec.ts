@@ -321,6 +321,14 @@ describe('evaluatePredicate', () => {
     expect(value).toBe(false)
   })
 
+  it('evaluates a stored false as false', async () => {
+    await session.set('flag', 'false')
+    expect(await evaluatePredicate('{{session:flag}}')).toBe(false)
+    expect(await evaluatePredicate('!{{session:flag}}')).toBe(true)
+    await session.set('flag', 'true')
+    expect(await evaluatePredicate('{{session:flag}}')).toBe(true)
+  })
+
   it('evaluates with ! for false on not empty', async () => {
     await session.set('name', 'jason')
     const value = await evaluatePredicate('!{{session:name}}')

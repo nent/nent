@@ -206,13 +206,13 @@ Use `command="volume"` with values from `0` to `1` to offer volume presets (such
 
 ## Properties
 
-| Property               | Attribute  | Description                                                                                                                              | Type                                                             | Default     |
-| ---------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ----------- |
-| `command` _(required)_ | `command`  | The music command to execute (`start`, `pause`, `resume`, `mute`, `volume`, or `seek`).                                                  | `"mute"`, `"pause"`, `"resume"`, `"seek"`, `"start"`, `"volume"` | `undefined` |
-| `topic`                | `topic`    | Readonly action topic (`audio`).                                                                                                         | `"audio"`                                                        | `'audio'`   |
-| `trackId`              | `track-id` | The identifier of the music track to target (used with `start` and `seek`).                                                              | `string`, `undefined`                                            | `undefined` |
-| `value`                | `value`    | The value payload for the command (for example, `true`/`false` for `mute`, a level from `0` to `1` for `volume`, or seconds for `seek`). | `boolean`, `number`, `string`, `undefined`                       | `undefined` |
-| `when`                 | `when`     | A predicate expression to evaluate prior to sending the action.                                                                          | `string`, `undefined`                                            | `undefined` |
+| Property               | Attribute  | Description                                                                                                                              | Type                                                                       | Default     |
+| ---------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ----------- |
+| `command` _(required)_ | `command`  | The music command to execute (`start`, `stop`, `pause`, `resume`, `mute`, `volume`, or `seek`).                                          | `"mute"`, `"pause"`, `"resume"`, `"seek"`, `"start"`, `"stop"`, `"volume"` | `undefined` |
+| `topic`                | `topic`    | Readonly action topic (`audio`).                                                                                                         | `"audio"`                                                                  | `'audio'`   |
+| `trackId`              | `track-id` | The identifier of the music track to target (used with `start` and `seek`).                                                              | `string`, `undefined`                                                      | `undefined` |
+| `value`                | `value`    | The value payload for the command (for example, `true`/`false` for `mute`, a level from `0` to `1` for `volume`, or seconds for `seek`). | `boolean`, `number`, `string`, `undefined`                                 | `undefined` |
+| `when`                 | `when`     | A predicate expression to evaluate prior to sending the action.                                                                          | `string`, `undefined`                                                      | `undefined` |
 
 
 ## Methods
@@ -246,4 +246,4 @@ Type: `Promise<void>`
 
 ----------------------------------------------
 
-NENT v0.11.1 - Copyright 2022 [all rights reserved]
+NENT v1.0.0 - Copyright 2022 [all rights reserved]

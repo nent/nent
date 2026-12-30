@@ -195,8 +195,16 @@ describe('audio-track', () => {
     const audio = createAudio()
 
     const audioTrack = new AudioTrack(audio, () => {})
+    audioTrack.sound.playing = jest.fn().mockReturnValue(false)
     audioTrack.resume()
     expect(audioTrack.sound.play).toBeCalled()
+  })
+
+  it('method: resume, does nothing while playing', () => {
+    const audioTrack = new AudioTrack(createAudio(), () => {})
+    audioTrack.sound.playing = jest.fn().mockReturnValue(true)
+    audioTrack.resume()
+    expect(audioTrack.sound.play).not.toBeCalled()
   })
 
   it('method: setVolume', () => {
