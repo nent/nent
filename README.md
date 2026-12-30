@@ -5,7 +5,7 @@
 [![webnamespaces.org](https://badgen.net/badge/webnamespaces.org/n-*)](https://webnamespaces.org)
 [![npm](https://badgen.net/npm/v/@nent/core?icon)](https://www.npmjs.com/package/@nent/core)
 [![coverall](https://badgen.net/coveralls/c/github/nent/nent?icon=codecov)](https://coveralls.io/github/nent/nent)
-[![jsdelivr](https://data.jsdelivr.net/v1/package/npm/@nent/core/badge)](https://www.jsdelivr.net/package/npm/@nent/core)
+[![jsdeliver](https://data.jsdelivr.com/v1/package/npm/@nent/core/badge)](https://www.jsdelivr.com/package/npm/@nent/core)
 [![codacy](https://app.codacy.com/project/badge/Grade/8e52f7ee9e654e87bd569b83f79578f4)](https://app.codacy.com/project/badge/Grade/8e52f7ee9e654e87bd569b83f79578f4)
 [![coverage](https://github.com/nent/nent/actions/workflows/main.yml/badge.svg)](https://github.com/nent/nent/actions/workflows/main.yml)
 [![open-collective](https://opencollective.com/nent/tiers/badge.svg)](https://opencollective.com/nent)
