@@ -7,29 +7,8 @@ import { join, resolve } from 'node:path'
 const REGISTRY_URL = 'https://registry.npmjs.org'
 const GITHUB_API_URL = process.env.GITHUB_API_URL || 'https://api.github.com'
 const RUNNER_TEMP = process.env.RUNNER_TEMP || resolve('.artifacts-temp')
-const SNAPSHOT_PATH = join(RUNNER_TEMP, 'pre-publish-packages.json')
 const RECORDS_PATH = join(RUNNER_TEMP, 'artifact-storage-records.json')
 const TARBALL_DIR = join(RUNNER_TEMP, 'published-tarballs')
-
-function getWorkspacePackages() {
-  const lerna = JSON.parse(readFileSync(resolve('lerna.json'), 'utf8'))
-  const dirs = Array.isArray(lerna.packages) ? lerna.packages : []
-  const packages = []
-
-  for (const dir of dirs) {
-    const pkgJsonPath = resolve(dir, 'package.json')
-    if (!existsSync(pkgJsonPath)) continue
-    const pkg = JSON.parse(readFileSync(pkgJsonPath, 'utf8'))
-    if (pkg.private) continue
-    packages.push({
-      dir,
-      name: pkg.name,
-      version: pkg.version,
-    })
-  }
-
-  return packages
-}
 
 function encodePackageName(name) {
   return name.startsWith('@')
@@ -49,7 +28,8 @@ async function fetchRegistryVersion(name, version) {
   return res.json()
 }
 
-async function fetchRegistryVersionWithRetry(name, version, attempts = 6, delayMs = 2000) {
+// npm can take several minutes to show a new version
+async function fetchRegistryVersionWithRetry(name, version, attempts = 40, delayMs = 15000) {
   for (let i = 1; i <= attempts; i++) {
     const meta = await fetchRegistryVersion(name, version)
     if (meta?.dist?.tarball) return meta
@@ -68,65 +48,24 @@ function setActionOutput(key, value) {
   console.log(`output ${key}=${value}`)
 }
 
-async function runSnapshot() {
-  mkdirSync(RUNNER_TEMP, { recursive: true })
-  const packages = getWorkspacePackages()
-  const snapshot = []
-
-  for (const pkg of packages) {
-    let alreadyPublished = false
-    try {
-      const existing = await fetchRegistryVersion(pkg.name, pkg.version)
-      alreadyPublished = existing !== null
-    } catch (err) {
-      console.warn(`Warning checking ${pkg.name}@${pkg.version}: ${err.message}`)
-    }
-    snapshot.push({
-      ...pkg,
-      alreadyPublished,
-    })
-  }
-
-  writeFileSync(SNAPSHOT_PATH, JSON.stringify(snapshot, null, 2))
-  console.log(`Recorded pre-publish snapshot for ${snapshot.length} package(s) -> ${SNAPSHOT_PATH}`)
-}
-
-async function runPrepare(explicitSpecs = []) {
+async function runPrepare(specs) {
   mkdirSync(TARBALL_DIR, { recursive: true })
   const fullRepo = process.env.GITHUB_REPOSITORY || 'nent/nent'
   const repoName = fullRepo.includes('/') ? fullRepo.split('/')[1] : fullRepo
 
-  let targets = []
-  if (explicitSpecs.length > 0) {
-    targets = explicitSpecs.map(spec => {
-      const atIdx = spec.lastIndexOf('@')
-      if (atIdx <= 0) {
-        throw new Error(`Expected <name>@<version>, got: ${spec}`)
-      }
-      return {
-        name: spec.slice(0, atIdx),
-        version: spec.slice(atIdx + 1),
-      }
-    })
-  } else {
-    const preList = existsSync(SNAPSHOT_PATH)
-      ? JSON.parse(readFileSync(SNAPSHOT_PATH, 'utf8'))
-      : []
-    const preByDir = new Map(preList.map(item => [item.dir, item]))
-
-    for (const current of getWorkspacePackages()) {
-      const prev = preByDir.get(current.dir)
-      if (!prev || current.version !== prev.version || !prev.alreadyPublished) {
-        const meta = await fetchRegistryVersion(current.name, current.version)
-        if (current.version !== prev?.version || meta !== null) {
-          targets.push({ name: current.name, version: current.version })
-        }
-      }
+  const targets = specs.map(spec => {
+    const atIdx = spec.lastIndexOf('@')
+    if (atIdx <= 0) {
+      throw new Error(`Expected <name>@<version>, got: ${spec}`)
     }
-  }
+    return {
+      name: spec.slice(0, atIdx),
+      version: spec.slice(atIdx + 1),
+    }
+  })
 
   if (targets.length === 0) {
-    console.log('No newly published packages detected in this run.')
+    console.log('No packages were given.')
     writeFileSync(RECORDS_PATH, '[]')
     setActionOutput('has_tarballs', 'false')
     return
@@ -234,13 +173,11 @@ const [, , command, ...rest] = process.argv
 const isDryRun = rest.includes('--dry-run')
 const positional = rest.filter(arg => !arg.startsWith('--'))
 
-if (command === 'snapshot') {
-  await runSnapshot()
-} else if (command === 'prepare') {
+if (command === 'prepare') {
   await runPrepare(positional)
 } else if (command === 'upload') {
   await runUpload(isDryRun)
 } else {
-  console.error('Usage: publish-artifact-metadata.mjs <snapshot|prepare|upload> [--dry-run] [pkg@version...]')
+  console.error('Usage: publish-artifact-metadata.mjs <prepare|upload> [--dry-run] [pkg@version...]')
   process.exit(1)
 }
