@@ -181,6 +181,24 @@ jobs:
         id: publish
         run: bash .github/scripts/publish-package.sh packages/create
 
+  # Creates the release for the new tag, unless there already is one
+  github-release:
+    name: GitHub Release
+    needs: [version, publish-core, publish-create]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        name: checkout
+        with:
+          ref: ${{ needs.version.outputs.sha }}
+          fetch-depth: 0
+      - name: release
+        run: bash .github/scripts/create-release.sh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   # Optional, it can't fail the release. It waits for npm to show the packages.
   metadata:
     name: Artifact Metadata
