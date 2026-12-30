@@ -1009,10 +1009,12 @@ export namespace Components {
         "timer": ITimer;
     }
     /**
-     * This element wraps a native `<video>` or Video.js 10 (`<video-player>`)
-     * element so it can act as a presentation timing source for `<n-presentation>`
-     * and respond to video actions (`play`, `pause`, `resume`, and `mute`) on the
-     * `video` action topic.
+     * This element wraps the video player of your choice, so it can act as a
+     * presentation timing source for `<n-presentation>` and respond to video
+     * actions (`play`, `pause`, `resume`, and `mute`) on the `video` action topic.
+     * The player can be a native `<video>`, a YouTube or Vimeo `<iframe>`, or any
+     * element with the media element API, such as `<youtube-video>`,
+     * `<vimeo-video>` or Video.js 10.
      * When a `<video-player>` child is present (or `videojs`, `videojs-version`, or
      * `videojs-src` is configured), `<n-video>` automatically loads Video.js 10 at
      * runtime from jsDelivr CDN (`@videojs/cdn`).
@@ -1036,12 +1038,12 @@ export namespace Components {
          */
         "endEvent": string;
         /**
-          * The DOM event name emitted when the media element is ready for playback. For native `<video>` elements, use `loadedmetadata` or `canplay`. When wrapping a Video.js 10 `<video-player>`, `loadedmetadata` is also observed automatically. Default is `ready`.
+          * The DOM event name emitted when the media element is ready for playback. Default is `ready`, which also observes `loadedmetadata` and `canplay`.
           * @default 'ready'
          */
         "readyEvent": string;
         /**
-          * CSS selector for the child media element that emits time-update, ready, and ended events.
+          * CSS selector for the child player that emits time-update, ready, and ended events. By default, the first `<video>`, YouTube or Vimeo `<iframe>`, or other player element is used.
           * @default 'video'
          */
         "targetElement": string;
@@ -1941,10 +1943,12 @@ declare global {
         "ready": any;
     }
     /**
-     * This element wraps a native `<video>` or Video.js 10 (`<video-player>`)
-     * element so it can act as a presentation timing source for `<n-presentation>`
-     * and respond to video actions (`play`, `pause`, `resume`, and `mute`) on the
-     * `video` action topic.
+     * This element wraps the video player of your choice, so it can act as a
+     * presentation timing source for `<n-presentation>` and respond to video
+     * actions (`play`, `pause`, `resume`, and `mute`) on the `video` action topic.
+     * The player can be a native `<video>`, a YouTube or Vimeo `<iframe>`, or any
+     * element with the media element API, such as `<youtube-video>`,
+     * `<vimeo-video>` or Video.js 10.
      * When a `<video-player>` child is present (or `videojs`, `videojs-version`, or
      * `videojs-src` is configured), `<n-video>` automatically loads Video.js 10 at
      * runtime from jsDelivr CDN (`@videojs/cdn`).
@@ -3072,10 +3076,12 @@ declare namespace LocalJSX {
         "timer": ITimer;
     }
     /**
-     * This element wraps a native `<video>` or Video.js 10 (`<video-player>`)
-     * element so it can act as a presentation timing source for `<n-presentation>`
-     * and respond to video actions (`play`, `pause`, `resume`, and `mute`) on the
-     * `video` action topic.
+     * This element wraps the video player of your choice, so it can act as a
+     * presentation timing source for `<n-presentation>` and respond to video
+     * actions (`play`, `pause`, `resume`, and `mute`) on the `video` action topic.
+     * The player can be a native `<video>`, a YouTube or Vimeo `<iframe>`, or any
+     * element with the media element API, such as `<youtube-video>`,
+     * `<vimeo-video>` or Video.js 10.
      * When a `<video-player>` child is present (or `videojs`, `videojs-version`, or
      * `videojs-src` is configured), `<n-video>` automatically loads Video.js 10 at
      * runtime from jsDelivr CDN (`@videojs/cdn`).
@@ -3103,12 +3109,12 @@ declare namespace LocalJSX {
          */
         "onReady"?: (event: NVideoCustomEvent<any>) => void;
         /**
-          * The DOM event name emitted when the media element is ready for playback. For native `<video>` elements, use `loadedmetadata` or `canplay`. When wrapping a Video.js 10 `<video-player>`, `loadedmetadata` is also observed automatically. Default is `ready`.
+          * The DOM event name emitted when the media element is ready for playback. Default is `ready`, which also observes `loadedmetadata` and `canplay`.
           * @default 'ready'
          */
         "readyEvent"?: string;
         /**
-          * CSS selector for the child media element that emits time-update, ready, and ended events.
+          * CSS selector for the child player that emits time-update, ready, and ended events. By default, the first `<video>`, YouTube or Vimeo `<iframe>`, or other player element is used.
           * @default 'video'
          */
         "targetElement"?: string;
@@ -4128,10 +4134,12 @@ declare module "@stencil/core" {
              */
             "n-presentation-timer": LocalJSX.IntrinsicElements["n-presentation-timer"] & JSXBase.HTMLAttributes<HTMLNPresentationTimerElement>;
             /**
-             * This element wraps a native `<video>` or Video.js 10 (`<video-player>`)
-             * element so it can act as a presentation timing source for `<n-presentation>`
-             * and respond to video actions (`play`, `pause`, `resume`, and `mute`) on the
-             * `video` action topic.
+             * This element wraps the video player of your choice, so it can act as a
+             * presentation timing source for `<n-presentation>` and respond to video
+             * actions (`play`, `pause`, `resume`, and `mute`) on the `video` action topic.
+             * The player can be a native `<video>`, a YouTube or Vimeo `<iframe>`, or any
+             * element with the media element API, such as `<youtube-video>`,
+             * `<vimeo-video>` or Video.js 10.
              * When a `<video-player>` child is present (or `videojs`, `videojs-version`, or
              * `videojs-src` is configured), `<n-video>` automatically loads Video.js 10 at
              * runtime from jsDelivr CDN (`@videojs/cdn`).

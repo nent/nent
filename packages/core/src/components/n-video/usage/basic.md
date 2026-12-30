@@ -1,10 +1,10 @@
-Wrap a native `<video>` (or compatible media player element) inside `<n-video>` to drive `<n-presentation>` timed elements and control playback through the `video` action topic (`play`, `pause`, `resume`, `mute`).
+Wrap the video player of your choice inside `<n-video>` to drive `<n-presentation>` timed elements and control playback through the `video` action topic (`play`, `pause`, `resume`, `mute`).
 
 ```html
 <n-elements></n-elements>
 
 <n-presentation>
-  <n-video ready-event="canplay">
+  <n-video>
     <video controls crossorigin="anonymous">
       <source
         src="/media/lightshow.webm"
