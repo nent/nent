@@ -3,6 +3,29 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0](https://github.com/nent/nent/compare/v0.11.1...v1.0.0) (2026-12-30)
+
+### Bug Fixes
+
+- **content:** block all data: URLs in live-examples sanitizer ([f657c21](https://github.com/nent/nent/commit/f657c219fda102a87b8a96262552ca6d89304439))
+- **content:** sanitize live-examples via inert template without DOM XSS ([f9e1270](https://github.com/nent/nent/commit/f9e127052b2a99866c52b8fbb593d68caafeba3e)), closes [#5](https://github.com/nent/nent/issues/5)
+- **core:** pass additional arguments to call-method ([4f8badc](https://github.com/nent/nent/commit/4f8badc73d3a97eade0203411283fcf997c23e8d))
+- **core:** prevent prototype-polluting handler lookups in store ([4cd8a90](https://github.com/nent/nent/commit/4cd8a9098d883c3bd6adfc2dee8668a2fa2b7c13)), closes [#6](https://github.com/nent/nent/issues/6)
+- **core:** resolve CodeQL DOM XSS alerts and Code Quality findings ([41c650c](https://github.com/nent/nent/commit/41c650c174fe4d599c1e1a6fd65dd9ee1ae4fd20)), closes [#3](https://github.com/nent/nent/issues/3) [#4](https://github.com/nent/nent/issues/4)
+- **core:** wait for the navigation before showing not-found ([f348034](https://github.com/nent/nent/commit/f348034fcf56f02ccbe1167bd2cddf99f299beb8))
+- **docs:** deduplicate post-merge skip links, styles, and regenerated readmes ([a6a28a0](https://github.com/nent/nent/commit/a6a28a04670d34579c51a8eed70724f5bde5808a))
+
+### Features
+
+- **content:** add opt-in live HTML example previews to n-content-markdown ([8e9d8f8](https://github.com/nent/nent/commit/8e9d8f81adf0bb53d55804260306700360ecf281))
+- **routing:** announce route changes and manage focus and OG tags ([a5a4ead](https://github.com/nent/nent/commit/a5a4ead5bea42e1ec0b841a14df17e70c0fe384d))
+
+### Performance Improvements
+
+- **content:** deduplicate repeater fetches and add cache-items ([f9fd0e2](https://github.com/nent/nent/commit/f9fd0e24b4104a837b4540c9b940af313ce38563))
+- **core:** lazy-load expression evaluator and optimize hot paths ([b713b33](https://github.com/nent/nent/commit/b713b33bcd0509c95b822f8bd3d2319cf555e645))
+- **core:** replace @stencil/store with tree-shakeable store ([90a8303](https://github.com/nent/nent/commit/90a83030cd2354fdedb9f12a5d6ab776fc698a41))
+
 ## [0.11.1](https://github.com/nent/nent/compare/v0.11.0...v0.11.1) (2026-12-24)
 
 ### Bug Fixes

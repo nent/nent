@@ -69,21 +69,18 @@ jobs:
       #    project-token: ${{ secrets.CODACY_PROJECT_TOKEN }}
       #    coverage-reports: ./packages/core/coverage/lcov.info
 
-  publish:
-    name: Publish NPM
+  version:
+    name: Version
     needs: test
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      id-token: write # npm trusted publishing & Sigstore attestation signing
-      attestations: write # GitHub build provenance attestations
-      artifact-metadata: write # GitHub organization linked-artifacts storage records
+    outputs:
+      sha: ${{ steps.release.outputs.sha }}
     steps:
       - uses: actions/checkout@v7
         name: checkout
         with:
           # Use the branch tip, not the triggering commit. The diagram workflow
-          # also commits to main, and lerna won't publish from behind.
+          # also commits to main, and lerna won't push from behind.
           ref: ${{ github.ref_name }}
           fetch-depth: 0
       - name: setup-git
@@ -94,9 +91,6 @@ jobs:
         name: setup-node
         with:
           node-version: '22.x'
-          registry-url: 'https://registry.npmjs.org'
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH }}
       - name: cached
         id: cache
         uses: actions/cache@v6
@@ -104,50 +98,131 @@ jobs:
           path: node_modules
           key: nodeModules-${{ hashFiles('**/yarn.lock') }}
           restore-keys: |
-            nodeModules-{{ hashFiles('**/yarn.lock') }}
+            nodeModules-${{ hashFiles('**/yarn.lock') }}
+      - name: dependencies
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: yarn install
+        env:
+          CI: true
+      - run: git reset --hard
+      - name: version
+        # Commits and tags the new version. On push, it is determined from the
+        # conventional commits. A retry publishes the version that is there.
+        if: inputs.increment != 'from-package'
+        run: yarn lerna version ${{ inputs.increment }} --yes
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+          HUSKY: 0
+      - name: release
+        id: release
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # The packages are published in parallel, so one can fail without the other
+  publish-core:
+    name: Publish @nent/core
+    needs: version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing
+    outputs:
+      published: ${{ steps.publish.outputs.published }}
+    steps:
+      - uses: actions/checkout@v7
+        name: checkout
+        with:
+          ref: ${{ needs.version.outputs.sha }}
+      - uses: actions/setup-node@v7
+        name: setup-node
+        with:
+          node-version: '22.x'
+          registry-url: 'https://registry.npmjs.org'
+      - name: cached
+        id: cache
+        uses: actions/cache@v6
+        with:
+          path: node_modules
+          key: nodeModules-${{ hashFiles('**/yarn.lock') }}
+          restore-keys: |
+            nodeModules-${{ hashFiles('**/yarn.lock') }}
       - name: dependencies
         if: steps.cache.outputs.cache-hit != 'true'
         run: yarn install
         env:
           CI: true
       - name: build
-        run: yarn build
-      - run: git reset --hard
-      - name: snapshot-packages
-        # The metadata steps are optional, they mustn't block npm or the docs
-        continue-on-error: true
-        run: node .github/scripts/publish-artifact-metadata.mjs snapshot
+        run: yarn build:core
       - name: publish
-        # On push, the version is determined from the conventional commits
-        run: yarn lerna publish ${{ inputs.increment }} --yes
+        id: publish
+        run: bash .github/scripts/publish-package.sh packages/core
         env:
-          GH_TOKEN: ${{ secrets.GH_PAT }}
-          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
-          HUSKY: 0
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH }}
+
+  publish-create:
+    name: Publish @nent/create
+    needs: version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing
+    outputs:
+      published: ${{ steps.publish.outputs.published }}
+    steps:
+      - uses: actions/checkout@v7
+        name: checkout
+        with:
+          ref: ${{ needs.version.outputs.sha }}
+      - uses: actions/setup-node@v7
+        name: setup-node
+        with:
+          node-version: '22.x'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - name: publish
+        id: publish
+        run: bash .github/scripts/publish-package.sh packages/create
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH }}
+
+  # Optional, it can't fail the release. It waits for npm to show the packages.
+  metadata:
+    name: Artifact Metadata
+    needs: [version, publish-core, publish-create]
+    if: >-
+      !cancelled() &&
+      (needs.publish-core.outputs.published || needs.publish-create.outputs.published)
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Sigstore attestation signing
+      attestations: write # GitHub build provenance attestations
+      artifact-metadata: write # GitHub organization linked-artifacts storage records
+    steps:
+      - uses: actions/checkout@v7
+        name: checkout
+        with:
+          ref: ${{ needs.version.outputs.sha }}
       - name: prepare-package-metadata
-        continue-on-error: true
         id: package-metadata
-        run: node .github/scripts/publish-artifact-metadata.mjs prepare
+        run: node .github/scripts/publish-artifact-metadata.mjs prepare $CORE $CREATE
+        env:
+          CORE: ${{ needs.publish-core.outputs.published }}
+          CREATE: ${{ needs.publish-create.outputs.published }}
       - name: attest-package-provenance
-        continue-on-error: true
-        if: steps.package-metadata.outputs.has_tarballs == 'true'
         uses: actions/attest-build-provenance@v4
         with:
           subject-path: ${{ steps.package-metadata.outputs.tarball_glob }}
       - name: upload-package-metadata
-        continue-on-error: true
-        if: steps.package-metadata.outputs.has_tarballs == 'true'
         run: node .github/scripts/publish-artifact-metadata.mjs upload
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      #- name: publish vscode extension
-      #  run: |
-      #    yarn vscode install
-      #    yarn vscode publish
 
   docs:
     name: Publish Docs
-    needs: publish
+    # Not blocked by @nent/create or the metadata
+    needs: publish-core
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -159,7 +234,7 @@ jobs:
       - uses: actions/checkout@v7
         name: checkout
         with:
-          # Include the version commit from the publish job
+          # Include the version commit from the version job
           ref: ${{ github.ref_name }}
       - uses: actions/setup-node@v7
         name: setup-node
