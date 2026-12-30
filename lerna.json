@@ -3,12 +3,14 @@
   "npmClient": "yarn",
   "packages": ["packages/core", "packages/create"],
   "command": {
-    "publish": {
+    "version": {
       "conventionalCommits": true,
       "ignoreChanges": ["ignored-file", "*.md"],
-      "yes": true,
-      "registry": "https://registry.npmjs.org",
       "message": "release(📦): version published"
+    },
+    "publish": {
+      "yes": true,
+      "registry": "https://registry.npmjs.org"
     }
   }
 }
