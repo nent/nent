@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.1.0](https://github.com/nent/nent/compare/v1.0.0...v1.1.0) (2026-12-30)
+
+### Bug Fixes
+
+- **core:** keep data, actions and audio state in sync ([b255622](https://github.com/nent/nent/commit/b255622eccccc2a9854efccbaf926d907fe4df3c))
+
+### Features
+
+- **n-video:** support YouTube, Vimeo and any other player ([40bf357](https://github.com/nent/nent/commit/40bf3576ac38c71d2bb2ef481cbc02a4e42c4f2c))
+
 # [1.0.0](https://github.com/nent/nent/compare/v0.11.1...v1.0.0) (2026-12-30)
 
 ### Bug Fixes
