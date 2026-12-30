@@ -9,7 +9,7 @@ This provider uses the built-in key-value store in the browser to persist data a
 The session provider is registered using the **[`n-data-session`](/components/n-data-session)** element.
 
 ```html
-<n-data-session prefix="x" name="session">
+<n-data-session key-prefix="x" name="session">
 </n-data-session>
 ```
 

@@ -1,12 +1,27 @@
-<n-content-reference
-  script-src="https://cdn.jsdelivr.net/gh/PrismJS/prism@1/prism.min.js"
-  style-src="https://cdn.jsdelivr.net/gh/PrismJS/prism@1/themes/prism.min.css">
-</n-content-reference>
-<n-content-reference
-  script-src="https://cdn.jsdelivr.net/gh/PrismJS/prism@1/plugins/autoloader/prism-autoloader.min.js">
-</n-content-reference>
 <div class="content">
-  <n-content-markdown src="/pages/routing/navigation/guided/conditional.md">
+  <h1>Rules-Based Guidance</h1>
+  <p class="lead">Use your data to decide which steps a visitor needs.</p>
+  <n-content-markdown>
+    <script type="text/markdown">
+      Add a **when** expression to an [`<n-view-prompt>`](/components/n-view-prompt). The step is required while the expression is true, and skipped when it is false. It takes the place of the **visit** attribute.
+
+      ```html
+      <n-view path="/welcome" page-title="Welcome">
+        <n-view-prompt path="name"
+          page-title="Your Name"
+          when="!{{storage:name}}">
+          <n-action-activator target-element="#name" target-event="change">
+            <n-action topic="storage" command="set-data"></n-action>
+            <input id="name" type="text" required />
+          </n-action-activator>
+          <n-view-link-next link-class="btn">Next</n-view-link-next>
+        </n-view-prompt>
+        <h2>Hello {{storage:name}}</h2>
+      </n-view>
+      ```
+
+      A visitor without a name is asked for it first. Once it is stored, they go straight to the greeting. Learn more about [expressions](/data/expressions).
+    </script>
   </n-content-markdown>
   <footer>
     <n-view-link-back slot="start"

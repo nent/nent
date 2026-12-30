@@ -1,6 +1,6 @@
 # Cookie Action Listener
 
-The Cookie Action Listener can write or delete cookie data.
+The Cookie Action Listener writes data to the cookie.
 
 ## Topic: `cookie`
 
@@ -35,20 +35,16 @@ Arguments:
 </n-action-activator>
 ```
 
-### `remove-data`
+### Clear a value
 
-This command removes data from the cookie
-Arguments:
-
-- **(key:value)[]**\
-  All other key-values pairs will be passed to the data provider.
+There is no command to remove data. To clear a value, send `set-data` with an empty value. Expressions treat it as not set.
 
 ```html
 <n-action-activator activate="...">
   <n-action
     topic="cookie"
-    command="remove-data"
-    data-(key)="(value)"
+    command="set-data"
+    data-(key)=""
   ></n-action>
 </n-action-activator>
 ```

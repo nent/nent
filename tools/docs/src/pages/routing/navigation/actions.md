@@ -33,8 +33,8 @@ This tells the navigation system to go to a specific route.
 
 Arguments:
 
-* **url** (required)\
-  The url to navigate to, programmatically.
+* **path** (required)\
+  The path to navigate to, programmatically.
 
 ```html
 <n-action-activator activate="...">
@@ -46,9 +46,9 @@ Arguments:
 
 ### `go-back`
 
-This tells the navigation system to go back to the previous route.
+This tells the navigation system to go back to the previous route, which could be a parent route.
 
-> ℹ️ Note: Same as `history.back()` in JavaScript
+> ℹ️ Note: Use the `back` command for `history.back()`
 
 ```html
 <n-action-activator activate="...">

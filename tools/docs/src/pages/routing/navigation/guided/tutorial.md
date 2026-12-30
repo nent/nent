@@ -177,8 +177,7 @@ These tags are explained in detail within their own element requirements, but he
     </n-view-prompt>
     <n-view-prompt path="/get-name"
       page-title="What's your name?"
-      when="name == null"
-      type="input">
+      when="!{{storage:name}}">
       ...
     </n-view-prompt>
     <n-view-prompt path="/hi-name"
@@ -186,8 +185,7 @@ These tags are explained in detail within their own element requirements, but he
       ...
     </n-view-prompt>
     <n-view-prompt path="/video-intro"
-      visit="optional"
-      type="video">
+      visit="optional">
       ...
     </n-view-prompt>
     <n-view path="/about"
@@ -205,8 +203,8 @@ These tags are explained in detail within their own element requirements, but he
         ...
       </n-view-prompt>
       <n-view-prompt path="/meet-max"
-        page-title="About Max"
-        ...>
+        page-title="About Max">
+        ...
       </n-view-prompt>
       ... home page content
     </n-view>

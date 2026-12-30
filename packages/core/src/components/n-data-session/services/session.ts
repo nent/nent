@@ -35,7 +35,10 @@ export class SessionService implements IDataProvider, IDataMutator {
   async set(key: string, value: any): Promise<void> {
     const existing = await this.get(key)
     if (existing == value) return
-    this.sessionStorage?.setItem(this.prefix + key, value)
+    // Storage only holds text, null would be saved as 'null'
+    if (value == null)
+      this.sessionStorage?.removeItem(this.prefix + key)
+    else this.sessionStorage?.setItem(this.prefix + key, value)
     this.eventBus.emit(DATA_EVENTS.DataChanged, {
       provider: this.name,
     })

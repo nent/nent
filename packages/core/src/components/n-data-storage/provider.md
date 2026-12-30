@@ -10,7 +10,7 @@ The storage provider is registered using the **[`n-data-storage`](/components/n-
 
 ```html
 <n-data-storage 
-  prefix="x" 
+  key-prefix="x" 
   name="storage">
 </n-data-storage>
 ```

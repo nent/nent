@@ -9,6 +9,7 @@ import {
   getDataProvider,
   removeDataProvider,
 } from './factory'
+import { DATA_EVENTS } from './interfaces'
 import { InMemoryProvider } from './providers/memory'
 import { dataStateDispose } from './state'
 
@@ -25,6 +26,18 @@ describe('provider-factory', () => {
   afterEach(() => {
     dataStateDispose()
     commonStateDispose()
+  })
+
+  it('sends the first change right away, and the last of a burst', async () => {
+    const seen: string[] = []
+    let value = ''
+    eventBus.on(DATA_EVENTS.DataChanged, () => seen.push(value))
+
+    for (value of ['1', '2', '3']) custom.changed.emit('changed')
+    expect(seen).toEqual(['1'])
+
+    await new Promise(resolve => setTimeout(resolve, 250))
+    expect(seen).toEqual(['1', '3'])
   })
 
   it('getProvider: incorrect name should return null', async () => {

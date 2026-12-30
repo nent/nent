@@ -16,16 +16,16 @@
     used with this routing system. Set the dynamic value <n-view-link path="/routing/dynamic/custom">here</n-view-link>.</p>
   <div class="button-nav">
     <n-view-link path="/routing/dynamic/item/cake"
-      class="btn btn-info btn-sm">
+      link-class="btn btn-info btn-sm">
       <i class="ri-cake-2-line"></i> Cake </n-view-link>
     <n-view-link path="/routing/dynamic/item/wine"
-      class="btn btn-info btn-sm">
+      link-class="btn btn-info btn-sm">
       <i class="ri-goblet-fill"></i> Wine </n-view-link>
     <n-content-template hidden
       n-show-when="{{storage:favorite}}">
       <template>
         <n-view-link path="/routing/dynamic/item/{{storage:favorite}}"
-          class="btn btn-info btn-sm">
+          link-class="btn btn-info btn-sm">
           <i class="ri-user-heart-line"></i>
           {{storage:favorite}}
         </n-view-link>
@@ -33,7 +33,7 @@
     </n-content-template>
     <n-view-link path="/routing/dynamic/custom"
       n-hide-when="{{storage:favorite}}"
-      class="btn btn-info btn-sm">
+      link-class="btn btn-info btn-sm">
       <i class="ri-discuss-line"></i> Custom Item </n-view-link>
   </div>
   <n-content-markdown>
@@ -46,18 +46,18 @@
           ... content that uses foodKey to render ...
         </n-view>
 
-        <n-view-link path="/routing/dynamic/item/cake">Cake</n-view-link>
-        <n-view-link path="/routing/dynamic/item/wine">Wine</n-view-link>
+        <n-view-link path="/data/item/cake">Cake</n-view-link>
+        <n-view-link path="/data/item/wine">Wine</n-view-link>
       </n-view>
       ```
     </script>
   </n-content-markdown>
   <footer>
     <n-view-link-back slot="start"
-      class="btn btn-secondary">
+      link-class="btn btn-secondary">
     </n-view-link-back>
     <n-view-link-next slot="end"
-      class="btn btn-secondary">
+      link-class="btn btn-secondary">
     </n-view-link-next>
   </footer>
 </div>
